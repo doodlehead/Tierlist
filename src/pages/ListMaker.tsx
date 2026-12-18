@@ -8,7 +8,7 @@ import {
   getAnimeCharacters,
   getMangaCharacters,
   // filterAnime,
-} from "../utils/Jikan";
+} from "../utils/Tenrai";
 import { searchShow, getShowCharacters, MISSING_IMAGE_PLACEHOLDER } from "../utils/tvMaze";
 import { makeStyles, createStyles } from "@mui/styles";
 import { CircularProgress } from "@mui/material";
@@ -119,7 +119,7 @@ const ListMaker: FC = () => {
           },
           (err) => {
             setMessage?.({
-              text: `Could not search, either MAL or Jikan's API is down: ${err}`,
+              text: `Could not search, either MAL or Tenrai's API is down: ${err}`,
               severity: "error",
             });
             console.error(err);
@@ -143,7 +143,7 @@ const ListMaker: FC = () => {
           },
           (err) => {
             setMessage?.({
-              text: `Could not search, either MAL or Jikan's API is down: ${err}`,
+              text: `Could not search, either MAL or Tenrai's API is down: ${err}`,
               severity: "error",
             });
             console.error(err);

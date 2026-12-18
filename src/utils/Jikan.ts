@@ -1,8 +1,9 @@
 import axios, { AxiosResponse } from "axios";
 import { DragItem } from "./common";
 
-/*
+/**
  * Helper methods that call Jikan's REST API.
+ * @deprecated Jikan's public API is no longer available. Use `src/utils/Tenrai.ts` instead.
  */
 
 export enum CharacterRole {
@@ -120,6 +121,9 @@ export interface DragAnimeCharItem extends AnimeCharacterData, DragItem {}
 const v3BaseUrl = "https://api.jikan.moe/v3";
 const v4BaseUrl = "https://api.jikan.moe/v4";
 
+/**
+ * @deprecated Use `searchAnime` from `src/utils/Tenrai.ts` instead.
+ */
 export const searchAnime = (searchQuery: string, limit?: number) => {
   return axios.get<MalSearchResult<AnimeSearchItem>>(`${v4BaseUrl}/anime`, {
     params: {
@@ -130,12 +134,18 @@ export const searchAnime = (searchQuery: string, limit?: number) => {
   });
 };
 
+/**
+ * @deprecated Use `getAnimeCharacters` from `src/utils/Tenrai.ts` instead.
+ */
 export const getAnimeCharacters = (malId: number) => {
   return axios.get<{ data: AnimeCharacterResult[] }>(
     `${v4BaseUrl}/anime/${malId}/characters`
   );
 };
 
+/**
+ * @deprecated Use `searchManga` from `src/utils/Tenrai.ts` instead.
+ */
 export const searchManga = (searchQuery: string, limit?: number) => {
   return axios.get<MalSearchResult<MangaSearchItem>>(`${v4BaseUrl}/manga`, {
     params: {
@@ -146,6 +156,9 @@ export const searchManga = (searchQuery: string, limit?: number) => {
   });
 };
 
+/**
+ * @deprecated Use `getMangaCharacters` from `src/utils/Tenrai.ts` instead.
+ */
 export const getMangaCharacters = (malId: number) => {
   return axios.get<{ data: MalCharacterResult[] }>(
     `${v4BaseUrl}/manga/${malId}/characters`
