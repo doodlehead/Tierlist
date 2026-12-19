@@ -1,111 +1,46 @@
 import axios from "axios";
-
-interface MALItem {
-  end_date: string | null;
-  images: {
-    jpg: {
-      image_url: string;
-      small_image_url: string;
-      large_image_url: string;
-    };
-  };
-  mal_id: number;
-  members: number;
-  title: string;
-  url: string;
-  score: number;
-  start_date: string;
-  synopsis: string;
-}
-
-interface MalSearchResult<T> {
-  data: T[];
-  pagination: {
-    last_visible_page: number;
-    has_next_page: boolean;
-    items: {
-      count: number;
-      total: number;
-      per_page: number;
-    };
-  };
-}
-
-interface AnimeSearchItem extends MALItem {
-  airing: boolean;
-  episodes: number;
-  type: string;
-  rating: string;
-}
-
-interface MangaSearchItem extends MALItem {
-  chapters: number;
-  publishing: boolean;
-  type: string;
-  volumes: number;
-}
-
-interface MalCharacterResult {
-  character: {
-    mal_id: number;
-    url: string;
-    images: {
-      jpg: {
-        image_url: string;
-        small_image_url?: string;
-      };
-    };
-    name: string;
-  };
-  role: string;
-}
-
-interface AnimeCharacterResult extends MalCharacterResult {
-  voice_actors: unknown[];
-}
+import * as z from "zod/mini";
+import { nonBlank } from "./characterSchema";
 
 const baseUrl = "https://api.tenrai.org/v1";
+type MediaKind = "anime" | "manga";
 
-export const searchAnime = (
-  searchQuery: string,
-  limit: number,
+const images = z.nullish(
+  z.object({
+    jpg: z.nullish(z.object({ image_url: z.nullish(z.string()) })),
+  })
+);
+const searchResults = z.object({
+  data: z.array(z.object({ mal_id: z.int(), title: nonBlank, images })),
+});
+const cast = z.object({
+  data: z.array(
+    z.object({
+      character: z.object({ mal_id: z.int(), name: nonBlank, images }),
+    })
+  ),
+});
+
+export async function searchTenrai(
+  kind: MediaKind,
+  query: string,
   signal: AbortSignal
-) => {
-  return axios.get<MalSearchResult<AnimeSearchItem>>(`${baseUrl}/anime`, {
+) {
+  const { data } = await axios.get<unknown>(`${baseUrl}/${kind}`, {
     signal,
-    params: {
-      q: searchQuery,
-      limit,
-      sfw: true,
-    },
+    params: { q: query, limit: 10, sfw: true },
   });
-};
+  return searchResults.parse(data).data;
+}
 
-export const getAnimeCharacters = (malId: number, signal: AbortSignal) => {
-  return axios.get<{ data: AnimeCharacterResult[] }>(
-    `${baseUrl}/anime/${malId}/characters`,
+export async function getTenraiCharacters(
+  kind: MediaKind,
+  id: number,
+  signal: AbortSignal
+) {
+  const { data } = await axios.get<unknown>(
+    `${baseUrl}/${kind}/${id}/characters`,
     { signal }
   );
-};
-
-export const searchManga = (
-  searchQuery: string,
-  limit: number,
-  signal: AbortSignal
-) => {
-  return axios.get<MalSearchResult<MangaSearchItem>>(`${baseUrl}/manga`, {
-    signal,
-    params: {
-      q: searchQuery,
-      limit,
-      sfw: true,
-    },
-  });
-};
-
-export const getMangaCharacters = (malId: number, signal: AbortSignal) => {
-  return axios.get<{ data: MalCharacterResult[] }>(
-    `${baseUrl}/manga/${malId}/characters`,
-    { signal }
-  );
-};
+  return cast.parse(data).data;
+}

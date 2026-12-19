@@ -1,4 +1,5 @@
 import { lazy, Suspense, useState } from "react";
+import { core } from "zod/mini";
 import { skipToken, useQuery } from "@tanstack/react-query";
 import { Alert, CircularProgress } from "@mui/material";
 import SearchBar from "../components/SearchBar";
@@ -13,6 +14,12 @@ const mediaTypePrefix = {
   [SearchType.Anime]: "anime-",
   [SearchType.Manga]: "manga",
 };
+
+function providerError(error: unknown, fallback: string) {
+  return error instanceof core.$ZodError
+    ? "The provider returned unexpected data. Please try again later."
+    : fallback;
+}
 
 const ListMaker = () => {
   const [searchType, setSearchType] = useState(SearchType.TVshow);
@@ -65,11 +72,16 @@ const ListMaker = () => {
         onChangeSearchType={setSearchType}
       />
       {search.isError && !search.data && (
-        <Alert severity="error">Search failed. Please try again.</Alert>
+        <Alert severity="error">
+          {providerError(search.error, "Search failed. Please try again.")}
+        </Alert>
       )}
       {cast.isError && !cast.data && (
         <Alert severity="error">
-          Could not load characters. Select a title to try again.
+          {providerError(
+            cast.error,
+            "Could not load characters. Select a title to try again."
+          )}
         </Alert>
       )}
       {cast.data?.length === 0 && (

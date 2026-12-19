@@ -9,10 +9,9 @@ import SwapVert from "@mui/icons-material/SwapVert";
 import styles from "./Tierlist.module.css";
 import { ReactSortable } from "react-sortablejs";
 import CharacterTile, { type QuickAssignTarget } from "./CharacterTile";
+import type { TierAction } from "./boardReducer";
 import { characterDragOptions } from "./constants";
 import { CharacterDragItem } from "../../utils/common";
-
-export type TierAction = "rename" | "move" | "delete";
 
 interface Props {
   name: string;

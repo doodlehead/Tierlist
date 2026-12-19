@@ -14,8 +14,9 @@ Use Node 24 and pnpm 12.30.1 to match CI. Run commands from the repository root.
 ## Working in the codebase
 
 - Start in `src/pages/ListMaker.tsx` for search and cast selection.
-- Board components live in `src/components/Tierlist/`. `Tierlist.tsx` owns
-  rankings, local saves, and PNG export. Keep older saves readable.
+- Board components live in `src/components/Tierlist/`. `Tierlist.tsx` connects
+  the UI to `boardReducer.ts`. Local saves live in `storage.ts` and PNG export
+  lives in `export.ts`. Keep older saves readable.
 - Keep provider-specific API calls in `src/utils/tvMaze.ts` and
   `src/utils/Tenrai.ts`. Normalize results in `src/utils/media.ts`.
 - Follow nearby component and styling patterns. Reuse Material UI components

@@ -1,19 +1,19 @@
 import { Box, ListSubheader, Menu, MenuItem, Typography } from "@mui/material";
 import Check from "@mui/icons-material/Check";
-import type { CharacterDragItem } from "../../utils/common";
+import { findCharacterTier, type BoardTier } from "./boardReducer";
 import type { QuickAssignTarget } from "./CharacterTile";
 import { tierColour } from "./constants";
 
 interface Props {
   target: QuickAssignTarget;
-  tiers: { id: number; name: string; items: CharacterDragItem[] }[];
+  tiers: BoardTier[];
   onAssign: (id: number | null) => void;
   onClose: () => void;
 }
 
 const QuickAssignMenu = ({ target, tiers, onAssign, onClose }: Props) => {
   const { char, position } = target;
-  const current = tiers.find((tier) => tier.items.includes(char))?.id ?? null;
+  const current = findCharacterTier(tiers, char.id)?.id ?? null;
   const options = [...tiers, { id: null, name: "Unranked" }];
 
   return (

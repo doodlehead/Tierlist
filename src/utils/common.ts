@@ -10,12 +10,7 @@ export interface ResultItem {
   imageUrl: string;
 }
 
-export interface CharacterDragItem {
-  id: number;
-  name: string;
-  imageUrl: string;
-  actor?: string;
-}
+export type { CharacterDragItem } from "./characterSchema";
 
 export interface SnackbarMessage {
   text: string;
