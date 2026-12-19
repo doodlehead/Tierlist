@@ -7,7 +7,7 @@ export const DefaultColourOrder = [
   "green",
   "cyan",
   "blue",
-  "dark-blu",
+  "dark-blue",
   "pink",
   "purple",
   "black",

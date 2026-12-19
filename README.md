@@ -28,6 +28,44 @@ For example, a quick Game of Thrones tierlist I made with my app. A character hi
 - Save your tierlist for a particular show to your browser to come back and edit it later
 - Export and download the tierlist as an image so you can share it
 
+## Browser tests
+
+Use Node 24 and pnpm 12.30.1 to match CI. From the project root, run
+
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm exec playwright install --only-shell chromium
+pnpm test
+```
+
+On a fresh Linux machine, add `--with-deps` to the browser install command.
+The test command checks the test types, builds the app, starts Vite preview on
+`127.0.0.1:4193`, and shuts it down when the run finishes. To run a subset,
+use a title filter such as `pnpm test -g "touch controls"`.
+
+### Why Playwright
+
+Character dragging and tier reordering depend on browser layout and pointer
+events. Playwright runs the production app in Chromium so we can check where
+a card lands, whether a touch gesture commits a move, and whether keyboard
+focus follows the moved row. The same runner exercises browser storage across
+reloads and checks the downloaded PNG's name, signature and dimensions.
+Chromium keeps the initial CI setup small. The touch test uses Chromium's
+DevTools protocol, so it would need adapting for other browsers.
+
+Each test gets fresh browser storage. [The fixtures](tests/fixtures.ts) supply
+fixed TVMaze and Tenrai responses and inline images so changes in casts, API
+rate limits and network outages don't affect results. The real search clients
+and response mapping still run. This suite doesn't verify live providers or
+pixel-level image appearance.
+
+Add regression cases to [the board tests](tests/board.spec.ts) using visible
+controls and assertions on the resulting board. GitHub Actions runs the suite
+on pushes and pull requests. Failed runs retain screenshots and traces in
+`test-results/` locally or the `playwright-failures` artifact in CI for seven
+days. Open a downloaded or local trace with
+`pnpm exec playwright show-trace path/to/trace.zip`.
+
 ## Stuff to fix
 
 - Remove enums because they're clunky
@@ -43,8 +81,10 @@ For example, a quick Game of Thrones tierlist I made with my app. A character hi
 ## Future features/changes
 
 - FAQ/Guide
+
 - Character pool sorting/filtering?
-  - Alphabetical, main/supporting
+  - Alphabetical
+  - **main/supporting toggle**
 - Image export options (size/resolution, compression?)
 - Settings panel (more customization that is off by default)
   - Custom tier color coding?
@@ -53,6 +93,7 @@ For example, a quick Game of Thrones tierlist I made with my app. A character hi
 - "Saved lists" page?
   - Resume/Load button
   - Delete/clear button
+  - Look into durable versionning for a stored format?? Or just JSON?
 - Dynamic recommendations based on recent shows/anime?
 - Customizable tiers, add/remove and rename
 - Customizable appearance of the list
@@ -68,5 +109,4 @@ For example, a quick Game of Thrones tierlist I made with my app. A character hi
 - Use a state management library like Redux/MobX/Zustand (if needed)
   - Jotai?
 - Progressive Web App?
-- Automated testing? (Cypress? Jest? Vitest)
-- Use CI + CD?
+- Continuous deployment?

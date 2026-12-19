@@ -7,6 +7,8 @@ import { DefaultColourOrder, DefaultTiers } from "./constants";
 import domtoimage from "dom-to-image";
 import {
   Theme,
+  TextField,
+  MenuItem,
   Button,
   Dialog,
   DialogTitle,
@@ -15,27 +17,27 @@ import {
   DialogActions,
 } from "@mui/material";
 import { saveAs } from "file-saver";
-import { Save, SaveAlt, Restore } from "@mui/icons-material";
+import { Add, Save, SaveAlt, Restore } from "@mui/icons-material";
 import MediaQuery from "react-responsive";
 import { CharacterDragItem } from "../../utils/common";
 import AppContext from "../../contexts/AppContext";
 
 const useStyles = makeStyles((theme: Theme) =>
   createStyles({
-    // root: {
-    //   padding: 10,
-    //   backgroundColor: "var(--dark-grey)",
-    // },
+    rows: {
+      "& > .sortable-ghost": { opacity: 0.35 },
+      "& > .sortable-drag": { backgroundColor: "var(--dark-grey)" },
+    },
     unrankedList: {
       display: "flex",
       flexWrap: "wrap",
       marginTop: 20,
-    },
-    button: {
-      marginRight: theme.spacing(1),
+      "&:empty": { minHeight: 40 },
     },
     buttonGroup: {
       display: "flex",
+      flexWrap: "wrap",
+      gap: theme.spacing(1),
       marginBottom: theme.spacing(2),
     },
     btnIcon: {
@@ -50,6 +52,7 @@ interface TierlistProps {
 }
 
 interface TierData {
+  tierNames?: string[]; // Older saves use the default labels in order.
   sorted: CharacterDragItem[][];
   unsorted: CharacterDragItem[];
 }
@@ -72,23 +75,35 @@ const getSaveData = (mediaId: string): TierData | null => {
 const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
   const classes = useStyles();
   const tierlistEl = useRef<HTMLDivElement>(null);
-  const tierData = useRef<TierData>({
-    sorted: [],
-    unsorted: characterData,
-  });
+  const [tiers, setTiers] = useState(() =>
+    DefaultTiers.map((name, id) => ({
+      id,
+      name,
+      items: [] as CharacterDragItem[],
+    }))
+  );
+  const [editor, setEditor] = useState<{
+    index: number | null;
+    position: number;
+    name: string;
+  } | null>(null);
   const [list, setList] = useState<CharacterDragItem[]>(characterData);
   const [hasSavedState, setHasSavedState] = useState<boolean>(
     () => store.getItem(`${mediaId}`) !== null
   );
   const [confirmLoadOpen, setConfirmLoadOpen] = useState<boolean>(false);
-  const [loadVersion, setLoadVersion] = useState<number>(0);
   const appContext = useContext(AppContext);
 
   // Handle "download image"
   const handleExport = (): void => {
     if (tierlistEl.current) {
       domtoimage
-        .toBlob(tierlistEl.current)
+        .toBlob(tierlistEl.current, {
+          filter: (node) =>
+            !(
+              node instanceof Element && node.hasAttribute("data-tier-control")
+            ),
+        })
         .then((blob: Blob) => {
           saveAs(blob, `tierlist-${mediaId}.png`);
         })
@@ -101,8 +116,12 @@ const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
   // Handle save to browser localstorage
   const handleSave = (): void => {
     try {
-      tierData.current.unsorted = list; // Update the unsorted list
-      store.setItem(`${mediaId}`, JSON.stringify(tierData.current));
+      const data: TierData = {
+        tierNames: tiers.map((tier) => tier.name),
+        sorted: tiers.map((tier) => tier.items),
+        unsorted: list,
+      };
+      store.setItem(mediaId, JSON.stringify(data));
       setHasSavedState(true);
       appContext.setMessage?.({
         text: "Saved successfully!",
@@ -124,12 +143,14 @@ const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
         setHasSavedState(false);
         return;
       }
-      tierData.current = {
-        sorted: savedData.sorted || [],
-        unsorted: savedData.unsorted || [],
-      };
-      setList(tierData.current.unsorted);
-      setLoadVersion((v) => v + 1);
+      setTiers(
+        (savedData.tierNames ?? DefaultTiers).map((name, id) => ({
+          id,
+          name,
+          items: savedData.sorted[id] ?? [],
+        }))
+      );
+      setList(savedData.unsorted);
       appContext.setMessage?.({
         text: "Loaded saved tierlist!",
         severity: "success",
@@ -144,10 +165,12 @@ const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
 
   // Handle "Load" button click
   const handleLoadClick = (): void => {
-    const isTierlistNonEmpty = tierData.current.sorted.some(
-      (tier) => tier && tier.length > 0
-    );
-    if (isTierlistNonEmpty) {
+    if (
+      tiers.length !== DefaultTiers.length ||
+      tiers.some(
+        (tier, i) => tier.items.length || tier.name !== DefaultTiers[i]
+      )
+    ) {
       setConfirmLoadOpen(true);
     } else {
       loadSavedState();
@@ -163,40 +186,63 @@ const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
     setConfirmLoadOpen(false);
   };
 
-  // Propogate state upwards from Tier
-  const handleTierChange = (list: CharacterDragItem[], index: number): void => {
-    tierData.current.sorted[index] = list;
+  const moveTier = (index: number, position: number) => {
+    if (position < 0 || position >= tiers.length) return;
+    const next = [...tiers];
+    const [tier] = next.splice(index, 1);
+    next.splice(position, 0, tier);
+    setTiers(next);
+  };
+
+  const saveTier = () => {
+    if (!editor) return;
+    const name = editor.name.trim();
+    if (!name) return;
+    const next = [...tiers];
+    const tier =
+      editor.index === null
+        ? { id: Math.max(-1, ...tiers.map((row) => row.id)) + 1, items: [] }
+        : next.splice(editor.index, 1)[0];
+    next.splice(editor.position, 0, { ...tier, name });
+    setTiers(next);
+    setEditor(null);
+  };
+
+  const otherTiers = tiers.filter((_, i) => i !== editor?.index);
+
+  const removeTier = () => {
+    if (editor?.index == null) return;
+    setList([...list, ...tiers[editor.index].items]);
+    setTiers(tiers.filter((_, i) => i !== editor.index));
+    setEditor(null);
   };
 
   return (
     <div>
       <div className={classes.buttonGroup}>
-        <Button
-          onClick={handleExport}
-          className={classes.button}
-          variant="outlined"
-        >
+        <Button onClick={handleExport} variant="outlined">
           <SaveAlt className={classes.btnIcon} />
           Download <MediaQuery minWidth={768}>image</MediaQuery>
         </Button>
-        <Button
-          onClick={handleSave}
-          className={classes.button}
-          variant="outlined"
-        >
+        <Button onClick={handleSave} variant="outlined">
           <Save className={classes.btnIcon} />
           Save
         </Button>
         {hasSavedState && (
-          <Button
-            onClick={handleLoadClick}
-            className={classes.button}
-            variant="outlined"
-          >
+          <Button onClick={handleLoadClick} variant="outlined">
             <Restore className={classes.btnIcon} />
             Load
           </Button>
         )}
+        <Button
+          variant="outlined"
+          startIcon={<Add />}
+          onClick={() =>
+            setEditor({ index: null, position: tiers.length, name: "" })
+          }
+        >
+          Add tier
+        </Button>
       </div>
       <Dialog
         open={confirmLoadOpen}
@@ -209,8 +255,8 @@ const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
         </DialogTitle>
         <DialogContent>
           <DialogContentText id="load-confirm-dialog-description">
-            Loading your saved tierlist will replace your current rankings. Are
-            you sure you want to continue?
+            Loading your saved tierlist will replace your current tiers and
+            rankings. Are you sure you want to continue?
           </DialogContentText>
         </DialogContent>
         <DialogActions>
@@ -220,24 +266,132 @@ const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
           </Button>
         </DialogActions>
       </Dialog>
+      <Dialog
+        open={!!editor}
+        onClose={() => setEditor(null)}
+        aria-labelledby="tier-title"
+      >
+        {editor && (
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              saveTier();
+            }}
+          >
+            <DialogTitle id="tier-title">
+              {editor.index === null ? "Add tier" : "Edit tier"}
+            </DialogTitle>
+            <DialogContent>
+              <TextField
+                autoFocus
+                fullWidth
+                margin="dense"
+                label="Tier name"
+                value={editor.name}
+                onFocus={(event) => event.target.select()}
+                onChange={(event) =>
+                  setEditor({ ...editor, name: event.target.value })
+                }
+              />
+              {otherTiers.length > 0 && (
+                <TextField
+                  select
+                  fullWidth
+                  margin="normal"
+                  label="Position"
+                  value={editor.position}
+                  onChange={(event) =>
+                    setEditor({
+                      ...editor,
+                      position: Number(event.target.value),
+                    })
+                  }
+                >
+                  <MenuItem value={0}>At the top</MenuItem>
+                  {otherTiers.map((tier, i) => (
+                    <MenuItem key={tier.id} value={i + 1}>
+                      {i + 1 === otherTiers.length
+                        ? "At the bottom"
+                        : `Below ${tier.name}`}
+                    </MenuItem>
+                  ))}
+                </TextField>
+              )}
+              {editor.index !== null &&
+                tiers[editor.index].items.length > 0 && (
+                  <DialogContentText>
+                    Removing this tier returns its characters to the unranked
+                    list.
+                  </DialogContentText>
+                )}
+            </DialogContent>
+            <DialogActions sx={{ flexWrap: "wrap" }}>
+              {editor.index !== null && (
+                <Button color="error" onClick={removeTier}>
+                  Remove tier
+                </Button>
+              )}
+              <Button onClick={() => setEditor(null)}>Cancel</Button>
+              <Button
+                type="submit"
+                variant="contained"
+                disabled={!editor.name.trim()}
+              >
+                {editor.index === null
+                  ? "Add"
+                  : editor.index === editor.position
+                  ? "Rename"
+                  : "Apply"}
+              </Button>
+            </DialogActions>
+          </form>
+        )}
+      </Dialog>
       <div ref={tierlistEl}>
-        {DefaultTiers.map((tier, index) => (
-          <Tier
-            index={index}
-            key={`${index}-${loadVersion}`}
-            //ref={tierRefs[index]}
-            onTierChange={handleTierChange}
-            name={tier}
-            listItems={tierData.current.sorted[index]}
-            group="tierlist"
-            labelColour={`var(--tier-${DefaultColourOrder[index]})`}
-            style={{ margin: "8px" }}
-          />
-        ))}
         <ReactSortable
+          className={classes.rows}
+          list={tiers}
+          setList={(rows, sortable) => {
+            if (sortable) setTiers(rows);
+          }}
+          handle="[data-tier-handle]"
+          group="tier-rows"
+          direction="vertical"
+          animation={160}
+          fallbackOnBody
+          fallbackTolerance={4}
+        >
+          {tiers.map((tier, index) => (
+            <Tier
+              key={tier.id}
+              onEdit={() =>
+                setEditor({ index, position: index, name: tier.name })
+              }
+              position={index + 1}
+              count={tiers.length}
+              onMove={(offset) => moveTier(index, index + offset)}
+              onTierChange={(items) =>
+                setTiers((current) =>
+                  current.map((row) =>
+                    row.id === tier.id ? { ...row, items } : row
+                  )
+                )
+              }
+              name={tier.name}
+              listItems={tier.items}
+              labelColour={`var(--tier-${
+                DefaultColourOrder[index % DefaultColourOrder.length]
+              })`}
+            />
+          ))}
+        </ReactSortable>
+        <ReactSortable
+          id="unranked"
           group="tierlist"
           list={list}
-          setList={setList}
+          setList={(items, sortable) => {
+            if (sortable) setList(items);
+          }}
           className={classes.unrankedList}
         >
           {list.map((char) => (
