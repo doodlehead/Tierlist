@@ -2,7 +2,7 @@ import { useState, useRef, useContext } from "react";
 import { makeStyles, createStyles } from "@mui/styles";
 import { ReactSortable } from "react-sortablejs";
 import CharacterTile from "./CharacterTile";
-import Tier from "./Tier";
+import Tier, { type TierAction } from "./Tier";
 import { DefaultColourOrder, DefaultTiers } from "./constants";
 import domtoimage from "dom-to-image";
 import {
@@ -83,6 +83,7 @@ const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
     }))
   );
   const [editor, setEditor] = useState<{
+    action: "add" | TierAction;
     index: number | null;
     position: number;
     name: string;
@@ -238,7 +239,12 @@ const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
           variant="outlined"
           startIcon={<Add />}
           onClick={() =>
-            setEditor({ index: null, position: tiers.length, name: "" })
+            setEditor({
+              action: "add",
+              index: null,
+              position: tiers.length,
+              name: "",
+            })
           }
         >
           Add tier
@@ -269,6 +275,8 @@ const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
       <Dialog
         open={!!editor}
         onClose={() => setEditor(null)}
+        fullWidth
+        maxWidth="xs"
         aria-labelledby="tier-title"
       >
         {editor && (
@@ -278,71 +286,88 @@ const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
               saveTier();
             }}
           >
-            <DialogTitle id="tier-title">
-              {editor.index === null ? "Add tier" : "Edit tier"}
+            <DialogTitle id="tier-title" sx={{ overflowWrap: "anywhere" }}>
+              {editor.action === "add" && "Add tier"}
+              {editor.action === "rename" && "Rename tier"}
+              {editor.action === "move" && `Move tier “${editor.name}”`}
+              {editor.action === "delete" && `Delete tier “${editor.name}”?`}
             </DialogTitle>
             <DialogContent>
-              <TextField
-                autoFocus
-                fullWidth
-                margin="dense"
-                label="Tier name"
-                value={editor.name}
-                onFocus={(event) => event.target.select()}
-                onChange={(event) =>
-                  setEditor({ ...editor, name: event.target.value })
-                }
-              />
-              {otherTiers.length > 0 && (
+              {(editor.action === "add" || editor.action === "rename") && (
                 <TextField
-                  select
+                  autoFocus
                   fullWidth
-                  margin="normal"
-                  label="Position"
-                  value={editor.position}
+                  margin="dense"
+                  label="Tier name"
+                  value={editor.name}
+                  onFocus={(event) => event.target.select()}
                   onChange={(event) =>
-                    setEditor({
-                      ...editor,
-                      position: Number(event.target.value),
-                    })
+                    setEditor({ ...editor, name: event.target.value })
+                  }
+                />
+              )}
+              {(editor.action === "add" || editor.action === "move") &&
+                otherTiers.length > 0 && (
+                  <TextField
+                    select
+                    autoFocus={editor.action === "move"}
+                    fullWidth
+                    margin="normal"
+                    label="Position"
+                    value={editor.position}
+                    onChange={(event) =>
+                      setEditor({
+                        ...editor,
+                        position: Number(event.target.value),
+                      })
+                    }
+                  >
+                    <MenuItem value={0}>At the top</MenuItem>
+                    {otherTiers.map((tier, i) => (
+                      <MenuItem key={tier.id} value={i + 1}>
+                        {i + 1 === otherTiers.length
+                          ? "At the bottom"
+                          : `Below ${tier.name}`}
+                      </MenuItem>
+                    ))}
+                  </TextField>
+                )}
+              {editor.action === "delete" && editor.index !== null && (
+                <DialogContentText>
+                  {tiers[editor.index].items.length
+                    ? "The characters in this tier will return to the unranked list."
+                    : "This empty tier will be removed from your list."}
+                </DialogContentText>
+              )}
+            </DialogContent>
+            <DialogActions>
+              <Button
+                onClick={() => setEditor(null)}
+                autoFocus={editor.action === "delete"}
+              >
+                Cancel
+              </Button>
+              {editor.action === "delete" ? (
+                <Button color="error" variant="contained" onClick={removeTier}>
+                  Delete tier
+                </Button>
+              ) : (
+                <Button
+                  type="submit"
+                  variant="contained"
+                  disabled={
+                    !editor.name.trim() ||
+                    (editor.action === "move" &&
+                      editor.position === editor.index)
                   }
                 >
-                  <MenuItem value={0}>At the top</MenuItem>
-                  {otherTiers.map((tier, i) => (
-                    <MenuItem key={tier.id} value={i + 1}>
-                      {i + 1 === otherTiers.length
-                        ? "At the bottom"
-                        : `Below ${tier.name}`}
-                    </MenuItem>
-                  ))}
-                </TextField>
-              )}
-              {editor.index !== null &&
-                tiers[editor.index].items.length > 0 && (
-                  <DialogContentText>
-                    Removing this tier returns its characters to the unranked
-                    list.
-                  </DialogContentText>
-                )}
-            </DialogContent>
-            <DialogActions sx={{ flexWrap: "wrap" }}>
-              {editor.index !== null && (
-                <Button color="error" onClick={removeTier}>
-                  Remove tier
+                  {
+                    { add: "Add", rename: "Rename", move: "Move" }[
+                      editor.action
+                    ]
+                  }
                 </Button>
               )}
-              <Button onClick={() => setEditor(null)}>Cancel</Button>
-              <Button
-                type="submit"
-                variant="contained"
-                disabled={!editor.name.trim()}
-              >
-                {editor.index === null
-                  ? "Add"
-                  : editor.index === editor.position
-                  ? "Rename"
-                  : "Apply"}
-              </Button>
             </DialogActions>
           </form>
         )}
@@ -364,8 +389,8 @@ const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
           {tiers.map((tier, index) => (
             <Tier
               key={tier.id}
-              onEdit={() =>
-                setEditor({ index, position: index, name: tier.name })
+              onEdit={(action) =>
+                setEditor({ action, index, position: index, name: tier.name })
               }
               position={index + 1}
               count={tiers.length}

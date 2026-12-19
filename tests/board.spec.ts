@@ -5,9 +5,9 @@ import { cast, openBoard, test } from "./fixtures";
 const tier = (page: Page, name: string) =>
   page.getByRole("group", { name: "Tier " + name, exact: true });
 const handle = (page: Page, name: string) =>
-  tier(page, name).getByRole("button", { name: /Move tier/ });
+  tier(page, name).getByRole("button", { name: /Rename tier/ });
 const labels = (page: Page) =>
-  page.getByRole("button", { name: /^Edit tier / });
+  page.getByRole("button", { name: /^Rename tier / });
 const button = (page: Page, name: string) =>
   page.getByRole("button", { name, exact: true });
 
@@ -62,12 +62,14 @@ test("insert, rename and remove a tier without losing its cards", async ({
     "F",
   ]);
   await page.getByText("Bob").dragTo(tier(page, "Favorites"));
-  await button(page, "Edit tier Favorites").click();
+  await button(page, "Actions for tier Favorites").click();
+  await page.getByRole("menuitem", { name: "Rename" }).click();
   await name.fill("Best");
   await button(page, "Rename").click();
   await expect(tier(page, "Best").getByAltText("Bob")).toBeVisible();
-  await button(page, "Edit tier Best").click();
-  await button(page, "Remove tier").click();
+  await button(page, "Actions for tier Best").click();
+  await page.getByRole("menuitem", { name: "Delete" }).click();
+  await button(page, "Delete tier").click();
   await expect(labels(page)).toHaveText(["S", "A", "B", "C", "D", "E", "F"]);
   await expect(page.locator("#unranked").getByAltText("Bob")).toBeVisible();
   await expect(page.getByAltText("Bob")).toHaveCount(1);
@@ -78,12 +80,13 @@ test("dragging and keyboard moves preserve the row and focus", async ({
 }) => {
   await openBoard(page);
   await page.getByText("Alice").dragTo(tier(page, "S"));
-  const grip = handle(page, "S");
-  await grip.dragTo(handle(page, "B"));
+  const label = handle(page, "S");
+  await expect(label).toHaveCSS("cursor", "grab");
+  await label.dragTo(handle(page, "B"));
   await expect(labels(page)).toHaveText(["A", "B", "S", "C", "D", "E", "F"]);
-  await grip.press("ArrowDown");
+  await label.press("ArrowDown");
   await expect(labels(page)).toHaveText(["A", "B", "C", "S", "D", "E", "F"]);
-  await expect(grip).toBeFocused();
+  await expect(label).toBeFocused();
   await page.keyboard.press("ArrowUp");
   await expect(labels(page)).toHaveText(["A", "B", "S", "C", "D", "E", "F"]);
   await expect(tier(page, "S").getByAltText("Alice")).toBeVisible();
@@ -93,11 +96,14 @@ test("custom order and rankings survive reload and require confirmation to overw
   page,
 }) => {
   await openBoard(page);
-  await handle(page, "F").click();
+  await button(page, "Rename tier F").click();
   await page.getByLabel("Tier name").fill("First");
+  await button(page, "Rename").click();
+  await button(page, "Actions for tier First").click();
+  await page.getByRole("menuitem", { name: "Move" }).click();
   await page.getByRole("combobox", { name: "Position" }).click();
   await page.getByRole("option", { name: "At the top" }).click();
-  await button(page, "Apply").click();
+  await button(page, "Move").click();
   await page.getByText("Alice").dragTo(tier(page, "First"));
   await button(page, "Save").click();
   await page.reload();
@@ -151,7 +157,7 @@ test("download produces a PNG of the board", async ({ page }) => {
 test.describe("touch controls", () => {
   test.use({ hasTouch: true, viewport: { width: 375, height: 810 } });
 
-  test("dragging a tier commits the move while tapping opens the editor", async ({
+  test("dragging a tier commits the move while tapping the label opens rename", async ({
     page,
   }) => {
     await openBoard(page);
@@ -175,12 +181,14 @@ test.describe("touch controls", () => {
     // A preview clone lives outside the app until the finger lifts.
     const expected = ["S", "B", "C", "A", "D", "E", "F"];
     await expect(
-      page.locator("#app").getByRole("button", { name: /^Edit tier / })
+      page.locator("#app").getByRole("button", { name: /^Rename tier / })
     ).toHaveText(expected);
     await touch("touchEnd");
     await expect(labels(page)).toHaveText(expected);
     await expect(page.getByRole("dialog")).toHaveCount(0);
     await handle(page, "A").tap();
-    await expect(page.getByRole("dialog", { name: "Edit tier" })).toBeVisible();
+    await expect(
+      page.getByRole("dialog", { name: /Rename tier/ })
+    ).toBeVisible();
   });
 });

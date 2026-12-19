@@ -1,6 +1,13 @@
-import { Box, ButtonBase } from "@mui/material";
-import DragIndicator from "@mui/icons-material/DragIndicator";
-import EditOutlined from "@mui/icons-material/EditOutlined";
+import { useState } from "react";
+import { Box, ButtonBase, ListItemIcon, Menu, MenuItem } from "@mui/material";
+import {
+  DeleteOutline,
+  DriveFileRenameOutline,
+  KeyboardArrowDown,
+  KeyboardArrowUp,
+  SettingsOutlined,
+  SwapVert,
+} from "@mui/icons-material";
 import { makeStyles, createStyles } from "@mui/styles";
 import { ReactSortable } from "react-sortablejs";
 import CharacterTile from "./CharacterTile";
@@ -11,6 +18,7 @@ const useStyles = makeStyles(() =>
     list: {
       flex: 1,
       minWidth: 0,
+      minHeight: "var(--image-tile-size)",
       display: "flex",
       flexWrap: "wrap",
       background: "linear-gradient(to right, rgba(0, 0, 0, 0.5), transparent)",
@@ -18,12 +26,14 @@ const useStyles = makeStyles(() =>
   })
 );
 
+export type TierAction = "rename" | "move" | "delete";
+
 interface Props {
   name: string;
   listItems: CharacterDragItem[];
   labelColour: string;
   onTierChange: (list: CharacterDragItem[]) => void;
-  onEdit: () => void;
+  onEdit: (action: TierAction) => void;
   position: number;
   count: number;
   onMove: (offset: number) => void;
@@ -41,6 +51,11 @@ const Tier = ({
   ...sortableProps
 }: Props) => {
   const classes = useStyles();
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+  const chooseAction = (action: TierAction) => {
+    setAnchor(null);
+    onEdit(action);
+  };
 
   return (
     <Box
@@ -49,16 +64,33 @@ const Tier = ({
       aria-label={`Tier ${name}`}
       sx={{
         display: "flex",
-        minHeight: "var(--image-tile-size)",
         margin: "8px",
         border: `2px solid ${labelColour}`,
         borderRadius: "8px",
       }}
     >
       <ButtonBase
-        aria-label={`Edit tier ${name}`}
-        title="Rename or remove tier"
-        onClick={onEdit}
+        aria-label={`Rename tier ${name}`}
+        data-tier-handle={count > 1 ? "" : undefined}
+        aria-keyshortcuts={count > 1 ? "ArrowUp ArrowDown" : undefined}
+        aria-description={
+          count > 1
+            ? `Position ${position} of ${count}. Use the up and down arrow keys to reorder.`
+            : undefined
+        }
+        disableRipple
+        onKeyDown={(event) => {
+          if (
+            count < 2 ||
+            (event.key !== "ArrowUp" && event.key !== "ArrowDown")
+          )
+            return;
+          event.preventDefault();
+          const handle = event.currentTarget;
+          onMove(event.key === "ArrowUp" ? -1 : 1);
+          requestAnimationFrame(() => handle.focus());
+        }}
+        onClick={() => onEdit("rename")}
         sx={{
           flex: "0 0 var(--image-tile-size)",
           backgroundColor: labelColour,
@@ -69,21 +101,37 @@ const Tier = ({
           textShadow: "0 1px 3px black",
           font: name.length <= 3 ? "800 32px Arial" : "700 16px Arial",
           overflowWrap: "anywhere",
+          "& > svg": {
+            position: "absolute",
+            fontSize: 18,
+            color: labelColour === "var(--tier-black)" ? "white" : "#121926",
+            opacity: 0.42,
+            pointerEvents: "none",
+            transition: "opacity 150ms, transform 150ms",
+          },
+          "&[data-tier-handle]": {
+            cursor: "grab",
+            touchAction: "none",
+            transition: "filter 150ms, box-shadow 150ms",
+            "&:hover, &:focus-visible": {
+              filter: "brightness(1.08)",
+              boxShadow: "inset 0 0 0 2px rgba(255,255,255,0.65)",
+              "& > svg": { opacity: 0.75 },
+              "@media (prefers-reduced-motion: no-preference)": {
+                "& > svg:first-child": { transform: "translateY(-2px)" },
+                "& > svg:last-child": { transform: "translateY(2px)" },
+              },
+            },
+            "&:active": { cursor: "grabbing", filter: "brightness(0.92)" },
+          },
           "&:focus-visible": { outline: "2px solid white" },
         }}
       >
+        {position > 1 && <KeyboardArrowUp data-tier-control="" sx={{ top: 1 }} />}
         <span>{name}</span>
-        <EditOutlined
-          data-tier-control=""
-          sx={{
-            position: "absolute",
-            bottom: 3,
-            right: 3,
-            fontSize: 15,
-            color: "#202225",
-            filter: "drop-shadow(0 0 1px white)",
-          }}
-        />
+        {position < count && (
+          <KeyboardArrowDown data-tier-control="" sx={{ bottom: 1 }} />
+        )}
       </ButtonBase>
       <ReactSortable
         list={listItems}
@@ -98,38 +146,61 @@ const Tier = ({
           <CharacterTile char={char} key={char.id} />
         ))}
       </ReactSortable>
-      {count > 1 && (
-        <ButtonBase
-          data-tier-control=""
-          data-tier-handle=""
-          aria-label={`Move tier ${name}, position ${position} of ${count}`}
-          aria-keyshortcuts="ArrowUp ArrowDown"
-          title="Drag to reorder, use ↑ or ↓, or click to choose a position"
-          onClick={onEdit}
-          onKeyDown={(event) => {
-            if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
-            event.preventDefault();
-            const handle = event.currentTarget;
-            onMove(event.key === "ArrowUp" ? -1 : 1);
-            requestAnimationFrame(() => handle.focus());
-          }}
-          disableRipple
+      <ButtonBase
+        data-tier-control=""
+        sx={{
+          flex: "0 0 44px",
+          color: "var(--hint)",
+          borderRadius: "0 5px 5px 0",
+          "&:hover, &:focus-visible, &[aria-expanded=true]": {
+            backgroundColor: "rgba(255,255,255,0.10)",
+            color: "white",
+          },
+        }}
+        aria-label={`Actions for tier ${name}`}
+        aria-haspopup="menu"
+        aria-expanded={!!anchor}
+        title="Tier actions"
+        onClick={(event) => setAnchor(event.currentTarget)}
+      >
+        <SettingsOutlined fontSize="small" />
+      </ButtonBase>
+      <Menu
+        anchorEl={anchor}
+        open={!!anchor}
+        onClose={() => setAnchor(null)}
+        anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+        transformOrigin={{ vertical: "top", horizontal: "right" }}
+        MenuListProps={{ "aria-label": `Actions for tier ${name}` }}
+        slotProps={{ paper: { sx: { minWidth: 168 } } }}
+      >
+        <MenuItem onClick={() => chooseAction("rename")}>
+          <ListItemIcon>
+            <DriveFileRenameOutline fontSize="small" />
+          </ListItemIcon>
+          Rename
+        </MenuItem>
+        <MenuItem disabled={count < 2} onClick={() => chooseAction("move")}>
+          <ListItemIcon>
+            <SwapVert fontSize="small" />
+          </ListItemIcon>
+          Move
+        </MenuItem>
+        <MenuItem
+          onClick={() => chooseAction("delete")}
           sx={{
-            width: 40,
-            cursor: "grab",
-            touchAction: "none",
-            color: "var(--hint)",
-            borderRadius: "0 5px 5px 0",
-            "&:hover, &:focus-visible": {
-              backgroundColor: "rgba(255,255,255,0.12)",
-              color: "white",
-            },
-            "&:active": { cursor: "grabbing" },
+            color: "error.light",
+            borderTop: 1,
+            borderColor: "divider",
+            mt: 0.5,
           }}
         >
-          <DragIndicator />
-        </ButtonBase>
-      )}
+          <ListItemIcon sx={{ color: "inherit" }}>
+            <DeleteOutline fontSize="small" />
+          </ListItemIcon>
+          Delete
+        </MenuItem>
+      </Menu>
     </Box>
   );
 };

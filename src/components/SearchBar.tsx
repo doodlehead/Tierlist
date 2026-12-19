@@ -76,14 +76,14 @@ const useStyles = makeStyles((theme: Theme) =>
     //   },
     // },
     suggestionItem: {
-      marginLeft: "8px",
+      maxWidth: "100%",
       backgroundColor: "var(--secondary-blue)",
       border: "2px solid var(--border-blue)",
       fontSize: "14px",
       padding: "4px 12px",
       borderRadius: "8px",
       cursor: "pointer",
-      whiteSpace: "nowrap",
+      overflowWrap: "anywhere",
       "&:hover": {
         opacity: "0.6",
       },
@@ -134,70 +134,74 @@ const SearchBar: FC<Props> = ({
     <Box
       display="flex"
       paddingY="12px"
-      sx={{ alignItems: "center", color: "var(--hint)" }}
+      sx={{
+        alignItems: "center",
+        justifyContent: "center",
+        flexWrap: "wrap",
+        gap: "8px",
+        color: "var(--hint)",
+      }}
     >
-      <Typography sx={{ whiteSpace: "nowrap" }}>Suggested searches:</Typography>
-      <Box display="flex">
-        {suggestions.map((item) => (
-          <div
-            className={classes.suggestionItem}
-            onClick={() => {
-              onSearch(item);
-              setSearchValue(item);
-            }}
-          >
-            <Typography fontSize="14px">{item}</Typography>
-          </div>
-        ))}
-      </Box>
+      <Typography sx={{ flexBasis: { xs: "100%", sm: "auto" } }}>
+        Suggested searches:
+      </Typography>
+      {suggestions.map((item) => (
+        <div
+          key={item}
+          className={classes.suggestionItem}
+          onClick={() => {
+            onSearch(item);
+            setSearchValue(item);
+          }}
+        >
+          <Typography fontSize="14px">{item}</Typography>
+        </div>
+      ))}
     </Box>
   );
 
   return (
-    <Box display="flex" justifyContent="center">
-      <div style={{ justifySelf: "center" }}>
-        <Box
-          display="flex"
-          sx={{
-            maxWidth: "600px",
-            backgroundColor: "var(--secondary-blue)",
-            borderRadius: "8px",
-            border: "2px solid var(--border-blue)",
-          }}
+    <Box sx={{ width: "100%", maxWidth: "600px", mx: "auto" }}>
+      <Box
+        display="flex"
+        sx={{
+          backgroundColor: "var(--secondary-blue)",
+          borderRadius: "8px",
+          border: "2px solid var(--border-blue)",
+        }}
+      >
+        <Select
+          value={searchType}
+          onChange={handleChangeSearchType}
+          // className={classes.select}
         >
-          <Select
-            value={searchType}
-            onChange={handleChangeSearchType}
-            // className={classes.select}
+          <MenuItem value={SearchType.TVshow}>TV show</MenuItem>
+          {/* <MenuItem value={SearchType.Movie}>Movie</MenuItem> */}
+          <MenuItem value={SearchType.Anime}>Anime</MenuItem>
+          <MenuItem value={SearchType.Manga}>Manga</MenuItem>
+        </Select>
+        <Divider className={classes.divider} orientation="vertical" />
+        <Box component="form" onSubmit={handleSubmit} display="contents">
+          <InputBase
+            sx={{ flex: 1, minWidth: 0, padding: "0 12px" }}
+            // className={classes.input}
+            placeholder="Search"
+            name="search"
+            autoComplete="off"
+            value={searchValue}
+            onChange={(event) => setSearchValue(event.target.value)}
+          />
+          <IconButton
+            type="submit"
+            sx={{ flex: "0 0 56px" }}
+            // className={classes.iconButton}
+            aria-label="search"
           >
-            <MenuItem value={SearchType.TVshow}>TV show</MenuItem>
-            {/* <MenuItem value={SearchType.Movie}>Movie</MenuItem> */}
-            <MenuItem value={SearchType.Anime}>Anime</MenuItem>
-            <MenuItem value={SearchType.Manga}>Manga</MenuItem>
-          </Select>
-          <Divider className={classes.divider} orientation="vertical" />
-          <Box component="form" onSubmit={handleSubmit} display="contents">
-            <InputBase
-              sx={{ flexGrow: 1, padding: "0 12px" }}
-              // className={classes.input}
-              placeholder="Search"
-              name="search"
-              autoComplete="off"
-              value={searchValue}
-              onChange={(event) => setSearchValue(event.target.value)}
-            />
-            <IconButton
-              type="submit"
-              sx={{ flexBasis: "56px" }}
-              // className={classes.iconButton}
-              aria-label="search"
-            >
-              <Search />
-            </IconButton>
-          </Box>
+            <Search />
+          </IconButton>
         </Box>
-        {renderSuggestions()}
-      </div>
+      </Box>
+      {renderSuggestions()}
     </Box>
   );
 };
