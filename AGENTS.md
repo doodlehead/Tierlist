@@ -19,7 +19,7 @@ Use Node 24 and pnpm 12.30.1 to match CI. Run commands from the repository root.
 - Keep provider-specific API calls in `src/utils/tvMaze.ts` and
   `src/utils/Tenrai.ts`. Normalize results in `src/utils/media.ts`.
 - Follow nearby component and styling patterns. Reuse Material UI components
-  and the shared colors and tile sizes in `src/App.scss`.
+  and the shared colors and tile sizes in `src/App.css`.
 
 ## Verification
 

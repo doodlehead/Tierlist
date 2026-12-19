@@ -1,5 +1,5 @@
 import { Box, ListSubheader, Menu, MenuItem, Typography } from "@mui/material";
-import { Check } from "@mui/icons-material";
+import Check from "@mui/icons-material/Check";
 import type { CharacterDragItem } from "../../utils/common";
 import type { QuickAssignTarget } from "./CharacterTile";
 import { tierColour } from "./constants";
@@ -26,11 +26,11 @@ const QuickAssignMenu = ({ target, tiers, onAssign, onClose }: Props) => {
         event.preventDefault();
         onClose();
       }}
-      MenuListProps={{
-        "aria-label": `Quick assign ${char.name}`,
-        sx: { p: 0.75 },
-      }}
       slotProps={{
+        list: {
+          "aria-label": `Quick assign ${char.name}`,
+          sx: { p: 0.75 },
+        },
         paper: {
           sx: {
             width: 220,
@@ -64,7 +64,7 @@ const QuickAssignMenu = ({ target, tiers, onAssign, onClose }: Props) => {
           noWrap
           title={char.name}
           color="text.primary"
-          fontWeight={600}
+          sx={{ fontWeight: 600 }}
         >
           {char.name}
         </Typography>

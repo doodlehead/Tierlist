@@ -1,5 +1,4 @@
 import { FC, useState, useEffect, FormEvent } from "react";
-import { makeStyles, createStyles } from "@mui/styles";
 import {
   IconButton,
   InputBase,
@@ -10,31 +9,15 @@ import {
   SelectChangeEvent,
   Box,
 } from "@mui/material";
-import { Search } from "@mui/icons-material";
+import Search from "@mui/icons-material/Search";
 import { SearchType } from "../utils/common";
 import { getRandomSearches } from "../utils/SuggestedSearches";
 
-const useStyles = makeStyles(() =>
-  createStyles({
-    divider: {
-      height: 28,
-      margin: 4,
-    },
-    suggestionItem: {
-      maxWidth: "100%",
-      backgroundColor: "var(--secondary-blue)",
-      border: "2px solid var(--border-blue)",
-      fontSize: "14px",
-      padding: "4px 12px",
-      borderRadius: "8px",
-      cursor: "pointer",
-      overflowWrap: "anywhere",
-      "&:hover": {
-        opacity: "0.6",
-      },
-    },
-  }),
-);
+const searchSurface = {
+  bgcolor: "var(--secondary-blue)",
+  border: "2px solid var(--border-blue)",
+  borderRadius: 1,
+};
 
 interface Props {
   onSearch: (search: string) => void;
@@ -42,12 +25,7 @@ interface Props {
   searchType: SearchType;
 }
 
-const SearchBar: FC<Props> = ({
-  onSearch,
-  onChangeSearchType,
-  searchType,
-}) => {
-  const classes = useStyles();
+const SearchBar: FC<Props> = ({ onSearch, onChangeSearchType, searchType }) => {
   const [searchValue, setSearchValue] = useState("");
   const [suggestions, setSuggestions] = useState<string[]>([]);
 
@@ -56,7 +34,7 @@ const SearchBar: FC<Props> = ({
   }, [searchType]);
 
   const handleChangeSearchType = (
-    event: SelectChangeEvent<SearchType>,
+    event: SelectChangeEvent<SearchType>
   ): void => {
     onChangeSearchType(event.target.value as SearchType);
   };
@@ -66,15 +44,15 @@ const SearchBar: FC<Props> = ({
     event.preventDefault();
   };
 
-  const renderSuggestions = (): JSX.Element => (
+  const renderSuggestions = () => (
     <Box
-      display="flex"
-      paddingY="12px"
       sx={{
+        display: "flex",
+        py: 1.5,
         alignItems: "center",
         justifyContent: "center",
         flexWrap: "wrap",
-        gap: "8px",
+        gap: 1,
         color: "var(--hint)",
       }}
     >
@@ -82,39 +60,44 @@ const SearchBar: FC<Props> = ({
         Suggested searches:
       </Typography>
       {suggestions.map((item) => (
-        <div
+        <Box
           key={item}
-          className={classes.suggestionItem}
+          sx={{
+            ...searchSurface,
+            maxWidth: "100%",
+            px: 1.5,
+            py: 0.5,
+            cursor: "pointer",
+            overflowWrap: "anywhere",
+            "&:hover": { opacity: 0.6 },
+          }}
           onClick={() => {
             onSearch(item);
             setSearchValue(item);
           }}
         >
-          <Typography fontSize="14px">{item}</Typography>
-        </div>
+          <Typography sx={{ fontSize: 14 }}>{item}</Typography>
+        </Box>
       ))}
     </Box>
   );
 
   return (
     <Box sx={{ width: "100%", maxWidth: "600px", mx: "auto" }}>
-      <Box
-        display="flex"
-        sx={{
-          backgroundColor: "var(--secondary-blue)",
-          borderRadius: "8px",
-          border: "2px solid var(--border-blue)",
-        }}
-      >
+      <Box sx={{ ...searchSurface, display: "flex" }}>
         <Select value={searchType} onChange={handleChangeSearchType}>
           <MenuItem value={SearchType.TVshow}>TV show</MenuItem>
           <MenuItem value={SearchType.Anime}>Anime</MenuItem>
           <MenuItem value={SearchType.Manga}>Manga</MenuItem>
         </Select>
-        <Divider className={classes.divider} orientation="vertical" />
-        <Box component="form" onSubmit={handleSubmit} display="contents">
+        <Divider sx={{ height: 28, m: 0.5 }} orientation="vertical" />
+        <Box
+          component="form"
+          onSubmit={handleSubmit}
+          sx={{ display: "contents" }}
+        >
           <InputBase
-            sx={{ flex: 1, minWidth: 0, padding: "0 12px" }}
+            sx={{ flex: 1, minWidth: 0, px: 1.5 }}
             placeholder="Search"
             name="search"
             autoComplete="off"

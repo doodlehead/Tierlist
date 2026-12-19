@@ -1,0 +1,6 @@
+allowBuilds:
+  esbuild: false
+
+# Remove when react-sortablejs uses React 19's scoped JSX types.
+patchedDependencies:
+  react-sortablejs@6.1.4: patches/react-sortablejs@6.1.4.patch

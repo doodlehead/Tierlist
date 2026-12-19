@@ -1,31 +1,16 @@
 import { useState } from "react";
 import { Box, ButtonBase, ListItemIcon, Menu, MenuItem } from "@mui/material";
-import {
-  DeleteOutline,
-  DriveFileRenameOutline,
-  KeyboardArrowDown,
-  KeyboardArrowUp,
-  SettingsOutlined,
-  SwapVert,
-} from "@mui/icons-material";
-import { makeStyles, createStyles } from "@mui/styles";
+import DeleteOutline from "@mui/icons-material/DeleteOutlineOutlined";
+import DriveFileRenameOutline from "@mui/icons-material/DriveFileRenameOutline";
+import KeyboardArrowDown from "@mui/icons-material/KeyboardArrowDown";
+import KeyboardArrowUp from "@mui/icons-material/KeyboardArrowUp";
+import SettingsOutlined from "@mui/icons-material/SettingsOutlined";
+import SwapVert from "@mui/icons-material/SwapVert";
+import styles from "./Tierlist.module.css";
 import { ReactSortable } from "react-sortablejs";
 import CharacterTile, { type QuickAssignTarget } from "./CharacterTile";
 import { characterDragOptions } from "./constants";
 import { CharacterDragItem } from "../../utils/common";
-
-const useStyles = makeStyles(() =>
-  createStyles({
-    list: {
-      flex: 1,
-      minWidth: 0,
-      minHeight: "var(--image-tile-size)",
-      display: "flex",
-      flexWrap: "wrap",
-      background: "linear-gradient(to right, rgba(0, 0, 0, 0.5), transparent)",
-    },
-  })
-);
 
 export type TierAction = "rename" | "move" | "delete";
 
@@ -53,7 +38,6 @@ const Tier = ({
   onMove,
   ...sortableProps
 }: Props) => {
-  const classes = useStyles();
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const chooseAction = (action: TierAction) => {
     setAnchor(null);
@@ -130,7 +114,9 @@ const Tier = ({
           "&:focus-visible": { outline: "2px solid white" },
         }}
       >
-        {position > 1 && <KeyboardArrowUp data-tier-control="" sx={{ top: 1 }} />}
+        {position > 1 && (
+          <KeyboardArrowUp data-tier-control="" sx={{ top: 1 }} />
+        )}
         <span>{name}</span>
         {position < count && (
           <KeyboardArrowDown data-tier-control="" sx={{ bottom: 1 }} />
@@ -142,11 +128,15 @@ const Tier = ({
           // ReactSortable also calls setList during construction, before mount.
           if (sortable) onTierChange(items);
         }}
-        className={classes.list}
+        className={styles.list}
         {...characterDragOptions}
       >
         {listItems.map((char) => (
-          <CharacterTile char={char} key={char.id} onQuickAssign={onQuickAssign} />
+          <CharacterTile
+            char={char}
+            key={char.id}
+            onQuickAssign={onQuickAssign}
+          />
         ))}
       </ReactSortable>
       <ButtonBase
@@ -174,8 +164,10 @@ const Tier = ({
         onClose={() => setAnchor(null)}
         anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
         transformOrigin={{ vertical: "top", horizontal: "right" }}
-        MenuListProps={{ "aria-label": `Actions for tier ${name}` }}
-        slotProps={{ paper: { sx: { minWidth: 168 } } }}
+        slotProps={{
+          list: { "aria-label": `Actions for tier ${name}` },
+          paper: { sx: { minWidth: 168 } },
+        }}
       >
         <MenuItem onClick={() => chooseAction("rename")}>
           <ListItemIcon>

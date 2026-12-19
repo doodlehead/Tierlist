@@ -1,14 +1,13 @@
 import { AppBar, Container, Toolbar, Typography } from "@mui/material";
 
 const Header = () => (
-  <AppBar position="static" sx={{ backgroundColor: "#1A1F2C" }}>
+  <AppBar position="static">
     <Container maxWidth="xl">
       <Toolbar>
         <Typography
+          variant="h1"
           sx={{
-            fontWeight: 600,
-            fontSize: "32px",
-            paddingTop: "8px",
+            pt: 1,
             backgroundImage: "linear-gradient(to right, #FEFEFE, #D3D7DD)",
             color: "transparent",
             backgroundClip: "text",

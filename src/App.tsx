@@ -1,5 +1,5 @@
 import { useState, ReactElement } from "react";
-import "./App.scss";
+import "./App.css";
 import ListMaker from "./pages/ListMaker";
 import Header from "./components/Header";
 import AppContext from "./contexts/AppContext";

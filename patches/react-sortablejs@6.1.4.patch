@@ -1,0 +1,15 @@
+diff --git a/dist/index.d.ts b/dist/index.d.ts
+--- a/dist/index.d.ts
++++ b/dist/index.d.ts
+@@ -1,3 +1,3 @@
+-import { CSSProperties, ForwardRefExoticComponent, ReactHTML, ReactNode, RefAttributes, Component } from "react";
++import { CSSProperties, ForwardRefExoticComponent, JSX, ReactNode, RefAttributes, Component } from "react";
+ import Sortable, { MoveEvent, Options, SortableEvent } from "sortablejs";
+ /**
+@@ -34,5 +34,5 @@
+      * forwardRef<HTMLElement, YOURPROPS>((props, ref) => <button {...props} ref={ref} />)
+      */
+-    tag?: ForwardRefExoticComponent<RefAttributes<any>> | keyof ReactHTML;
++    tag?: ForwardRefExoticComponent<RefAttributes<any>> | keyof HTMLElementTagNameMap;
+     /**
+      * If this is provided, the function will replace the clone in place.

@@ -1,5 +1,5 @@
 import { useState, useRef, useContext } from "react";
-import { makeStyles, createStyles } from "@mui/styles";
+import styles from "./Tierlist.module.css";
 import { ReactSortable } from "react-sortablejs";
 import QuickAssignMenu from "./QuickAssignMenu";
 import CharacterTile, { type QuickAssignTarget } from "./CharacterTile";
@@ -7,7 +7,7 @@ import Tier, { type TierAction } from "./Tier";
 import { characterDragOptions, DefaultTiers, tierColour } from "./constants";
 import domtoimage from "dom-to-image";
 import {
-  Theme,
+  Box,
   TextField,
   MenuItem,
   Button,
@@ -18,34 +18,12 @@ import {
   DialogActions,
 } from "@mui/material";
 import { saveAs } from "file-saver";
-import { Add, Save, SaveAlt, Restore } from "@mui/icons-material";
-import MediaQuery from "react-responsive";
+import Add from "@mui/icons-material/Add";
+import Save from "@mui/icons-material/Save";
+import SaveAlt from "@mui/icons-material/SaveAlt";
+import Restore from "@mui/icons-material/Restore";
 import { CharacterDragItem } from "../../utils/common";
 import AppContext from "../../contexts/AppContext";
-
-const useStyles = makeStyles((theme: Theme) =>
-  createStyles({
-    rows: {
-      "& > .sortable-ghost": { opacity: 0.35 },
-      "& > .sortable-drag": { backgroundColor: "var(--dark-grey)" },
-    },
-    unrankedList: {
-      display: "flex",
-      flexWrap: "wrap",
-      marginTop: 20,
-      "&:empty": { minHeight: 40 },
-    },
-    buttonGroup: {
-      display: "flex",
-      flexWrap: "wrap",
-      gap: theme.spacing(1),
-      marginBottom: theme.spacing(2),
-    },
-    btnIcon: {
-      marginRight: theme.spacing(1),
-    },
-  })
-);
 
 interface TierlistProps {
   mediaId: string;
@@ -73,7 +51,6 @@ const getSaveData = (mediaId: string): TierData | null => {
 };
 
 const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
-  const classes = useStyles();
   const tierlistEl = useRef<HTMLDivElement>(null);
   const [tiers, setTiers] = useState(() =>
     DefaultTiers.map((name, id) => ({
@@ -241,18 +218,23 @@ const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
 
   return (
     <div>
-      <div className={classes.buttonGroup}>
-        <Button onClick={handleExport} variant="outlined">
-          <SaveAlt className={classes.btnIcon} />
-          Download <MediaQuery minWidth={768}>image</MediaQuery>
+      <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, mb: 2 }}>
+        <Button
+          onClick={handleExport}
+          variant="outlined"
+          startIcon={<SaveAlt />}
+        >
+          Download<span className={styles.downloadSuffix}>&nbsp;image</span>
         </Button>
-        <Button onClick={handleSave} variant="outlined">
-          <Save className={classes.btnIcon} />
+        <Button onClick={handleSave} variant="outlined" startIcon={<Save />}>
           Save
         </Button>
         {hasSavedState && (
-          <Button onClick={handleLoadClick} variant="outlined">
-            <Restore className={classes.btnIcon} />
+          <Button
+            onClick={handleLoadClick}
+            variant="outlined"
+            startIcon={<Restore />}
+          >
             Load
           </Button>
         )}
@@ -270,7 +252,7 @@ const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
         >
           Add tier
         </Button>
-      </div>
+      </Box>
       <Dialog
         open={confirmLoadOpen}
         onClose={handleCancelLoad}
@@ -403,7 +385,7 @@ const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
       )}
       <div ref={tierlistEl}>
         <ReactSortable
-          className={classes.rows}
+          className={styles.rows}
           list={tiers}
           setList={(rows, sortable) => {
             if (sortable) setTiers(rows);
@@ -445,7 +427,7 @@ const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
           setList={(items, sortable) => {
             if (sortable) setList(items);
           }}
-          className={classes.unrankedList}
+          className={styles.unrankedList}
         >
           {list.map((char) => (
             <CharacterTile

@@ -1,0 +1,38 @@
+.root {
+  --poster-width: 100px;
+  display: grid;
+  gap: 5px;
+  grid-template-columns: repeat(auto-fill, minmax(var(--poster-width), 1fr));
+}
+
+.panel {
+  border-radius: 3px;
+  background-color: var(--darker-grey);
+  cursor: pointer;
+}
+
+.panel:hover {
+  outline: 2px solid var(--lighter-grey);
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px;
+}
+
+.image {
+  max-width: var(--poster-width);
+  height: auto;
+}
+
+@media (min-width: 768px) {
+  .root {
+    --poster-width: 200px;
+    gap: 20px;
+  }
+
+  .title {
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,82 @@
+.rows > :global(.sortable-ghost) {
+  opacity: 0.35;
+}
+
+.rows > :global(.sortable-drag) {
+  background-color: var(--dark-grey);
+}
+
+.list,
+.unrankedList {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.list {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--image-tile-size);
+  background: linear-gradient(to right, rgb(0 0 0 / 50%), transparent);
+}
+
+.unrankedList {
+  margin-top: 20px;
+}
+
+.unrankedList:empty {
+  min-height: 40px;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  outline: 1px solid var(--lighter-grey);
+  height: var(--image-tile-size);
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+.tile:focus-visible {
+  outline: 3px solid white;
+  z-index: 2;
+}
+
+.name {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  background-color: rgb(20 20 20 / 65%);
+  padding: 3px 4px;
+}
+
+.image {
+  width: var(--image-tile-size);
+  height: auto;
+}
+
+.downloadSuffix {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .name {
+    font-size: 14px;
+  }
+
+  .downloadSuffix {
+    display: inline;
+  }
+}
