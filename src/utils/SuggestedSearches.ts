@@ -4,7 +4,7 @@ import { sampleSize } from "lodash";
 /**
  * Suggestions for search ideas in case the user doesn't have any
  */
-export const suggestedSearches = {
+const suggestedSearches = {
   [SearchType.TVshow]: [
     "Game of Thrones",
     "Breaking Bad",

@@ -57,7 +57,6 @@ interface TierData {
   unsorted: CharacterDragItem[];
 }
 
-// TODO: make a class that manages the save data?
 const store = window.localStorage;
 
 /**
@@ -65,7 +64,7 @@ const store = window.localStorage;
  * @param mediaId - the series/anime/manga's ID with the media's prefix
  */
 const getSaveData = (mediaId: string): TierData | null => {
-  const saveData = store.getItem(`${mediaId}`);
+  const saveData = store.getItem(mediaId);
   if (!saveData) {
     return null;
   }
@@ -90,12 +89,11 @@ const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
   } | null>(null);
   const [list, setList] = useState<CharacterDragItem[]>(characterData);
   const [hasSavedState, setHasSavedState] = useState<boolean>(
-    () => store.getItem(`${mediaId}`) !== null
+    () => store.getItem(mediaId) !== null
   );
   const [confirmLoadOpen, setConfirmLoadOpen] = useState<boolean>(false);
   const appContext = useContext(AppContext);
 
-  // Handle "download image"
   const handleExport = (): void => {
     if (tierlistEl.current) {
       domtoimage
@@ -114,7 +112,6 @@ const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
     }
   };
 
-  // Handle save to browser localstorage
   const handleSave = (): void => {
     try {
       const data: TierData = {
@@ -136,7 +133,6 @@ const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
     }
   };
 
-  // Load saved state from browser localStorage
   const loadSavedState = (): void => {
     try {
       const savedData = getSaveData(mediaId);
@@ -164,7 +160,6 @@ const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
     }
   };
 
-  // Handle "Load" button click
   const handleLoadClick = (): void => {
     if (
       tiers.length !== DefaultTiers.length ||

@@ -2,7 +2,7 @@ import axios from "axios"
 
 const baseUrl = "https://api.tvmaze.com"
 
-export interface Show {
+interface Show {
   id: number;
   url: string;
   name: string;
@@ -55,7 +55,7 @@ export interface Show {
   };
 }
 
-export interface ShowResult {
+interface ShowResult {
   score: number;
   show: Show;
 }
@@ -98,7 +98,7 @@ interface Character {
   _links: Links;
 }
 
-export interface CastCredit {
+interface CastCredit {
   person: Person;
   character: Character;
   self: boolean;

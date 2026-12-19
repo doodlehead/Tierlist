@@ -7,7 +7,6 @@ import {
   Select,
   MenuItem,
   Typography,
-  Theme,
   SelectChangeEvent,
   Box,
 } from "@mui/material";
@@ -15,66 +14,12 @@ import { Search } from "@mui/icons-material";
 import { SearchType } from "../utils/common";
 import { getRandomSearches } from "../utils/SuggestedSearches";
 
-const useStyles = makeStyles((theme: Theme) =>
+const useStyles = makeStyles(() =>
   createStyles({
-    // root: {
-    //   display: "flex",
-    //   alignItems: "center",
-    //   margin: "0 8px",
-    //   backgroundColor: "var(--darker-grey)",
-    // },
-    input: {
-      marginLeft: theme.spacing(1),
-      flex: 1,
-      fontSize: 16,
-    },
-    iconButton: {
-      padding: "0 10px",
-    },
     divider: {
       height: 28,
       margin: 4,
     },
-    select: {
-      padding: "0 8px",
-      fontSize: 14,
-    },
-    "@media only screen and (min-width: 768px)": {
-      root: {
-        display: "flex",
-        alignItems: "center",
-        margin: "0 40px",
-        backgroundColor: "var(--darker-grey)",
-      },
-      input: {
-        marginLeft: theme.spacing(1),
-        flex: 1,
-        fontSize: 20,
-      },
-      iconButton: {
-        padding: 10,
-      },
-      divider: {
-        height: 28,
-        margin: 4,
-      },
-      select: {
-        padding: "0 12px",
-      },
-    },
-    // suggestionsRoot: {
-    //   display: "flex",
-    //   marginTop: "12px",
-    //   marginLeft: "20px",
-    // },
-    // itemContainer: {
-    //   display: "flex",
-    //   flexWrap: "wrap",
-    //   "& > p": {
-    //     marginLeft: "8px",
-    //     marginBottom: "6px",
-    //   },
-    // },
     suggestionItem: {
       maxWidth: "100%",
       backgroundColor: "var(--secondary-blue)",
@@ -94,19 +39,16 @@ const useStyles = makeStyles((theme: Theme) =>
 interface Props {
   onSearch: (search: string) => void;
   onChangeSearchType: (searchType: SearchType) => void;
-  className?: string;
-  defaultValue: SearchType;
+  searchType: SearchType;
 }
 
 const SearchBar: FC<Props> = ({
   onSearch,
   onChangeSearchType,
-  // className,
-  defaultValue,
+  searchType,
 }) => {
   const classes = useStyles();
   const [searchValue, setSearchValue] = useState("");
-  const [searchType, setSearchType] = useState(defaultValue);
   const [suggestions, setSuggestions] = useState<string[]>([]);
 
   useEffect(() => {
@@ -116,14 +58,8 @@ const SearchBar: FC<Props> = ({
   const handleChangeSearchType = (
     event: SelectChangeEvent<SearchType>,
   ): void => {
-    // const casted = event as SelectChangeEvent<{ value: SearchType }>;
-    setSearchType(event.target.value as SearchType);
     onChangeSearchType(event.target.value as SearchType);
   };
-
-  // const renderSuggestion = (item: string): JSX.Element => (
-
-  // );
 
   const handleSubmit = (event: FormEvent): void => {
     onSearch(searchValue);
@@ -170,13 +106,8 @@ const SearchBar: FC<Props> = ({
           border: "2px solid var(--border-blue)",
         }}
       >
-        <Select
-          value={searchType}
-          onChange={handleChangeSearchType}
-          // className={classes.select}
-        >
+        <Select value={searchType} onChange={handleChangeSearchType}>
           <MenuItem value={SearchType.TVshow}>TV show</MenuItem>
-          {/* <MenuItem value={SearchType.Movie}>Movie</MenuItem> */}
           <MenuItem value={SearchType.Anime}>Anime</MenuItem>
           <MenuItem value={SearchType.Manga}>Manga</MenuItem>
         </Select>
@@ -184,7 +115,6 @@ const SearchBar: FC<Props> = ({
         <Box component="form" onSubmit={handleSubmit} display="contents">
           <InputBase
             sx={{ flex: 1, minWidth: 0, padding: "0 12px" }}
-            // className={classes.input}
             placeholder="Search"
             name="search"
             autoComplete="off"
@@ -194,7 +124,6 @@ const SearchBar: FC<Props> = ({
           <IconButton
             type="submit"
             sx={{ flex: "0 0 56px" }}
-            // className={classes.iconButton}
             aria-label="search"
           >
             <Search />

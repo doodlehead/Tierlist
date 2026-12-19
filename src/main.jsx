@@ -3,25 +3,9 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route } from "react-router";
 import "./index.css";
 import App from "./App.tsx";
-import * as serviceWorker from "./serviceWorker.js";
-// import { ThemeProvider } from '@mui/styles';
-// import { createTheme } from '@mui/material';
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 
 const darkTheme = createTheme({
-  // palette: {
-  //   mode: 'dark',
-  //   primary: {
-  //     main: '#5893df',
-  //   },
-  //   secondary: {
-  //     main: '#2ec5d3',
-  //   },
-  //   background: {
-  //     default: '#192231',
-  //     paper: '#24344d',
-  //   },
-  // },
   shape: {
     borderRadius: "8px"
   },
@@ -58,7 +42,9 @@ createRoot(document.getElementById('root')).render(
   </StrictMode>
 );
 
-// If you want your app to work offline and load faster, you can change
-// unregister() to register() below. Note this comes with some pitfalls.
-// Learn more about service workers: https://bit.ly/CRA-PWA
-serviceWorker.unregister();
+// Retire service workers installed by earlier versions of the app.
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.ready
+    .then(registration => registration.unregister())
+    .catch(error => console.error(error.message));
+}

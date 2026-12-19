@@ -41,12 +41,11 @@ interface CharacterTileProps {
   char: CharacterDragItem;
 }
 
-//Tile that represents a character.
 const CharacterTile = ({ char }: CharacterTileProps) => {
   const classes = useStyles();
 
   return (
-    <div className={classes.characterTile} key={char.id}>
+    <div className={classes.characterTile}>
       <div className={classes.characterTile__name} title={char.name}>
         {char.name}
       </div>

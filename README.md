@@ -1,6 +1,6 @@
 # Tierlist creator
 
-Create a tierlist for your favourite tv shows, movies, anime or manga. More item types may be added if I can find public APIs for them.
+Create a tierlist for your favourite TV shows, anime or manga. More item types may be added if I can find public APIs for them.
 
 [https://tierlist-fawn.vercel.app/](https://tierlist-fawn.vercel.app/)
 
@@ -19,11 +19,12 @@ For example, a quick Game of Thrones tierlist I made with my app. A character hi
 - Built using Typescript and React + Vite
 - Deployed using Vercel
 - Component library: [material-ui](https://material-ui.com/)
-- TV show and movie data fetched from [TVMaze's API](https://www.tvmaze.com/api)
-- Anime and manga data fetched from [Jikan's API](https://jikan.moe/)
+- TV show data fetched from [TVMaze's API](https://www.tvmaze.com/api)
+- Anime and manga data fetched from [Tenrai's API](https://api.tenrai.org/documentation)
 
 ## Features
 
+- Add, remove, rename and reorder tiers
 - Prepopulate and rank characters from tv shows, anime or manga using the search feature
 - Save your tierlist for a particular show to your browser to come back and edit it later
 - Export and download the tierlist as an image so you can share it
@@ -77,7 +78,6 @@ days. Open a downloaded or local trace with
 - Better project structuring?
 - Refactor `ListMaker` because it's getting big?
 
-
 ## Future features/changes
 
 - FAQ/Guide
@@ -95,7 +95,6 @@ days. Open a downloaded or local trace with
   - Delete/clear button
   - Look into durable versionning for a stored format?? Or just JSON?
 - Dynamic recommendations based on recent shows/anime?
-- Customizable tiers, add/remove and rename
 - Customizable appearance of the list
 - Fast tier assignment using right-click
 - Custom image generation with GenAI?
