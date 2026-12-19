@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { makeStyles, createStyles } from "@mui/styles";
 import { CharacterDragItem } from "../../utils/common";
 
@@ -5,7 +6,17 @@ const useStyles = makeStyles(() =>
   createStyles({
     characterTile: {
       position: "relative",
-      flexGrow: 0,
+      display: "flex",
+      alignItems: "flex-start",
+      padding: 0,
+      border: 0,
+      background: "transparent",
+      color: "inherit",
+      font: "inherit",
+      "&:focus-visible": {
+        outline: "3px solid white",
+        zIndex: 2,
+      },
       outline: "1px solid var(--lighter-grey)",
       height: "var(--image-tile-size)",
       overflow: "hidden",
@@ -37,24 +48,56 @@ const useStyles = makeStyles(() =>
   })
 );
 
+export interface QuickAssignTarget {
+  char: CharacterDragItem;
+  position: { top: number; left: number };
+}
+
 interface CharacterTileProps {
+  onQuickAssign: (target: QuickAssignTarget) => void;
   char: CharacterDragItem;
 }
 
-const CharacterTile = ({ char }: CharacterTileProps) => {
+const CharacterTile = ({ char, onQuickAssign }: CharacterTileProps) => {
   const classes = useStyles();
+  const touchStart = useRef(false);
+
+  const openMenu = (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault();
+    const tile = event.currentTarget;
+    tile.focus({ preventScroll: true });
+    const rect = tile.getBoundingClientRect();
+    const position =
+      event.clientX || event.clientY
+        ? { left: event.clientX, top: event.clientY }
+        : { left: rect.right, top: rect.top };
+    onQuickAssign({ char, position });
+  };
 
   return (
-    <div className={classes.characterTile}>
-      <div className={classes.characterTile__name} title={char.name}>
-        {char.name}
-      </div>
+    <button
+      type="button"
+      className={classes.characterTile}
+      data-character-id={char.id}
+      aria-label={`Quick assign ${char.name}`}
+      aria-haspopup="menu"
+      title={`Quick assign ${char.name}`}
+      onContextMenu={openMenu}
+      onPointerDown={(event) => {
+        touchStart.current = event.pointerType === "touch";
+      }}
+      onClick={(event) => {
+        // Keyboard activation has a click count of zero.
+        if (touchStart.current || event.detail === 0) openMenu(event);
+      }}
+    >
+      <span className={classes.characterTile__name}>{char.name}</span>
       <img
         alt={char.name}
         src={char.imageUrl}
         className={classes.characterTile__image}
       />
-    </div>
+    </button>
   );
 };
 

@@ -10,7 +10,7 @@ import {
 } from "@mui/icons-material";
 import { makeStyles, createStyles } from "@mui/styles";
 import { ReactSortable } from "react-sortablejs";
-import CharacterTile from "./CharacterTile";
+import CharacterTile, { type QuickAssignTarget } from "./CharacterTile";
 import { CharacterDragItem } from "../../utils/common";
 
 const useStyles = makeStyles(() =>
@@ -32,6 +32,7 @@ interface Props {
   name: string;
   listItems: CharacterDragItem[];
   labelColour: string;
+  onQuickAssign: (target: QuickAssignTarget) => void;
   onTierChange: (list: CharacterDragItem[]) => void;
   onEdit: (action: TierAction) => void;
   position: number;
@@ -43,6 +44,7 @@ const Tier = ({
   name,
   listItems,
   labelColour,
+  onQuickAssign,
   onTierChange,
   onEdit,
   position,
@@ -143,7 +145,7 @@ const Tier = ({
         group="tierlist"
       >
         {listItems.map((char) => (
-          <CharacterTile char={char} key={char.id} />
+          <CharacterTile char={char} key={char.id} onQuickAssign={onQuickAssign} />
         ))}
       </ReactSortable>
       <ButtonBase

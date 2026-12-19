@@ -1,0 +1,32 @@
+# Tierlist
+
+This React and TypeScript app uses Vite and Material UI to rank characters
+from TV shows, anime, and manga.
+
+## Getting started
+
+Use Node 24 and pnpm 12.30.1 to match CI. Run commands from the repository root.
+
+- Install dependencies with `pnpm install --frozen-lockfile --ignore-scripts`.
+- Start the development server with `pnpm start`.
+- Install Chromium once with `pnpm exec playwright install --only-shell chromium`.
+
+## Working in the codebase
+
+- Start in `src/pages/ListMaker.tsx` for search and cast selection.
+- Board components live in `src/components/Tierlist/`. `Tierlist.tsx` owns
+  rankings, local saves, and PNG export. Keep older saves readable.
+- Keep provider-specific API calls in `src/utils/tvMaze.ts` and
+  `src/utils/Tenrai.ts`. Normalize results in `src/utils/media.ts`.
+- Follow nearby component and styling patterns. Reuse Material UI components
+  and the shared colors and tile sizes in `src/App.scss`.
+
+## Verification
+
+- Write regression tests only when the user explicitly requests them.
+- Run `pnpm lint` for code changes and `pnpm build` for a production build.
+- Run `pnpm test` for browser checks. It builds the app and starts its own
+  preview server. Use `pnpm test -g "touch controls"` for a focused run.
+- For board interactions, check mouse, touch, and keyboard behavior. Browser
+  tests live in `tests/board.spec.ts` and use mock API responses from
+  `tests/fixtures.ts`.

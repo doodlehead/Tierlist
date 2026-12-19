@@ -1,9 +1,10 @@
 import { useState, useRef, useContext } from "react";
 import { makeStyles, createStyles } from "@mui/styles";
 import { ReactSortable } from "react-sortablejs";
-import CharacterTile from "./CharacterTile";
+import QuickAssignMenu from "./QuickAssignMenu";
+import CharacterTile, { type QuickAssignTarget } from "./CharacterTile";
 import Tier, { type TierAction } from "./Tier";
-import { DefaultColourOrder, DefaultTiers } from "./constants";
+import { DefaultTiers, tierColour } from "./constants";
 import domtoimage from "dom-to-image";
 import {
   Theme,
@@ -81,6 +82,7 @@ const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
       items: [] as CharacterDragItem[],
     }))
   );
+  const [target, setTarget] = useState<QuickAssignTarget | null>(null);
   const [editor, setEditor] = useState<{
     action: "add" | TierAction;
     index: number | null;
@@ -182,6 +184,28 @@ const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
 
   const handleCancelLoad = (): void => {
     setConfirmLoadOpen(false);
+  };
+
+  const assignCharacter = (destination: number | null) => {
+    if (!target) return;
+    const { char } = target;
+    setTarget(null);
+    const update = (items: CharacterDragItem[], id: number | null) => {
+      if (id === destination) return [...items, char];
+      return items.filter((item) => item !== char);
+    };
+    setList(update(list, null));
+    setTiers(
+      tiers.map((tier) => ({
+        ...tier,
+        items: update(tier.items, tier.id),
+      }))
+    );
+    requestAnimationFrame(() => {
+      tierlistEl.current
+        ?.querySelector<HTMLElement>(`[data-character-id="${char.id}"]`)
+        ?.focus({ preventScroll: true });
+    });
   };
 
   const moveTier = (index: number, position: number) => {
@@ -369,6 +393,14 @@ const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
           </form>
         )}
       </Dialog>
+      {target && (
+        <QuickAssignMenu
+          target={target}
+          tiers={tiers}
+          onAssign={assignCharacter}
+          onClose={() => setTarget(null)}
+        />
+      )}
       <div ref={tierlistEl}>
         <ReactSortable
           className={classes.rows}
@@ -401,9 +433,8 @@ const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
               }
               name={tier.name}
               listItems={tier.items}
-              labelColour={`var(--tier-${
-                DefaultColourOrder[index % DefaultColourOrder.length]
-              })`}
+              labelColour={tierColour(index)}
+              onQuickAssign={setTarget}
             />
           ))}
         </ReactSortable>
@@ -417,7 +448,11 @@ const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
           className={classes.unrankedList}
         >
           {list.map((char) => (
-            <CharacterTile char={char} key={char.id} />
+            <CharacterTile
+              char={char}
+              key={char.id}
+              onQuickAssign={setTarget}
+            />
           ))}
         </ReactSortable>
       </div>

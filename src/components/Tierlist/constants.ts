@@ -17,3 +17,6 @@ export const DefaultColourOrder = [
 ];
 
 export const DefaultTiers = ["S", "A", "B", "C", "D", "E", "F"];
+
+export const tierColour = (index: number) =>
+  `var(--tier-${DefaultColourOrder[index % DefaultColourOrder.length]})`;

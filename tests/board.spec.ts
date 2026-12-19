@@ -157,6 +157,15 @@ test("download produces a PNG of the board", async ({ page }) => {
 test.describe("touch controls", () => {
   test.use({ hasTouch: true, viewport: { width: 375, height: 810 } });
 
+  test("tap to assign on a narrow screen", async ({ page }) => {
+    await openBoard(page);
+    await button(page, "Quick assign Alice").tap();
+    const choice = page.getByRole("menuitemradio", { name: "F", exact: true });
+    await expect(choice).toBeInViewport({ ratio: 1 });
+    await choice.tap();
+    await expect(tier(page, "F").getByAltText("Alice")).toBeVisible();
+  });
+
   test("dragging a tier commits the move while tapping the label opens rename", async ({
     page,
   }) => {
@@ -191,4 +200,55 @@ test.describe("touch controls", () => {
       page.getByRole("dialog", { name: /Rename tier/ })
     ).toBeVisible();
   });
+});
+
+test("quick assign follows custom tiers and moves a card without duplicating it", async ({
+  page,
+}) => {
+  await openBoard(page);
+  await handle(page, "A").click();
+  await page.getByLabel("Tier name").fill("Favorites");
+  await button(page, "Rename").click();
+  await handle(page, "Favorites").press("ArrowUp");
+  const alice = page.getByAltText("Alice");
+  const menu = page.getByRole("menu", { name: "Quick assign Alice" });
+  const choices = menu.getByRole("menuitemradio");
+  await alice.click({ button: "right" });
+  await expect(choices).toHaveText([
+    "Favorites",
+    "S",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "Unranked",
+  ]);
+  await choices.first().click();
+  await expect(tier(page, "Favorites").getByAltText("Alice")).toBeVisible();
+  await page.getByText("Alice", { exact: true }).click({ button: "right" });
+  await expect(choices.first()).toHaveAttribute("aria-checked", "true");
+  await choices.nth(1).click();
+  await expect(tier(page, "S").getByAltText("Alice")).toBeVisible();
+  await alice.click({ button: "right" });
+  await choices.last().click();
+  await expect(page.locator("#unranked").getByAltText("Alice")).toBeVisible();
+  await expect(alice).toHaveCount(1);
+});
+
+test("quick assign supports dismissal and keyboard selection", async ({
+  page,
+}) => {
+  await openBoard(page);
+  const bob = button(page, "Quick assign Bob");
+  await bob.press("Enter");
+  await expect(page.getByRole("menu")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(bob).toBeFocused();
+  await bob.press("Enter");
+  await expect(page.getByRole("menuitemradio").first()).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expect(tier(page, "A").getByAltText("Bob")).toBeVisible();
+  await expect(bob).toBeFocused();
 });
