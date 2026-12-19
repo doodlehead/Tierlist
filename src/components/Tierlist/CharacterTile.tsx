@@ -21,6 +21,8 @@ const useStyles = makeStyles(() =>
       height: "var(--image-tile-size)",
       overflow: "hidden",
       cursor: "pointer",
+      WebkitTouchCallout: "none",
+      userSelect: "none",
     },
     characterTile__name: {
       position: "absolute",
@@ -82,7 +84,11 @@ const CharacterTile = ({ char, onQuickAssign }: CharacterTileProps) => {
       aria-label={`Quick assign ${char.name}`}
       aria-haspopup="menu"
       title={`Quick assign ${char.name}`}
-      onContextMenu={openMenu}
+      onContextMenu={(event) => {
+        // A long press is reserved for dragging. A tap opens Quick Assign.
+        if (touchStart.current) event.preventDefault();
+        else openMenu(event);
+      }}
       onPointerDown={(event) => {
         touchStart.current = event.pointerType === "touch";
       }}

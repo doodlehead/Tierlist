@@ -4,7 +4,7 @@ import { ReactSortable } from "react-sortablejs";
 import QuickAssignMenu from "./QuickAssignMenu";
 import CharacterTile, { type QuickAssignTarget } from "./CharacterTile";
 import Tier, { type TierAction } from "./Tier";
-import { DefaultTiers, tierColour } from "./constants";
+import { characterDragOptions, DefaultTiers, tierColour } from "./constants";
 import domtoimage from "dom-to-image";
 import {
   Theme,
@@ -440,7 +440,7 @@ const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
         </ReactSortable>
         <ReactSortable
           id="unranked"
-          group="tierlist"
+          {...characterDragOptions}
           list={list}
           setList={(items, sortable) => {
             if (sortable) setList(items);

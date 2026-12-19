@@ -11,6 +11,7 @@ import {
 import { makeStyles, createStyles } from "@mui/styles";
 import { ReactSortable } from "react-sortablejs";
 import CharacterTile, { type QuickAssignTarget } from "./CharacterTile";
+import { characterDragOptions } from "./constants";
 import { CharacterDragItem } from "../../utils/common";
 
 const useStyles = makeStyles(() =>
@@ -142,7 +143,7 @@ const Tier = ({
           if (sortable) onTierChange(items);
         }}
         className={classes.list}
-        group="tierlist"
+        {...characterDragOptions}
       >
         {listItems.map((char) => (
           <CharacterTile char={char} key={char.id} onQuickAssign={onQuickAssign} />
