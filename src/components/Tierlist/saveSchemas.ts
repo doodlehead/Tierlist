@@ -6,7 +6,7 @@ import {
 } from "../../utils/characterSchema";
 
 const characters = z.array(characterSchema);
-export const saveVersion = 2;
+export const saveVersion = 3;
 
 function uniqueCharacters(lists: CharacterDragItem[][]) {
   const ids = new Set<number>();
@@ -29,15 +29,39 @@ export const legacySaveSchema = z
     z.refine(({ sorted, unsorted }) => uniqueCharacters([...sorted, unsorted]))
   );
 
+const savedTier = z.object({ name: nonBlank, items: characters });
+
+const saveFields = {
+  savedAt: z.iso.datetime(),
+  unranked: characters,
+};
+
+function hasUniqueCharacters({
+  tiers,
+  unranked,
+}: {
+  tiers: z.infer<typeof savedTier>[];
+  unranked: CharacterDragItem[];
+}) {
+  return uniqueCharacters([...tiers.map((tier) => tier.items), unranked]);
+}
+
+export const saveSchemaV2 = z
+  .object({
+    ...saveFields,
+    version: z.literal(2),
+    tiers: z.array(savedTier),
+  })
+  .check(z.refine(hasUniqueCharacters));
+
 export const saveSchema = z
   .object({
+    ...saveFields,
     version: z.literal(saveVersion),
-    savedAt: z.iso.datetime(),
-    tiers: z.array(z.object({ name: nonBlank, items: characters })),
-    unranked: characters,
+    tiers: z.array(
+      z.extend(savedTier, {
+        color: z.string().check(z.regex(/^#[0-9a-f]{6}$/i)),
+      })
+    ),
   })
-  .check(
-    z.refine(({ tiers, unranked }) =>
-      uniqueCharacters([...tiers.map((tier) => tier.items), unranked])
-    )
-  );
+  .check(z.refine(hasUniqueCharacters));

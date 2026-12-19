@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Box, ButtonBase, ListItemIcon, Menu, MenuItem } from "@mui/material";
+import { getContrastRatio } from "@mui/material/styles";
+import PaletteOutlined from "@mui/icons-material/PaletteOutlined";
 import DeleteOutline from "@mui/icons-material/DeleteOutlineOutlined";
 import DriveFileRenameOutline from "@mui/icons-material/DriveFileRenameOutline";
 import KeyboardArrowDown from "@mui/icons-material/KeyboardArrowDown";
@@ -90,7 +92,10 @@ const Tier = ({
           "& > svg": {
             position: "absolute",
             fontSize: 18,
-            color: labelColour === "var(--tier-black)" ? "white" : "#121926",
+            color:
+              getContrastRatio(labelColour, "#121926") < 4.5
+                ? "white"
+                : "#121926",
             opacity: 0.42,
             pointerEvents: "none",
             transition: "opacity 150ms, transform 150ms",
@@ -173,6 +178,12 @@ const Tier = ({
             <DriveFileRenameOutline fontSize="small" />
           </ListItemIcon>
           Rename
+        </MenuItem>
+        <MenuItem onClick={() => chooseAction("color")}>
+          <ListItemIcon>
+            <PaletteOutlined fontSize="small" />
+          </ListItemIcon>
+          Change color
         </MenuItem>
         <MenuItem disabled={count < 2} onClick={() => chooseAction("move")}>
           <ListItemIcon>

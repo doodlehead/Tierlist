@@ -9,6 +9,8 @@ import {
   DialogContentText,
   DialogActions,
 } from "@mui/material";
+import TierColorPicker from "./TierColorPicker";
+import { defaultTierColor, tierPalette } from "./constants";
 import type { BoardTier, TierAction, TierEdit } from "./boardReducer";
 
 export type EditorTarget =
@@ -30,6 +32,14 @@ const TierEditor = ({ editor, tiers, onSubmit, onClose }: Props) => {
     : tiers.length;
   // Each opening mounts a fresh draft. Cancel discards it without a board update.
   const [name, setName] = useState(tier?.name ?? "");
+  const [color, setColor] = useState(
+    () =>
+      tier?.color ??
+      tierPalette.find(
+        (preset) => !tiers.some((row) => row.color === preset.color)
+      )?.color ??
+      defaultTierColor(index)
+  );
   const [position, setPosition] = useState(index);
   const otherTiers = tiers.filter((row) => row.id !== tier?.id);
 
@@ -37,7 +47,10 @@ const TierEditor = ({ editor, tiers, onSubmit, onClose }: Props) => {
     if (!name.trim()) return;
     switch (action) {
       case "add":
-        onSubmit({ type: action, name: name.trim(), position });
+        onSubmit({ type: action, name: name.trim(), color, position });
+        break;
+      case "color":
+        onSubmit({ type: action, id: editor.tier.id, color });
         break;
       case "rename":
         onSubmit({ type: action, id: editor.tier.id, name: name.trim() });
@@ -65,6 +78,7 @@ const TierEditor = ({ editor, tiers, onSubmit, onClose }: Props) => {
         <DialogTitle id="tier-title" sx={{ overflowWrap: "anywhere" }}>
           {action === "add" && "Add tier"}
           {action === "rename" && "Rename tier"}
+          {action === "color" && `Change color for “${name}”`}
           {action === "move" && `Move tier “${name}”`}
           {action === "delete" && `Delete tier “${name}”?`}
         </DialogTitle>
@@ -100,6 +114,9 @@ const TierEditor = ({ editor, tiers, onSubmit, onClose }: Props) => {
               ))}
             </TextField>
           )}
+          {(action === "add" || action === "color") && (
+            <TierColorPicker color={color} onChange={setColor} />
+          )}
           {action === "delete" && (
             <DialogContentText>
               {editor.tier.items.length
@@ -128,7 +145,11 @@ const TierEditor = ({ editor, tiers, onSubmit, onClose }: Props) => {
                 !name.trim() || (action === "move" && position === index)
               }
             >
-              {{ add: "Add", rename: "Rename", move: "Move" }[action]}
+              {
+                { add: "Add", color: "Apply", rename: "Rename", move: "Move" }[
+                  action
+                ]
+              }
             </Button>
           )}
         </DialogActions>

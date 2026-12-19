@@ -8,22 +8,6 @@
   --secondary-blue: rgb(33 49 68 / 50%);
   --hint: #D1D5DB;
 
-  --tier-red: #ff7f7f;
-  --tier-red-orange: #ffbf7f;
-  --tier-orange: #ffdf7e;
-  --tier-yellow: #fdff7f;
-  --tier-yellow-green: #bfff7e;
-  --tier-green: #7eff7e;
-  --tier-cyan: #7effff;
-  --tier-blue: #7fbfff;
-  --tier-dark-blue: #7f7fff;
-  --tier-pink: #ff7fff;
-  --tier-purple: #bf7fbf;
-  --tier-black: #3b3b3b;
-  --tier-dark-grey: #858585;
-  --tier-grey: #cfcfcf;
-  --tier-white: #f7f7f7;
-
   --image-tile-size: 70px;
 }
 

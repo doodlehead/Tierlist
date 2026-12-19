@@ -1,19 +1,19 @@
-export const DefaultColourOrder = [
-  "red",
-  "red-orange",
-  "orange",
-  "yellow",
-  "yellow-green",
-  "green",
-  "cyan",
-  "blue",
-  "dark-blue",
-  "pink",
-  "purple",
-  "black",
-  "dark-grey",
-  "grey",
-  "white",
+export const tierPalette = [
+  { name: "Red", color: "#ff7f7f" },
+  { name: "Red orange", color: "#ffbf7f" },
+  { name: "Orange", color: "#ffdf7e" },
+  { name: "Yellow", color: "#fdff7f" },
+  { name: "Yellow green", color: "#bfff7e" },
+  { name: "Green", color: "#7eff7e" },
+  { name: "Cyan", color: "#7effff" },
+  { name: "Blue", color: "#7fbfff" },
+  { name: "Dark blue", color: "#7f7fff" },
+  { name: "Pink", color: "#ff7fff" },
+  { name: "Purple", color: "#bf7fbf" },
+  { name: "Black", color: "#3b3b3b" },
+  { name: "Dark grey", color: "#858585" },
+  { name: "Grey", color: "#cfcfcf" },
+  { name: "White", color: "#f7f7f7" },
 ];
 
 export const DefaultTiers = ["S", "A", "B", "C", "D", "E", "F"];
@@ -28,5 +28,5 @@ export const characterDragOptions = {
   touchStartThreshold: 5,
 };
 
-export const tierColour = (index: number) =>
-  `var(--tier-${DefaultColourOrder[index % DefaultColourOrder.length]})`;
+export const defaultTierColor = (index: number) =>
+  tierPalette[index % tierPalette.length].color;

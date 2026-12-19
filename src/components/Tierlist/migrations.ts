@@ -1,6 +1,11 @@
 import type { Board } from "./boardReducer";
-import { DefaultTiers } from "./constants";
-import { legacySaveSchema, saveSchema, saveVersion } from "./saveSchemas";
+import { defaultTierColor, DefaultTiers } from "./constants";
+import {
+  legacySaveSchema,
+  saveSchema,
+  saveSchemaV2,
+  saveVersion,
+} from "./saveSchemas";
 
 export class SaveFormatError extends Error {}
 
@@ -13,6 +18,7 @@ export function getSaveVersion(data: unknown) {
         "This tierlist was saved with a newer version of the app."
       );
     }
+    if (data.version === 2) return 2;
     if (data.version !== saveVersion) throw new SaveFormatError(invalidSave);
     return saveVersion;
   }
@@ -38,8 +44,9 @@ function readLegacySave(data: unknown) {
 }
 
 function readSave(data: unknown) {
-  if (getSaveVersion(data) === "legacy") return readLegacySave(data);
-  const result = saveSchema.safeParse(data);
+  const version = getSaveVersion(data);
+  if (version === "legacy") return readLegacySave(data);
+  const result = (version === 2 ? saveSchemaV2 : saveSchema).safeParse(data);
   if (!result.success) throw new SaveFormatError(invalidSave);
   return result.data;
 }
@@ -47,7 +54,12 @@ function readSave(data: unknown) {
 export function restoreBoard(data: unknown): Board {
   const saved = readSave(data);
   return {
-    tiers: saved.tiers.map((tier, id) => ({ ...tier, id })),
+    // Older boards derived colors from row position. Capture that color once.
+    tiers: saved.tiers.map((tier, id) => ({
+      color: defaultTierColor(id),
+      ...tier,
+      id,
+    })),
     unranked: saved.unranked,
   };
 }

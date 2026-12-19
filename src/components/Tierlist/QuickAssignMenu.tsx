@@ -2,7 +2,6 @@ import { Box, ListSubheader, Menu, MenuItem, Typography } from "@mui/material";
 import Check from "@mui/icons-material/Check";
 import { findCharacterTier, type BoardTier } from "./boardReducer";
 import type { QuickAssignTarget } from "./CharacterTile";
-import { tierColour } from "./constants";
 
 interface Props {
   target: QuickAssignTarget;
@@ -14,7 +13,10 @@ interface Props {
 const QuickAssignMenu = ({ target, tiers, onAssign, onClose }: Props) => {
   const { char, position } = target;
   const current = findCharacterTier(tiers, char.id)?.id ?? null;
-  const options = [...tiers, { id: null, name: "Unranked" }];
+  const options = [
+    ...tiers,
+    { id: null, name: "Unranked", color: "transparent" },
+  ];
 
   return (
     <Menu
@@ -69,7 +71,7 @@ const QuickAssignMenu = ({ target, tiers, onAssign, onClose }: Props) => {
           {char.name}
         </Typography>
       </ListSubheader>
-      {options.map(({ id, name }, index) => (
+      {options.map(({ id, name, color }) => (
         <MenuItem
           key={id ?? "unranked"}
           role="menuitemradio"
@@ -91,7 +93,7 @@ const QuickAssignMenu = ({ target, tiers, onAssign, onClose }: Props) => {
               height: 16,
               flexShrink: 0,
               borderRadius: "4px",
-              bgcolor: id === null ? "transparent" : tierColour(index),
+              bgcolor: color,
               border:
                 id === null
                   ? "1px dashed var(--hint)"

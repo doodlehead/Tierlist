@@ -21,6 +21,7 @@ Use Node 24 and pnpm 12.30.1 to match CI. Run commands from the repository root.
   `src/utils/Tenrai.ts`. Normalize results in `src/utils/media.ts`.
 - Follow nearby component and styling patterns. Reuse Material UI components
   and the shared colors and tile sizes in `src/App.css`.
+- Add conise comments to the code when making changes that are particularly complex or that are not self-explanatory
 
 ## Verification
 

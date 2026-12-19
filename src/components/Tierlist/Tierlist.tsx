@@ -4,7 +4,7 @@ import type { CharacterDragItem } from "../../utils/common";
 import { boardReducer, createBoard } from "./boardReducer";
 import BoardToolbar from "./BoardToolbar";
 import CharacterTile, { type QuickAssignTarget } from "./CharacterTile";
-import { characterDragOptions, tierColour } from "./constants";
+import { characterDragOptions } from "./constants";
 import QuickAssignMenu from "./QuickAssignMenu";
 import Tier from "./Tier";
 import TierEditor, { type EditorTarget } from "./TierEditor";
@@ -99,7 +99,7 @@ const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
               }
               name={tier.name}
               listItems={tier.items}
-              labelColour={tierColour(index)}
+              labelColour={tier.color}
               onQuickAssign={setTarget}
             />
           ))}

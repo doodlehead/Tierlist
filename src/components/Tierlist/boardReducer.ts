@@ -1,9 +1,10 @@
 import type { CharacterDragItem } from "../../utils/common";
-import { DefaultTiers } from "./constants";
+import { defaultTierColor, DefaultTiers } from "./constants";
 
 export interface BoardTier {
   id: number;
   name: string;
+  color: string;
   items: CharacterDragItem[];
 }
 
@@ -13,7 +14,8 @@ export interface Board {
 }
 
 export type TierEdit =
-  | { type: "add"; name: string; position: number }
+  | { type: "add"; name: string; color: string; position: number }
+  | { type: "color"; id: number; color: string }
   | { type: "rename"; id: number; name: string }
   | { type: "move"; id: number; position: number }
   | { type: "delete"; id: number };
@@ -35,7 +37,12 @@ type BoardAction =
 
 export function createBoard(characters: CharacterDragItem[]): Board {
   return {
-    tiers: DefaultTiers.map((name, id) => ({ id, name, items: [] })),
+    tiers: DefaultTiers.map((name, id) => ({
+      id,
+      name,
+      color: defaultTierColor(id),
+      items: [],
+    })),
     // Sortable adds flags to its items. Keep them off the cached cast.
     unranked: characters.map((character) => ({ ...character })),
   };
@@ -45,7 +52,10 @@ export function hasRankingsOrCustomTiers({ tiers }: Board) {
   return (
     tiers.length !== DefaultTiers.length ||
     tiers.some(
-      (tier, i) => tier.items.length > 0 || tier.name !== DefaultTiers[i]
+      (tier, i) =>
+        tier.items.length > 0 ||
+        tier.name !== DefaultTiers[i] ||
+        tier.color !== defaultTierColor(i)
     )
   );
 }
@@ -64,16 +74,27 @@ export function boardReducer(board: Board, action: BoardAction): Board {
     case "add": {
       const id = Math.max(-1, ...tiers.map((tier) => tier.id)) + 1;
       const next = [...tiers];
-      next.splice(action.position, 0, { id, name: action.name, items: [] });
+      next.splice(action.position, 0, {
+        id,
+        name: action.name,
+        color: action.color,
+        items: [],
+      });
       return { ...board, tiers: next };
     }
-    case "rename":
+    case "color":
+    case "rename": {
+      const changes =
+        action.type === "color"
+          ? { color: action.color }
+          : { name: action.name };
       return {
         ...board,
         tiers: tiers.map((tier) =>
-          tier.id === action.id ? { ...tier, name: action.name } : tier
+          tier.id === action.id ? { ...tier, ...changes } : tier
         ),
       };
+    }
     case "move": {
       const index = tiers.findIndex((tier) => tier.id === action.id);
       if (index < 0 || action.position < 0 || action.position >= tiers.length)

@@ -25,6 +25,7 @@ For example, a quick Game of Thrones tierlist I made with my app. A character hi
 ## Features
 
 - Add, remove, rename and reorder tiers
+- Fast tier assignment using right-click
 - Prepopulate and rank characters from tv shows, anime or manga using the search feature
 - Save your tierlist for a particular show to your browser to come back and edit it later
 - Export and download the tierlist as an image so you can share it
@@ -96,7 +97,6 @@ days. Open a downloaded or local trace with
   - Look into durable versionning for a stored format?? Or just JSON?
 - Dynamic recommendations based on recent shows/anime?
 - Customizable appearance of the list
-- Fast tier assignment using right-click
 - Custom image generation with GenAI?
   - Separate versions for API fetched and GenAI versions?
   - Hard-coded client-side, pre-generated examples
