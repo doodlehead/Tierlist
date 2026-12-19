@@ -1,5 +1,5 @@
 import { SearchType } from "./common";
-import { sampleSize } from "lodash";
+import sampleSize from "lodash/sampleSize";
 
 /**
  * Suggestions for search ideas in case the user doesn't have any

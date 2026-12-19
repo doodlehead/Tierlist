@@ -1,4 +1,4 @@
-import { useState, useContext, FC } from "react";
+import { lazy, Suspense, useState, useContext, FC } from "react";
 import SearchBar from "../components/SearchBar";
 import SearchResults from "../components/SearchResults";
 import {
@@ -14,10 +14,11 @@ import {
 } from "../utils/tvMaze";
 import { makeStyles, createStyles } from "@mui/styles";
 import { CircularProgress } from "@mui/material";
-import Tierlist from "../components/Tierlist/Tierlist";
 import { CharacterDragItem, ResultItem, SearchType } from "../utils/common";
 import AppContext from "../contexts/AppContext";
 import mangaFilter from "../utils/mangaFilter";
+
+const Tierlist = lazy(() => import("../components/Tierlist/Tierlist"));
 
 const CHAR_PLACEHOLDER_IMG = "https://artworks.thetvdb.com/person/actor.jpg";
 
@@ -193,6 +194,8 @@ const ListMaker: FC = () => {
     }
   };
 
+  const spinner = <CircularProgress size={150} className={classes.loadingCircle} />;
+
   return (
     <div className="pageRoot">
       <SearchBar
@@ -207,14 +210,14 @@ const ListMaker: FC = () => {
           onSelect={handleOnSelect}
         />
       )}
-      {isLoading && (
-        <CircularProgress size={150} className={classes.loadingCircle} />
-      )}
+      {isLoading && spinner}
       {characterData.length > 0 && mediaId && (
-        <Tierlist
-          mediaId={`${mediaTypePrefix[searchType]}${mediaId}`}
-          characterData={characterData}
-        />
+        <Suspense fallback={spinner}>
+          <Tierlist
+            mediaId={`${mediaTypePrefix[searchType]}${mediaId}`}
+            characterData={characterData}
+          />
+        </Suspense>
       )}
     </div>
   );
