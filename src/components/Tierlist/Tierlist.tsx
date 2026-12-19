@@ -5,9 +5,17 @@ import CharacterTile from "./CharacterTile";
 import Tier from "./Tier";
 import { DefaultColourOrder, DefaultTiers } from "./constants";
 import domtoimage from "dom-to-image";
-import { Theme, Button } from "@mui/material";
+import {
+  Theme,
+  Button,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogContentText,
+  DialogActions,
+} from "@mui/material";
 import { saveAs } from "file-saver";
-import { Save, SaveAlt } from "@mui/icons-material";
+import { Save, SaveAlt, Restore } from "@mui/icons-material";
 import MediaQuery from "react-responsive";
 import { CharacterDragItem } from "../../utils/common";
 import AppContext from "../../contexts/AppContext";
@@ -52,25 +60,28 @@ const store = window.localStorage;
 /**
  * Load save data from localStorage if it exists.
  * @param mediaId - the series/anime/manga's ID with the media's prefix
- * @param characterData - character data
  */
-const getSaveData = (mediaId: string, characterData: CharacterDragItem[]): TierData => {
+const getSaveData = (mediaId: string): TierData | null => {
   const saveData = store.getItem(`${mediaId}`);
-  if (saveData) {
-    return JSON.parse(saveData) as TierData;
-  } else {
-    return {
-      sorted: [],
-      unsorted: characterData,
-    };
+  if (!saveData) {
+    return null;
   }
+  return JSON.parse(saveData) as TierData;
 };
 
 const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
   const classes = useStyles();
   const tierlistEl = useRef<HTMLDivElement>(null);
-  const tierData = useRef<TierData>(getSaveData(mediaId, characterData));
-  const [list, setList] = useState<CharacterDragItem[]>(tierData.current.unsorted);
+  const tierData = useRef<TierData>({
+    sorted: [],
+    unsorted: characterData,
+  });
+  const [list, setList] = useState<CharacterDragItem[]>(characterData);
+  const [hasSavedState, setHasSavedState] = useState<boolean>(
+    () => store.getItem(`${mediaId}`) !== null
+  );
+  const [confirmLoadOpen, setConfirmLoadOpen] = useState<boolean>(false);
+  const [loadVersion, setLoadVersion] = useState<number>(0);
   const appContext = useContext(AppContext);
 
   // Handle "download image"
@@ -92,6 +103,7 @@ const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
     try {
       tierData.current.unsorted = list; // Update the unsorted list
       store.setItem(`${mediaId}`, JSON.stringify(tierData.current));
+      setHasSavedState(true);
       appContext.setMessage?.({
         text: "Saved successfully!",
         severity: "success",
@@ -102,6 +114,53 @@ const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
         severity: "error",
       });
     }
+  };
+
+  // Load saved state from browser localStorage
+  const loadSavedState = (): void => {
+    try {
+      const savedData = getSaveData(mediaId);
+      if (!savedData) {
+        setHasSavedState(false);
+        return;
+      }
+      tierData.current = {
+        sorted: savedData.sorted || [],
+        unsorted: savedData.unsorted || [],
+      };
+      setList(tierData.current.unsorted);
+      setLoadVersion((v) => v + 1);
+      appContext.setMessage?.({
+        text: "Loaded saved tierlist!",
+        severity: "success",
+      });
+    } catch (err) {
+      appContext.setMessage?.({
+        text: `${err}`,
+        severity: "error",
+      });
+    }
+  };
+
+  // Handle "Load" button click
+  const handleLoadClick = (): void => {
+    const isTierlistNonEmpty = tierData.current.sorted.some(
+      (tier) => tier && tier.length > 0
+    );
+    if (isTierlistNonEmpty) {
+      setConfirmLoadOpen(true);
+    } else {
+      loadSavedState();
+    }
+  };
+
+  const handleConfirmLoad = (): void => {
+    setConfirmLoadOpen(false);
+    loadSavedState();
+  };
+
+  const handleCancelLoad = (): void => {
+    setConfirmLoadOpen(false);
   };
 
   // Propogate state upwards from Tier
@@ -128,12 +187,44 @@ const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
           <Save className={classes.btnIcon} />
           Save
         </Button>
+        {hasSavedState && (
+          <Button
+            onClick={handleLoadClick}
+            className={classes.button}
+            variant="outlined"
+          >
+            <Restore className={classes.btnIcon} />
+            Load
+          </Button>
+        )}
       </div>
+      <Dialog
+        open={confirmLoadOpen}
+        onClose={handleCancelLoad}
+        aria-labelledby="load-confirm-dialog-title"
+        aria-describedby="load-confirm-dialog-description"
+      >
+        <DialogTitle id="load-confirm-dialog-title">
+          Load saved tierlist?
+        </DialogTitle>
+        <DialogContent>
+          <DialogContentText id="load-confirm-dialog-description">
+            Loading your saved tierlist will replace your current rankings. Are
+            you sure you want to continue?
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleCancelLoad}>No</Button>
+          <Button onClick={handleConfirmLoad} variant="contained" autoFocus>
+            Yes
+          </Button>
+        </DialogActions>
+      </Dialog>
       <div ref={tierlistEl}>
         {DefaultTiers.map((tier, index) => (
           <Tier
             index={index}
-            key={index}
+            key={`${index}-${loadVersion}`}
             //ref={tierRefs[index]}
             onTierChange={handleTierChange}
             name={tier}

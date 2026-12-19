@@ -3,6 +3,7 @@ import axios, { AxiosResponse } from "axios";
 /*
  * Helper methods that will call the TVDB's REST API for me.
  * Maybe this should be a class?
+ * @deprecated TVDB's API is no longer available
  */
 
 //URL used for loading images
