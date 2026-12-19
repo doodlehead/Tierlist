@@ -1,34 +1,12 @@
-import { lazy, Suspense, useState, useContext, FC } from "react";
+import { lazy, Suspense, useState } from "react";
+import { skipToken, useQuery } from "@tanstack/react-query";
+import { Alert, CircularProgress } from "@mui/material";
 import SearchBar from "../components/SearchBar";
 import SearchResults from "../components/SearchResults";
-import {
-  searchAnime,
-  searchManga,
-  getAnimeCharacters,
-  getMangaCharacters,
-} from "../utils/Tenrai";
-import {
-  searchShow,
-  getShowCharacters,
-  MISSING_IMAGE_PLACEHOLDER,
-} from "../utils/tvMaze";
-import { makeStyles, createStyles } from "@mui/styles";
-import { CircularProgress } from "@mui/material";
-import { CharacterDragItem, ResultItem, SearchType } from "../utils/common";
-import AppContext from "../contexts/AppContext";
-import mangaFilter from "../utils/mangaFilter";
+import { SearchType } from "../utils/common";
+import { getCharacters, searchMedia } from "../utils/media";
 
 const Tierlist = lazy(() => import("../components/Tierlist/Tierlist"));
-
-const CHAR_PLACEHOLDER_IMG = "https://artworks.thetvdb.com/person/actor.jpg";
-
-const useStyles = makeStyles(() =>
-  createStyles({
-    loadingCircle: {
-      margin: "100px auto",
-    },
-  })
-);
 
 const mediaTypePrefix = {
   [SearchType.TVshow]: "tv-",
@@ -36,165 +14,48 @@ const mediaTypePrefix = {
   [SearchType.Manga]: "manga",
 };
 
-const filterSet = new Set(mangaFilter);
-
-const ListMaker: FC = () => {
-  const [searchResult, setSearchResult] = useState<ResultItem[]>([]);
-  const [isLoading, setLoading] = useState<boolean>(false);
+const ListMaker = () => {
+  const [searchType, setSearchType] = useState(SearchType.TVshow);
+  const [submitted, setSubmitted] = useState({ type: searchType, term: "" });
   const [mediaId, setMediaId] = useState<number>();
-  const [characterData, setCharacterData] = useState<CharacterDragItem[]>([]);
-  const [searchType, setSearchType] = useState<SearchType>(SearchType.TVshow);
-  const { setMessage } = useContext(AppContext);
+  const { type, term } = submitted;
 
-  const classes = useStyles();
+  const search = useQuery({
+    queryKey: ["search", type, term],
+    queryFn: ({ signal }) => searchMedia(type, term, signal),
+    enabled: term.length >= 3 && mediaId === undefined,
+  });
 
-  const handleSearch = (searchValue: string): void => {
-    setCharacterData([]);
+  const cast = useQuery({
+    queryKey: ["characters", type, mediaId],
+    queryFn:
+      mediaId === undefined
+        ? skipToken
+        : ({ signal }) => getCharacters(type, mediaId, signal),
+  });
 
-    if (searchValue.length >= 3) {
-      setLoading(true);
+  const handleSearch = (value: string) => {
+    const nextTerm = value.trim();
+    if (nextTerm.length < 3) return;
+    if (mediaId === undefined && type === searchType && term === nextTerm) {
+      if (search.isStale && !search.isFetching) void search.refetch();
+      return;
+    }
+    setMediaId(undefined);
+    setSubmitted({ type: searchType, term: nextTerm });
+  };
 
-      if (searchType === SearchType.TVshow) {
-        searchShow(searchValue).then((res) => {
-          setSearchResult(
-            res.data.map((elem) => ({
-              id: elem.show.id,
-              label: elem.show.name,
-              imageUrl: elem.show.image?.medium || MISSING_IMAGE_PLACEHOLDER,
-            }))
-          );
-
-          setLoading(false);
-        });
-      } else if (searchType === SearchType.Anime) {
-        searchAnime(searchValue, 10).then(
-          (res) => {
-            setSearchResult(
-              res.data.data.map((anime) => ({
-                id: anime.mal_id,
-                label: anime.title,
-                imageUrl: anime.images.jpg.image_url,
-              }))
-            );
-            setLoading(false);
-          },
-          (err) => {
-            setMessage?.({
-              text: `Could not search, either MAL or Tenrai's API is down: ${err}`,
-              severity: "error",
-            });
-            console.error(err);
-            setLoading(false);
-          }
-        );
-      } else if (searchType === SearchType.Manga) {
-        searchManga(searchValue, 10).then(
-          (res) => {
-            const filtered = res.data.data.filter(
-              (manga) => !filterSet.has(manga.mal_id)
-            );
-            setSearchResult(
-              filtered.map((elem) => ({
-                id: elem.mal_id,
-                label: elem.title,
-                imageUrl: elem.images.jpg.image_url,
-              }))
-            );
-            setLoading(false);
-          },
-          (err) => {
-            setMessage?.({
-              text: `Could not search, either MAL or Tenrai's API is down: ${err}`,
-              severity: "error",
-            });
-            console.error(err);
-            setLoading(false);
-          }
-        );
-      }
+  const handleSelect = (id: number) => {
+    if (id === mediaId) {
+      void cast.refetch();
+    } else {
+      setMediaId(id);
     }
   };
 
-  const handleOnSelect = (id: number): void => {
-    setLoading(true);
-    if (searchType === SearchType.TVshow) {
-      getShowCharacters(id).then((res) => {
-        const seenIds = new Set<number>();
-        const filteredChars = res.data.filter((char) => {
-          if (seenIds.has(char.character.id)) return false;
-          seenIds.add(char.character.id);
-          return true;
-        });
-        setMediaId(id);
-        setCharacterData(
-          filteredChars.map((elem) => ({
-            id: elem.character.id,
-            name: elem.character.name,
-            actor: elem.person.name,
-            imageUrl:
-              elem.character.image?.medium ||
-              elem.person.image?.medium ||
-              CHAR_PLACEHOLDER_IMG,
-          }))
-        );
-      });
-      setLoading(false);
-    } else if (searchType === SearchType.Anime) {
-      getAnimeCharacters(id)
-        .then((res) => {
-          if (!res || res.data.data.length === 0) {
-            setMessage?.({
-              text: "Uh oh, looks like that Anime entry has no characters.",
-              severity: "error",
-            });
-          } else {
-            setMediaId(id);
-            setCharacterData(
-              res.data.data.map((elem) => ({
-                id: elem.character.mal_id,
-                imageUrl: elem.character.images.jpg.image_url,
-                name: elem.character.name,
-              }))
-            );
-          }
-          setLoading(false);
-        })
-        .catch((err) => {
-          setMessage?.(err.response.data.message);
-          setLoading(false);
-        });
-    } else if (searchType === SearchType.Manga) {
-      getMangaCharacters(id)
-        .then((res) => {
-          if (!res || res.data.data.length === 0) {
-            setMessage?.({
-              text: "Uh oh, looks like that Manga entry has no characters.",
-              severity: "error",
-            });
-          } else {
-            setMediaId(id);
-            setCharacterData(
-              res.data.data.map((elem) => ({
-                id: elem.character.mal_id,
-                imageUrl: elem.character.images.jpg.image_url,
-                name: elem.character.name,
-              }))
-            );
-          }
-          setLoading(false);
-        })
-        .catch((err) => {
-          setMessage?.({
-            text: err.response.data.message,
-            severity: "error",
-          });
-          console.error(err);
-          setLoading(false);
-        });
-    }
-  };
-
-  const spinner = <CircularProgress size={150} className={classes.loadingCircle} />;
+  const spinner = <CircularProgress size={150} sx={{ margin: "100px auto" }} />;
+  const boardId =
+    mediaId === undefined ? undefined : `${mediaTypePrefix[type]}${mediaId}`;
 
   return (
     <div className="pageRoot">
@@ -203,21 +64,25 @@ const ListMaker: FC = () => {
         searchType={searchType}
         onChangeSearchType={setSearchType}
       />
-      {characterData.length === 0 && (
-        <SearchResults
-          data={searchResult}
-          loading={isLoading}
-          onSelect={handleOnSelect}
-        />
+      {search.isError && !search.data && (
+        <Alert severity="error">Search failed. Please try again.</Alert>
       )}
-      {isLoading && spinner}
-      {characterData.length > 0 && mediaId && (
+      {cast.isError && !cast.data && (
+        <Alert severity="error">
+          Could not load characters. Select a title to try again.
+        </Alert>
+      )}
+      {cast.data?.length === 0 && (
+        <Alert severity="info">This title has no characters available.</Alert>
+      )}
+      {boardId && cast.data?.length ? (
         <Suspense fallback={spinner}>
-          <Tierlist
-            mediaId={`${mediaTypePrefix[searchType]}${mediaId}`}
-            characterData={characterData}
-          />
+          <Tierlist key={boardId} mediaId={boardId} characterData={cast.data} />
         </Suspense>
+      ) : search.isLoading || cast.isLoading ? (
+        spinner
+      ) : (
+        <SearchResults data={search.data ?? []} onSelect={handleSelect} />
       )}
     </div>
   );

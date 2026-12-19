@@ -41,11 +41,10 @@ const useStyles = makeStyles(() =>
 
 interface Props {
   data: ResultItem[];
-  loading: boolean;
   onSelect: (id: number) => void;
 }
 
-const SearchResults: FC<Props> = ({ data, loading, onSelect }) => {
+const SearchResults: FC<Props> = ({ data, onSelect }) => {
   const classes = useStyles();
 
   const renderItem = (item: ResultItem): JSX.Element => {
@@ -65,9 +64,7 @@ const SearchResults: FC<Props> = ({ data, loading, onSelect }) => {
     );
   };
 
-  return loading ? null : (
-    <div className={classes.root}>{data.map(renderItem)}</div>
-  );
+  return <div className={classes.root}>{data.map(renderItem)}</div>;
 };
 
 export default SearchResults;

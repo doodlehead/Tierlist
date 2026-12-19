@@ -87,7 +87,9 @@ const Tierlist = ({ mediaId, characterData }: TierlistProps) => {
     position: number;
     name: string;
   } | null>(null);
-  const [list, setList] = useState<CharacterDragItem[]>(characterData);
+  const [list, setList] = useState<CharacterDragItem[]>(() =>
+    characterData.map((character) => ({ ...character }))
+  );
   const [hasSavedState, setHasSavedState] = useState<boolean>(
     () => store.getItem(mediaId) !== null
   );

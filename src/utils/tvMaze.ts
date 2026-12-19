@@ -1,6 +1,6 @@
-import axios from "axios"
+import axios from "axios";
 
-const baseUrl = "https://api.tvmaze.com"
+const baseUrl = "https://api.tvmaze.com";
 
 interface Show {
   id: number;
@@ -105,12 +105,16 @@ interface CastCredit {
   voice: boolean;
 }
 
-export const searchShow = (query: string) => {
-  return axios.get<ShowResult[]>(`${baseUrl}/search/shows?q=${query}`)
-}
+export const searchShow = (query: string, signal: AbortSignal) => {
+  return axios.get<ShowResult[]>(`${baseUrl}/search/shows`, {
+    params: { q: query },
+    signal,
+  });
+};
 
-export const getShowCharacters = (showId: number) => {
-  return axios.get<CastCredit[]>(`${baseUrl}/shows/${showId}/cast`)
-}
+export const getShowCharacters = (showId: number, signal: AbortSignal) => {
+  return axios.get<CastCredit[]>(`${baseUrl}/shows/${showId}/cast`, { signal });
+};
 
-export const MISSING_IMAGE_PLACEHOLDER = "https://static.tvmaze.com/images/no-img/no-img-portrait-clean.png"
+export const MISSING_IMAGE_PLACEHOLDER =
+  "https://static.tvmaze.com/images/no-img/no-img-portrait-clean.png";

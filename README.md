@@ -69,7 +69,6 @@ days. Open a downloaded or local trace with
 
 ## Stuff to fix
 
-- Remove the manga filter and its bundled ID list.
 - Remove enums because they're clunky
 - More modern component library and styling, it's looking dated...
   - Use Tailwind CSS?

@@ -66,8 +66,13 @@ interface AnimeCharacterResult extends MalCharacterResult {
 
 const baseUrl = "https://api.tenrai.org/v1";
 
-export const searchAnime = (searchQuery: string, limit?: number) => {
+export const searchAnime = (
+  searchQuery: string,
+  limit: number,
+  signal: AbortSignal
+) => {
   return axios.get<MalSearchResult<AnimeSearchItem>>(`${baseUrl}/anime`, {
+    signal,
     params: {
       q: searchQuery,
       limit,
@@ -76,14 +81,20 @@ export const searchAnime = (searchQuery: string, limit?: number) => {
   });
 };
 
-export const getAnimeCharacters = (malId: number) => {
+export const getAnimeCharacters = (malId: number, signal: AbortSignal) => {
   return axios.get<{ data: AnimeCharacterResult[] }>(
-    `${baseUrl}/anime/${malId}/characters`
+    `${baseUrl}/anime/${malId}/characters`,
+    { signal }
   );
 };
 
-export const searchManga = (searchQuery: string, limit?: number) => {
+export const searchManga = (
+  searchQuery: string,
+  limit: number,
+  signal: AbortSignal
+) => {
   return axios.get<MalSearchResult<MangaSearchItem>>(`${baseUrl}/manga`, {
+    signal,
     params: {
       q: searchQuery,
       limit,
@@ -92,8 +103,9 @@ export const searchManga = (searchQuery: string, limit?: number) => {
   });
 };
 
-export const getMangaCharacters = (malId: number) => {
+export const getMangaCharacters = (malId: number, signal: AbortSignal) => {
   return axios.get<{ data: MalCharacterResult[] }>(
-    `${baseUrl}/manga/${malId}/characters`
+    `${baseUrl}/manga/${malId}/characters`,
+    { signal }
   );
 };
