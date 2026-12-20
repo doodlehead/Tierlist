@@ -1,5 +1,8 @@
 import { useEffect, useReducer, useRef, useState } from "react";
 import { ReactSortable } from "react-sortablejs";
+import Button from "@mui/material/Button";
+import ExpandLess from "@mui/icons-material/ExpandLess";
+import ExpandMore from "@mui/icons-material/ExpandMore";
 import type { CharacterDragItem } from "../../utils/common";
 import { boardReducer, createBoard } from "./boardReducer";
 import BoardToolbar from "./BoardToolbar";
@@ -33,6 +36,7 @@ const Tierlist = ({
   const heading = useRef<HTMLHeadingElement>(null);
   const tray = useRef<HTMLElement>(null);
   const [overflow, setOverflow] = useState(false);
+  const [trayExpanded, setTrayExpanded] = useState(false);
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
   }, []);
@@ -58,6 +62,15 @@ const Tierlist = ({
 
   const [target, setTarget] = useState<QuickAssignTarget | null>(null);
   const [editor, setEditor] = useState<EditorTarget | null>(null);
+
+  const toggleTray = () => {
+    const section = tray.current;
+    // Keep the tray in view when collapsing from deep in the page.
+    if (trayExpanded && section && section.getBoundingClientRect().top < 0) {
+      section.scrollIntoView({ block: "start" });
+    }
+    setTrayExpanded(!trayExpanded);
+  };
 
   const assignCharacter = (tierId: number | null) => {
     if (!target) return;
@@ -114,16 +127,40 @@ const Tierlist = ({
           />
         )}
         <div className={styles.workspace}>
-          <section ref={tray} className={styles.tray}>
-            <h2>
-              Unranked <span aria-live="polite">{board.unranked.length}</span>
-              {overflow && <small data-tier-control="">Scroll for more</small>}
-            </h2>
-            <p data-tier-control="">
-              {board.unranked.length
-                ? "Drag a character or select one to pick a tier."
-                : "All ranked. Drag here to unrank."}
-            </p>
+          <section
+            ref={tray}
+            className={styles.tray}
+            data-expanded={trayExpanded}
+          >
+            <div className={styles.trayHeader}>
+              <h2>
+                Unranked <span aria-live="polite">{board.unranked.length}</span>
+                {overflow && <small data-tier-control="">Scroll for more</small>}
+              </h2>
+              {(overflow || trayExpanded) && (
+                <Button
+                  className={styles.expandTray}
+                  data-tier-control=""
+                  size="small"
+                  aria-label={
+                    trayExpanded
+                      ? "Collapse unranked tray"
+                      : "Show all unranked characters"
+                  }
+                  aria-controls="unranked"
+                  aria-expanded={trayExpanded}
+                  endIcon={trayExpanded ? <ExpandLess /> : <ExpandMore />}
+                  onClick={toggleTray}
+                >
+                  {trayExpanded ? "Collapse" : "Show all"}
+                </Button>
+              )}
+              <p data-tier-control="">
+                {board.unranked.length
+                  ? "Drag or select a portrait to rank it."
+                  : "All ranked. Drag here to unrank."}
+              </p>
+            </div>
             <ReactSortable
               id="unranked"
               {...characterDragOptions}

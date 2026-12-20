@@ -83,7 +83,7 @@ const Tier = ({
           flex: "0 0 var(--image-tile-size)",
           backgroundColor: labelColour,
           borderRadius: "11px 0 0 11px",
-          padding: "16px 4px",
+          padding: "var(--tier-label-padding) 4px",
           color:
             getContrastRatio(labelColour, "#121926") < 4.5
               ? "white"

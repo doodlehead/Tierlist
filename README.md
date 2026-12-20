@@ -42,6 +42,7 @@ Quickly assign characters into tiers by clicking or tapping a portrait, then pic
 - TV show data fetched from [TVMaze's API](https://www.tvmaze.com/api)
 - Anime and manga data fetched from [Tenrai's API](https://api.tenrai.org/documentation)
 - Game data and images from [IGDB](https://www.igdb.com/)
+- UI designed using Impeccable
 
 ## Browser tests
 
@@ -83,23 +84,23 @@ days. Open a downloaded or local trace with
 
 ## Stuff to fix
 
-- Remove enums because they're clunky
-- More modern component library and styling, it's looking dated...
+- Migrate from MUI to a more modern approach?
   - Use Tailwind CSS?
   - Shadcn?
-- Manage/delete old localStorage data? Have a delete button?
 - Show more/pagination for searches?
-- Better project structuring?
-- Refactor `ListMaker` because it's getting big?
 
 ## Future features/changes
 
-- FAQ/Guide
-
 - Character pool sorting/filtering?
-  - Alphabetical
+  - Alphabetical, favorites, default, etc.
   - **main/supporting toggle**
-- Image export options (size/resolution, compression?)
+- Better image export
+  - Quick export will pick default settings like now
+  - Add "customize export" option that will allow more options:
+    - show unsorted section
+    - resolution, compression, format?
+- Rank anything
+  - use icons or emojis like Infinite Craft does in combination with a simple small LLM (local or something really cheap like Genma 4?)
 - Settings panel (more customization that is off by default)
   - Custom tier color coding?
   - Custom tier naming?
@@ -109,7 +110,6 @@ days. Open a downloaded or local trace with
   - Delete/clear button
   - Look into durable versionning for a stored format?? Or just JSON?
 - Dynamic recommendations based on recent shows/anime?
-- Customizable appearance of the list
 - Custom image generation with GenAI?
   - Separate versions for API fetched and GenAI versions?
   - Hard-coded client-side, pre-generated examples
@@ -121,4 +121,3 @@ days. Open a downloaded or local trace with
 - Use a state management library like Redux/MobX/Zustand (if needed)
   - Jotai?
 - Progressive Web App?
-- Continuous deployment?

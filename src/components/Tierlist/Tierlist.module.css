@@ -56,11 +56,14 @@
   color: var(--hint);
   margin: 4px 0 0;
 }
+.tray button.expandTray {
+  display: none;
+}
 .list,
 .unrankedList {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--tile-gap);
   align-content: flex-start;
 }
 .list {
@@ -82,7 +85,7 @@
   justify-content: flex-end;
   flex: none;
   width: var(--image-tile-size);
-  height: calc(var(--image-tile-size) + 32px);
+  height: calc(var(--image-tile-size) + var(--tile-caption-height));
   background: var(--on-mint);
   border-radius: 8px;
   overflow: hidden;
@@ -129,7 +132,11 @@
   }
   .unrankedList {
     margin-top: 6px;
-    max-height: calc(2 * var(--image-tile-size) + 78px);
+    /* Keep two full rows and the list's vertical padding in view. */
+    max-height: calc(
+      2 * (var(--image-tile-size) + var(--tile-caption-height)) +
+        var(--tile-gap) + 8px
+    );
   }
   .heading {
     margin: 6px 0 16px;
@@ -144,11 +151,75 @@
     display: none;
   }
 }
+@media (max-width: 650px),
+  (max-width: 950px) and (max-height: 500px) and (pointer: coarse) {
+  .board:not(.print) .heading button {
+    min-height: 44px;
+    padding-inline: 6px;
+  }
+  .board:not(.print) .workspace {
+    gap: 10px;
+  }
+  .board:not(.print) .rows {
+    gap: 6px;
+  }
+  .board:not(.print) .tray {
+    padding: 10px;
+  }
+  .board:not(.print) .trayHeader {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .board:not(.print) .trayHeader small {
+    display: none;
+  }
+  .board:not(.print) .trayHeader p {
+    grid-column: 1 / -1;
+  }
+  .board:not(.print) .tray button.expandTray {
+    display: inline-flex;
+    min-height: 44px;
+    margin-block: -8px;
+  }
+  .board:not(.print) .tray[data-expanded="true"] .trayHeader {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding-block: 8px;
+    background: var(--tray);
+  }
+  .board:not(.print) .tray[data-expanded="true"] .unrankedList {
+    max-height: none;
+    overflow: visible;
+  }
+  .board:not(.print) .name {
+    max-width: 100%;
+    font-size: 11px;
+    overflow-wrap: normal;
+    text-overflow: ellipsis;
+  }
+}
+@media (560px <= width <= 950px) and (max-height: 500px) and (pointer: coarse) {
+  .board:not(.print) .workspace {
+    grid-template-columns: minmax(0, 1fr) clamp(200px, 34vw, 280px);
+  }
+  .board:not(.print) .rows {
+    grid-area: 1 / 1;
+  }
+  .board:not(.print) .tray {
+    grid-area: 1 / 2;
+    position: static;
+  }
+}
 .print {
   width: 1100px;
   padding: 30px;
   background-color: var(--mui-palette-background-default);
   --image-tile-size: 100px;
+  --tile-caption-height: 38px;
+  --tile-gap: 6px;
+  --tier-label-padding: 16px;
 }
 .print .workspace {
   display: flex;
@@ -163,9 +234,6 @@
 .print .unrankedList {
   max-height: none;
   overflow: visible;
-}
-.print .tile {
-  height: 138px;
 }
 .print .name {
   font-size: 14px;
