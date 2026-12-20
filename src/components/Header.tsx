@@ -1,14 +1,20 @@
 import { useState } from "react";
 import {
   Button,
+  IconButton,
   Dialog,
   DialogActions,
   DialogContent,
   DialogTitle,
 } from "@mui/material";
+import { useColorScheme } from "@mui/material/styles";
+import DarkModeOutlined from "@mui/icons-material/DarkModeOutlined";
+import LightModeOutlined from "@mui/icons-material/LightModeOutlined";
 import HelpOutline from "@mui/icons-material/HelpOutlined";
 
 const Header = () => {
+  const { mode, setMode } = useColorScheme();
+  const dark = mode === "dark";
   const [open, setOpen] = useState(false);
   return (
     <header className="masthead">
@@ -24,6 +30,14 @@ const Header = () => {
       <Button endIcon={<HelpOutline />} onClick={() => setOpen(true)}>
         How it works
       </Button>
+      <IconButton
+        aria-label="Dark mode"
+        aria-pressed={dark}
+        title={dark ? "Switch to light mode" : "Switch to dark mode"}
+        onClick={() => setMode(dark ? "light" : "dark")}
+      >
+        {dark ? <LightModeOutlined /> : <DarkModeOutlined />}
+      </IconButton>
       <Dialog
         open={open}
         onClose={() => setOpen(false)}

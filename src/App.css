@@ -17,20 +17,31 @@
   font-display: swap;
 }
 :root {
-  --ink: #103d3c;
-  --hint: #49645e;
-  --line: #bfccc0;
-  --sheet: #fffefa;
+  --ink: var(--mui-palette-text-primary);
+  --hint: var(--mui-palette-text-secondary);
+  --line: var(--mui-palette-divider);
+  --sheet: var(--mui-palette-background-paper);
+  --focus: var(--mui-palette-secondary-main);
+  --on-mint: #103d3c;
+  --tab: #dce8de;
+  --tab-hover: #c7e4d7;
+  --tray: #e1ece2;
   --mint: #19dabb;
   --dark-grey: var(--sheet);
   --image-tile-size: 84px;
   scrollbar-color: #7b9d90 #edf1e7;
-  caret-color: #007864;
+  caret-color: var(--focus);
   font-variant-numeric: tabular-nums;
+}
+:root.dark {
+  --tab: #293e3e;
+  --tab-hover: #35504e;
+  --tray: #203636;
+  scrollbar-color: #7b9d90 #101c1d;
 }
 ::selection {
   background: var(--mint);
-  color: var(--ink);
+  color: var(--on-mint);
 }
 button {
   background: none;
@@ -42,7 +53,7 @@ button {
 }
 button:focus-visible,
 #app .Mui-focusVisible {
-  outline: 3px solid #007864;
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 .masthead,
@@ -71,11 +82,21 @@ button:focus-visible,
   padding: 6px;
   border-radius: 9px;
   background: var(--mint);
+  color: var(--on-mint);
   transform: rotate(-6deg);
 }
-.masthead button {
+.masthead .MuiButton-root {
   margin-left: auto;
   font-size: 15px;
+}
+.masthead .MuiIconButton-root {
+  width: 42px;
+  height: 42px;
+  color: var(--ink);
+  background: var(--tab);
+}
+.masthead .MuiIconButton-root:hover {
+  background: var(--tab-hover);
 }
 .pageRoot {
   width: min(1120px, 92%);
@@ -108,7 +129,7 @@ h1 {
   color: var(--hint);
 }
 .lookup form:focus-within {
-  outline: 3px solid #008c75;
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 .lookup input {
@@ -137,7 +158,7 @@ h1 {
 }
 .formats button,
 .formats .MuiInput-root {
-  background: #dce8de;
+  background: var(--tab);
   border-radius: 13px 13px 0 0;
   height: 46px;
   padding: 0 21px;
@@ -145,11 +166,15 @@ h1 {
   font: 700 16px "DM Sans", sans-serif;
 }
 .formats button:hover {
-  background: #c7e4d7;
+  background: var(--tab-hover);
 }
 .formats .MuiInput-root {
   background: var(--mint);
+  color: var(--on-mint);
   padding-right: 10px;
+}
+.formats .MuiSelect-icon {
+  color: var(--on-mint);
 }
 .formats .MuiSelect-select {
   gap: 8px;
@@ -205,7 +230,7 @@ h1 {
   .masthead > svg {
     width: 30px;
   }
-  .masthead button {
+  .masthead .MuiButton-root {
     font-size: 13px;
     padding: 0;
   }
@@ -258,6 +283,12 @@ h1 {
   }
 }
 @media (max-width: 365px) {
+  .masthead {
+    font-size: 16px;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .masthead .MuiButton-endIcon,
   .formats svg:not(.MuiSelect-icon),
   .lookup form > svg {
     display: none;

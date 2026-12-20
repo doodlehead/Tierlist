@@ -15,7 +15,7 @@
   container-type: inline-size;
   aspect-ratio: 5/7;
   overflow: hidden;
-  background: #dce8de;
+  background: var(--tab);
   border-radius: 12px;
   margin-bottom: 13px;
   box-shadow: 0 5px 9px #12373220;

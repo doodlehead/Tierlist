@@ -23,7 +23,13 @@ if (!root) throw new Error("Missing #root element");
 
 createRoot(root).render(
   <StrictMode>
-    <ThemeProvider theme={theme}>
+    <ThemeProvider
+      theme={theme}
+      defaultMode="light"
+      modeStorageKey="tierlist-mode"
+      noSsr
+      disableTransitionOnChange
+    >
       <QueryClientProvider client={queryClient}>
         <BrowserRouter>
           <Routes>

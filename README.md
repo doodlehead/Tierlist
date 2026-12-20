@@ -1,18 +1,38 @@
-# Tierlist creator
+<h1 align="center">Tierlist Maker</h1>
 
-Create a tierlist for your favourite TV shows, anime or manga. More item types may be added if I can find public APIs for them.
+<p align="center">
+  Rank your favourite TV, anime, and manga characters. No account needed.
+</p>
 
-[https://tierlist-fawn.vercel.app/](https://tierlist-fawn.vercel.app/)
+<p align="center">
+  <strong><a href="https://tierlist-fawn.vercel.app/">Make a tier list</a></strong>
+  &nbsp; · &nbsp;
+  <a href="images/README/stranger-things.png">See the finished PNG</a>
+</p>
 
-## What's a tierlist?
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/README/board-dark.png">
+  <img src="images/README/board-light.png" alt="A Stranger Things ranking in progress. Steve, Dustin, Eleven, and Joyce are in S tier, with nine characters left to rank." width="100%">
+</picture>
 
-Tierlists are just charts that help visualize the ranking of things.
+## Make your list
 
-For example, a quick Game of Thrones tierlist I made with my app. A character higher up vertically in the list means I like them more.
+1. **Pick a title.** Search or choose a cover to load the cast and portraits.
+2. **Rank the cast.** Drag portraits into tiers. Click a tier label to rename it, drag to reorder, or use the gear to change its colour.
+3. **Save or share.** Resume a saved list in the same browser or download a PNG in light or dark mode.
 
-![Game of Thrones tierlist example](images/README/GameOfThronesTierlistExample.png)
+### Quick Assign
 
-<small>P.S. the chart above only considers seasons 1-7. :wink: </small>
+Click or tap a portrait, then pick a tier. No dragging required.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/README/quick-assign-dark.png">
+  <img src="images/README/quick-assign-light.png" alt="Steve Harrington’s Quick Assign menu with S highlighted and Unranked checked." width="340">
+</picture>
+
+**Keyboard:** Focus a portrait → **Enter** → **↑** / **↓** → **Enter**.
+
+[View the *Game of Thrones* example (seasons 1–7)](images/README/GameOfThronesTierlistExample.png)
 
 ## Implementation details
 
@@ -21,14 +41,6 @@ For example, a quick Game of Thrones tierlist I made with my app. A character hi
 - Component library: [material-ui](https://material-ui.com/)
 - TV show data fetched from [TVMaze's API](https://www.tvmaze.com/api)
 - Anime and manga data fetched from [Tenrai's API](https://api.tenrai.org/documentation)
-
-## Features
-
-- Add, remove, rename and reorder tiers
-- Fast tier assignment using right-click
-- Prepopulate and rank characters from tv shows, anime or manga using the search feature
-- Save your tierlist for a particular show to your browser to come back and edit it later
-- Export and download the tierlist as an image so you can share it
 
 ## Browser tests
 
