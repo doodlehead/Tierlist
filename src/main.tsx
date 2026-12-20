@@ -25,7 +25,7 @@ createRoot(root).render(
   <StrictMode>
     <ThemeProvider
       theme={theme}
-      defaultMode="light"
+      defaultMode="system"
       modeStorageKey="tierlist-mode"
       noSsr
       disableTransitionOnChange

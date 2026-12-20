@@ -13,8 +13,8 @@ import LightModeOutlined from "@mui/icons-material/LightModeOutlined";
 import HelpOutline from "@mui/icons-material/HelpOutlined";
 
 const Header = () => {
-  const { mode, setMode } = useColorScheme();
-  const dark = mode === "dark";
+  const { mode, systemMode, setMode } = useColorScheme();
+  const dark = (mode === "system" ? systemMode : mode) === "dark";
   const [open, setOpen] = useState(false);
   return (
     <header className="masthead">
