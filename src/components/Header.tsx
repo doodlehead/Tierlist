@@ -46,8 +46,8 @@ const Header = () => {
         <DialogTitle id="guide">How it works</DialogTitle>
         <DialogContent>
           <p>
-            <strong>Pick a title.</strong> Search for a TV show, anime or manga,
-            or choose a cover to load its characters.
+            <strong>Pick a title.</strong> Search for a TV show, anime, manga or
+            game, or choose a cover to load its characters.
           </p>
           <p>
             <strong>Rank the cast.</strong> Drag a portrait into a tier, or

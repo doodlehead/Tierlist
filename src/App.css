@@ -282,6 +282,22 @@ h1 {
     font-size: 20px;
   }
 }
+.gameCredit {
+  text-align: center;
+  color: var(--hint);
+}
+.gameCredit a {
+  color: inherit;
+}
+@media (max-width: 430px) {
+  .formats svg:not(.MuiSelect-icon) {
+    display: none;
+  }
+  .formats button,
+  .formats .MuiInput-root {
+    padding-inline: 6px;
+  }
+}
 @media (max-width: 365px) {
   .masthead {
     font-size: 16px;
@@ -289,7 +305,6 @@ h1 {
     white-space: nowrap;
   }
   .masthead .MuiButton-endIcon,
-  .formats svg:not(.MuiSelect-icon),
   .lookup form > svg {
     display: none;
   }

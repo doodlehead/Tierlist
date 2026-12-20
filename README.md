@@ -1,7 +1,7 @@
 <h1 align="center">Tierlist Maker</h1>
 
 <p align="center">
-  Rank your favourite TV, anime, and manga characters. No account needed.
+  Rank your favourite TV, anime, manga, and game characters. No account needed.
 </p>
 
 <p align="center">
@@ -41,6 +41,7 @@ Quickly assign characters into tiers by clicking or tapping a portrait, then pic
 - Component library: [material-ui](https://material-ui.com/)
 - TV show data fetched from [TVMaze's API](https://www.tvmaze.com/api)
 - Anime and manga data fetched from [Tenrai's API](https://api.tenrai.org/documentation)
+- Game data and images from [IGDB](https://www.igdb.com/)
 
 ## Browser tests
 

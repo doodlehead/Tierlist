@@ -12,12 +12,14 @@ import { getCharacters, searchMedia } from "../utils/media";
 const Tierlist = lazy(() => import("../components/Tierlist/Tierlist"));
 
 const mediaTypePrefix = {
+  [SearchType.Game]: "game-",
   [SearchType.TVshow]: "tv-",
   [SearchType.Anime]: "anime-",
   [SearchType.Manga]: "manga",
 };
 
 const categories = {
+  [SearchType.Game]: "games",
   [SearchType.TVshow]: "TV shows",
   [SearchType.Anime]: "anime",
   [SearchType.Manga]: "manga",
@@ -47,6 +49,7 @@ export default function ListMaker() {
       ? ({ signal }) => getCharacters(type, selected.id, signal)
       : skipToken,
   });
+  const titles = term ? search.data ?? [] : suggestions[type];
   const editing = selected && !!cast.data?.length;
   const goBack = () => {
     if (
@@ -66,6 +69,7 @@ export default function ListMaker() {
           Choose a title, then drag your favorite characters into tiers.
         </p>
         <SearchBar
+          key={type}
           searchType={type}
           onChangeSearchType={(next) => {
             if (next === type) return;
@@ -126,11 +130,7 @@ export default function ListMaker() {
           <p role="status">No matches. Try another spelling or media type.</p>
         )}
         <SearchResults
-          data={
-            term
-              ? search.data ?? []
-              : suggestions[type].slice(0, expanded ? undefined : 6)
-          }
+          data={term || expanded ? titles : titles.slice(0, 6)}
           illustrated={!term && type === SearchType.TVshow}
           onSelect={(item, button) => {
             origin.current = button;
@@ -139,10 +139,15 @@ export default function ListMaker() {
             window.scrollTo(0, 0);
           }}
         />
-        {!term && (
+        {!term && titles.length > 6 && (
           <Button className="more" onClick={() => setExpanded(!expanded)}>
             {expanded ? "Show fewer" : "More suggestions"}
           </Button>
+        )}
+        {type === SearchType.Game && (
+          <p className="gameCredit">
+            Game data and images from <a href="https://www.igdb.com/">IGDB</a>
+          </p>
         )}
       </div>
       {editing && cast.data && (

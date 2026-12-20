@@ -1,4 +1,10 @@
 import { CharacterDragItem, ResultItem, SearchType } from "./common";
+import {
+  gameInitials,
+  getGameCharacters,
+  igdbImage,
+  searchGames,
+} from "./igdb";
 import { getTenraiCharacters, searchTenrai } from "./Tenrai";
 import {
   searchShow,
@@ -27,6 +33,15 @@ export async function searchMedia(
     }));
   }
 
+  if (type === SearchType.Game) {
+    const games = await searchGames(term, signal);
+    return games.map(({ id, name, cover }) => ({
+      id,
+      label: name,
+      imageUrl: cover ? igdbImage(cover.image_id) : MISSING_IMAGE_PLACEHOLDER,
+    }));
+  }
+
   const results = await searchTenrai(tenraiKind[type], term, signal);
   return results.map((item) => ({
     id: item.mal_id,
@@ -51,6 +66,13 @@ export async function getCharacters(
         character.image?.medium?.trim() ||
         person?.image?.medium?.trim() ||
         CHAR_PLACEHOLDER_IMG,
+    }));
+  } else if (type === SearchType.Game) {
+    const characters = await getGameCharacters(id, signal);
+    cast = characters.map(({ id, name, mug_shot }) => ({
+      id,
+      name,
+      imageUrl: mug_shot ? igdbImage(mug_shot.image_id) : gameInitials(name),
     }));
   } else {
     const credits = await getTenraiCharacters(tenraiKind[type], id, signal);

@@ -1,8 +1,33 @@
+import { igdbImage } from "./igdb";
 import { SearchType, type ResultItem } from "./common";
 
 // Provider IDs let a cover open the cast directly without a search per suggestion.
 // The first six TV titles use the illustrated covers in SearchResults.
 export const suggestions: Record<SearchType, ResultItem[]> = {
+  [SearchType.Game]: [
+    { id: 19560, label: "God of War", imageUrl: igdbImage("cobkt6") },
+    {
+      id: 1942,
+      label: "The Witcher 3: Wild Hunt",
+      imageUrl: igdbImage("coaarl"),
+    },
+    { id: 1009, label: "The Last of Us", imageUrl: igdbImage("co1r7f") },
+    { id: 74, label: "Mass Effect 2", imageUrl: igdbImage("co20ac") },
+    { id: 1871, label: "The Walking Dead", imageUrl: igdbImage("co2j1g") },
+    { id: 2993, label: "The Wolf Among Us", imageUrl: igdbImage("co1rcy") },
+    { id: 538, label: "BioShock Infinite", imageUrl: igdbImage("co2n12") },
+    {
+      id: 25076,
+      label: "Red Dead Redemption 2",
+      imageUrl: igdbImage("co1q1f"),
+    },
+    {
+      id: 14362,
+      label: "Detroit: Become Human",
+      imageUrl: igdbImage("cocot9"),
+    },
+    { id: 9630, label: "Fallout 4", imageUrl: igdbImage("co1yc6") },
+  ],
   [SearchType.TVshow]: [
     {
       id: 2993,

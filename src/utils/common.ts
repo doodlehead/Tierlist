@@ -2,6 +2,7 @@ export enum SearchType {
   TVshow = "TVshow",
   Anime = "Anime",
   Manga = "Manga",
+  Game = "Game",
 }
 
 export interface ResultItem {

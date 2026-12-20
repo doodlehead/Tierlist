@@ -3,12 +3,14 @@ import { Button, MenuItem, Select } from "@mui/material";
 import Search from "@mui/icons-material/Search";
 import Tv from "@mui/icons-material/Tv";
 import Play from "@mui/icons-material/PlayArrowOutlined";
+import Gamepad from "@mui/icons-material/SportsEsportsOutlined";
 import Book from "@mui/icons-material/MenuBookOutlined";
 import { SearchType } from "../utils/common";
 
 const media = {
   [SearchType.TVshow]: { label: "TV show", icon: <Tv /> },
   [SearchType.Anime]: { label: "Anime", icon: <Play /> },
+  [SearchType.Game]: { label: "Games", icon: <Gamepad /> },
   [SearchType.Manga]: { label: "Manga", icon: <Book /> },
 };
 
@@ -24,7 +26,7 @@ export default function SearchBar({
   searchType,
 }: Props) {
   const [value, setValue] = useState("");
-  const [invalid, setInvalid] = useState(false);
+  const [invalid, setInvalid] = useState("");
   const types = Object.values(SearchType);
   const placeholder =
     searchType === SearchType.TVshow
@@ -73,7 +75,13 @@ export default function SearchBar({
         role="search"
         onSubmit={(event) => {
           event.preventDefault();
-          if (value.trim().length < 3) return setInvalid(true);
+          if (value.trim().length < 3)
+            return setInvalid("Enter at least three characters to search.");
+          if (searchType === SearchType.Game && /["\\\p{Cc}]/u.test(value)) {
+            return setInvalid(
+              "Remove double quotes, backslashes or control characters to search games."
+            );
+          }
           onSearch(value.trim());
         }}
       >
@@ -82,11 +90,12 @@ export default function SearchBar({
           aria-label="Search titles"
           placeholder={`Search for ${placeholder}`}
           value={value}
-          aria-invalid={invalid}
-          aria-describedby={invalid ? "minimum" : undefined}
+          maxLength={searchType === SearchType.Game ? 120 : undefined}
+          aria-invalid={!!invalid}
+          aria-describedby={invalid ? "search-error" : undefined}
           onChange={(event) => {
             setValue(event.target.value);
-            setInvalid(false);
+            setInvalid("");
           }}
         />
         <Button type="submit" variant="contained">
@@ -94,8 +103,8 @@ export default function SearchBar({
         </Button>
       </form>
       {invalid && (
-        <p id="minimum" role="alert">
-          Enter at least three characters to search.
+        <p id="search-error" role="alert">
+          {invalid}
         </p>
       )}
     </div>
