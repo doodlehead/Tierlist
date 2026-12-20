@@ -23,7 +23,7 @@
 
 ### Quick Assign
 
-Click or tap a portrait, then pick a tier. No dragging required.
+Quickly assign characters into tiers by clicking or tapping a portrait, then picking a tier.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/README/quick-assign-dark.png">
