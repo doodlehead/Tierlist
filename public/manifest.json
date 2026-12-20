@@ -1,6 +1,6 @@
 {
   "short_name": "Tierlist",
-  "name": "Tierlist Creator",
+  "name": "Tierlist Maker",
   "icons": [
     {
       "src": "favicon.ico",
@@ -20,6 +20,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#103d3c",
+  "background_color": "#f6f6ec"
 }

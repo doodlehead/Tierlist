@@ -1,47 +1,273 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/dmsans.woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url("/fonts/fraunces.woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Oswald;
+  src: url("/fonts/oswald.woff2");
+  font-weight: 700;
+  font-display: swap;
+}
 :root {
-  --darker-grey: rgb(32, 34, 37);
-  --dark-grey: #282c34;
-  --light-grey: #414855;
-  --lighter-grey: #dcddde;
-
-  --border-blue: rgb(33 49 68 / 90%);
-  --secondary-blue: rgb(33 49 68 / 50%);
-  --hint: #D1D5DB;
-
-  --image-tile-size: 70px;
+  --ink: #103d3c;
+  --hint: #49645e;
+  --line: #bfccc0;
+  --sheet: #fffefa;
+  --mint: #19dabb;
+  --dark-grey: var(--sheet);
+  --image-tile-size: 84px;
+  scrollbar-color: #7b9d90 #edf1e7;
+  caret-color: #007864;
+  font-variant-numeric: tabular-nums;
 }
-
-#app {
-  background-color: var(--light-grey);
-  min-height: 100vh;
+::selection {
+  background: var(--mint);
+  color: var(--ink);
+}
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+button:focus-visible,
+#app .Mui-focusVisible {
+  outline: 3px solid #007864;
+  outline-offset: 3px;
+}
+.masthead,
+.masthead svg,
+.lookup form,
+.formats,
+.formats button,
+.formats .MuiSelect-select,
+.galleryTitle,
+.galleryTitle h2 {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  text-align: center;
-  min-width: 300px;
+  align-items: center;
 }
-
-#appContent {
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
+.masthead {
+  width: min(1200px, 92%);
+  height: 90px;
+  margin: auto;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
 }
-
+.masthead > svg {
+  width: 38px;
+  padding: 6px;
+  border-radius: 9px;
+  background: var(--mint);
+  transform: rotate(-6deg);
+}
+.masthead button {
+  margin-left: auto;
+  font-size: 15px;
+}
 .pageRoot {
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-  padding: 4px;
-  background: linear-gradient(90deg, #1a202d, #1f2735, #232f3f);
+  width: min(1120px, 92%);
+  margin: auto;
+  padding-bottom: 44px;
 }
-
-@media only screen and (min-width: 768px) {
+h1 {
+  font: 700 clamp(40px, 6vw, 72px) / 1.12 Fraunces, Georgia, serif;
+  letter-spacing: -0.04em;
+  margin: 65px auto 12px;
+  text-align: center;
+}
+.intro {
+  text-align: center;
+  color: var(--hint);
+  font-size: 19px;
+  margin: 0 auto 34px;
+}
+.lookup {
+  max-width: 720px;
+  margin: auto;
+}
+.lookup form {
+  background: var(--sheet);
+  border: 2px solid var(--ink);
+  border-radius: 13px;
+  height: 72px;
+  padding: 8px 8px 8px 21px;
+  gap: 14px;
+  color: var(--hint);
+}
+.lookup form:focus-within {
+  outline: 3px solid #008c75;
+  outline-offset: 2px;
+}
+.lookup input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 18px;
+  border: 0;
+  outline: 0;
+}
+.lookup input::placeholder {
+  color: var(--hint);
+  opacity: 1;
+}
+.lookup form button {
+  height: 100%;
+  width: 126px;
+  font-size: 16px;
+  border-radius: 7px;
+}
+.formats {
+  gap: 5px;
+  padding-left: 13px;
+}
+.formats button,
+.formats .MuiInput-root {
+  background: #dce8de;
+  border-radius: 13px 13px 0 0;
+  height: 46px;
+  padding: 0 21px;
+  gap: 8px;
+  font: 700 16px "DM Sans", sans-serif;
+}
+.formats button:hover {
+  background: #c7e4d7;
+}
+.formats .MuiInput-root {
+  background: var(--mint);
+  padding-right: 10px;
+}
+.formats .MuiSelect-select {
+  gap: 8px;
+  height: 100%;
+}
+.formats .MuiInput-root:focus-within {
+  outline: 3px solid var(--ink);
+}
+.formats svg {
+  font-size: 22px;
+}
+.lookup + [role],
+.lookup + .MuiAlert-root {
+  margin-top: 20px;
+}
+.galleryTitle {
+  margin: 72px 0 22px;
+  gap: 10px;
+}
+.galleryTitle h2 {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  gap: 17px;
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.galleryTitle h2:after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid var(--line);
+}
+.pageRoot .more {
+  display: flex;
+  margin: 32px auto 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.pageRoot > button {
+  margin-top: 15px;
+}
+@media (max-width: 650px) {
   :root {
-    --image-tile-size: 100px;
+    --image-tile-size: 68px;
   }
-
-  .pageRoot {
-    padding: 20px;
+  .masthead {
+    height: 68px;
+    font-size: 19px;
+    gap: 8px;
+  }
+  .masthead > svg {
+    width: 30px;
+  }
+  .masthead button {
+    font-size: 13px;
+    padding: 0;
+  }
+  .masthead button span {
+    margin: 0 0 0 4px;
+  }
+  h1 {
+    margin-top: 42px;
+    font-size: clamp(30px, 9.3vw, 48px);
+  }
+  .intro {
+    font-size: 16px;
+    max-width: 340px;
+    margin-bottom: 28px;
+  }
+  .formats {
+    padding-left: 5px;
+    gap: 3px;
+  }
+  .formats button,
+  .formats .MuiInput-root {
+    padding: 0 9px;
+    font-size: 14px;
+    gap: 4px;
+    height: 44px;
+  }
+  .formats .MuiSelect-select {
+    gap: 4px;
+  }
+  .formats svg {
+    font-size: 18px;
+  }
+  .lookup form {
+    height: 60px;
+    gap: 6px;
+    padding: 6px 6px 6px 10px;
+  }
+  .lookup input {
+    font-size: 16px;
+  }
+  .lookup form button {
+    width: 80px;
+    font-size: 14px;
+  }
+  .galleryTitle {
+    margin: 38px 0 16px;
+  }
+  .galleryTitle h2 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 365px) {
+  .formats svg:not(.MuiSelect-icon),
+  .lookup form > svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
   }
 }

@@ -1,10 +1,12 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import { core } from "zod/mini";
 import { skipToken, useQuery } from "@tanstack/react-query";
-import { Alert, CircularProgress } from "@mui/material";
+import { Alert, Button, LinearProgress } from "@mui/material";
+import ArrowBack from "@mui/icons-material/ArrowBack";
 import SearchBar from "../components/SearchBar";
 import SearchResults from "../components/SearchResults";
-import { SearchType } from "../utils/common";
+import { SearchType, type ResultItem } from "../utils/common";
+import { suggestions } from "../utils/SuggestedSearches";
 import { getCharacters, searchMedia } from "../utils/media";
 
 const Tierlist = lazy(() => import("../components/Tierlist/Tierlist"));
@@ -15,89 +17,148 @@ const mediaTypePrefix = {
   [SearchType.Manga]: "manga",
 };
 
+const categories = {
+  [SearchType.TVshow]: "TV shows",
+  [SearchType.Anime]: "anime",
+  [SearchType.Manga]: "manga",
+};
+
 function providerError(error: unknown, fallback: string) {
   return error instanceof core.$ZodError
     ? "The provider returned unexpected data. Please try again later."
     : fallback;
 }
 
-const ListMaker = () => {
-  const [searchType, setSearchType] = useState(SearchType.TVshow);
-  const [submitted, setSubmitted] = useState({ type: searchType, term: "" });
-  const [mediaId, setMediaId] = useState<number>();
-  const { type, term } = submitted;
-
+export default function ListMaker() {
+  const [type, setType] = useState(SearchType.TVshow);
+  const [term, setTerm] = useState("");
+  const [selected, setSelected] = useState<ResultItem>();
+  const [expanded, setExpanded] = useState(false);
+  const origin = useRef<HTMLButtonElement | null>(null);
+  const [dirty, setDirty] = useState(false);
   const search = useQuery({
     queryKey: ["search", type, term],
     queryFn: ({ signal }) => searchMedia(type, term, signal),
-    enabled: term.length >= 3 && mediaId === undefined,
+    enabled: !!term && !selected,
   });
-
   const cast = useQuery({
-    queryKey: ["characters", type, mediaId],
-    queryFn:
-      mediaId === undefined
-        ? skipToken
-        : ({ signal }) => getCharacters(type, mediaId, signal),
+    queryKey: ["characters", type, selected?.id],
+    queryFn: selected
+      ? ({ signal }) => getCharacters(type, selected.id, signal)
+      : skipToken,
   });
-
-  const handleSearch = (value: string) => {
-    const nextTerm = value.trim();
-    if (nextTerm.length < 3) return;
-    if (mediaId === undefined && type === searchType && term === nextTerm) {
-      if (search.isStale && !search.isFetching) void search.refetch();
+  const editing = selected && !!cast.data?.length;
+  const goBack = () => {
+    if (
+      dirty &&
+      !window.confirm("Leave this ranking and discard unsaved changes?")
+    )
       return;
-    }
-    setMediaId(undefined);
-    setSubmitted({ type: searchType, term: nextTerm });
+    setDirty(false);
+    requestAnimationFrame(() => origin.current?.focus());
+    setSelected(undefined);
   };
-
-  const handleSelect = (id: number) => {
-    if (id === mediaId) {
-      void cast.refetch();
-    } else {
-      setMediaId(id);
-    }
-  };
-
-  const spinner = <CircularProgress size={150} sx={{ margin: "100px auto" }} />;
-  const boardId =
-    mediaId === undefined ? undefined : `${mediaTypePrefix[type]}${mediaId}`;
-
   return (
-    <div className="pageRoot">
-      <SearchBar
-        onSearch={handleSearch}
-        searchType={searchType}
-        onChangeSearchType={setSearchType}
-      />
-      {search.isError && !search.data && (
-        <Alert severity="error">
-          {providerError(search.error, "Search failed. Please try again.")}
-        </Alert>
-      )}
-      {cast.isError && !cast.data && (
-        <Alert severity="error">
-          {providerError(
-            cast.error,
-            "Could not load characters. Select a title to try again."
+    <main className="pageRoot">
+      <div hidden={!!editing}>
+        <h1>Pick a cast to rank</h1>
+        <p className="intro">
+          Choose a title, then drag your favorite characters into tiers.
+        </p>
+        <SearchBar
+          searchType={type}
+          onChangeSearchType={(next) => {
+            if (next === type) return;
+            setType(next);
+            setTerm("");
+            setExpanded(false);
+            setSelected(undefined);
+          }}
+          onSearch={(value) => {
+            setSelected(undefined);
+            setTerm(value);
+            if (term === value) void search.refetch();
+          }}
+        />
+        {search.isFetching || cast.isFetching ? (
+          <LinearProgress aria-label="Loading titles or cast" />
+        ) : null}
+        {search.isError && !search.data && (
+          <Alert
+            severity="error"
+            action={<Button onClick={() => search.refetch()}>Retry</Button>}
+          >
+            {providerError(search.error, "Search failed. Please try again.")}
+          </Alert>
+        )}
+        {cast.isError && !cast.data && (
+          <Alert
+            severity="error"
+            action={<Button onClick={() => cast.refetch()}>Retry</Button>}
+          >
+            {providerError(
+              cast.error,
+              "Could not load characters. Select a title to try again."
+            )}
+          </Alert>
+        )}
+        {cast.data?.length === 0 && (
+          <Alert severity="info">
+            {selected?.label} has no characters available.
+          </Alert>
+        )}
+        <div className="galleryTitle">
+          <h2>
+            {term ? `Results for “${term}”` : `Suggested ${categories[type]}`}
+          </h2>
+          {term && (
+            <Button
+              onClick={() => {
+                setTerm("");
+                setSelected(undefined);
+              }}
+            >
+              Suggestions
+            </Button>
           )}
-        </Alert>
-      )}
-      {cast.data?.length === 0 && (
-        <Alert severity="info">This title has no characters available.</Alert>
-      )}
-      {boardId && cast.data?.length ? (
-        <Suspense fallback={spinner}>
-          <Tierlist key={boardId} mediaId={boardId} characterData={cast.data} />
+        </div>
+        {term && search.data?.length === 0 && (
+          <p role="status">No matches. Try another spelling or media type.</p>
+        )}
+        <SearchResults
+          data={
+            term
+              ? search.data ?? []
+              : suggestions[type].slice(0, expanded ? undefined : 6)
+          }
+          illustrated={!term && type === SearchType.TVshow}
+          onSelect={(item, button) => {
+            origin.current = button;
+            if (item.id === selected?.id) void cast.refetch();
+            else setSelected(item);
+            window.scrollTo(0, 0);
+          }}
+        />
+        {!term && (
+          <Button className="more" onClick={() => setExpanded(!expanded)}>
+            {expanded ? "Show fewer" : "More suggestions"}
+          </Button>
+        )}
+      </div>
+      {editing && cast.data && (
+        <Suspense fallback={<LinearProgress />}>
+          <Button startIcon={<ArrowBack />} onClick={goBack}>
+            {term ? "Back to results" : "Back to search"}
+          </Button>
+          <Tierlist
+            key={selected.id}
+            mediaId={mediaTypePrefix[type] + selected.id}
+            title={selected.label}
+            characterData={cast.data}
+            onDirty={setDirty}
+          />
         </Suspense>
-      ) : search.isLoading || cast.isLoading ? (
-        spinner
-      ) : (
-        <SearchResults data={search.data ?? []} onSelect={handleSelect} />
       )}
-    </div>
+    </main>
   );
-};
-
-export default ListMaker;
+}

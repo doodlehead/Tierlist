@@ -1,38 +1,161 @@
-.root {
-  --poster-width: 100px;
+.grid {
   display: grid;
-  gap: 5px;
-  grid-template-columns: repeat(auto-fill, minmax(var(--poster-width), 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 30px 20px;
 }
-
-.panel {
-  border-radius: 3px;
-  background-color: var(--darker-grey);
-  cursor: pointer;
+.grid button {
+  text-align: left;
+  align-self: start;
+  font-weight: 700;
+  overflow-wrap: anywhere;
 }
-
-.panel:hover {
-  outline: 2px solid var(--lighter-grey);
+.cover {
+  display: block;
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 5/7;
+  overflow: hidden;
+  background: #dce8de;
+  border-radius: 12px;
+  margin-bottom: 13px;
+  box-shadow: 0 5px 9px #12373220;
+  text-align: center;
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
 }
-
-.title {
-  font-size: 14px;
-  font-weight: 500;
-  padding: 8px;
+.cover:after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 7px;
+  border: 1px solid #fff6;
 }
-
-.image {
-  max-width: var(--poster-width);
+.grid button:is(:hover, :focus-visible) .cover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 15px #12373230;
+}
+.cover > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.stranger {
+  background: radial-gradient(
+    circle at 50% 88%,
+    #101221 0 24%,
+    #d44442 24.6% 26%,
+    #101221 26.6% 30%,
+    #d44442 30.6% 32%,
+    #101221 32.6% 36%,
+    #d44442 36.6% 38%,
+    #101221 38.6%
+  );
+  color: #ff6654;
+  font: bold 14cqw/0.95 Georgia, serif;
+  padding-top: 20%;
+  letter-spacing: -0.04em;
+}
+.stranger b {
+  border-block: 2px solid;
+  display: inline-block;
+  padding: 4px 0;
+}
+.severance {
+  background: #9acac8;
+  color: #133f4c;
+  font: 700 12cqw Georgia, serif;
+  padding-top: 18%;
+  letter-spacing: 0.08em;
+}
+.severance:before {
+  content: "";
+  position: absolute;
+  inset: 35% 14% auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-linear-gradient(
+    135deg,
+    #144454 0 4.7cqw,
+    #e4f9e6 4.7cqw 9.4cqw
+  );
+}
+.breaking {
+  background: linear-gradient(
+    157deg,
+    #ffcc58 55%,
+    #d06321 55% 65%,
+    #a33e24 65% 76%,
+    #6d281a 76%
+  );
+  font: 700 16cqw/1.4 Oswald, sans-serif;
+  text-align: left;
+  padding: 19% 0 0 12%;
+  color: #231f18;
+}
+.breaking b {
+  display: inline-block;
+  width: 22cqw;
+  text-align: center;
+  background: #145434;
+  color: white;
+}
+.mirror {
+  background: radial-gradient(
+    ellipse at center,
+    #fdd9a3 0 15%,
+    #ef714b 15.5% 21%,
+    #502e58 21.5% 27%,
+    #181423 27.5%
+  );
+  color: #fdd9a3;
+  font: 700 14cqw Oswald, sans-serif;
+  padding-top: 12%;
+  letter-spacing: 0.08em;
+}
+.mirror strong {
+  display: block;
+  margin-top: 72%;
+}
+.bear {
+  background: radial-gradient(circle at 50% 68%, #fbca41 0 26%, #193b7a 26.6%);
+  color: white;
+  font: 700 19cqw/1 Oswald, sans-serif;
+  padding-top: 17%;
+}
+.bear svg {
+  display: block;
+  margin: 43% auto 0;
+  width: 32%;
   height: auto;
+  color: #193b7a;
 }
-
-@media (min-width: 768px) {
-  .root {
-    --poster-width: 200px;
-    gap: 20px;
+.lotus {
+  background: #f799ad;
+  color: #541f35;
+  font: 700 20cqw/0.94 Fraunces, Georgia, serif;
+  padding-top: 60%;
+  letter-spacing: -0.04em;
+}
+.lotus:before {
+  content: "";
+  position: absolute;
+  inset: 10% 31% auto;
+  aspect-ratio: 1;
+  background: repeating-conic-gradient(
+    #992b49 0 12deg,
+    transparent 12deg 24deg
+  );
+  border-radius: 50%;
+}
+@media (max-width: 950px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-
-  .title {
-    font-size: 18px;
+}
+@media (max-width: 530px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 14px;
   }
 }

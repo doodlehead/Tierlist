@@ -30,13 +30,13 @@ const TierColorPicker = ({ color, onChange }: Props) => (
               height: 42,
               bgcolor: preset.color,
               borderRadius: 1,
-              border: "1px solid rgba(255,255,255,.2)",
+              border: "1px solid var(--line)",
               color:
                 getContrastRatio(preset.color, "#111") >= 4.5
                   ? "#111"
                   : "white",
               "&:hover, &:focus-visible": {
-                outline: "2px solid white",
+                outline: "2px solid var(--ink)",
                 outlineOffset: 2,
               },
             }}
@@ -59,7 +59,7 @@ const TierColorPicker = ({ color, onChange }: Props) => (
         p: 1.25,
         mt: 2,
         "&:hover": { bgcolor: "action.hover" },
-        "&:focus-within": { outline: "2px solid white" },
+        "&:focus-within": { outline: "2px solid var(--ink)" },
       }}
     >
       <Box

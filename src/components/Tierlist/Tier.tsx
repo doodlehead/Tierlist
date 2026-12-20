@@ -52,9 +52,9 @@ const Tier = ({
       aria-label={`Tier ${name}`}
       sx={{
         display: "flex",
-        margin: "8px",
-        border: `2px solid ${labelColour}`,
-        borderRadius: "8px",
+        backgroundColor: "background.paper",
+        border: "1px solid var(--line)",
+        borderRadius: "12px",
       }}
     >
       <ButtonBase
@@ -82,12 +82,15 @@ const Tier = ({
         sx={{
           flex: "0 0 var(--image-tile-size)",
           backgroundColor: labelColour,
-          borderRadius: "4px 0 0 4px",
+          borderRadius: "11px 0 0 11px",
           padding: "16px 4px",
-          color: "white",
-          WebkitTextStroke: name.length <= 3 ? "1px black" : "0.4px black",
-          textShadow: "0 1px 3px black",
-          font: name.length <= 3 ? "800 32px Arial" : "700 16px Arial",
+          color:
+            getContrastRatio(labelColour, "#121926") < 4.5
+              ? "white"
+              : "#121926",
+          fontSize: name.length <= 3 ? 28 : 15,
+          fontWeight: 800,
+          lineHeight: 1.15,
           overflowWrap: "anywhere",
           "& > svg": {
             position: "absolute",
@@ -150,8 +153,8 @@ const Tier = ({
           color: "var(--hint)",
           borderRadius: "0 5px 5px 0",
           "&:hover, &:focus-visible, &[aria-expanded=true]": {
-            backgroundColor: "rgba(255,255,255,0.10)",
-            color: "white",
+            backgroundColor: "action.hover",
+            color: "primary.main",
           },
         }}
         aria-label={`Actions for tier ${name}`}
@@ -194,7 +197,7 @@ const Tier = ({
         <MenuItem
           onClick={() => chooseAction("delete")}
           sx={{
-            color: "error.light",
+            color: "error.main",
             borderTop: 1,
             borderColor: "divider",
             mt: 0.5,

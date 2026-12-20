@@ -1,82 +1,195 @@
+.heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 12px 0 24px;
+}
+.heading h1 {
+  font-size: clamp(30px, 4vw, 46px);
+  margin: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.heading small {
+  color: var(--hint);
+}
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 312px;
+  gap: 24px;
+  align-items: start;
+}
+.rows {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
 .rows > :global(.sortable-ghost) {
   opacity: 0.35;
 }
-
-.rows > :global(.sortable-drag) {
-  background-color: var(--dark-grey);
+.tray {
+  grid-area: 1 / 2;
+  position: sticky;
+  top: 12px;
+  background: #e1ece2;
+  padding: 16px;
+  border-radius: 15px;
+  min-width: 0;
 }
-
+.tray h2 {
+  font-size: 21px;
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+.tray h2 span {
+  font-size: 15px;
+  padding: 2px 8px;
+  border-radius: 7px;
+  background: var(--mint);
+}
+.tray p {
+  font-size: 14px;
+  color: var(--hint);
+  margin: 4px 0 0;
+}
 .list,
 .unrankedList {
   display: flex;
   flex-wrap: wrap;
+  gap: 6px;
+  align-content: flex-start;
 }
-
 .list {
   flex: 1;
+  padding: 4px;
   min-width: 0;
-  min-height: var(--image-tile-size);
-  background: linear-gradient(to right, rgb(0 0 0 / 50%), transparent);
+  min-height: calc(var(--image-tile-size) + 8px);
 }
-
 .unrankedList {
-  margin-top: 20px;
+  margin-top: 14px;
+  min-height: var(--image-tile-size);
+  max-height: 65dvh;
+  overflow-y: auto;
+  padding: 4px;
 }
-
-.unrankedList:empty {
-  min-height: 40px;
-}
-
 .tile {
-  position: relative;
   display: flex;
-  align-items: flex-start;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  outline: 1px solid var(--lighter-grey);
-  height: var(--image-tile-size);
-  overflow: hidden;
-  cursor: pointer;
-  -webkit-touch-callout: none;
-  user-select: none;
-}
-
-.tile:focus-visible {
-  outline: 3px solid white;
-  z-index: 2;
-}
-
-.name {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 1;
-  font-size: 10px;
-  font-weight: 500;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  background-color: rgb(20 20 20 / 65%);
-  padding: 3px 4px;
-}
-
-.image {
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  flex: none;
   width: var(--image-tile-size);
-  height: auto;
+  height: calc(var(--image-tile-size) + 32px);
+  background: var(--ink);
+  border-radius: 8px;
+  overflow: hidden;
+  color: white;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
-
-.downloadSuffix {
-  display: none;
+.tile:hover,
+.tile:focus-visible {
+  outline: 3px solid #007864;
 }
-
-@media (min-width: 768px) {
-  .name {
-    font-size: 14px;
+.name {
+  margin: auto;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 700;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  background: rgb(7 33 33 / 85%);
+  padding: 0 2px;
+}
+.image {
+  width: 100%;
+  height: var(--image-tile-size);
+  flex: none;
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+@media (max-width: 850px) {
+  .rows {
+    grid-area: 2 / 1;
   }
-
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .tray {
+    grid-area: 1 / 1;
+    position: static;
+    padding: 12px;
+  }
+  .unrankedList {
+    margin-top: 6px;
+    max-height: calc(2 * var(--image-tile-size) + 78px);
+  }
+  .heading {
+    margin: 6px 0 16px;
+  }
+  .heading button {
+    padding: 6px 9px;
+  }
+  .heading small {
+    flex-basis: 100%;
+  }
   .downloadSuffix {
-    display: inline;
+    display: none;
+  }
+}
+.print {
+  width: 1100px;
+  padding: 30px;
+  background-color: #f6f6ec;
+  --image-tile-size: 100px;
+}
+.print .workspace {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: stretch;
+  gap: 0;
+}
+.print .tray {
+  margin-top: 18px;
+  position: static;
+}
+.print .unrankedList {
+  max-height: none;
+  overflow: visible;
+}
+.print .tile {
+  height: 138px;
+}
+.print .name {
+  font-size: 14px;
+}
+
+.tray h2 small {
+  float: right;
+  line-height: 32px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: normal;
+  color: var(--hint);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .board:not(.print) .heading h1 {
+    animation: settle 220ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0.65;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

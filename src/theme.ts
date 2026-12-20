@@ -1,34 +1,24 @@
 import { createTheme } from "@mui/material/styles";
 
-export const darkTheme = createTheme({
-  shape: {
-    borderRadius: 8,
-  },
+export const theme = createTheme({
+  shape: { borderRadius: 10 },
   palette: {
-    mode: "dark",
-    primary: {
-      main: "#2980B9",
-    },
-    secondary: {
-      main: "#f50057",
-    },
-    background: {
-      default: "#1d2532",
-      paper: "#1E2E41",
-    },
+    primary: { main: "#103d3c" },
+    secondary: { main: "#007864" },
+    background: { default: "#f6f6ec", paper: "#fffefa" },
+    text: { primary: "#103d3c", secondary: "#49645e" },
+    divider: "#bfccc0",
   },
   typography: {
-    fontFamily: '"Roboto", sans-serif',
-    h1: {
-      fontSize: 32,
-      lineHeight: 1.5,
-      fontWeight: 600,
-      letterSpacing: "normal",
-    },
+    fontFamily: '"DM Sans", sans-serif',
+    button: { textTransform: "none", fontWeight: 750 },
+    h6: { fontWeight: 800 },
   },
   components: {
-    MuiAppBar: {
-      styleOverrides: { root: { backgroundColor: "#1A1F2C" } },
+    MuiButton: {
+      defaultProps: { disableElevation: true },
+      styleOverrides: { root: { minHeight: 42 } },
     },
+    MuiDialog: { styleOverrides: { paper: { borderRadius: 16 } } },
   },
 });

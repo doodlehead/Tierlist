@@ -43,10 +43,7 @@ const CharacterTile = ({ char, onQuickAssign }: CharacterTileProps) => {
       onPointerDown={(event) => {
         touchStart.current = event.pointerType === "touch";
       }}
-      onClick={(event) => {
-        // Keyboard activation has a click count of zero.
-        if (touchStart.current || event.detail === 0) openMenu(event);
-      }}
+      onClick={openMenu}
     >
       <span className={styles.name}>{char.name}</span>
       <img alt={char.name} src={char.imageUrl} className={styles.image} />

@@ -24,7 +24,12 @@ const App = (): ReactElement => {
         <div id="appContent">
           <ListMaker />
         </div>
-        <Snackbar open={Boolean(message?.text)}>
+        <Snackbar
+          key={message?.text}
+          autoHideDuration={4500}
+          onClose={handleCloseMessage}
+          open={Boolean(message?.text)}
+        >
           <Alert
             elevation={6}
             variant="filled"

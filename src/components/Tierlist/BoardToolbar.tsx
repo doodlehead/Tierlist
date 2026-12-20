@@ -26,6 +26,8 @@ import { exportBoard } from "./export";
 import styles from "./Tierlist.module.css";
 
 interface Props {
+  dirty: boolean;
+  onSaved: (board: Board) => void;
   mediaId: string;
   board: Board;
   boardRef: RefObject<HTMLDivElement | null>;
@@ -33,25 +35,49 @@ interface Props {
   onLoad: (board: Board) => void;
 }
 
-const BoardToolbar = ({ mediaId, board, boardRef, onAdd, onLoad }: Props) => {
+const BoardToolbar = ({
+  dirty,
+  onSaved,
+  mediaId,
+  board,
+  boardRef,
+  onAdd,
+  onLoad,
+}: Props) => {
   const { setMessage } = useContext(AppContext);
   // ListMaker keys the board by media ID, so switching titles resets the
   // Load button and confirmation dialog along with the board.
   const [saveStatus, setSaveStatus] = useState(() => getSaveStatus(mediaId));
   const [confirmLoadOpen, setConfirmLoadOpen] = useState(false);
 
+  const [fresh, setFresh] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  const [unopened, setUnopened] = useState(saveStatus === "saved");
   const handleExport = async () => {
-    if (!boardRef.current) return;
+    if (!boardRef.current || exporting) return;
+    setExporting(true);
     try {
       await exportBoard(boardRef.current, mediaId);
-    } catch (error) {
-      console.error("Could not generate image", error);
+    } catch {
+      setMessage?.({
+        text: "Could not create the PNG. Try downloading again.",
+        severity: "error",
+      });
+    } finally {
+      setExporting(false);
     }
   };
 
   const handleSave = () => {
     try {
+      if (
+        unopened &&
+        !window.confirm("Replace your saved ranking in this browser?")
+      )
+        return;
       saveBoard(mediaId, board);
+      setUnopened(false);
+      onSaved(board);
       setSaveStatus("saved");
       setMessage?.({ text: "Saved successfully!", severity: "success" });
     } catch (error) {
@@ -64,9 +90,11 @@ const BoardToolbar = ({ mediaId, board, boardRef, onAdd, onLoad }: Props) => {
     try {
       const saved = loadBoard(mediaId);
       if (!saved) {
+        setUnopened(false);
         setSaveStatus("empty");
         return;
       }
+      setUnopened(false);
       onLoad(saved);
       setMessage?.({ text: "Loaded saved tierlist!", severity: "success" });
     } catch (error) {
@@ -81,13 +109,44 @@ const BoardToolbar = ({ mediaId, board, boardRef, onAdd, onLoad }: Props) => {
           {storageUnavailable}
         </Alert>
       )}
-      <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, mb: 2 }}>
+      {unopened && !fresh && (
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: 1,
+            mb: 1,
+          }}
+        >
+          {dirty ? (
+            <small>Unsaved changes</small>
+          ) : (
+            <small>Ranking saved in this browser</small>
+          )}
+          <Button
+            variant="contained"
+            onClick={() => (dirty ? setConfirmLoadOpen(true) : handleLoad())}
+          >
+            Resume
+          </Button>
+          <Button onClick={() => setFresh(true)}>
+            {dirty ? "Keep editing" : "Start fresh"}
+          </Button>
+        </Box>
+      )}
+      <Box
+        sx={{ display: "flex", flexWrap: "wrap", gap: 1, alignItems: "center" }}
+      >
+        {dirty && (!unopened || fresh) && <small>Unsaved changes</small>}
         <Button
+          disabled={exporting}
           onClick={handleExport}
-          variant="outlined"
+          variant="contained"
           startIcon={<SaveAlt />}
         >
-          Download<span className={styles.downloadSuffix}>&nbsp;image</span>
+          {exporting ? "Creating" : "Download"}
+          <span className={styles.downloadSuffix}>&nbsp;image</span>
         </Button>
         <Button onClick={handleSave} variant="outlined" startIcon={<Save />}>
           Save
@@ -125,8 +184,10 @@ const BoardToolbar = ({ mediaId, board, boardRef, onAdd, onLoad }: Props) => {
           </DialogContentText>
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setConfirmLoadOpen(false)}>No</Button>
-          <Button onClick={handleLoad} variant="contained" autoFocus>
+          <Button autoFocus onClick={() => setConfirmLoadOpen(false)}>
+            No
+          </Button>
+          <Button onClick={handleLoad} variant="contained">
             Yes
           </Button>
         </DialogActions>

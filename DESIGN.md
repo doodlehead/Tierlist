@@ -1,0 +1,192 @@
+---
+name: "Tierlist Maker"
+description: "A collector album for finding casts and ranking characters."
+colors:
+  album-cream: "#f6f6ec"
+  sheet: "#fffefa"
+  ink: "#103d3c"
+  hint: "#49645e"
+  divider: "#bfccc0"
+  mint: "#19dabb"
+  focus-teal: "#007864"
+  file-tab: "#dce8de"
+  cast-tray: "#e1ece2"
+typography:
+  display:
+    fontFamily: "Fraunces, Georgia, serif"
+    fontSize: "clamp(40px, 6vw, 72px)"
+    fontWeight: 700
+    lineHeight: 1.12
+    letterSpacing: "-0.04em"
+  board-title:
+    fontFamily: "Fraunces, Georgia, serif"
+    fontSize: "clamp(30px, 4vw, 46px)"
+    fontWeight: 700
+    lineHeight: 1.12
+    letterSpacing: "-0.04em"
+  section:
+    fontFamily: "DM Sans, sans-serif"
+    fontSize: "24px"
+    fontWeight: 800
+    letterSpacing: "-0.035em"
+  body:
+    fontFamily: "DM Sans, sans-serif"
+    fontSize: "18px"
+  action:
+    fontFamily: "DM Sans, sans-serif"
+    fontWeight: 750
+  portrait-label:
+    fontFamily: "DM Sans, sans-serif"
+    fontSize: "12px"
+    fontWeight: 700
+    lineHeight: 1.2
+rounded:
+  search-button: "7px"
+  tile: "8px"
+  control: "10px"
+  cover: "12px"
+  search: "13px"
+  tray: "15px"
+  dialog: "16px"
+spacing:
+  portrait-gap: "6px"
+  row-gap: "8px"
+  workspace-gap: "24px"
+  tray-inset: "16px"
+components:
+  button-primary:
+    backgroundColor: "{colors.ink}"
+    textColor: "#ffffff"
+    typography: "{typography.action}"
+    rounded: "{rounded.control}"
+    height: "42px"
+  button-outline:
+    textColor: "{colors.ink}"
+    typography: "{typography.action}"
+    rounded: "{rounded.control}"
+    height: "42px"
+  search:
+    backgroundColor: "{colors.sheet}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.search}"
+    height: "72px"
+    padding: "8px 8px 8px 21px"
+  button-search:
+    backgroundColor: "{colors.ink}"
+    textColor: "#ffffff"
+    typography: "{typography.action}"
+    rounded: "{rounded.search-button}"
+    width: "126px"
+  file-tab:
+    backgroundColor: "{colors.file-tab}"
+    textColor: "{colors.ink}"
+    rounded: "13px 13px 0 0"
+    height: "46px"
+    padding: "0 21px"
+  file-tab-selected:
+    backgroundColor: "{colors.mint}"
+    textColor: "{colors.ink}"
+    rounded: "13px 13px 0 0"
+    height: "46px"
+  title-cover:
+    backgroundColor: "{colors.file-tab}"
+    rounded: "{rounded.cover}"
+  character-tile:
+    backgroundColor: "{colors.ink}"
+    textColor: "#ffffff"
+    typography: "{typography.portrait-label}"
+    rounded: "{rounded.tile}"
+    width: "84px"
+    height: "116px"
+  cast-tray:
+    backgroundColor: "{colors.cast-tray}"
+    rounded: "{rounded.tray}"
+    padding: "{spacing.tray-inset}"
+    width: "312px"
+  tier-row:
+    backgroundColor: "{colors.sheet}"
+    rounded: "{rounded.cover}"
+---
+
+# Design System: Tierlist Maker
+
+## Overview
+
+**Creative North Star: "Collector Album"**
+
+Cream paper, teal ink and mint file tabs give the interface the feel of an album laid open. Illustrated covers invite a choice. On the ranking board, square portraits and color-coded ranks keep the cast at the center of the page.
+
+**Key Characteristics:**
+
+- Warm paper and fine divider lines.
+- Fraunces for page titles and DM Sans for controls, captions and status.
+- Inset cover frames and gently lifted artwork.
+- A pale green cast tray with a live mint count.
+
+## Colors
+
+Cream, off-white and pale greens form the working surfaces. Deep teal keeps actions and text legible among the illustrated covers and tier colors.
+
+### Primary
+
+- **Deep teal ink** anchors the masthead, primary buttons, search border and portrait tiles.
+- **Focus teal** marks keyboard focus and portrait hover.
+
+### Secondary
+
+- **Bright mint** identifies the selected media type, the remaining cast count and the masthead mark.
+- **File tab green** backs inactive media controls and empty cover frames.
+- **Cast tray green** groups the unranked portraits.
+
+### Neutral
+
+- **Album cream** fills the page and export background. **Sheet** fills the search field, tier rows and dialogs.
+- **Muted teal** supports placeholder text, instructions and board status. **Divider green** rules off sections and outlines tier rows.
+
+**The Rank Color Rule.** Apply customizable tier colors to the rank label at the start of the row. Keep the portrait drop area on the sheet surface.
+
+## Typography
+
+Use Fraunces 700 for the centered search headline and left-aligned board title. The search headline reaches 72px and the board title reaches 46px. At 650px and below, the search headline uses `clamp(30px, 9.3vw, 48px)`.
+
+DM Sans carries the interface. Gallery headings use 24px at weight 800, stepping down to 20px on narrow screens. Supporting intro copy uses 19px and search input text uses 18px. Both use 16px on narrow screens. Controls use sentence case and a weight of 750 for Material UI buttons. Portrait captions use 12px at weight 700 and may occupy two lines. Oswald appears in selected cover illustrations.
+
+## Layout
+
+The masthead and content use 92% of the viewport width with limits of 1200px and 1120px respectively. Center the 720px search unit. The cover gallery uses six columns with gaps of 30px between rows and 20px between columns, three columns at 950px and below, and two at 530px and below. The gallery heading extends into a fine rule along the remaining width.
+
+On the board, the ranking area and sticky 312px cast tray share the page with a 24px gap. The tray precedes the rows in source order for keyboard navigation and occupies the right column visually. At 850px and below, place the tray above the rows in a single column. Portraits wrap on a 6px gap. The portrait dimension sets the tier label width and changes from 84px to 68px at 650px and below. PNG export uses a fixed 1100px surface with 30px padding and 100px portraits. The tray follows the tiers and displays its full contents.
+
+## Elevation & Depth
+
+- **Cover resting shadow** uses `0 5px 9px #12373220`.
+- **Cover lift** uses `0 10px 15px #12373230` and a 5px rise on hover or visible focus. Both changes use 200ms ease-out and respect reduced motion.
+- **Board title entry** settles into place from 6px above at 65% opacity over 220ms with `cubic-bezier(0.2, 0.9, 0.3, 1)`. This animation runs when the board opens and the user allows motion.
+- Tier rows gain definition through a 1px divider border. The cast tray uses a tonal fill.
+
+## Shapes
+
+The 5:7 title covers use 12px corners and a 1px translucent white frame inset by 6px. File tabs have rounded top corners and sit directly on the outlined search field. Portrait tiles use 8px corners. The tray and dialogs use 15px and 16px corners respectively.
+
+## Components
+
+- **Buttons.** The solid ink button anchors Search and Download. Outlined buttons cover Save, Load and Add tier. Utility actions use text buttons. Material UI buttons have a 42px minimum height. Keyboard focus uses a 3px teal outline with a 3px offset.
+- **Media search.** A mint selected tab contains the media selector. Neighboring tabs change media directly and deepen to `#c7e4d7` on hover. A 2px ink border groups the icon, field and submit button. The whole field gains a 3px teal outline on focus. An inline alert handles short queries. Provider errors use an alert with Retry.
+- **Title cards.** The artwork, inset frame and caption form one button. Suggested TV covers can use CSS illustrations. Other cards use provider art with a pale fallback surface. The title caption remains visible when an image fails.
+- **Tier row.** A colored rename and reorder label anchors a wrapping drop area with a settings button at the end. The label uses 28px for short ranks and 15px for longer names. Label text switches between dark ink and white based on contrast against the selected color. Reordering uses visible chevrons, a grab cursor and a pressed state.
+- **Cast tray and character tiles.** The tray groups unranked characters and reports the remaining count in mint. Show “Scroll for more” beside the count when the portrait area overflows. Portraits use square crops with a name beneath and a teal hover and focus outline. A portrait can open the assignment menu or be dragged to a tier.
+- **Dialogs.** Material UI dialogs place the title and content on the sheet surface, with actions grouped at the end.
+
+## Do's and Don'ts
+
+### Do:
+
+- **Do** use mint for the selected media control and remaining count.
+- **Do** share the portrait dimension with the tier labels so the board scales together.
+- **Do** keep interaction feedback visible with a focus outline.
+
+### Don't:
+
+- **Don't** spread a tier's fill across its portrait area.
+- **Don't** carry the sticky tray into the narrow or export layout.
