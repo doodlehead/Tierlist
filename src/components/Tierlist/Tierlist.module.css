@@ -17,8 +17,9 @@
 }
 .workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 312px;
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) 24px var(--tray-width, 312px);
+  /* The tray can extend into the second track without moving the divider. */
+  grid-template-rows: auto minmax(0, 1fr);
   align-items: start;
 }
 .rows {
@@ -31,13 +32,44 @@
   opacity: 0.35;
 }
 .tray {
-  grid-area: 1 / 2;
+  grid-area: 1 / 3 / span 2;
   position: sticky;
   top: 12px;
   background: var(--tray);
   padding: 16px;
   border-radius: 15px;
   min-width: 0;
+}
+.trayResize {
+  grid-area: 1 / 2;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  color: var(--hint);
+  cursor: col-resize;
+  touch-action: none;
+}
+.trayResize .trayGrip {
+  font-size: 20px;
+  border-radius: 4px;
+  pointer-events: none;
+}
+.trayResize:hover,
+.trayResize:focus-visible,
+.trayResize:active {
+  color: var(--focus);
+}
+.trayResize:focus-visible {
+  outline: none;
+}
+.trayResize:focus-visible .trayGrip {
+  outline: 2px solid var(--focus);
+}
+@media (max-width: 850px),
+  (max-width: 950px) and (max-height: 500px) and (pointer: coarse) {
+  .trayResize {
+    display: none;
+  }
 }
 .tray h2 {
   font-size: 21px;
@@ -123,6 +155,7 @@
   }
   .workspace {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
     gap: 14px;
   }
   .tray {
@@ -203,6 +236,7 @@
 @media (560px <= width <= 950px) and (max-height: 500px) and (pointer: coarse) {
   .board:not(.print) .workspace {
     grid-template-columns: minmax(0, 1fr) clamp(200px, 34vw, 280px);
+    grid-template-rows: none;
   }
   .board:not(.print) .rows {
     grid-area: 1 / 1;

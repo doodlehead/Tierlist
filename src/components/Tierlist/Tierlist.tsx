@@ -11,6 +11,7 @@ import { characterDragOptions } from "./constants";
 import QuickAssignMenu from "./QuickAssignMenu";
 import Tier from "./Tier";
 import TierEditor, { type EditorTarget } from "./TierEditor";
+import TrayResizeHandle from "./TrayResizeHandle";
 import styles from "./Tierlist.module.css";
 
 interface TierlistProps {
@@ -34,6 +35,7 @@ const Tierlist = ({
     createBoard
   );
   const heading = useRef<HTMLHeadingElement>(null);
+  const workspace = useRef<HTMLDivElement>(null);
   const tray = useRef<HTMLElement>(null);
   const [overflow, setOverflow] = useState(false);
   const [trayExpanded, setTrayExpanded] = useState(false);
@@ -126,7 +128,8 @@ const Tierlist = ({
             onClose={() => setTarget(null)}
           />
         )}
-        <div className={styles.workspace}>
+        <div ref={workspace} className={styles.workspace}>
+          <TrayResizeHandle workspace={workspace} />
           <section
             ref={tray}
             className={styles.tray}
