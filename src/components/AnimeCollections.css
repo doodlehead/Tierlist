@@ -1,0 +1,129 @@
+.picker h1 {
+  margin: clamp(28px, 4vw, 52px) auto 20px;
+}
+.switcher {
+  display: flex;
+  width: fit-content;
+  margin: 0 auto 24px;
+  padding: 4px;
+  border-radius: 13px;
+  background: var(--tab);
+}
+.switcher button {
+  font-weight: 750;
+  padding: 0 clamp(12px, 3vw, 24px);
+  min-height: 44px;
+  border-radius: 10px;
+}
+.switcher button:hover {
+  background: var(--tab-hover);
+}
+.switcher button[aria-pressed="true"] {
+  background: var(--mint);
+  color: var(--on-mint);
+}
+.picker .galleryTitle {
+  margin-top: clamp(32px, 4vw, 56px);
+}
+.collections {
+  text-align: center;
+  max-width: 720px;
+  margin: 32px auto 0;
+}
+.collections h2 {
+  font-size: clamp(20px, 3vw, 24px);
+  letter-spacing: -0.035em;
+  margin: 0 0 18px;
+}
+.charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 20px);
+}
+.charts button {
+  background: var(--sheet);
+  border: 2px solid var(--line);
+  border-radius: 15px;
+  padding: 18px 0 24px;
+}
+.charts button[aria-pressed="true"] {
+  background: var(--tray);
+  border-color: var(--focus);
+}
+.chartLabel,
+.covers,
+.collectionSize {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.chartLabel {
+  font-weight: 800;
+  font-size: clamp(14px, 2.6vw, 20px);
+  gap: 0.35em;
+  letter-spacing: -0.025em;
+}
+.chartLabel svg {
+  color: var(--hint);
+  font-size: 1.15em;
+}
+[aria-pressed="true"] .chartLabel svg {
+  color: var(--focus);
+}
+.covers {
+  margin-top: 16px;
+  color: var(--hint);
+  font-size: 14px;
+  position: relative;
+  aspect-ratio: 2;
+}
+.covers img {
+  position: absolute;
+  width: 32%;
+  aspect-ratio: 5/7;
+  object-fit: cover;
+  background: var(--tab);
+  border-radius: clamp(5px, 1vw, 10px);
+  box-shadow: 0 5px 10px #07212140;
+  transition: transform 200ms ease-out;
+}
+.covers img:first-child {
+  transform: translate(-61%, 3%) rotate(-10deg);
+}
+.covers img:nth-child(2) {
+  transform: translate(61%, 3%) rotate(10deg);
+}
+.charts button:is(:hover, :focus-visible) .covers img:last-child {
+  transform: translateY(-5px);
+}
+.collectionSize {
+  gap: 12px;
+  margin: 24px auto;
+  font-weight: 700;
+}
+.collectionSize .switcher {
+  margin: 0;
+}
+.collectionSize button {
+  padding: 0 clamp(10px, 2vw, 18px);
+}
+.collectionActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.collectionActions .MuiButton-root {
+  font-size: 17px;
+  min-height: 50px;
+  padding-inline: clamp(16px, 4vw, 32px);
+}
+.collections > [role] {
+  margin-bottom: 14px;
+}
+@media (max-width: 385px) {
+  .collectionSize {
+    flex-direction: column;
+    gap: 6px;
+  }
+}

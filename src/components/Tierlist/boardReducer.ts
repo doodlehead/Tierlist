@@ -35,29 +35,23 @@ type BoardAction =
     }
   | { type: "assign"; characterId: number; tierId: number | null };
 
-export function createBoard(characters: CharacterDragItem[]): Board {
+export function createBoard(
+  characters: CharacterDragItem[],
+  anime = false
+): Board {
+  const labels = anime
+    ? ["S", "A", "B", "C", "D", "E", "Haven’t seen"]
+    : DefaultTiers;
   return {
-    tiers: DefaultTiers.map((name, id) => ({
+    tiers: labels.map((name, id) => ({
       id,
       name,
-      color: defaultTierColor(id),
+      color: name === "Haven’t seen" ? "#cfcfcf" : defaultTierColor(id),
       items: [],
     })),
     // Sortable adds flags to its items. Keep them off the cached cast.
     unranked: characters.map((character) => ({ ...character })),
   };
-}
-
-export function hasRankingsOrCustomTiers({ tiers }: Board) {
-  return (
-    tiers.length !== DefaultTiers.length ||
-    tiers.some(
-      (tier, i) =>
-        tier.items.length > 0 ||
-        tier.name !== DefaultTiers[i] ||
-        tier.color !== defaultTierColor(i)
-    )
-  );
 }
 
 export function findCharacterTier(tiers: BoardTier[], characterId: number) {

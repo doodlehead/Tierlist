@@ -63,10 +63,13 @@ const QuickAssignMenu = ({ target, tiers, onAssign, onClose }: Props) => {
           QUICK ASSIGN
         </Typography>
         <Typography
-          noWrap
           title={char.name}
           color="text.primary"
-          sx={{ fontWeight: 600 }}
+          sx={{
+            fontWeight: 600,
+            whiteSpace: "normal",
+            overflowWrap: "anywhere",
+          }}
         >
           {char.name}
         </Typography>

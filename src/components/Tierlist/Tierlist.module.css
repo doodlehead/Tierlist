@@ -296,3 +296,39 @@
     transform: translateY(0);
   }
 }
+
+.board[data-anime="true"] .heading h1 {
+  text-wrap: balance;
+}
+.board[data-anime="true"] {
+  --cover-height: calc(var(--image-tile-size) * 1.4);
+}
+.board[data-anime="true"] .tile {
+  height: calc(var(--cover-height) + var(--tile-caption-height));
+}
+.board[data-anime="true"] .image {
+  height: var(--cover-height);
+}
+@media (max-width: 850px) {
+  .board[data-anime="true"]:not(.print) {
+    --image-tile-size: 68px;
+  }
+  .board[data-anime="true"]:not(.print) .unrankedList {
+    max-height: calc(var(--cover-height) + var(--tile-caption-height) + 12px);
+  }
+  .board[data-anime="true"]:not(.print)
+    .tray[data-expanded="true"]
+    .unrankedList {
+    max-height: none;
+  }
+}
+
+/* A season or sequel number can be the last word in an exported title. */
+.print[data-anime="true"] .tile {
+  height: auto;
+  min-height: calc(var(--cover-height) + var(--tile-caption-height));
+}
+.print[data-anime="true"] .name {
+  display: block;
+  padding: 4px 2px;
+}

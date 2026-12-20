@@ -4,7 +4,7 @@ import Button from "@mui/material/Button";
 import ExpandLess from "@mui/icons-material/ExpandLess";
 import ExpandMore from "@mui/icons-material/ExpandMore";
 import type { CharacterDragItem } from "../../utils/common";
-import { boardReducer, createBoard } from "./boardReducer";
+import { boardReducer, createBoard, type Board } from "./boardReducer";
 import BoardToolbar from "./BoardToolbar";
 import CharacterTile, { type QuickAssignTarget } from "./CharacterTile";
 import { characterDragOptions } from "./constants";
@@ -18,21 +18,21 @@ interface TierlistProps {
   title: string;
   onDirty: (dirty: boolean) => void;
   mediaId: string;
-  characterData: CharacterDragItem[];
+  anime: boolean;
+  initial: CharacterDragItem[] | Board;
 }
 
 const Tierlist = ({
   title,
   onDirty,
   mediaId,
-  characterData,
+  initial,
+  anime,
 }: TierlistProps) => {
   const tierlistEl = useRef<HTMLDivElement>(null);
   // The reducer owns rankings. Open menus and dialogs are local UI state.
-  const [board, dispatch] = useReducer(
-    boardReducer,
-    characterData,
-    createBoard
+  const [board, dispatch] = useReducer(boardReducer, initial, (source) =>
+    Array.isArray(source) ? createBoard(source, anime) : source
   );
   const heading = useRef<HTMLHeadingElement>(null);
   const workspace = useRef<HTMLDivElement>(null);
@@ -89,13 +89,20 @@ const Tierlist = ({
 
   return (
     <div>
-      <div ref={tierlistEl} className={styles.board}>
+      <div ref={tierlistEl} className={styles.board} data-anime={anime}>
         <div className={styles.heading}>
           <h1 tabIndex={-1} ref={heading}>
             {title}
           </h1>
           <div data-tier-control="">
             <BoardToolbar
+              entry={
+                anime
+                  ? Array.isArray(initial)
+                    ? "fresh"
+                    : "resumed"
+                  : "prompt"
+              }
               dirty={dirty}
               onSaved={setBaseline}
               mediaId={mediaId}
@@ -138,7 +145,9 @@ const Tierlist = ({
             <div className={styles.trayHeader}>
               <h2>
                 Unranked <span aria-live="polite">{board.unranked.length}</span>
-                {overflow && <small data-tier-control="">Scroll for more</small>}
+                {overflow && (
+                  <small data-tier-control="">Scroll for more</small>
+                )}
               </h2>
               {(overflow || trayExpanded) && (
                 <Button
@@ -148,6 +157,8 @@ const Tierlist = ({
                   aria-label={
                     trayExpanded
                       ? "Collapse unranked tray"
+                      : anime
+                      ? "Show all unranked anime"
                       : "Show all unranked characters"
                   }
                   aria-controls="unranked"
@@ -160,7 +171,9 @@ const Tierlist = ({
               )}
               <p data-tier-control="">
                 {board.unranked.length
-                  ? "Drag or select a portrait to rank it."
+                  ? anime
+                    ? "Drag or select a cover to rank it."
+                    : "Drag or select a portrait to rank it."
                   : "All ranked. Drag here to unrank."}
               </p>
             </div>

@@ -120,7 +120,7 @@ const TierEditor = ({ editor, tiers, onSubmit, onClose }: Props) => {
           {action === "delete" && (
             <DialogContentText>
               {editor.tier.items.length
-                ? "The characters in this tier will return to the unranked list."
+                ? "Everything in this tier will return to the unranked list."
                 : "This empty tier will be removed from your list."}
             </DialogContentText>
           )}

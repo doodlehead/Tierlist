@@ -47,12 +47,13 @@ const Header = () => {
         <DialogContent>
           <p>
             <strong>Pick a title.</strong> Search for a TV show, anime, manga or
-            game, or choose a cover to load its characters.
+            game to rank its characters. Or choose Anime titles to rank a
+            collection of shows and movies.
           </p>
           <p>
-            <strong>Rank the cast.</strong> Drag a portrait into a tier, or
-            click, tap or press Enter on it to choose a rank. On touchscreens,
-            hold briefly to drag.
+            <strong>Rank your picks.</strong> Drag a portrait or cover into a
+            tier, or click, tap or press Enter on it to choose a rank. On
+            touchscreens, hold briefly to drag.
           </p>
           <p>
             <strong>Edit tiers.</strong> Select a label to rename it. Drag the
@@ -60,8 +61,8 @@ const Header = () => {
             settings for colors and more.
           </p>
           <p>
-            <strong>Save and share.</strong> Save keeps one ranking per title in
-            this browser. Return to the title and choose Load to resume.
+            <strong>Save and share.</strong> Save keeps one ranking per title or
+            collection size in this browser. Reopen it and choose Resume.
             Download image creates a PNG to share.
           </p>
         </DialogContent>

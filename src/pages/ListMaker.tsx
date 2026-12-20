@@ -3,6 +3,9 @@ import { core } from "zod/mini";
 import { skipToken, useQuery } from "@tanstack/react-query";
 import { Alert, Button, LinearProgress } from "@mui/material";
 import ArrowBack from "@mui/icons-material/ArrowBack";
+import AnimeCollections, {
+  type AnimeSelection,
+} from "../components/AnimeCollections";
 import SearchBar from "../components/SearchBar";
 import SearchResults from "../components/SearchResults";
 import { SearchType, type ResultItem } from "../utils/common";
@@ -32,6 +35,8 @@ function providerError(error: unknown, fallback: string) {
 }
 
 export default function ListMaker() {
+  const [animeMode, setAnimeMode] = useState(false);
+  const [collection, setCollection] = useState<AnimeSelection>();
   const [type, setType] = useState(SearchType.TVshow);
   const [term, setTerm] = useState("");
   const [selected, setSelected] = useState<ResultItem>();
@@ -50,7 +55,15 @@ export default function ListMaker() {
       : skipToken,
   });
   const titles = term ? search.data ?? [] : suggestions[type];
-  const editing = selected && !!cast.data?.length;
+  const ranking =
+    collection ??
+    (selected && cast.data?.length
+      ? {
+          mediaId: mediaTypePrefix[type] + selected.id,
+          title: selected.label,
+          initial: cast.data,
+        }
+      : undefined);
   const goBack = () => {
     if (
       dirty &&
@@ -58,108 +71,139 @@ export default function ListMaker() {
     )
       return;
     setDirty(false);
+    setCollection(undefined);
     requestAnimationFrame(() => origin.current?.focus());
     setSelected(undefined);
   };
   return (
     <main className="pageRoot">
-      <div hidden={!!editing}>
-        <h1>Pick a cast to rank</h1>
-        <p className="intro">
-          Choose a title, then drag your favorite characters into tiers.
-        </p>
-        <SearchBar
-          key={type}
-          searchType={type}
-          onChangeSearchType={(next) => {
-            if (next === type) return;
-            setType(next);
-            setTerm("");
-            setExpanded(false);
-            setSelected(undefined);
-          }}
-          onSearch={(value) => {
-            setSelected(undefined);
-            setTerm(value);
-            if (term === value) void search.refetch();
-          }}
-        />
-        {search.isFetching || cast.isFetching ? (
-          <LinearProgress aria-label="Loading titles or cast" />
-        ) : null}
-        {search.isError && !search.data && (
-          <Alert
-            severity="error"
-            action={<Button onClick={() => search.refetch()}>Retry</Button>}
+      <div hidden={!!ranking} className="picker">
+        <h1>What are you ranking?</h1>
+        <div className="switcher" role="group" aria-label="Ranking mode">
+          <button aria-pressed={!animeMode} onClick={() => setAnimeMode(false)}>
+            Characters
+          </button>
+          <button
+            aria-pressed={animeMode}
+            onClick={() => {
+              setSelected(undefined);
+              setAnimeMode(true);
+            }}
           >
-            {providerError(search.error, "Search failed. Please try again.")}
-          </Alert>
+            Anime titles
+          </button>
+        </div>
+        {animeMode && (
+          <AnimeCollections
+            onStart={(selection, button) => {
+              origin.current = button;
+              setCollection(selection);
+              window.scrollTo(0, 0);
+            }}
+          />
         )}
-        {cast.isError && !cast.data && (
-          <Alert
-            severity="error"
-            action={<Button onClick={() => cast.refetch()}>Retry</Button>}
-          >
-            {providerError(
-              cast.error,
-              "Could not load characters. Select a title to try again."
-            )}
-          </Alert>
-        )}
-        {cast.data?.length === 0 && (
-          <Alert severity="info">
-            {selected?.label} has no characters available.
-          </Alert>
-        )}
-        <div className="galleryTitle">
-          <h2>
-            {term ? `Results for “${term}”` : `Suggested ${categories[type]}`}
-          </h2>
-          {term && (
-            <Button
-              onClick={() => {
-                setTerm("");
-                setSelected(undefined);
-              }}
+        <div hidden={animeMode}>
+          <p className="intro">
+            Choose a title, then drag your favorite characters into tiers.
+          </p>
+          <SearchBar
+            key={type}
+            searchType={type}
+            onChangeSearchType={(next) => {
+              if (next === type) return;
+              setType(next);
+              setTerm("");
+              setExpanded(false);
+              setSelected(undefined);
+            }}
+            onSearch={(value) => {
+              setSelected(undefined);
+              setTerm(value);
+              if (term === value) void search.refetch();
+            }}
+          />
+          {search.isFetching || cast.isFetching ? (
+            <LinearProgress aria-label="Loading titles or cast" />
+          ) : null}
+          {search.isError && !search.data && (
+            <Alert
+              severity="error"
+              action={<Button onClick={() => search.refetch()}>Retry</Button>}
             >
-              Suggestions
+              {providerError(search.error, "Search failed. Please try again.")}
+            </Alert>
+          )}
+          {cast.isError && !cast.data && (
+            <Alert
+              severity="error"
+              action={<Button onClick={() => cast.refetch()}>Retry</Button>}
+            >
+              {providerError(
+                cast.error,
+                "Could not load characters. Select a title to try again."
+              )}
+            </Alert>
+          )}
+          {cast.data?.length === 0 && (
+            <Alert severity="info">
+              {selected?.label} has no characters available.
+            </Alert>
+          )}
+          <div className="galleryTitle">
+            <h2>
+              {term ? `Results for “${term}”` : `Suggested ${categories[type]}`}
+            </h2>
+            {term && (
+              <Button
+                onClick={() => {
+                  setTerm("");
+                  setSelected(undefined);
+                }}
+              >
+                Suggestions
+              </Button>
+            )}
+          </div>
+          {term && search.data?.length === 0 && (
+            <p role="status">No matches. Try another spelling or media type.</p>
+          )}
+          <SearchResults
+            data={term || expanded ? titles : titles.slice(0, 6)}
+            illustrated={!term && type === SearchType.TVshow}
+            onSelect={(item, button) => {
+              origin.current = button;
+              if (item.id === selected?.id) void cast.refetch();
+              else setSelected(item);
+              window.scrollTo(0, 0);
+            }}
+          />
+          {!term && titles.length > 6 && (
+            <Button className="more" onClick={() => setExpanded(!expanded)}>
+              {expanded ? "Show fewer" : "More suggestions"}
             </Button>
           )}
+          {type === SearchType.Game && (
+            <p className="gameCredit">
+              Game data and images from <a href="https://www.igdb.com/">IGDB</a>
+            </p>
+          )}
         </div>
-        {term && search.data?.length === 0 && (
-          <p role="status">No matches. Try another spelling or media type.</p>
-        )}
-        <SearchResults
-          data={term || expanded ? titles : titles.slice(0, 6)}
-          illustrated={!term && type === SearchType.TVshow}
-          onSelect={(item, button) => {
-            origin.current = button;
-            if (item.id === selected?.id) void cast.refetch();
-            else setSelected(item);
-            window.scrollTo(0, 0);
-          }}
-        />
-        {!term && titles.length > 6 && (
-          <Button className="more" onClick={() => setExpanded(!expanded)}>
-            {expanded ? "Show fewer" : "More suggestions"}
-          </Button>
-        )}
-        {type === SearchType.Game && (
-          <p className="gameCredit">
-            Game data and images from <a href="https://www.igdb.com/">IGDB</a>
-          </p>
-        )}
       </div>
-      {editing && cast.data && (
+      {ranking && (
         <Suspense fallback={<LinearProgress />}>
           <Button startIcon={<ArrowBack />} onClick={goBack}>
-            {term ? "Back to results" : "Back to search"}
+            {collection
+              ? "Back to collections"
+              : term
+              ? "Back to results"
+              : "Back to search"}
           </Button>
           <Tierlist
-            key={selected.id}
-            mediaId={mediaTypePrefix[type] + selected.id}
-            title={selected.label}
-            characterData={cast.data}
+            key={ranking.mediaId}
+            mediaId={ranking.mediaId}
+            title={ranking.title}
+            initial={ranking.initial}
+            anime={!!collection}
             onDirty={setDirty}
           />
         </Suspense>

@@ -44,3 +44,21 @@ export async function getTenraiCharacters(
   );
   return cast.parse(data).data;
 }
+
+export type AnimeChart = "rated" | "popular";
+
+export async function getTopAnime(
+  chart: AnimeChart,
+  limit: number,
+  signal: AbortSignal
+) {
+  const { data } = await axios.get<unknown>(`${baseUrl}/top/anime`, {
+    signal,
+    params: {
+      limit,
+      sfw: true,
+      filter: chart === "popular" ? "bypopularity" : undefined,
+    },
+  });
+  return searchResults.parse(data).data;
+}

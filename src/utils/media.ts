@@ -5,7 +5,12 @@ import {
   igdbImage,
   searchGames,
 } from "./igdb";
-import { getTenraiCharacters, searchTenrai } from "./Tenrai";
+import {
+  type AnimeChart,
+  getTopAnime,
+  getTenraiCharacters,
+  searchTenrai,
+} from "./Tenrai";
 import {
   searchShow,
   getShowCharacters,
@@ -50,6 +55,21 @@ export async function searchMedia(
   }));
 }
 
+export async function getAnimeCollection(
+  chart: AnimeChart,
+  limit: number,
+  signal: AbortSignal
+): Promise<CharacterDragItem[]> {
+  const titles = await getTopAnime(chart, limit, signal);
+  return uniqueItems(
+    titles.map(({ mal_id, title, images }) => ({
+      id: mal_id,
+      name: title,
+      imageUrl: images?.jpg?.image_url?.trim() || MISSING_IMAGE_PLACEHOLDER,
+    }))
+  ).slice(0, limit);
+}
+
 export async function getCharacters(
   type: SearchType,
   id: number,
@@ -84,7 +104,11 @@ export async function getCharacters(
     }));
   }
 
-  // Multiple credits can refer to the same character. Keep the first one.
+  return uniqueItems(cast);
+}
+
+// Preserve provider order while keeping drag and save IDs unique.
+function uniqueItems(cast: CharacterDragItem[]) {
   const seen = new Set<number>();
   return cast.filter(({ id }) => {
     if (seen.has(id)) return false;

@@ -14,7 +14,7 @@ import Save from "@mui/icons-material/Save";
 import SaveAlt from "@mui/icons-material/SaveAlt";
 import Restore from "@mui/icons-material/Restore";
 import AppContext from "../../contexts/AppContext";
-import { hasRankingsOrCustomTiers, type Board } from "./boardReducer";
+import type { Board } from "./boardReducer";
 import {
   getSaveStatus,
   loadBoard,
@@ -26,6 +26,7 @@ import { exportBoard } from "./export";
 import styles from "./Tierlist.module.css";
 
 interface Props {
+  entry: "fresh" | "resumed" | "prompt";
   dirty: boolean;
   onSaved: (board: Board) => void;
   mediaId: string;
@@ -36,6 +37,7 @@ interface Props {
 }
 
 const BoardToolbar = ({
+  entry,
   dirty,
   onSaved,
   mediaId,
@@ -50,9 +52,11 @@ const BoardToolbar = ({
   const [saveStatus, setSaveStatus] = useState(() => getSaveStatus(mediaId));
   const [confirmLoadOpen, setConfirmLoadOpen] = useState(false);
 
-  const [fresh, setFresh] = useState(false);
+  const [fresh, setFresh] = useState(entry === "fresh");
   const [exporting, setExporting] = useState(false);
-  const [unopened, setUnopened] = useState(saveStatus === "saved");
+  const [unopened, setUnopened] = useState(
+    saveStatus === "saved" && entry !== "resumed"
+  );
   const handleExport = async () => {
     if (!boardRef.current || exporting) return;
     setExporting(true);
@@ -153,11 +157,7 @@ const BoardToolbar = ({
         </Button>
         {saveStatus === "saved" && (
           <Button
-            onClick={() =>
-              hasRankingsOrCustomTiers(board)
-                ? setConfirmLoadOpen(true)
-                : handleLoad()
-            }
+            onClick={() => (dirty ? setConfirmLoadOpen(true) : handleLoad())}
             variant="outlined"
             startIcon={<Restore />}
           >
