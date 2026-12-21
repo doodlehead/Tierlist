@@ -1,7 +1,7 @@
 <h1 align="center">Tierlist Maker</h1>
 
 <p align="center">
-  Rank your favourite TV, anime, manga, and game characters. No account needed.
+  Rank TV, anime, manga, and game characters, or rank anime titles themselves. No account needed.
 </p>
 
 <p align="center">
@@ -15,81 +15,92 @@
   <img src="images/README/board-light.png" alt="A Stranger Things ranking in progress. Steve, Dustin, Eleven, and Joyce are in S tier, with nine characters left to rank." width="100%">
 </picture>
 
-## Make your list
+## Features
 
-1. **Pick a title.** Search or choose a cover to load the cast and portraits.
-2. **Rank the cast.** Drag portraits into tiers. Click a tier label to rename it, drag to reorder, or use the gear to change its colour.
-3. **Save or share.** Resume a saved list in the same browser or download a PNG in light or dark mode.
+- **Rank characters:** Search for a TV show, anime, manga, or game to load its cast and portraits.
+- **Rank anime titles:** Start from the highest rated, most popular, or a specific season.
+- **Customize tiers:** Add, rename, recolour, reorder, or delete them.
+- **Save:** Keep a ranking in your browser and resume it later.
+- **Share:** Download a PNG in light or dark mode ([*Game of Thrones* example](images/README/GameOfThronesTierlistExample.png)).
+
+### Anime by season
+
+Switch to **Anime titles** → **By season**, then pick any year back to 1917. Rank the top 25, 50, 100, or every title, with or without shows continuing from earlier seasons. Click the small fanned covers to preview a season's lineup, including scores and genres.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/README/seasons-dark.png">
+  <img src="images/README/seasons-light.png" alt="The season picker for 2026, showing covers and title counts for winter, spring, summer, and fall. Fall is selected." width="100%">
+</picture>
 
 ### Quick Assign
 
-Quickly assign characters into tiers by clicking or tapping a portrait, then picking a tier.
+Dragging a long cast gets tedious. Click or tap a portrait and pick a tier instead. It works by keyboard too: focus a portrait → **Enter** → **↑** / **↓** → **Enter**.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/README/quick-assign-dark.png">
-  <img src="images/README/quick-assign-light.png" alt="Steve Harrington’s Quick Assign menu with S highlighted and Unranked checked." width="340">
+  <img src="images/README/quick-assign-light.png" alt="Karen Wheeler’s Quick Assign menu with S highlighted and Unranked checked." width="300">
 </picture>
 
-**Keyboard:** Focus a portrait → **Enter** → **↑** / **↓** → **Enter**.
+### On your phone
 
-[View the *Game of Thrones* example (seasons 1–7)](images/README/GameOfThronesTierlistExample.png)
+The unranked tray sits above your tiers. Tap a portrait for Quick Assign, or hold briefly and drag. **Show all** expands the tray for big casts, and downloads are full-size PNGs with every tier.
 
-## Implementation details
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/README/mobile-board-dark.png">
+  <img src="images/README/mobile-board-light.png" alt="The Stranger Things board on a phone, with the unranked tray above the tiers." width="260">
+</picture>
+&nbsp;
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/README/mobile-quick-assign-dark.png">
+  <img src="images/README/mobile-quick-assign-light.png" alt="The Quick Assign menu for Karen Wheeler open on a phone." width="260">
+</picture>
 
-- Built using Typescript and React + Vite
-- Deployed using Vercel
-- Component library: [material-ui](https://material-ui.com/)
-- TV show data fetched from [TVMaze's API](https://www.tvmaze.com/api)
-- Anime and manga data fetched from [Tenrai's API](https://api.tenrai.org/documentation)
-- Game data and images from [IGDB](https://www.igdb.com/)
+## Built with
+
+- React, TypeScript, Vite, and [Material UI](https://mui.com/), hosted on Vercel
+- TV data from [TVMaze](https://www.tvmaze.com/api), anime and manga from [Tenrai](https://api.tenrai.org/documentation), games from [IGDB](https://www.igdb.com/)
 - UI designed using Impeccable
 
-## Browser tests
+## Run it locally
 
-Use Node 26 and pnpm 12.30.1 to match CI. From the project root, run
+Needs Node 26 and pnpm 12.30.1.
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
-pnpm exec playwright install --only-shell chromium
-pnpm test
+pnpm start
 ```
 
-On a fresh Linux machine, add `--with-deps` to the browser install command.
-The test command checks the test types, builds the app, starts Vite preview on
-`127.0.0.1:4193`, and shuts it down when the run finishes. To run a subset,
-use a title filter such as `pnpm test -g "touch controls"`.
+Game search also needs `IGDB_CLIENT_ID` and `IGDB_CLIENT_SECRET` in `.env.local`. Everything else works without keys.
 
-### Why Playwright
+### Browser tests
 
-Character dragging and tier reordering depend on browser layout and pointer
-events. Playwright runs the production app in Chromium so we can check where
-a card lands, whether a touch gesture commits a move, and whether keyboard
-focus follows the moved row. The same runner exercises browser storage across
-reloads and checks the downloaded PNG's name, signature and dimensions.
-Chromium keeps the initial CI setup small. The touch test uses Chromium's
-DevTools protocol, so it would need adapting for other browsers.
+```sh
+pnpm exec playwright install --only-shell chromium   # once; add --with-deps on fresh Linux
+pnpm test                                            # everything
+pnpm test -g "touch controls"                        # a subset
+```
 
-Each test gets fresh browser storage. [The fixtures](tests/fixtures.ts) supply
-fixed TVMaze and Tenrai responses and inline images so changes in casts, API
-rate limits and network outages don't affect results. The real search clients
-and response mapping still run. This suite doesn't verify live providers or
-pixel-level image appearance.
+<details>
+<summary>What the tests cover</summary>
 
-Add regression cases to [the board tests](tests/board.spec.ts) using visible
-controls and assertions on the resulting board. GitHub Actions runs the suite
-on pushes and pull requests. Failed runs retain screenshots and traces in
-`test-results/` locally or the `playwright-failures` artifact in CI for seven
-days. Open a downloaded or local trace with
-`pnpm exec playwright show-trace path/to/trace.zip`.
+- Playwright runs the production build in Chromium to check dragging, touch, keyboard focus, saves, and PNG downloads.
+- [Fixtures](tests/fixtures.ts) mock the providers, so live APIs and pixel-level appearance aren't tested.
+- Add cases to [the board tests](tests/board.spec.ts). CI runs them on pushes and pull requests.
+- Failed runs keep traces in `test-results/`, or in the `playwright-failures` CI artifact for seven days. Open one with `pnpm exec playwright show-trace path/to/trace.zip`.
 
-## Stuff to fix
+</details>
+
+<details>
+<summary>Roadmap and ideas</summary>
+
+### Stuff to fix
 
 - Migrate from MUI to a more modern approach?
   - Use Tailwind CSS?
   - Shadcn?
 - Show more/pagination for searches?
 
-## Future features/changes
+### Future features/changes
 
 - Character pool sorting/filtering?
   - Alphabetical, favorites, default, etc.
@@ -120,3 +131,5 @@ days. Open a downloaded or local trace with
 - Use a state management library like Redux/MobX/Zustand (if needed)
   - Jotai?
 - Progressive Web App?
+
+</details>
