@@ -74,7 +74,7 @@ export interface SeasonPreview {
   more: boolean;
 }
 
-const SEASON_CACHE_PREFIX = "tierlist-season-v1:";
+const SEASON_CACHE_PREFIX = "tierlist-season-v3:";
 
 function isPastSeason(season: AnimeSeason) {
   return season.year < new Date().getFullYear();
@@ -114,14 +114,18 @@ export async function getSeasonPreview(
   const first = await getSeasonPage(season, 1, signal, priority);
   // Highlight premieres without changing the popularity order used for ranking.
   const items = animeTiles(first.data);
-  const premieres = first.data.filter(
-    (item) => item.year === season.year && item.season === season.season
+  const premiereIds = new Set(
+    first.data
+      .filter(
+        (item) => item.year === season.year && item.season === season.season
+      )
+      .map((item) => item.mal_id)
   );
+  const premieres = items.filter((item) => premiereIds.has(item.id));
+  const continuing = items.filter((item) => !premiereIds.has(item.id));
   const preview: SeasonPreview = {
     items,
-    highlights: premieres.length
-      ? animeTiles(premieres.slice(0, 3))
-      : items.slice(0, 3),
+    highlights: [...premieres, ...continuing].slice(0, 8),
     total: first.pagination.items.total,
     more: first.pagination.has_next_page,
   };
