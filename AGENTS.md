@@ -1,11 +1,11 @@
 # Tierlist
 
 This React and TypeScript app uses Vite and Material UI to rank characters
-from TV shows, anime, and manga.
+from TV shows, anime, manga, and games.
 
 ## Getting started
 
-Use Node 24 and pnpm 12.30.1 to match CI. Run commands from the repository root.
+Use Node 26 and pnpm 12.30.1 to match CI. Run commands from the repository root.
 
 - Install dependencies with `pnpm install --frozen-lockfile --ignore-scripts`.
 - Start the development server with `pnpm start`.
@@ -17,8 +17,13 @@ Use Node 24 and pnpm 12.30.1 to match CI. Run commands from the repository root.
 - Board components live in `src/components/Tierlist/`. `Tierlist.tsx` connects
   the UI to `boardReducer.ts`. Local saves live in `storage.ts` and PNG export
   lives in `export.ts`. Keep older saves readable.
-- Keep provider-specific API calls in `src/utils/tvMaze.ts` and
-  `src/utils/Tenrai.ts`. Normalize results in `src/utils/media.ts`.
+- Keep provider-specific API calls in `src/utils/tvMaze.ts`,
+  `src/utils/Tenrai.ts`, and `src/utils/igdb.ts`. Normalize results in
+  `src/utils/media.ts`.
+- Game requests go through `/api/igdb`. `server/igdb.ts` holds the handler,
+  used by `api/igdb.ts` on Vercel and by `vite.config.ts` in development. It
+  needs `IGDB_CLIENT_ID` and `IGDB_CLIENT_SECRET`, for example in `.env.local`.
+- Read `PRODUCT.md` and `DESIGN.md` before changing the UI.
 - Follow nearby component and styling patterns. Reuse Material UI components
   and the shared colors and tile sizes in `src/App.css`.
 - Add conise comments to the code when making changes that are particularly complex or that are not self-explanatory

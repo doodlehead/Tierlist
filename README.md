@@ -46,7 +46,7 @@ Quickly assign characters into tiers by clicking or tapping a portrait, then pic
 
 ## Browser tests
 
-Use Node 24 and pnpm 12.30.1 to match CI. From the project root, run
+Use Node 26 and pnpm 12.30.1 to match CI. From the project root, run
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
@@ -99,11 +99,10 @@ days. Open a downloaded or local trace with
   - Add "customize export" option that will allow more options:
     - show unsorted section
     - resolution, compression, format?
+  - settings dropdown maybe?
+- Add search box to the expanded unranked tray on mobile so I can filter characters by name without scrolling through the whole cast?
 - Rank anything
   - use icons or emojis like Infinite Craft does in combination with a simple small LLM (local or something really cheap like Genma 4?)
-- Settings panel (more customization that is off by default)
-  - Custom tier color coding?
-  - Custom tier naming?
 - Clear tier and clear all characters actions
 - "Saved lists" page?
   - Resume/Load button
