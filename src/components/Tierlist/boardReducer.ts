@@ -60,6 +60,27 @@ export function findCharacterTier(tiers: BoardTier[], characterId: number) {
   );
 }
 
+const sameItems = (a: CharacterDragItem[], b: CharacterDragItem[]) =>
+  a.length === b.length && a.every((item, index) => item.id === b[index].id);
+
+// Sortable replaces lists on every press to flag the chosen item, so object
+// identity can't tell whether the ranking itself changed.
+export function sameRanking(a: Board, b: Board) {
+  if (a === b) return true;
+  return (
+    sameItems(a.unranked, b.unranked) &&
+    a.tiers.length === b.tiers.length &&
+    a.tiers.every((tier, index) => {
+      const other = b.tiers[index];
+      return (
+        tier.name === other.name &&
+        tier.color === other.color &&
+        sameItems(tier.items, other.items)
+      );
+    })
+  );
+}
+
 export function boardReducer(board: Board, action: BoardAction): Board {
   const { tiers, unranked } = board;
   switch (action.type) {

@@ -4,7 +4,12 @@ import Button from "@mui/material/Button";
 import ExpandLess from "@mui/icons-material/ExpandLess";
 import ExpandMore from "@mui/icons-material/ExpandMore";
 import type { CharacterDragItem } from "../../utils/common";
-import { boardReducer, createBoard, type Board } from "./boardReducer";
+import {
+  boardReducer,
+  createBoard,
+  sameRanking,
+  type Board,
+} from "./boardReducer";
 import BoardToolbar from "./BoardToolbar";
 import CharacterTile, { type QuickAssignTarget } from "./CharacterTile";
 import { characterDragOptions } from "./constants";
@@ -53,7 +58,7 @@ const Tierlist = ({
   }, [board.unranked.length]);
 
   const [baseline, setBaseline] = useState(board);
-  const dirty = board !== baseline;
+  const dirty = !sameRanking(board, baseline);
   useEffect(() => {
     onDirty(dirty);
     if (!dirty) return;
