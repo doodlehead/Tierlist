@@ -133,6 +133,19 @@ export async function getTenraiCharacters(
 
 export type AnimeChart = "rated" | "popular";
 
+const animeResult = z.object({
+  mal_id: z.int(),
+  title: nonBlank,
+  images,
+  year: z.nullish(z.int()),
+  season: z.nullish(z.string()),
+  type: z.nullish(z.string()),
+  episodes: z.nullish(z.int()),
+  score: z.nullish(z.number()),
+  genres: z.nullish(z.array(z.object({ name: z.string() }))),
+});
+const chartResults = z.object({ data: z.array(animeResult) });
+
 export async function getTopAnime(
   chart: AnimeChart,
   limit: number,
@@ -146,7 +159,7 @@ export async function getTopAnime(
       filter: chart === "popular" ? "bypopularity" : undefined,
     },
   });
-  return searchResults.parse(data).data;
+  return chartResults.parse(data).data;
 }
 
 export const seasons = ["winter", "spring", "summer", "fall"] as const;
@@ -158,15 +171,7 @@ export interface AnimeSeason {
 }
 
 const seasonalResults = z.object({
-  data: z.array(
-    z.object({
-      mal_id: z.int(),
-      title: nonBlank,
-      images,
-      year: z.nullish(z.int()),
-      season: z.nullish(z.string()),
-    })
-  ),
+  data: z.array(animeResult),
   pagination: z.object({
     has_next_page: z.boolean(),
     items: z.object({ total: z.int().check(z.gte(0)) }),

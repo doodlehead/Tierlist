@@ -142,7 +142,6 @@
   --shift: 0px;
   --reveal: 0;
   --zoom: 1;
-  --spread: 0.65;
   --ease-fan: cubic-bezier(0.22, 0.75, 0.24, 1);
 }
 .previewFan img,
@@ -178,14 +177,15 @@
   z-index: 3;
 }
 .previewCard {
-  /* Start under the last cover, then slide past its edge along the arc. */
-  --slot: calc(var(--position) - 1 + var(--reveal) * (1 + var(--spread)));
-  --zoom: calc(0.8 + 0.2 * var(--reveal));
-  --shift: calc(-2.5cqw + max(0px, 25px - 8.5cqw));
-  padding-left: 1.2cqw;
+  /* Keep the card under the covers throughout the slide, including reversals. */
+  --slot: calc(var(--position) - 0.5);
+  --shift: calc(17.3cqw * var(--reveal));
+  --lift: calc(-4cqw * var(--reveal));
+  --zoom: 1;
   z-index: 0;
-  transition: transform 300ms var(--ease-fan) calc(45ms * var(--reveal)),
-    opacity 65ms linear calc(175ms * (1 - var(--reveal)));
+  transition: transform 320ms var(--ease-fan),
+    opacity 60ms linear calc(180ms * (1 - var(--reveal)));
+  opacity: var(--reveal);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -193,11 +193,10 @@
   gap: 2px;
   background: var(--on-mint);
   color: white;
-  font-size: clamp(11px, 4cqw, 12px);
-  line-height: 1.05;
-  font-weight: 800;
-  width: clamp(50px, 17cqw, 58px);
-  opacity: var(--reveal);
+  font: 700 clamp(10px, 4.2cqw, 14px)/1.12 Oswald, sans-serif;
+  width: 16cqw;
+  padding-left: 0.6cqw;
+  letter-spacing: -0.025em;
 }
 :root.dark .previewCard {
   background: #9af0d7;
@@ -213,7 +212,6 @@
 .previewFan:where(:not(:has(img))) {
   --radius: 103cqw;
   --angle: 6deg;
-  --shift: -9.5cqw;
   --lift: 1.5cqw;
   --zoom: 1.08;
   --reveal: 1;
@@ -222,33 +220,33 @@
   .collectionTile .previewFan {
     --radius: 103cqw;
     --angle: 6deg;
-    --shift: -9.5cqw;
     --reveal: 1;
   }
 }
 @container (max-width:220px) {
   .collectionTile .previewFan {
-    --radius: calc(61cqw + (39cqw - 46px) * var(--reveal));
-    --shift: calc((2cqw - 27px) * var(--reveal));
+    --radius: calc(61cqw + 36cqw * var(--reveal));
     top: 48cqw;
-  }
-  .previewCard {
-    --spread: 0.5;
-    --radius: 84cqw;
-    --shift: calc(19cqw - 26px);
-    width: 47px;
-    font-size: 11px;
   }
   .previewFan img {
     width: 17cqw;
-  }
-  .previewFan img,
-  .previewCard {
     height: 44px;
+  }
+  /* Narrow tiles have room below the fan instead of beside it. */
+  .previewCard {
+    --angle: 0deg;
+    --shift: 0px;
+    --lift: calc(-4px - (38px + 3cqw) * var(--reveal));
+    width: 87px;
+    height: 42px;
+    padding: 14px 0 0;
+    flex-direction: row;
+    font-size: 11px;
+    white-space: nowrap;
   }
   .collectionLabel,
   .seasonGrid .collectionLabel {
-    margin-top: calc(44px - 3cqw);
+    margin-top: calc(80px - 3cqw);
   }
   .seasonGrid .tileBody {
     min-height: calc(62cqw + 108px);
@@ -370,10 +368,78 @@
   margin: 0 auto 0 0;
   font-size: 20px;
 }
+.previewControls,
+.previewViews {
+  display: flex;
+  align-items: center;
+}
+.previewControls {
+  gap: 10px;
+  min-width: 0;
+}
+.previewViews {
+  background: var(--tab);
+  padding: 2px;
+  border-radius: 10px;
+}
+.previewViews button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 36px;
+  border-radius: 8px;
+  color: var(--hint);
+}
+.previewViews button:hover {
+  background: var(--tab-hover);
+}
+.previewViews button[aria-pressed="true"] {
+  background: var(--mint);
+  color: var(--on-mint);
+}
+.posterList ul {
+  padding: 0;
+  margin: 0;
+}
+.posterList li {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 4px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--hint);
+  overflow-wrap: anywhere;
+}
+.posterList li + li {
+  border-top: 1px solid var(--line);
+}
+.posterList strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 16px;
+  color: var(--ink);
+}
+.previewScore {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.previewScore svg {
+  color: var(--focus);
+}
 .posterGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(130px, 100%), 1fr));
   gap: 16px;
+}
+.posterList,
+.posterGrid {
   height: 62dvh;
   overscroll-behavior: contain;
   align-content: start;
@@ -382,7 +448,16 @@
 }
 .posterGrid figure {
   margin: 0;
+  position: relative;
+  align-self: start;
 }
+.posterGrid figure button {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  outline-offset: -3px;
+}
+.posterList img,
 .posterGrid img {
   width: 100%;
   display: block;
@@ -392,6 +467,10 @@
   background: var(--tab);
 }
 .posterGrid figcaption {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
   margin-top: 5px;
   font-size: 14px;
   font-weight: 700;
@@ -499,17 +578,53 @@
   .previewDialog .collectionPreview {
     padding: 12px 12px 0;
   }
-  .previewTools .MuiTextField-root {
+  .previewControls {
     order: 1;
     width: 100%;
+  }
+  .previewControls .MuiTextField-root {
+    flex: 1;
+    min-width: 0;
+  }
+  .posterList li {
+    padding-inline: 0;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .posterList strong {
+    font-size: 14px;
   }
   .previewTools h3 {
     font-size: 16px;
     flex: 1;
   }
+  .previewTools {
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .previewFooter {
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 800px), (max-height: 500px) {
   .posterGrid {
-    gap: 10px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(72px, 100%), 1fr));
+    gap: 10px 7px;
+  }
+  .posterList,
+  .posterGrid {
+    height: 80dvh;
+    scrollbar-gutter: auto;
+  }
+  .posterGrid img {
+    border-radius: 6px;
+  }
+  .posterGrid figcaption {
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 1.2;
   }
 }
 

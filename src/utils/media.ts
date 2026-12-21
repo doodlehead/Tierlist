@@ -58,23 +58,31 @@ export async function searchMedia(
   }));
 }
 
+export interface AnimePreviewItem extends CharacterDragItem {
+  format?: string;
+  premiere?: string;
+  episodes?: number;
+  score?: number;
+  genres?: string[];
+}
+
 export async function getAnimeCollection(
   chart: AnimeChart,
   limit: number,
   signal: AbortSignal
-): Promise<CharacterDragItem[]> {
+): Promise<AnimePreviewItem[]> {
   const titles = await getTopAnime(chart, limit, signal);
   return animeTiles(titles).slice(0, limit);
 }
 
 export interface SeasonPreview {
-  items: CharacterDragItem[];
+  items: AnimePreviewItem[];
   highlights: CharacterDragItem[];
   total: number;
   more: boolean;
 }
 
-const SEASON_CACHE_PREFIX = "tierlist-season-v3:";
+const SEASON_CACHE_PREFIX = "tierlist-season-v4:";
 
 function isPastSeason(season: AnimeSeason) {
   return season.year < new Date().getFullYear();
@@ -153,11 +161,32 @@ export async function getFullSeason(
 
 function animeTiles(titles: Awaited<ReturnType<typeof getTopAnime>>) {
   return uniqueItems(
-    titles.map(({ mal_id, title, images }) => ({
-      id: mal_id,
-      name: title,
-      imageUrl: images?.jpg?.image_url?.trim() || MISSING_IMAGE_PLACEHOLDER,
-    }))
+    titles.map(
+      ({
+        mal_id,
+        title,
+        images,
+        year,
+        season,
+        type,
+        episodes,
+        score,
+        genres,
+      }) => ({
+        id: mal_id,
+        format: type ?? undefined,
+        premiere: year
+          ? season
+            ? season.charAt(0).toUpperCase() + season.slice(1) + " " + year
+            : String(year)
+          : undefined,
+        episodes: episodes ?? undefined,
+        score: score ?? undefined,
+        genres: genres?.map(({ name }) => name),
+        name: title,
+        imageUrl: images?.jpg?.image_url?.trim() || MISSING_IMAGE_PLACEHOLDER,
+      })
+    )
   );
 }
 
@@ -199,7 +228,7 @@ export async function getCharacters(
 }
 
 // Preserve provider order while keeping drag and save IDs unique.
-function uniqueItems(cast: CharacterDragItem[]) {
+function uniqueItems<T extends CharacterDragItem>(cast: T[]) {
   const seen = new Set<number>();
   return cast.filter(({ id }) => {
     if (seen.has(id)) return false;
