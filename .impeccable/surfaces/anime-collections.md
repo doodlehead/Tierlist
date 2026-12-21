@@ -8,8 +8,15 @@ OWN-WORLD: The same cream paper and dark sheets for daylight and evening, mint s
 
 STORY: Switch to anime titles, select a ranking and size, start, assign covers, save and share. Resume the saved set even after chart changes.
 
-FIRST VIEWPORT: Centered question, mode switch and two cover fans over a 25/50/100 choice and Start ranking. Unranked covers beside the board or above it on phones.
+FIRST VIEWPORT: A question and mode switch above large collection covers on the left and a year of seasonal highlights on the right. A size menu and Start ranking follow the preview. Unranked covers beside the board or above it on phones.
 
 FORM: seed: none (pinned) “Looks good, go ahead and implement it.”
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+
+## Seasonal extension
+Operate. Compare all four seasons for a year together. Each season highlights
+premieres when available. Hover a title to change the poster or browse the
+searchable lineup before choosing. Phones use a two-column season grid.
+Include continuing TV shows by default, keep popularity order for the board
+and preserve independent saves for each season, filter and size.

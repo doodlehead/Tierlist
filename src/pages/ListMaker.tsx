@@ -78,21 +78,23 @@ export default function ListMaker() {
   return (
     <main className="pageRoot">
       <div hidden={!!ranking} className="picker">
-        <h1>What are you ranking?</h1>
-        <div className="switcher" role="group" aria-label="Ranking mode">
-          <button aria-pressed={!animeMode} onClick={() => setAnimeMode(false)}>
-            Characters
-          </button>
-          <button
-            aria-pressed={animeMode}
-            onClick={() => {
-              setSelected(undefined);
-              setAnimeMode(true);
-            }}
-          >
-            Anime titles
-          </button>
-        </div>
+        <header className="pickerHeader">
+          <h1>What are you ranking?</h1>
+          <div className="switcher" role="group" aria-label="Ranking mode">
+            <button aria-pressed={!animeMode} onClick={() => setAnimeMode(false)}>
+              Characters
+            </button>
+            <button
+              aria-pressed={animeMode}
+              onClick={() => {
+                setSelected(undefined);
+                setAnimeMode(true);
+              }}
+            >
+              Anime titles
+            </button>
+          </div>
+        </header>
         {animeMode && (
           <AnimeCollections
             onStart={(selection, button) => {

@@ -7,6 +7,9 @@ import {
 } from "./igdb";
 import {
   type AnimeChart,
+  type AnimeSeason,
+  type RequestPriority,
+  getSeasonPage,
   getTopAnime,
   getTenraiCharacters,
   searchTenrai,
@@ -61,13 +64,97 @@ export async function getAnimeCollection(
   signal: AbortSignal
 ): Promise<CharacterDragItem[]> {
   const titles = await getTopAnime(chart, limit, signal);
+  return animeTiles(titles).slice(0, limit);
+}
+
+export interface SeasonPreview {
+  items: CharacterDragItem[];
+  highlights: CharacterDragItem[];
+  total: number;
+  more: boolean;
+}
+
+const SEASON_CACHE_PREFIX = "tierlist-season-v1:";
+
+function isPastSeason(season: AnimeSeason) {
+  return season.year < new Date().getFullYear();
+}
+
+function seasonCacheKey({ year, season, continuing }: AnimeSeason) {
+  return `${SEASON_CACHE_PREFIX}${year}-${season}-${continuing ? 1 : 0}`;
+}
+
+function readCachedSeason(season: AnimeSeason): SeasonPreview | undefined {
+  if (!isPastSeason(season)) return undefined;
+  try {
+    const raw = sessionStorage.getItem(seasonCacheKey(season));
+    if (!raw) return undefined;
+    return JSON.parse(raw) as SeasonPreview;
+  } catch {
+    return undefined;
+  }
+}
+
+function writeCachedSeason(season: AnimeSeason, preview: SeasonPreview) {
+  if (!isPastSeason(season)) return;
+  try {
+    sessionStorage.setItem(seasonCacheKey(season), JSON.stringify(preview));
+  } catch {
+    // Ignore storage quota or privacy-mode failures.
+  }
+}
+
+export async function getSeasonPreview(
+  season: AnimeSeason,
+  signal: AbortSignal,
+  priority: RequestPriority = "high"
+): Promise<SeasonPreview> {
+  const cached = readCachedSeason(season);
+  if (cached) return cached;
+  const first = await getSeasonPage(season, 1, signal, priority);
+  // Highlight premieres without changing the popularity order used for ranking.
+  const items = animeTiles(first.data);
+  const premieres = first.data.filter(
+    (item) => item.year === season.year && item.season === season.season
+  );
+  const preview: SeasonPreview = {
+    items,
+    highlights: premieres.length
+      ? animeTiles(premieres.slice(0, 3))
+      : items.slice(0, 3),
+    total: first.pagination.items.total,
+    more: first.pagination.has_next_page,
+  };
+  writeCachedSeason(season, preview);
+  return preview;
+}
+
+// Reuse the first page for every fixed size. Only All needs subsequent pages.
+export async function getFullSeason(
+  season: AnimeSeason,
+  first: Awaited<ReturnType<typeof getSeasonPreview>>,
+  signal: AbortSignal
+) {
+  const items = [...first.items];
+  let more = first.more;
+  for (let page = 2; more; page++) {
+    const result = await getSeasonPage(season, page, signal);
+    if (!result.data.length || items.length >= first.total)
+      throw new Error("Incomplete season");
+    items.push(...animeTiles(result.data));
+    more = result.pagination.has_next_page;
+  }
+  return uniqueItems(items);
+}
+
+function animeTiles(titles: Awaited<ReturnType<typeof getTopAnime>>) {
   return uniqueItems(
     titles.map(({ mal_id, title, images }) => ({
       id: mal_id,
       name: title,
       imageUrl: images?.jpg?.image_url?.trim() || MISSING_IMAGE_PLACEHOLDER,
     }))
-  ).slice(0, limit);
+  );
 }
 
 export async function getCharacters(

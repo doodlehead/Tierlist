@@ -1,129 +1,437 @@
-.picker h1 {
-  margin: clamp(28px, 4vw, 52px) auto 20px;
-}
-.switcher {
-  display: flex;
-  width: fit-content;
-  margin: 0 auto 24px;
-  padding: 4px;
-  border-radius: 13px;
-  background: var(--tab);
-}
-.switcher button {
-  font-weight: 750;
-  padding: 0 clamp(12px, 3vw, 24px);
-  min-height: 44px;
-  border-radius: 10px;
-}
-.switcher button:hover {
-  background: var(--tab-hover);
-}
-.switcher button[aria-pressed="true"] {
-  background: var(--mint);
-  color: var(--on-mint);
-}
-.picker .galleryTitle {
-  margin-top: clamp(32px, 4vw, 56px);
-}
 .collections {
-  text-align: center;
-  max-width: 720px;
-  margin: 32px auto 0;
+  display: grid;
+  grid-template-columns: 33% minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 52px);
 }
 .collections h2 {
-  font-size: clamp(20px, 3vw, 24px);
+  font-size: 24px;
   letter-spacing: -0.035em;
-  margin: 0 0 18px;
+  margin: 0;
+  line-height: 48px;
 }
-.charts {
+.charts,
+.seasonGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(10px, 2vw, 20px);
+  gap: 14px;
+  margin-top: 14px;
+}
+.charts button,
+.seasonEntry {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--sheet);
+  min-width: 0;
 }
 .charts button {
-  background: var(--sheet);
-  border: 2px solid var(--line);
-  border-radius: 15px;
-  padding: 18px 0 24px;
-}
-.charts button[aria-pressed="true"] {
-  background: var(--tray);
-  border-color: var(--focus);
-}
-.chartLabel,
-.covers,
-.collectionSize {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px;
+  min-height: 140px;
 }
 .chartLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-weight: 800;
-  font-size: clamp(14px, 2.6vw, 20px);
-  gap: 0.35em;
-  letter-spacing: -0.025em;
+  font-size: 17px;
+  text-align: left;
 }
 .chartLabel svg {
+  font-size: 20px;
   color: var(--hint);
-  font-size: 1.15em;
 }
-[aria-pressed="true"] .chartLabel svg {
+.charts button[aria-pressed="true"],
+.seasonEntry:has([aria-pressed="true"]) {
+  background: var(--tray);
+  border-color: var(--focus);
+  box-shadow: inset 0 0 0 1px var(--focus);
+}
+.charts [aria-pressed="true"] svg,
+.seasonInfo svg {
   color: var(--focus);
 }
 .covers {
-  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 48%;
   color: var(--hint);
-  font-size: 14px;
-  position: relative;
-  aspect-ratio: 2;
+  font-size: 13px;
+  transition: opacity 150ms ease;
+}
+.coversStale {
+  opacity: 0.45;
 }
 .covers img {
-  position: absolute;
-  width: 32%;
+  width: 48%;
   aspect-ratio: 5/7;
   object-fit: cover;
-  background: var(--tab);
-  border-radius: clamp(5px, 1vw, 10px);
-  box-shadow: 0 5px 10px #07212140;
+  border-radius: 7px;
+  box-shadow: 0 4px 8px #07212140;
   transition: transform 200ms ease-out;
 }
+.covers img + img {
+  margin-left: -21%;
+}
 .covers img:first-child {
-  transform: translate(-61%, 3%) rotate(-10deg);
+  transform: rotate(-8deg);
+}
+.covers img:last-child {
+  transform: rotate(8deg);
 }
 .covers img:nth-child(2) {
-  transform: translate(61%, 3%) rotate(10deg);
+  z-index: 1;
 }
-.charts button:is(:hover, :focus-visible) .covers img:last-child {
-  transform: translateY(-5px);
+.charts button:is(:hover, :focus-visible) img:first-child {
+  transform: translateX(-10%) rotate(-12deg);
 }
-.collectionSize {
-  gap: 12px;
-  margin: 24px auto;
-  font-weight: 700;
+.charts button:is(:hover, :focus-visible) img:last-child {
+  transform: translateX(10%) rotate(12deg);
 }
-.collectionSize .switcher {
-  margin: 0;
+.covers img:hover {
+  z-index: 2;
+  transform: translateY(-5px) scale(1.1);
 }
-.collectionSize button {
-  padding: 0 clamp(10px, 2vw, 18px);
-}
+.seasonNavigation,
+.collectionSize,
+.rankingFooter,
 .collectionActions {
   display: flex;
+  align-items: center;
+  gap: 10px;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
+}
+.seasonNavigation {
+  min-height: 48px;
+  gap: 4px;
+}
+.seasonNavigation .MuiIconButton-root {
+  color: var(--ink);
+  width: 44px;
+  height: 44px;
+  background: var(--tab);
+}
+.seasonNavigation .MuiIconButton-root:hover {
+  background: var(--tab-hover);
+}
+.seasonNavigation .MuiIconButton-root:disabled {
+  opacity: 0.45;
+}
+.seasonNavigation .MuiFormControlLabel-root {
+  margin: 0 0 0 auto;
+}
+.collections select {
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  border-radius: 9px;
+  padding: 0 10px;
+  min-height: 44px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+}
+.seasonNavigation select {
+  font-size: 24px;
+  font-weight: 800;
+  border: none;
+  background: transparent;
+}
+.collections select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.seasonGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.seasonEntry {
+  position: relative;
+  --art: clamp(90px, 8.2vw, 114px);
+  --inset: 14px;
+}
+.seasonChoice {
+  display: grid;
+  width: 100%;
+  grid-template-columns: var(--art) minmax(0, 1fr);
+  gap: var(--inset);
+  text-align: left;
+  padding: var(--inset);
+  border-radius: inherit;
+}
+.seasonArt {
+  position: relative;
+  width: 100%;
+  align-self: start;
+  display: block;
+  aspect-ratio: 5/7;
+  background: var(--tab);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.seasonArt img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 220ms ease-out, opacity 140ms ease-out;
+}
+.seasonArt img:first-child {
+  animation: seasonReveal 180ms ease-out;
+}
+@keyframes seasonReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.seasonArt img:not(:first-child) {
+  opacity: 0;
+}
+@media (hover: hover) {
+  .seasonChoice:has(.seasonInfo span:nth-of-type(2):hover) img:nth-child(2),
+  .seasonChoice:has(.seasonInfo span:nth-of-type(3):hover) img:nth-child(3) {
+    opacity: 1;
+  }
+  .seasonInfo span[title]:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+.seasonChoice:is(:hover, :focus-visible) img {
+  transform: scale(1.06);
+}
+.seasonEntry:hover,
+.charts button:hover {
+  border-color: var(--focus);
+}
+.seasonInfo {
+  display: block;
+  padding-bottom: 36px;
+  min-height: calc(35px + 3 * 14px * 1.65 + 36px);
+}
+.seasonInfo strong {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  margin-bottom: 6px;
+}
+.seasonInfo > span {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--hint);
+}
+.seasonInfo > span[title] {
+  animation: seasonReveal 180ms ease-out;
+}
+.seasonInfo > .seasonSkeletonLines {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.seasonSkeletonLines .MuiSkeleton-root {
+  height: calc(14px * 1.65);
+  transform: scale(1, 0.72);
+  transform-origin: left center;
+}
+.browseSeason {
+  position: absolute;
+  bottom: 6px;
+  left: calc(var(--art) + 2 * var(--inset));
+  display: flex;
+  align-items: center;
+  color: var(--focus);
+  font-size: 14px;
+  font-weight: 800;
+  min-height: 42px;
+}
+.browseSeasonSkeleton {
+  pointer-events: none;
+}
+.browseSeason:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rankingFooter {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  justify-content: space-between;
+}
+.collectionSize {
+  font-weight: 750;
+  text-transform: capitalize;
 }
 .collectionActions .MuiButton-root {
-  font-size: 17px;
-  min-height: 50px;
-  padding-inline: clamp(16px, 4vw, 32px);
+  min-height: 48px;
+  padding-inline: 22px;
+  font-size: 16px;
 }
-.collections > [role] {
-  margin-bottom: 14px;
+.collectionOptions > [role] {
+  margin-top: 12px;
 }
-@media (max-width: 385px) {
-  .collectionSize {
+.posterGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: 14px;
+  gap: 14px;
+}
+.posterGrid figure {
+  margin: 0;
+}
+.posterGrid img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 5/7;
+  object-fit: cover;
+  border-radius: 9px;
+  background: var(--tab);
+}
+.posterGrid figcaption {
+  margin-top: 5px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.chartPreview figcaption {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lineupPosters {
+  grid-template-columns: repeat(auto-fill, minmax(min(125px, 100%), 1fr));
+}
+@media (max-width: 1050px) {
+  .collections {
+    grid-template-columns: 29% minmax(0, 1fr);
+  }
+  .collections h2 {
+    font-size: 20px;
+  }
+  .charts button {
     flex-direction: column;
+    justify-content: center;
+    padding: 10px;
+  }
+  .covers {
+    width: 148px;
+  }
+  .seasonEntry {
+    --inset: 10px;
+  }
+}
+@media (max-width: 850px) {
+  .collections {
+    display: block;
+    width: 100%;
+  }
+  .collections h2 {
+    text-align: center;
+    font-size: 20px;
+    line-height: 1.4;
+  }
+  .charts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .covers {
+    width: min(92%, 154px);
+  }
+  .chartLabel {
+    font-size: 14px;
+    text-align: center;
+  }
+  .chartLabel svg {
+    display: none;
+  }
+  .seasonNavigation {
+    justify-content: center;
+  }
+  .seasonNavigation .MuiFormControlLabel-root {
+    margin: 0;
+  }
+  .rankingFooter {
+    justify-content: center;
+  }
+  .chartPreview .posterGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .chartPreview figure:nth-child(n + 4) {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .charts button {
+    min-height: 100px;
+    padding: 8px 2px;
+  }
+  .chartLabel {
+    font-size: 13px;
+    min-height: 34px;
+    line-height: 1.2;
+  }
+  .seasonGrid {
+    gap: 10px;
+    margin-top: 6px;
+  }
+
+  .seasonChoice {
+    grid-template-columns: minmax(0, 1fr);
     gap: 6px;
+  }
+  .seasonArt {
+    aspect-ratio: 1.25;
+  }
+  .seasonArt img {
+    object-position: 50% 30%;
+  }
+  .seasonInfo strong {
+    font-size: 18px;
+    margin-bottom: 2px;
+  }
+  .seasonInfo > span {
+    font-size: 13px;
+  }
+  .browseSeason {
+    left: 10px;
+    font-size: 13px;
+    bottom: 2px;
+  }
+  .collectionSize,
+  .collectionActions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .collectionActions .MuiButton-root {
+    flex: 1;
+    padding-inline: 8px;
+  }
+}
+
+@media (min-width: 851px) and (max-height: 780px) {
+  .rankingFooter {
+    margin-top: 14px;
+    padding-top: 14px;
+  }
+}
+@media (max-width: 360px) {
+  .browseSeason {
+    font-size: 12px;
+    left: 6px;
+  }
+  .browseSeason svg {
+    font-size: 16px;
   }
 }
