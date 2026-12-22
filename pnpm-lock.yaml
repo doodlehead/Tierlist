@@ -215,9 +215,6 @@ importers:
       react-dom:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
-      react-router:
-        specifier: ^7.18.8
-        version: 7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-sortablejs:
         specifier: ^6.1.4
         version: 6.1.4(patch_hash=9fd64a96bd3d38381053967de32750292727d672a25f2268bea47564ea8d247d)(@types/sortablejs@1.15.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sortablejs@1.15.6)
@@ -938,10 +935,6 @@ packages:
   convert-source-map@1.9.0:
     resolution: {integrity: sha512-ASFBup0Mz1uyiIjANan1jzLQami9z1PoYSZCiiYW2FczPbenXc45FZdBZLzOT+r6+iciuEModtmCti+hjaAk0A==}
 
-  cookie@1.0.2:
-    resolution: {integrity: sha512-9Kr/j4O16ISv8zBBhJoi4bXOYNTkFLOqSL3UDB0njXxCXNezjeyVrJyGOWtgfs/q2km1gwBcfH8q1yEGoMYunA==}
-    engines: {node: '>=18'}
-
   cosmiconfig@7.1.0:
     resolution: {integrity: sha512-AdmX6xUzdNASswsFtmwSt7Vj8po9IuqXm0UXz7QKPuEUmPB4XyjGfaAr2PSuELMwkRMVH1EpIkX5bTZGRB3eCA==}
     engines: {node: '>=10'}
@@ -1279,19 +1272,6 @@ packages:
   react-is@19.3.1:
     resolution: {integrity: sha512-RRieF6IyxQBkcK6pP8xOHprLTPW6QjRkbGdImtqNme+/hYVwCZkLQLdlZGOhUqXwkS9IEynaGvPJtv6XB/cz0Q==}
 
-  react-router@7.18.8:
-    resolution: {integrity: sha512-LnPnMZTy6gMR7HWjFAC30coppvwdLOfLgjG0qCkagWg5lc6mwlZngf1UxIW4iONj/DM91q+uttSr4w298Jytsw==}
-    engines: {node: '>=20.0.0'}
-    peerDependencies:
-      '@types/react': '>=18'
-      react: '>=18'
-      react-dom: '>=18'
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-      react-dom:
-        optional: true
-
   react-sortablejs@6.1.4:
     resolution: {integrity: sha512-fc7cBosfhnbh53Mbm6a45W+F735jwZ1UFIYSrIqcO/gRIFoDyZeMtgKlpV4DdyQfbCzdh5LoALLTDRxhMpTyXQ==}
     peerDependencies:
@@ -1326,9 +1306,6 @@ packages:
 
   scheduler@0.28.0:
     resolution: {integrity: sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==}
-
-  set-cookie-parser@2.7.1:
-    resolution: {integrity: sha512-IOc8uWeOZgnb3ptbCURJWNjWUPcO3ZnTTdzsurqERrP6nPyv+paC55vJM0LpOlT2ne+Ix+9+CRG1MNLlyZ4GjQ==}
 
   sortablejs@1.15.6:
     resolution: {integrity: sha512-aNfiuwMEpfBM/CN6LY0ibyhxPfPbyFeBTYJKCvzkJ2GkUpazIt3H+QIPAMHwqQ7tMKaHz1Qj+rJJCqljnf4p3A==}
@@ -1930,8 +1907,6 @@ snapshots:
 
   convert-source-map@1.9.0: {}
 
-  cookie@1.0.2: {}
-
   cosmiconfig@7.1.0:
     dependencies:
       '@types/parse-json': 4.0.2
@@ -2225,15 +2200,6 @@ snapshots:
 
   react-is@19.3.1: {}
 
-  react-router@7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
-    dependencies:
-      cookie: 1.0.2
-      react: 19.3.1
-      set-cookie-parser: 2.7.1
-    optionalDependencies:
-      '@types/react': 19.3.4
-      react-dom: 19.3.1(react@19.3.1)
-
   react-sortablejs@6.1.4(patch_hash=9fd64a96bd3d38381053967de32750292727d672a25f2268bea47564ea8d247d)(@types/sortablejs@1.15.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sortablejs@1.15.6):
     dependencies:
       '@types/sortablejs': 1.15.8
@@ -2285,8 +2251,6 @@ snapshots:
       '@rolldown/binding-win32-x64-msvc': 1.5.1
 
   scheduler@0.28.0: {}
-
-  set-cookie-parser@2.7.1: {}
 
   sortablejs@1.15.6: {}
 

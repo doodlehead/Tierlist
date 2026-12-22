@@ -63,9 +63,10 @@ const Header = () => {
           <p>
             <strong>Save and share.</strong> Save keeps one ranking per title or
             collection size in this browser. Resume or delete them from Saved,
-            next to Anime titles on the first screen. Download image creates a
-            JPEG to share. The options button beside it changes the file type,
-            quality and size.
+            next to Anime titles on the first screen. Share makes a link that
+            shows your ranking as it is now. Download image creates a JPEG, and
+            the options button beside it changes the file type, quality and
+            size.
           </p>
         </DialogContent>
         <DialogActions>

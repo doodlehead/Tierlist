@@ -112,6 +112,32 @@ export async function getTopAnime(
   return chartResults.parse(data).data;
 }
 
+// Looks up specific titles, since charts change after someone shares one.
+export async function getAnimeByIds(
+  ids: number[],
+  order: "score" | "members",
+  signal: AbortSignal,
+) {
+  const pages: number[][] = [];
+  for (let start = 0; start < ids.length; start += 100)
+    pages.push(ids.slice(start, start + 100));
+  const results = await Promise.all(
+    pages.map((page) =>
+      queuedGet(`${baseUrl}/anime`, {
+        signal,
+        params: {
+          ids: page.join(),
+          limit: 100,
+          sfw: true,
+          order_by: order,
+          sort: "desc",
+        },
+      }),
+    ),
+  );
+  return results.flatMap(({ data }) => chartResults.parse(data).data);
+}
+
 const seasonalResults = z.object({
   data: z.array(animeResult),
   pagination: z.object({

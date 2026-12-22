@@ -21,7 +21,8 @@
 - **Rank anime titles:** Start from the highest rated, most popular, or a specific season.
 - **Customize tiers:** Add, rename, recolour, reorder, or delete them.
 - **Save:** Keep rankings in your browser, then preview, resume, or delete them from **Saved**.
-- **Share:** Download an image in light or dark mode, or pick the file type, quality and size ([*Game of Thrones* example](images/README/GameOfThronesTierlistExample.png)).
+- **Share a link:** Friends see your ranking and can make their own from the same cast. No account or server storage, because the link holds the ranking.
+- **Download:** Get an image in light or dark mode, or pick the file type, quality and size ([*Game of Thrones* example](images/README/GameOfThronesTierlistExample.png)).
 
 ### Anime by season
 
@@ -143,8 +144,6 @@ pnpm test:visual                      # compare after your changes
   - Generated images are more costly in terms of time and money...
   - Infinite-craft style emojis?
 - Custom images upload
-- "Fork" or share a tierlist?
-  - encode info in the url to load into the app
 - Use a state management library like Redux/MobX/Zustand (if needed)
   - Jotai?
 - Progressive Web App?

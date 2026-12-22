@@ -1,9 +1,9 @@
 import { useId, useState } from "react";
-import { skipToken, useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { Button, Collapse, IconButton, Skeleton } from "@mui/material";
 import DeleteOutline from "@mui/icons-material/DeleteOutlineOutlined";
 import ExpandMore from "@mui/icons-material/ExpandMore";
-import { getTitleInfo } from "../../utils/media";
+import { titleInfoQuery } from "../../utils/castQuery";
 import type { Board } from "../Tierlist/boardReducer";
 import { tierTextColor } from "../Tierlist/constants";
 import { progress, timeAgo } from "../../saves/describe";
@@ -65,15 +65,8 @@ export default function SavedListRow({
   const resumeSave = useResumeSave();
   const [open, setOpen] = useState(false);
   const previewId = useId();
-  const { board, lookup, mediaId, kind } = list;
-  const found = useQuery({
-    queryKey: ["title-info", mediaId],
-    queryFn:
-      !list.title && lookup
-        ? ({ signal }) => getTitleInfo(lookup.type, lookup.id, signal)
-        : skipToken,
-    staleTime: Infinity,
-  });
+  const { board, mediaId, kind } = list;
+  const found = useQuery(titleInfoQuery(list.title ? undefined : list.lookup));
   // Don't hold up Resume while a failed lookup retries.
   const naming = found.isLoading && !found.failureCount;
   const info: SaveInfo | undefined = list.title

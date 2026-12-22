@@ -354,7 +354,7 @@ h1 {
 .boardView > button {
   margin-top: 15px;
 }
-.boardView > [role="alert"],
+.boardView > [role],
 .crash {
   margin-top: 20px;
 }

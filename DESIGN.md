@@ -174,7 +174,7 @@ The 5:7 title covers use 12px corners and a 1px translucent white frame inset by
 
 ## Components
 
-- **Buttons.** The solid ink button anchors Search and Download. Download joins an icon button that opens its options. Outlined buttons cover Save and Add tier, and drop their icons at 430px and below. Utility actions use text buttons. Material UI buttons have a 42px minimum height. Keyboard focus uses a 3px teal outline with a 3px offset.
+- **Buttons.** The solid ink button anchors Search and Download. Download joins an icon button that opens its options. Outlined buttons cover Share, Save and Add tier. At 430px and below the toolbar drops its icons so it stays on one row. Utility actions use text buttons. Material UI buttons have a 42px minimum height. Keyboard focus uses a 3px teal outline with a 3px offset.
 - **Segmented choices.** A file tab green track with 4px padding and 13px corners holds equal options with 10px corners and a 44px minimum height. Mint fills the selection. Use it for the ranking mode and download settings.
 - **Media search.** A mint selected tab contains the media selector. Neighboring tabs change media directly and deepen to `#c7e4d7` on hover. A 2px ink border groups the icon, field and submit button. The whole field gains a 3px teal outline on focus. An inline alert handles short queries. Provider errors use an alert with Retry.
 - **Title cards.** The artwork, inset frame and caption form one button. Suggested TV covers can use CSS illustrations. Other cards use provider art with a pale fallback surface. The title caption remains visible when an image fails. Search results add a quiet 14px line with the year and network or format, so titles with the same name can be told apart.
@@ -186,6 +186,7 @@ The 5:7 title covers use 12px corners and a 1px translucent white frame inset by
 - **Saved ranking banner.** When a title already has a save, a full-width sheet strip with a divider border offers Resume and Start fresh, as the collections footer does. Resume appears nowhere else on the board.
 - **Saved lists.** A side panel up to 460px wide lists saves on the sheet surface, separated by divider lines. Each row pairs a 60px cover with its progress and actions.
 - **Crash message.** When the board or first screen fails to render, an error alert with a Reload action takes its place and the masthead stays. On a board, Back still works, and the alert says when unsaved changes are kept.
+- **Shared ranking.** A shared link opens a read-only copy of the tiers at full width, with no tray or tier controls. The solid button is Make your own. A muted line under the title counts anything unranked or no longer available.
 - **Source credit.** One 13px muted line at the foot of the picker links to every data provider. It stays the same for all media types and rests at the bottom of tall windows, at least 64px below the picker. TVmaze’s licence requires its link.
 - **Dialogs.** Material UI dialogs place the title and content on the sheet surface, with actions grouped at the end. Confirmations name the action on the button, such as Replace or Discard, and start focus on Cancel. Leaving with unsaved changes offers Cancel, Discard and Save.
 

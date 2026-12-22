@@ -26,6 +26,9 @@ commands from the repository root.
   `src/utils/media.ts`, and anime collections in `src/utils/animeTitles.ts`.
 - Saves use media IDs as storage keys. `src/utils/mediaIds.ts` and
   `src/utils/animeBoards.ts` build and parse them. Keep the formats stable.
+- Shared links hold a whole ranking. `src/share/shareLink.ts` writes and reads
+  them, and `src/utils/paths.ts` holds the title addresses, which `vercel.json`
+  repeats. Keep both formats stable and every old link readable.
 - Game requests go through `/api/igdb`. `server/igdb.ts` holds the handler,
   used by `api/igdb.ts` on Vercel and by `vite.config.ts` in development. It
   needs `IGDB_CLIENT_ID` and `IGDB_CLIENT_SECRET`, for example in `.env.local`.
