@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { readSavedLists } from "./Tierlist/savedLists";
+import { readSavedLists } from "../../saves/savedLists";
 
 export function useSavedLists() {
   const [saves, setSaves] = useState(readSavedLists);

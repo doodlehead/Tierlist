@@ -1,8 +1,8 @@
 import { useEffect, useState, type CSSProperties, type Ref } from "react";
 import ArrowForward from "@mui/icons-material/ArrowForward";
 import CheckCircle from "@mui/icons-material/CheckCircle";
-import type { CharacterDragItem } from "../utils/common";
-import { FRONT_COVERS, loadFrontCovers } from "../utils/animeQueries";
+import type { CharacterDragItem } from "../../utils/common";
+import { FRONT_COVERS, loadFrontCovers } from "../../utils/animeQueries";
 
 interface Props {
   label: string;

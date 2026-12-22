@@ -1,8 +1,8 @@
-import { parseCollectionId } from "../../utils/animeBoards";
-import { SearchType } from "../../utils/common";
-import { parseTitleMediaId } from "../../utils/mediaIds";
-import { suggestions } from "../../utils/SuggestedSearches";
-import type { Board } from "./boardReducer";
+import { parseCollectionId } from "../utils/animeBoards";
+import { SearchType } from "../utils/common";
+import { parseTitleMediaId } from "../utils/mediaIds";
+import { suggestions } from "../utils/suggestedSearches";
+import type { Board } from "../components/Tierlist/boardReducer";
 import { restoreSave } from "./migrations";
 import { storageErrorMessage } from "./storage";
 

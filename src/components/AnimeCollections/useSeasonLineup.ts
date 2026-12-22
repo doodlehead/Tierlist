@@ -5,8 +5,8 @@ import {
   lastSeasonYear,
   seasons,
   type AnimeSeason,
-} from "../utils/animeSeasons";
-import { prefetchSeason, seasonPreviewQuery } from "../utils/animeQueries";
+} from "../../utils/animeSeasons";
+import { prefetchSeason, seasonPreviewQuery } from "../../utils/animeQueries";
 
 // Loads the selected season, plus the rest of its year while By season is open.
 // Results follow the order of `seasons`.

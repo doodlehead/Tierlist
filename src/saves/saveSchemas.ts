@@ -3,7 +3,7 @@ import {
   characterSchema,
   nonBlank,
   type CharacterDragItem,
-} from "../../utils/characterSchema";
+} from "../utils/characterSchema";
 
 const characters = z.array(characterSchema);
 export const saveVersion = 3;

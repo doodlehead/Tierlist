@@ -17,7 +17,7 @@ import {
   getTenraiTitle,
   searchTenrai,
   tenraiImage,
-} from "./Tenrai";
+} from "./tenrai";
 import { getShow, searchShow, getShowCharacters, tvMazeImage } from "./tvMaze";
 
 const CHAR_PLACEHOLDER_IMG = "https://artworks.thetvdb.com/person/actor.jpg";

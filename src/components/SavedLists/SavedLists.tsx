@@ -1,14 +1,14 @@
 import { useContext, useState } from "react";
 import { Button, Drawer, IconButton } from "@mui/material";
 import Close from "@mui/icons-material/Close";
-import MessageContext from "../contexts/MessageContext";
+import MessageContext from "../../contexts/MessageContext";
 import SavedListRow from "./SavedListRow";
 import {
   deleteSavedList,
   restoreSavedList,
   type SavedList,
-} from "./Tierlist/savedLists";
-import { storageErrorMessage, type Ranking } from "./Tierlist/storage";
+} from "../../saves/savedLists";
+import { storageErrorMessage, type Ranking } from "../../saves/storage";
 import styles from "./SavedLists.module.css";
 
 interface PanelProps {

@@ -11,7 +11,7 @@ import {
   getTopAnime,
   tenraiImage,
   type AnimeChart,
-} from "./Tenrai";
+} from "./tenrai";
 
 export interface AnimePreviewItem extends CharacterDragItem {
   format?: string;

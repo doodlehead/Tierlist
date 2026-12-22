@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import MessageContext from "../../contexts/MessageContext";
+import MessageContext from "../contexts/MessageContext";
 import { loadBoard, storageErrorMessage } from "./storage";
 
 // Reads a save picked outside the board. Explains why when it can't be opened.
