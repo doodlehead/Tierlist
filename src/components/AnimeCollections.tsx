@@ -1,184 +1,73 @@
-import { useContext, useEffect, useRef, useState } from "react";
-import { useQueries, useQueryClient } from "@tanstack/react-query";
-import { Alert, Button, LinearProgress } from "@mui/material";
-import ArrowForward from "@mui/icons-material/ArrowForward";
+import { useEffect, useRef, useState } from "react";
+import { useQueries } from "@tanstack/react-query";
 import CollectionTile from "./CollectionTile";
 import CollectionPreview from "./CollectionPreview";
-import { seasons } from "../utils/Tenrai";
-import type { CharacterDragItem } from "../utils/common";
+import RankingOptions from "./RankingOptions";
+import { chartSelection, useSeasonSelection } from "./rankingSelection";
 import SeasonPicker from "./SeasonPicker";
-import {
-  chartBoard,
-  charts,
-  seasonBoard,
-  type Size,
-} from "../utils/animeBoards";
-import { useFullSeason } from "./useFullSeason";
-import {
-  chartQuery,
-  currentSeason,
-  prefetchSeason,
-  seasonPreviewQuery,
-} from "../utils/animeQueries";
-import AppContext from "../contexts/AppContext";
-import type { Board } from "./Tierlist/boardReducer";
-import {
-  getSaveStatus,
-  loadBoard,
-  storageErrorMessage,
-} from "./Tierlist/storage";
+import type { Ranking } from "./Tierlist/storage";
+import { useSeasonLineup } from "./useSeasonLineup";
+import { charts, type Size } from "../utils/animeBoards";
+import { chartQuery } from "../utils/animeQueries";
+import { currentSeason, seasons } from "../utils/animeSeasons";
+import type { CharacterDragItem } from "../utils/common";
 import "./AnimeCollections.css";
 
-const seasonal = { id: "season", label: "By season" } as const;
-const collections = [...charts, seasonal];
-const sizes = [25, 50, 100] as const;
-
-export interface AnimeSelection {
-  mediaId: string;
-  title: string;
-  initial: CharacterDragItem[] | Board;
-}
+type Chart = (typeof charts)[number];
 
 export default function AnimeCollections({
   onStart,
 }: {
-  onStart: (selection: AnimeSelection, button: HTMLButtonElement) => void;
+  onStart: (ranking: Ranking, button: HTMLButtonElement) => void;
 }) {
-  const queryClient = useQueryClient();
-  const [chart, setChart] = useState<(typeof collections)[number]>();
-  const [preview, setPreview] = useState<(typeof charts)[number]>();
-  const actions = useRef<HTMLDivElement>(null);
-  const seasonButton = useRef<HTMLButtonElement>(null);
-  const seasonHeading = useRef<HTMLHeadingElement>(null);
+  const [collection, setCollection] = useState<Chart | "season">();
+  const [preview, setPreview] = useState<Chart>();
   const [chartSize, setChartSize] = useState(25);
   const [seasonSize, setSeasonSize] = useState<Size>(25);
   const [period, setPeriod] = useState(currentSeason);
-  const lastSeasonCovers = useRef<CharacterDragItem[] | undefined>(undefined);
-  const bySeason = chart?.id === "season";
-  const previews = useQueries({
+  const footer = useRef<HTMLDivElement>(null);
+  const seasonButton = useRef<HTMLButtonElement>(null);
+  const seasonHeading = useRef<HTMLHeadingElement>(null);
+  const bySeason = collection === "season";
+
+  const chartResults = useQueries({
     queries: charts.map(({ id }) => chartQuery(id)),
   });
-  const chartResult = (id?: string) =>
-    previews[
-      Math.max(
-        0,
-        charts.findIndex((option) => option.id === id)
-      )
-    ];
-  const chartResults = chartResult(chart?.id);
-  const previewResults = chartResult(preview?.id);
-  const lineup = useQueries({
-    queries: seasons.map((season) => {
-      const target = { ...period, season };
-      return {
-        ...seasonPreviewQuery(target),
-        enabled: bySeason || season === period.season,
-      };
-    }),
-  });
-  const seasonResults = lineup[seasons.indexOf(period.season)];
-  const first = seasonResults.data;
-  useEffect(() => {
-    if (first?.highlights?.length) {
-      lastSeasonCovers.current = first.highlights;
-    }
-  }, [first?.highlights]);
-  const lineupSettled = lineup.every((entry) => !entry.isFetching);
+  const chartResult = (chart: Chart) => chartResults[charts.indexOf(chart)];
+  const previewResult = preview && chartResult(preview);
 
-  // Have the rest of the year ready before By season opens.
-  const seasonReady = !!first;
+  const lineup = useSeasonLineup(period, bySeason);
+  const seasonResult = lineup[seasons.indexOf(period.season)];
+  const seasonSelection = useSeasonSelection(
+    period,
+    seasonSize,
+    seasonResult,
+    bySeason
+  );
+  const highlights = seasonResult.data?.highlights;
+  // Keep the last covers on the By season tile while another season loads.
+  const lastSeasonCovers = useRef<CharacterDragItem[] | undefined>(undefined);
   useEffect(() => {
-    if (bySeason || !seasonReady) return;
-    for (const season of seasons)
-      void prefetchSeason(queryClient, {
-        year: period.year,
-        season,
-        continuing: period.continuing,
-      });
-  }, [bySeason, seasonReady, period.year, period.continuing, queryClient]);
+    if (highlights?.length) lastSeasonCovers.current = highlights;
+  }, [highlights]);
 
-  // Prefetch adjacent years after the active year settles, prioritizing the
-  // previous year since users usually browse backward.
-  useEffect(() => {
-    if (!bySeason || !lineupSettled) return;
-    const lastYear = new Date().getFullYear() + 1;
-    const adjacentYears = [period.year - 1, period.year + 1].filter(
-      (year) => year >= 1917 && year <= lastYear
+  const scrollToFooter = () =>
+    requestAnimationFrame(() =>
+      footer.current?.scrollIntoView({ block: "nearest" })
     );
-    if (!adjacentYears.length) return;
-    const timer = window.setTimeout(() => {
-      for (const year of adjacentYears)
-        for (const season of seasons)
-          void prefetchSeason(queryClient, {
-            year,
-            season,
-            continuing: period.continuing,
-          });
-    }, 400);
-    return () => window.clearTimeout(timer);
-  }, [bySeason, lineupSettled, period.year, period.continuing, queryClient]);
-  const count = first?.total;
-  const needsMore = bySeason && seasonSize === "All" && first?.more;
-  const fullSeason = useFullSeason(period, seasonResults, !!needsMore);
-  const selection = !bySeason
-    ? chartResults
-    : needsMore
-    ? fullSeason
-    : seasonResults;
-  // When the requested size exceeds a shorter season, select the full set.
-  const size = !bySeason
-    ? chartSize
-    : seasonSize !== "All" && count !== undefined && seasonSize > count
-    ? "All"
-    : seasonSize;
-  const available = !bySeason
-    ? chartResults.data
-    : needsMore
-    ? fullSeason.data
-    : first?.items;
-  const items = size === "All" ? available : available?.slice(0, size);
-  const { setMessage } = useContext(AppContext);
-  const board = !chart
-    ? undefined
-    : bySeason
-    ? seasonBoard(period, size)
-    : chartBoard(chart, chartSize);
-  const saved = board && getSaveStatus(board.mediaId) === "saved";
-  // A shortened catalogue can disable a size that still has a local snapshot.
-  const unavailableSaves =
-    bySeason && count !== undefined
-      ? sizes.filter(
-          (limit) =>
-            limit > count &&
-            getSaveStatus(seasonBoard(period, limit).mediaId) === "saved"
-        )
-      : [];
 
-  const resume = (button: HTMLButtonElement, target = board) => {
-    try {
-      if (!target) return;
-      const snapshot = loadBoard(target.mediaId);
-      if (snapshot) onStart({ ...target, initial: snapshot }, button);
-      else
-        setMessage?.({
-          text: "This save is no longer available.",
-          severity: "warning",
-        });
-    } catch (error) {
-      setMessage?.({ text: storageErrorMessage(error), severity: "error" });
-    }
+  const chooseChart = (chart: Chart) => {
+    setCollection(chart);
+    setPreview(undefined);
+    scrollToFooter();
   };
 
-  const chooseCollection = (option: (typeof collections)[number]) => {
-    setChart(option);
+  const chooseSeason = () => {
+    setCollection("season");
     setPreview(undefined);
     requestAnimationFrame(() => {
-      if (option.id === "season") {
-        seasonHeading.current?.focus({ preventScroll: true });
-        seasonHeading.current?.scrollIntoView({ block: "nearest" });
-      } else {
-        actions.current?.scrollIntoView({ block: "nearest" });
-      }
+      seasonHeading.current?.focus({ preventScroll: true });
+      seasonHeading.current?.scrollIntoView({ block: "nearest" });
     });
   };
 
@@ -188,57 +77,56 @@ export default function AnimeCollections({
         <div className="collectionChoices">
           <h2 id="collection-heading">Pick an anime collection</h2>
           <div className="charts">
-            {collections.map((option, index) => {
-              const result =
-                option.id === "season" ? seasonResults : previews[index];
+            {charts.map((chart) => {
+              const result = chartResult(chart);
               return (
                 <CollectionTile
-                  key={option.id}
-                  label={option.label}
-                  buttonRef={option.id === "season" ? seasonButton : undefined}
-                  covers={
-                    option.id === "season"
-                      ? first?.highlights ?? lastSeasonCovers.current
-                      : previews[index].data
-                  }
-                  selected={
-                    option.id === "season" ? undefined : chart === option
-                  }
+                  key={chart.id}
+                  label={chart.label}
+                  covers={result.data}
+                  selected={collection === chart}
                   loading={result.isFetching && !result.data}
                   error={result.isError}
                   onSelect={() => {
-                    chooseCollection(option);
+                    chooseChart(chart);
                     if (result.isError) void result.refetch();
                   }}
-                  onPreview={
-                    option.id === "season"
-                      ? undefined
-                      : () => setPreview(option)
-                  }
+                  onPreview={() => setPreview(chart)}
                 />
               );
             })}
+            <CollectionTile
+              label="By season"
+              buttonRef={seasonButton}
+              covers={highlights ?? lastSeasonCovers.current}
+              loading={seasonResult.isFetching && !seasonResult.data}
+              error={seasonResult.isError}
+              onSelect={() => {
+                chooseSeason();
+                if (seasonResult.isError) void seasonResult.refetch();
+              }}
+            />
           </div>
         </div>
       )}
-      {preview && (
+      {preview && previewResult && (
         <CollectionPreview
           title={`${preview.label} anime · Top ${chartSize}`}
-          items={previewResults.data?.slice(0, chartSize) ?? []}
-          loading={previewResults.isFetching}
+          items={previewResult.data?.slice(0, chartSize) ?? []}
+          loading={previewResult.isFetching}
           onRetry={
-            previewResults.isError
-              ? () => void previewResults.refetch()
+            previewResult.isError
+              ? () => void previewResult.refetch()
               : undefined
           }
           onClose={() => setPreview(undefined)}
-          action={`${chart === preview ? "Continue with" : "Choose"} ${
+          action={`${collection === preview ? "Continue with" : "Choose"} ${
             preview.label
           }`}
-          onChoose={() => chooseCollection(preview)}
+          onChoose={() => chooseChart(preview)}
         />
       )}
-      {chart && board && (
+      {collection && (
         <div className="collectionOptions">
           {bySeason && (
             <>
@@ -252,95 +140,29 @@ export default function AnimeCollections({
                   if (
                     next.year === period.year &&
                     next.continuing === period.continuing
-                  ) {
-                    requestAnimationFrame(() =>
-                      actions.current?.scrollIntoView({ block: "nearest" })
-                    );
-                  }
+                  )
+                    scrollToFooter();
                 }}
                 lineup={lineup}
                 onBack={() => {
-                  setChart(undefined);
-
+                  setCollection(undefined);
                   requestAnimationFrame(() => seasonButton.current?.focus());
                 }}
               />
             </>
           )}
-          {selection.isFetching && !items && (!bySeason || needsMore) && (
-            <LinearProgress aria-label="Loading anime" />
-          )}
-          {!selection.isFetching && !items?.length && (
-            <Alert
-              severity={selection.isError ? "error" : "info"}
-              action={
-                <Button onClick={() => selection.refetch()}>Retry</Button>
-              }
-            >
-              {selection.isError
-                ? "Could not load this anime collection."
-                : "No titles available in this collection."}
-            </Alert>
-          )}
-          <div className="rankingFooter" ref={actions}>
-            <label className="collectionSize">
-              <span>
-                {bySeason ? period.season + " " + period.year : chart.label}
-              </span>
-              <select
-                aria-label="Number of titles"
-                value={size}
-                onChange={(event) => {
-                  const next = event.target.value;
-                  if (bySeason)
-                    setSeasonSize(next === "All" ? "All" : Number(next));
-                  else setChartSize(Number(next));
-                }}
-              >
-                {sizes.map((limit) => (
-                  <option
-                    key={limit}
-                    value={limit}
-                    disabled={bySeason && count !== undefined && limit > count}
-                  >
-                    Top {limit}
-                  </option>
-                ))}
-                {bySeason && <option value="All">All titles</option>}
-              </select>
-            </label>
-            <div className="collectionActions">
-              {saved && (
-                <Button
-                  variant="contained"
-                  onClick={(event) => resume(event.currentTarget)}
-                >
-                  Resume
-                </Button>
-              )}
-              <Button
-                variant={saved ? "outlined" : "contained"}
-                endIcon={!saved && <ArrowForward />}
-                disabled={!items?.length}
-                onClick={(event) => {
-                  if (items?.length)
-                    onStart({ ...board, initial: items }, event.currentTarget);
-                }}
-              >
-                {saved ? "Start fresh" : "Start ranking"}
-              </Button>
-            </div>
-          </div>
-          {unavailableSaves.map((limit) => (
-            <Button
-              key={limit}
-              onClick={(event) =>
-                resume(event.currentTarget, seasonBoard(period, limit))
-              }
-            >
-              Resume saved Top {limit}
-            </Button>
-          ))}
+          <RankingOptions
+            selection={
+              bySeason
+                ? seasonSelection
+                : chartSelection(collection, chartSize, chartResult(collection))
+            }
+            footerRef={footer}
+            onChangeSize={(size) =>
+              bySeason ? setSeasonSize(size) : setChartSize(Number(size))
+            }
+            onStart={onStart}
+          />
         </div>
       )}
     </section>

@@ -3,12 +3,10 @@ import {
   useQuery,
   type UseQueryResult,
 } from "@tanstack/react-query";
-import type { AnimeSeason } from "../utils/Tenrai";
-import { getFullSeason, type getSeasonPreview } from "../utils/media";
+import type { AnimeSeason } from "../utils/animeSeasons";
+import { getFullSeason, type SeasonPreview } from "../utils/animeTitles";
 
-export type SeasonResult = UseQueryResult<
-  Awaited<ReturnType<typeof getSeasonPreview>>
->;
+export type SeasonResult = UseQueryResult<SeasonPreview>;
 
 // Browsing the lineup and ranking All share the same remaining pages.
 export function useFullSeason(

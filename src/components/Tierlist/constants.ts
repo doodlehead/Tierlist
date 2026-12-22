@@ -1,3 +1,5 @@
+import { getContrastRatio } from "@mui/material/styles";
+
 export const tierPalette = [
   { name: "Red", color: "#ff7f7f" },
   { name: "Red orange", color: "#ffbf7f" },
@@ -16,7 +18,7 @@ export const tierPalette = [
   { name: "White", color: "#f7f7f7" },
 ];
 
-export const DefaultTiers = ["S", "A", "B", "C", "D", "E", "F"];
+export const defaultTiers = ["S", "A", "B", "C", "D", "E", "F"];
 
 // Let swipes scroll the page. Hold briefly to drag a character on touchscreens.
 export const characterDragOptions = {
@@ -30,3 +32,7 @@ export const characterDragOptions = {
 
 export const defaultTierColor = (index: number) =>
   tierPalette[index % tierPalette.length].color;
+
+// Labels use dark ink unless the tier color is too dark to read it on.
+export const tierTextColor = (background: string) =>
+  getContrastRatio(background, "#121926") < 4.5 ? "white" : "#121926";

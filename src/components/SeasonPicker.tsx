@@ -5,12 +5,14 @@ import { Button, Checkbox, FormControlLabel, IconButton } from "@mui/material";
 import ArrowBack from "@mui/icons-material/ArrowBack";
 import ChevronLeft from "@mui/icons-material/ChevronLeft";
 import ChevronRight from "@mui/icons-material/ChevronRight";
-
-import { seasons, type AnimeSeason } from "../utils/Tenrai";
+import {
+  firstSeasonYear,
+  lastSeasonYear,
+  seasons,
+  type AnimeSeason,
+} from "../utils/animeSeasons";
+import { capitalize } from "../utils/common";
 import { useFullSeason, type SeasonResult } from "./useFullSeason";
-
-const firstYear = 1917;
-const capitalize = (name: string) => name[0].toUpperCase() + name.slice(1);
 
 export default function SeasonPicker({
   value,
@@ -34,7 +36,7 @@ export default function SeasonPicker({
     !!preview
   );
 
-  const lastYear = new Date().getFullYear() + 1;
+  const lastYear = lastSeasonYear();
   return (
     <div className="seasonPicker">
       <div className="seasonNavigation">
@@ -44,7 +46,7 @@ export default function SeasonPicker({
         <div className="yearPicker">
           <IconButton
             aria-label="Previous year"
-            disabled={year === firstYear}
+            disabled={year === firstSeasonYear}
             onClick={() => onChange({ ...value, year: year - 1 })}
           >
             <ChevronLeft />
@@ -56,7 +58,7 @@ export default function SeasonPicker({
               onChange({ ...value, year: Number(event.target.value) })
             }
           >
-            {Array.from({ length: lastYear - firstYear + 1 }, (_, i) => (
+            {Array.from({ length: lastYear - firstSeasonYear + 1 }, (_, i) => (
               <option key={i}>{lastYear - i}</option>
             ))}
           </select>

@@ -18,8 +18,10 @@ Use Node 26 and pnpm 12.30.1 to match CI. Run commands from the repository root.
   the UI to `boardReducer.ts`. Local saves live in `storage.ts` and PNG export
   lives in `export.ts`. Keep older saves readable.
 - Keep provider-specific API calls in `src/utils/tvMaze.ts`,
-  `src/utils/Tenrai.ts`, and `src/utils/igdb.ts`. Normalize results in
-  `src/utils/media.ts`.
+  `src/utils/Tenrai.ts`, and `src/utils/igdb.ts`. Normalize titles and casts in
+  `src/utils/media.ts`, and anime collections in `src/utils/animeTitles.ts`.
+- Saves use media IDs as storage keys. `src/utils/mediaIds.ts` and
+  `src/utils/animeBoards.ts` build and parse them. Keep the formats stable.
 - Game requests go through `/api/igdb`. `server/igdb.ts` holds the handler,
   used by `api/igdb.ts` on Vercel and by `vite.config.ts` in development. It
   needs `IGDB_CLIENT_ID` and `IGDB_CLIENT_SECRET`, for example in `.env.local`.

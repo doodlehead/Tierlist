@@ -14,6 +14,10 @@ const cast = z.array(
   })
 );
 
+export function tvMazeImage(source?: { image?: z.infer<typeof image> } | null) {
+  return source?.image?.medium?.trim() || undefined;
+}
+
 export async function searchShow(query: string, signal: AbortSignal) {
   const { data } = await axios.get<unknown>(`${baseUrl}/search/shows`, {
     params: { q: query },
@@ -35,6 +39,3 @@ export async function getShowCharacters(showId: number, signal: AbortSignal) {
   });
   return cast.parse(data);
 }
-
-export const MISSING_IMAGE_PLACEHOLDER =
-  "https://static.tvmaze.com/images/no-img/no-img-portrait-clean.png";

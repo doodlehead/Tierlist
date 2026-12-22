@@ -1,7 +1,7 @@
-import { chartBoard, charts, seasonBoard } from "../../utils/animeBoards";
+import { parseCollectionId } from "../../utils/animeBoards";
 import { SearchType } from "../../utils/common";
+import { parseTitleMediaId } from "../../utils/mediaIds";
 import { suggestions } from "../../utils/SuggestedSearches";
-import type { AnimeSeason } from "../../utils/Tenrai";
 import type { Board } from "./boardReducer";
 import { restoreSave } from "./migrations";
 import { storageErrorMessage } from "./storage";
@@ -24,50 +24,29 @@ export interface SavedList extends SaveSource {
   error?: string;
 }
 
-const titlePrefixes = [
-  { pattern: /^tv-(\d+)$/, type: SearchType.TVshow, kind: "TV show" },
-  { pattern: /^anime-(\d+)$/, type: SearchType.Anime, kind: "Anime" },
-  { pattern: /^manga(\d+)$/, type: SearchType.Manga, kind: "Manga" },
-  { pattern: /^game-(\d+)$/, type: SearchType.Game, kind: "Game" },
-];
-const seasonPattern =
-  /^anime-season-(\d{4})-(winter|spring|summer|fall)-(inclusive|premieres)-(\d+|All)$/;
-const chartPattern = /^anime-chart-(rated|popular)-(\d+)$/;
+const kinds: Record<SearchType, string> = {
+  [SearchType.TVshow]: "TV show",
+  [SearchType.Anime]: "Anime",
+  [SearchType.Manga]: "Manga",
+  [SearchType.Game]: "Game",
+};
 
 // Local storage also holds preferences, so only recognise ranking keys.
 function parseMediaId(mediaId: string): SaveSource | undefined {
-  for (const { pattern, type, kind } of titlePrefixes) {
-    const match = pattern.exec(mediaId);
-    if (!match) continue;
-    const id = Number(match[1]);
-    const known = suggestions[type].find((item) => item.id === id);
+  const lookup = parseTitleMediaId(mediaId);
+  if (lookup) {
+    const known = suggestions[lookup.type].find(({ id }) => id === lookup.id);
     return {
-      kind,
+      kind: kinds[lookup.type],
       anime: false,
       title: known?.label,
       imageUrl: known?.imageUrl,
-      lookup: { type, id },
+      lookup,
     };
   }
-  const season = seasonPattern.exec(mediaId);
-  if (season) {
-    const [, year, name, filter, size] = season;
-    const { title } = seasonBoard(
-      {
-        year: Number(year),
-        season: name as AnimeSeason["season"],
-        continuing: filter === "inclusive",
-      },
-      size === "All" ? size : Number(size)
-    );
-    return { kind: "Anime titles", anime: true, title };
-  }
-  const chart = chartPattern.exec(mediaId);
-  const option = charts.find(({ id }) => id === chart?.[1]);
-  if (chart && option) {
-    const { title } = chartBoard(option, Number(chart[2]));
-    return { kind: "Anime titles", anime: true, title };
-  }
+  const collection = parseCollectionId(mediaId);
+  if (collection)
+    return { kind: "Anime titles", anime: true, title: collection.title };
 }
 
 function readSavedList(mediaId: string, raw: string): SavedList | undefined {

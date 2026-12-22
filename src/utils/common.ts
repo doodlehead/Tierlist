@@ -17,3 +17,19 @@ export interface SnackbarMessage {
   text: string;
   severity: "error" | "warning" | "info" | "success";
 }
+
+export const MISSING_IMAGE_PLACEHOLDER =
+  "https://static.tvmaze.com/images/no-img/no-img-portrait-clean.png";
+
+export const capitalize = (text: string) =>
+  text.charAt(0).toUpperCase() + text.slice(1);
+
+// Preserve provider order while keeping drag and save IDs unique.
+export function uniqueById<T extends { id: number }>(items: T[]) {
+  const seen = new Set<number>();
+  return items.filter(({ id }) => {
+    if (seen.has(id)) return false;
+    seen.add(id);
+    return true;
+  });
+}

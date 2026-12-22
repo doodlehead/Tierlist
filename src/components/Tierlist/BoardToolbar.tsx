@@ -1,21 +1,11 @@
 import { useContext, useState, type RefObject } from "react";
-import {
-  Alert,
-  Box,
-  Button,
-  ButtonGroup,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogContentText,
-  DialogActions,
-} from "@mui/material";
+import { Alert, Box, Button, ButtonGroup } from "@mui/material";
 import Add from "@mui/icons-material/Add";
 import Save from "@mui/icons-material/Save";
 import SaveAlt from "@mui/icons-material/SaveAlt";
 import Restore from "@mui/icons-material/Restore";
 import Tune from "@mui/icons-material/Tune";
-import AppContext from "../../contexts/AppContext";
+import MessageContext from "../../contexts/MessageContext";
 import type { Board } from "./boardReducer";
 import {
   getSaveStatus,
@@ -25,6 +15,7 @@ import {
   storageErrorMessage,
   storageUnavailable,
 } from "./storage";
+import ConfirmLoadDialog from "./ConfirmLoadDialog";
 import { exportBoard } from "./export";
 import ExportDialog from "./ExportDialog";
 import styles from "./Tierlist.module.css";
@@ -54,25 +45,28 @@ const BoardToolbar = ({
   onAdd,
   onLoad,
 }: Props) => {
-  const { setMessage } = useContext(AppContext);
+  const showMessage = useContext(MessageContext);
   // ListMaker keys the board by media ID, so switching titles resets the
   // Load button and confirmation dialog along with the board.
   const [saveStatus, setSaveStatus] = useState(() => getSaveStatus(mediaId));
   const [confirmLoadOpen, setConfirmLoadOpen] = useState(false);
 
-  const [fresh, setFresh] = useState(entry === "fresh");
   const [exporting, setExporting] = useState(false);
   const [optionsOpen, setOptionsOpen] = useState(false);
+  // An unopened save is one this board would replace without showing it first.
   const [unopened, setUnopened] = useState(
     saveStatus === "saved" && entry !== "resumed"
   );
+  const [promptDismissed, setPromptDismissed] = useState(entry === "fresh");
+  const promptToResume = unopened && !promptDismissed;
+
   const handleExport = async () => {
     if (!boardRef.current || exporting) return;
     setExporting(true);
     try {
       await exportBoard(boardRef.current, title, mediaId);
     } catch {
-      setMessage?.({
+      showMessage({
         text: "Could not create the image. Try downloading again.",
         severity: "error",
       });
@@ -82,22 +76,22 @@ const BoardToolbar = ({
   };
 
   const handleSave = () => {
+    if (
+      unopened &&
+      !window.confirm("Replace your saved ranking in this browser?")
+    )
+      return;
     try {
-      if (
-        unopened &&
-        !window.confirm("Replace your saved ranking in this browser?")
-      )
-        return;
       saveBoard(mediaId, board, info);
       setUnopened(false);
       onSaved(board);
       setSaveStatus("saved");
-      setMessage?.({ 
+      showMessage({
         text: "Saved. Find it under Saved on the home page.",
         severity: "success",
       });
     } catch (error) {
-      setMessage?.({ text: storageErrorMessage(error), severity: "error" });
+      showMessage({ text: storageErrorMessage(error), severity: "error" });
     }
   };
 
@@ -105,17 +99,21 @@ const BoardToolbar = ({
     setConfirmLoadOpen(false);
     try {
       const saved = loadBoard(mediaId);
+      setUnopened(false);
       if (!saved) {
-        setUnopened(false);
         setSaveStatus("empty");
         return;
       }
-      setUnopened(false);
       onLoad(saved);
-      setMessage?.({ text: "Loaded saved tierlist!", severity: "success" });
+      showMessage({ text: "Loaded saved tierlist!", severity: "success" });
     } catch (error) {
-      setMessage?.({ text: storageErrorMessage(error), severity: "error" });
+      showMessage({ text: storageErrorMessage(error), severity: "error" });
     }
+  };
+
+  const requestLoad = () => {
+    if (dirty) setConfirmLoadOpen(true);
+    else handleLoad();
   };
 
   return (
@@ -125,7 +123,7 @@ const BoardToolbar = ({
           {storageUnavailable}
         </Alert>
       )}
-      {unopened && !fresh && (
+      {promptToResume && (
         <Box
           sx={{
             display: "flex",
@@ -135,18 +133,13 @@ const BoardToolbar = ({
             mb: 1,
           }}
         >
-          {dirty ? (
-            <small>Unsaved changes</small>
-          ) : (
-            <small>Ranking saved in this browser</small>
-          )}
-          <Button
-            variant="contained"
-            onClick={() => (dirty ? setConfirmLoadOpen(true) : handleLoad())}
-          >
+          <small>
+            {dirty ? "Unsaved changes" : "Ranking saved in this browser"}
+          </small>
+          <Button variant="contained" onClick={requestLoad}>
             Resume
           </Button>
-          <Button onClick={() => setFresh(true)}>
+          <Button onClick={() => setPromptDismissed(true)}>
             {dirty ? "Keep editing" : "Start fresh"}
           </Button>
         </Box>
@@ -154,7 +147,7 @@ const BoardToolbar = ({
       <Box
         sx={{ display: "flex", flexWrap: "wrap", gap: 1, alignItems: "center" }}
       >
-        {dirty && (!unopened || fresh) && <small>Unsaved changes</small>}
+        {dirty && !promptToResume && <small>Unsaved changes</small>}
         <ButtonGroup variant="contained" disableElevation disabled={exporting}>
           <Button onClick={handleExport} startIcon={<SaveAlt />}>
             {exporting ? "Creating" : "Download"}
@@ -174,7 +167,7 @@ const BoardToolbar = ({
         </Button>
         {saveStatus === "saved" && (
           <Button
-            onClick={() => (dirty ? setConfirmLoadOpen(true) : handleLoad())}
+            onClick={requestLoad}
             variant="outlined"
             startIcon={<Restore />}
           >
@@ -194,30 +187,11 @@ const BoardToolbar = ({
           onClose={() => setOptionsOpen(false)}
         />
       )}
-      <Dialog
+      <ConfirmLoadDialog
         open={confirmLoadOpen}
+        onConfirm={handleLoad}
         onClose={() => setConfirmLoadOpen(false)}
-        aria-labelledby="load-confirm-dialog-title"
-        aria-describedby="load-confirm-dialog-description"
-      >
-        <DialogTitle id="load-confirm-dialog-title">
-          Load saved tierlist?
-        </DialogTitle>
-        <DialogContent>
-          <DialogContentText id="load-confirm-dialog-description">
-            Loading your saved tierlist will replace your current tiers and
-            rankings. Are you sure you want to continue?
-          </DialogContentText>
-        </DialogContent>
-        <DialogActions>
-          <Button autoFocus onClick={() => setConfirmLoadOpen(false)}>
-            No
-          </Button>
-          <Button onClick={handleLoad} variant="contained">
-            Yes
-          </Button>
-        </DialogActions>
-      </Dialog>
+      />
     </>
   );
 };

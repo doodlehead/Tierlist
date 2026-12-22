@@ -1,5 +1,5 @@
 import type { CharacterDragItem } from "../../utils/common";
-import { defaultTierColor, DefaultTiers } from "./constants";
+import { defaultTierColor, defaultTiers } from "./constants";
 
 export interface BoardTier {
   id: number;
@@ -35,18 +35,21 @@ type BoardAction =
     }
   | { type: "assign"; characterId: number; tierId: number | null };
 
+// Anime title boards swap the last tier for this one.
+const unseenTier = "Haven’t seen";
+
 export function createBoard(
   characters: CharacterDragItem[],
   anime = false
 ): Board {
   const labels = anime
-    ? ["S", "A", "B", "C", "D", "E", "Haven’t seen"]
-    : DefaultTiers;
+    ? [...defaultTiers.slice(0, -1), unseenTier]
+    : defaultTiers;
   return {
     tiers: labels.map((name, id) => ({
       id,
       name,
-      color: name === "Haven’t seen" ? "#cfcfcf" : defaultTierColor(id),
+      color: name === unseenTier ? "#cfcfcf" : defaultTierColor(id),
       items: [],
     })),
     // Sortable adds flags to its items. Keep them off the cached cast.

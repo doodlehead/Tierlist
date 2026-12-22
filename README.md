@@ -121,15 +121,12 @@ pnpm test:visual                      # compare after your changes
 - Character pool sorting/filtering?
   - Alphabetical, favorites, default, etc.
   - **main/supporting toggle**
-- Better image export
-  - Quick export will pick default settings like now
-  - Add "customize export" option that will allow more options:
-    - show unsorted section
-    - resolution, compression, format?
-  - settings dropdown maybe?
 - Add search box to the expanded unranked tray on mobile so I can filter characters by name without scrolling through the whole cast?
 - Rank anything
   - use icons or emojis like Infinite Craft does in combination with a simple small LLM (local or something really cheap like Genma 4?)
+- Gacha games catgeory
+  - investigate APIs to use
+  - Might have to handle them case-by-case...
 - Clear tier and clear all characters actions
 - Dynamic recommendations based on recent shows/anime?
 - Custom image generation with GenAI?
@@ -137,9 +134,10 @@ pnpm test:visual                      # compare after your changes
   - Hard-coded client-side, pre-generated examples
   - Custom, on-demand generation of items based on GenAI?
   - Generated images are more costly in terms of time and money...
+  - Infinite-craft style emojis?
 - Custom images upload
-- "Fork" a tierlist?
-  - What did I mean by this? (lol)
+- "Fork" or share a tierlist?
+  - encode info in the url to load into the app
 - Use a state management library like Redux/MobX/Zustand (if needed)
   - Jotai?
 - Progressive Web App?

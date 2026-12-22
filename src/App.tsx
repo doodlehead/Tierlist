@@ -1,45 +1,45 @@
-import { useState, ReactElement } from "react";
+import { useState } from "react";
 import "./App.css";
 import ListMaker from "./pages/ListMaker";
 import Header from "./components/Header";
-import AppContext from "./contexts/AppContext";
+import MessageContext from "./contexts/MessageContext";
 import { Alert, CssBaseline, Snackbar } from "@mui/material";
-import { SnackbarMessage } from "./utils/common";
+import type { SnackbarMessage } from "./utils/common";
 
-const App = (): ReactElement => {
+const App = () => {
   const [message, setMessage] = useState<SnackbarMessage>({
     text: "",
     severity: "success",
   });
 
-  const handleCloseMessage = (): void => {
+  // Keep the severity so the alert doesn't change color while it closes.
+  const handleCloseMessage = () =>
     setMessage({ text: "", severity: message.severity });
-  };
 
   return (
     <div id="app">
       <CssBaseline />
-      <AppContext.Provider value={{ setMessage }}>
+      <MessageContext.Provider value={setMessage}>
         <Header />
         <div id="appContent">
           <ListMaker />
         </div>
         <Snackbar
-          key={message?.text}
+          key={message.text}
           autoHideDuration={4500}
           onClose={handleCloseMessage}
-          open={Boolean(message?.text)}
+          open={Boolean(message.text)}
         >
           <Alert
             elevation={6}
             variant="filled"
             onClose={handleCloseMessage}
-            severity={message?.severity}
+            severity={message.severity}
           >
-            {message?.text}
+            {message.text}
           </Alert>
         </Snackbar>
-      </AppContext.Provider>
+      </MessageContext.Provider>
     </div>
   );
 };

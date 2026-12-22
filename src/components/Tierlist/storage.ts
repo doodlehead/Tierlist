@@ -1,5 +1,6 @@
+import type { CharacterDragItem } from "../../utils/common";
 import type { Board } from "./boardReducer";
-import { getSaveVersion, restoreBoard, SaveFormatError } from "./migrations";
+import { getSaveVersion, restoreSave, SaveFormatError } from "./migrations";
 import { saveSchema, saveVersion } from "./saveSchemas";
 
 export const storageUnavailable =
@@ -16,6 +17,16 @@ export function getSaveStatus(mediaId: string) {
 export interface SaveInfo {
   title: string;
   imageUrl?: string;
+}
+
+// Everything the board needs to open a fresh cast or a save.
+export interface Ranking {
+  // Also the storage key for this ranking's save.
+  mediaId: string;
+  title: string;
+  info?: SaveInfo;
+  anime: boolean;
+  initial: CharacterDragItem[] | Board;
 }
 
 export function saveBoard(mediaId: string, board: Board, info?: SaveInfo) {
@@ -47,8 +58,7 @@ export function saveBoard(mediaId: string, board: Board, info?: SaveInfo) {
 export function loadBoard(mediaId: string): Board | null {
   const raw = localStorage.getItem(mediaId);
   if (raw === null) return null;
-  const data: unknown = JSON.parse(raw);
-  return restoreBoard(data);
+  return restoreSave(JSON.parse(raw)).board;
 }
 
 export function storageErrorMessage(error: unknown) {

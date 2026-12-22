@@ -1,6 +1,6 @@
 import type { CharacterDragItem } from "../../utils/common";
 import type { Board } from "./boardReducer";
-import { defaultTierColor, DefaultTiers } from "./constants";
+import { defaultTierColor, defaultTiers } from "./constants";
 import {
   legacySaveSchema,
   saveSchema,
@@ -30,7 +30,7 @@ function readLegacySave(data: unknown) {
   const result = legacySaveSchema.safeParse(data);
   if (!result.success) throw new SaveFormatError(invalidSave);
   const { tierNames, sorted, unsorted } = result.data;
-  const names = tierNames ?? DefaultTiers;
+  const names = tierNames ?? defaultTiers;
   // Early saves could omit trailing empty rows. Never drop a row of characters.
   if (
     sorted.length > names.length ||
@@ -58,10 +58,6 @@ function readSave(data: unknown): SavedData {
   const result = (version === 2 ? saveSchemaV2 : saveSchema).safeParse(data);
   if (!result.success) throw new SaveFormatError(invalidSave);
   return result.data;
-}
-
-export function restoreBoard(data: unknown): Board {
-  return restoreSave(data).board;
 }
 
 export function restoreSave(data: unknown) {

@@ -1,29 +1,22 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { core } from "zod/mini";
 import { skipToken, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, Button, LinearProgress } from "@mui/material";
 import ArrowBack from "@mui/icons-material/ArrowBack";
-import BookmarkBorder from "@mui/icons-material/BookmarkBorder";
-import AnimeCollections, {
-  type AnimeSelection,
-} from "../components/AnimeCollections";
+import AnimeCollections from "../components/AnimeCollections";
+import PickerHeader from "../components/PickerHeader";
+import QueryError from "../components/QueryError";
+import SavedLists from "../components/SavedLists";
 import SearchBar from "../components/SearchBar";
 import SearchResults from "../components/SearchResults";
-import SavedLists, { type ResumedList } from "../components/SavedLists";
-import { readSavedLists } from "../components/Tierlist/savedLists";
+import { useSavedLists } from "../components/useSavedLists";
+import type { Ranking } from "../components/Tierlist/storage";
 import { SearchType, type ResultItem } from "../utils/common";
 import { prefetchCollections } from "../utils/animeQueries";
 import { suggestions } from "../utils/SuggestedSearches";
 import { getCharacters, searchMedia } from "../utils/media";
+import { titleMediaId } from "../utils/mediaIds";
 
 const Tierlist = lazy(() => import("../components/Tierlist/Tierlist"));
-
-const mediaTypePrefix = {
-  [SearchType.Game]: "game-",
-  [SearchType.TVshow]: "tv-",
-  [SearchType.Anime]: "anime-",
-  [SearchType.Manga]: "manga",
-};
 
 const categories = {
   [SearchType.Game]: "games",
@@ -31,39 +24,37 @@ const categories = {
   [SearchType.Anime]: "anime",
   [SearchType.Manga]: "manga",
 };
-
-function providerError(error: unknown, fallback: string) {
-  return error instanceof core.$ZodError
-    ? "The provider returned unexpected data. Please try again later."
-    : fallback;
-}
+const collapsedSuggestions = 6;
 
 export default function ListMaker() {
-  const [animeMode, setAnimeMode] = useState(false);
   const queryClient = useQueryClient();
+  const [animeMode, setAnimeMode] = useState(false);
+
+  // Character search
+  const [type, setType] = useState(SearchType.TVshow);
+  const [term, setTerm] = useState("");
+  const [expanded, setExpanded] = useState(false);
+  const [selected, setSelected] = useState<ResultItem>();
+
+  // Collections and saves open right away. A selected title opens with its cast.
+  const [opened, setOpened] = useState<{
+    from: "collections" | "saved lists";
+    ranking: Ranking;
+  }>();
+  const [dirty, setDirty] = useState(false);
+  const [saves, refreshSaves] = useSavedLists();
+  const [savedOpen, setSavedOpen] = useState(false);
+
+  // Leaving a board returns focus to the button that opened it.
+  const savedButton = useRef<HTMLButtonElement>(null);
+  const origin = useRef<HTMLButtonElement | null>(null);
+
   // Give the first screen a head start, then get the anime collections ready.
   useEffect(() => {
     const timer = setTimeout(() => prefetchCollections(queryClient), 1000);
     return () => clearTimeout(timer);
   }, [queryClient]);
-  const [collection, setCollection] = useState<AnimeSelection>();
-  const [resumed, setResumed] = useState<ResumedList>();
-  const [saves, setSaves] = useState(readSavedLists);
-  const [savedOpen, setSavedOpen] = useState(false);
-  const savedButton = useRef<HTMLButtonElement>(null);
-  const refreshSaves = () => setSaves(readSavedLists());
-  // Keep the count right when another tab saves or deletes a list.
-  useEffect(() => {
-    const update = () => setSaves(readSavedLists());
-    window.addEventListener("storage", update);
-    return () => window.removeEventListener("storage", update);
-  }, []);
-  const [type, setType] = useState(SearchType.TVshow);
-  const [term, setTerm] = useState("");
-  const [selected, setSelected] = useState<ResultItem>();
-  const [expanded, setExpanded] = useState(false);
-  const origin = useRef<HTMLButtonElement | null>(null);
-  const [dirty, setDirty] = useState(false);
+
   const search = useQuery({
     queryKey: ["search", type, term],
     queryFn: ({ signal }) => searchMedia(type, term, signal),
@@ -75,20 +66,23 @@ export default function ListMaker() {
       ? ({ signal }) => getCharacters(type, selected.id, signal)
       : skipToken,
   });
+
+  let ranking = opened?.ranking;
+  if (!ranking && selected && cast.data?.length) {
+    const { id, label: title, imageUrl } = selected;
+    ranking = {
+      mediaId: titleMediaId(type, id),
+      title,
+      info: { title, imageUrl },
+      anime: false,
+      initial: cast.data,
+    };
+  }
+
   const titles = term ? search.data ?? [] : suggestions[type];
-  const ranking: (Omit<ResumedList, "initial"> & AnimeSelection) | undefined =
-    resumed ??
-    (collection
-      ? { ...collection, anime: true, info: { title: collection.title } }
-      : selected && cast.data?.length
-      ? {
-          mediaId: mediaTypePrefix[type] + selected.id,
-          title: selected.label,
-          initial: cast.data,
-          anime: false,
-          info: { title: selected.label, imageUrl: selected.imageUrl },
-        }
-      : undefined);
+  const canExpand = !term && titles.length > collapsedSuggestions;
+  const backTo = opened?.from ?? (term ? "results" : "search");
+
   const goBack = () => {
     if (
       dirty &&
@@ -96,64 +90,40 @@ export default function ListMaker() {
     )
       return;
     setDirty(false);
-    setCollection(undefined);
-    setResumed(undefined);
+    setOpened(undefined);
+    setSelected(undefined);
     refreshSaves();
     requestAnimationFrame(() => {
       // The panel returns focus to its button when it closes.
-      if (resumed) {
+      if (opened?.from === "saved lists") {
         savedButton.current?.focus();
         setSavedOpen(true);
       } else origin.current?.focus();
     });
-    setSelected(undefined);
   };
+
   return (
     <main className="pageRoot">
       <div hidden={!!ranking} className="picker">
-        <header className="pickerHeader">
-          <h1>What are you ranking?</h1>
-          <div className="pickerModes">
-            <div className="switcher" role="group" aria-label="Ranking mode">
-              <button
-                aria-pressed={!animeMode}
-                onClick={() => setAnimeMode(false)}
-              >
-                Characters
-              </button>
-              <button
-                aria-pressed={animeMode}
-                onPointerEnter={() => prefetchCollections(queryClient)}
-                onFocus={() => prefetchCollections(queryClient)}
-                onClick={() => {
-                  setSelected(undefined);
-                  setAnimeMode(true);
-                }}
-              >
-                Anime titles
-              </button>
-            </div>
-            <button
-              ref={savedButton}
-              className="savedButton"
-              aria-label={`Saved lists (${saves.length})`}
-              aria-haspopup="dialog"
-              onClick={() => {
-                refreshSaves();
-                setSavedOpen(true);
-              }}
-            >
-              <BookmarkBorder />
-              Saved
-              {saves.length > 0 && <span>{saves.length}</span>}
-            </button>
-          </div>
-        </header>
+        <PickerHeader
+          animeMode={animeMode}
+          savedCount={saves.length}
+          savedButtonRef={savedButton}
+          onChangeMode={(next) => {
+            if (next) setSelected(undefined);
+            setAnimeMode(next);
+          }}
+          onAnimeIntent={() => prefetchCollections(queryClient)}
+          onOpenSaved={() => {
+            refreshSaves();
+            setSavedOpen(true);
+          }}
+        />
         {animeMode && (
           <AnimeCollections
-            onStart={(selection, button) => {
+            onStart={(next, button) => {
               origin.current = button;
-              setCollection(selection);
+              setOpened({ from: "collections", ranking: next });
               window.scrollTo(0, 0);
             }}
           />
@@ -178,28 +148,17 @@ export default function ListMaker() {
               if (term === value) void search.refetch();
             }}
           />
-          {search.isFetching || cast.isFetching ? (
+          {(search.isFetching || cast.isFetching) && (
             <LinearProgress aria-label="Loading titles or cast" />
-          ) : null}
-          {search.isError && !search.data && (
-            <Alert
-              severity="error"
-              action={<Button onClick={() => search.refetch()}>Retry</Button>}
-            >
-              {providerError(search.error, "Search failed. Please try again.")}
-            </Alert>
           )}
-          {cast.isError && !cast.data && (
-            <Alert
-              severity="error"
-              action={<Button onClick={() => cast.refetch()}>Retry</Button>}
-            >
-              {providerError(
-                cast.error,
-                "Could not load characters. Select a title to try again."
-              )}
-            </Alert>
-          )}
+          <QueryError
+            query={search}
+            message="Search failed. Please try again."
+          />
+          <QueryError
+            query={cast}
+            message="Could not load characters. Select a title to try again."
+          />
           {cast.data?.length === 0 && (
             <Alert severity="info">
               {selected?.label} has no characters available.
@@ -224,7 +183,11 @@ export default function ListMaker() {
             <p role="status">No matches. Try another spelling or media type.</p>
           )}
           <SearchResults
-            data={term || expanded ? titles : titles.slice(0, 6)}
+            data={
+              canExpand && !expanded
+                ? titles.slice(0, collapsedSuggestions)
+                : titles
+            }
             illustrated={!term && type === SearchType.TVshow}
             onSelect={(item, button) => {
               origin.current = button;
@@ -233,7 +196,7 @@ export default function ListMaker() {
               window.scrollTo(0, 0);
             }}
           />
-          {!term && titles.length > 6 && (
+          {canExpand && (
             <Button className="more" onClick={() => setExpanded(!expanded)}>
               {expanded ? "Show fewer" : "More suggestions"}
             </Button>
@@ -250,30 +213,20 @@ export default function ListMaker() {
         saves={saves}
         onChange={refreshSaves}
         onClose={() => setSavedOpen(false)}
-        onResume={(list) => {
+        onResume={(next) => {
           setSavedOpen(false);
-          setResumed(list);
+          setOpened({ from: "saved lists", ranking: next });
           window.scrollTo(0, 0);
         }}
       />
       {ranking && (
         <Suspense fallback={<LinearProgress />}>
           <Button startIcon={<ArrowBack />} onClick={goBack}>
-            {resumed
-              ? "Back to saved lists"
-              : collection
-              ? "Back to collections"
-              : term
-              ? "Back to results"
-              : "Back to search"}
+            {`Back to ${backTo}`}
           </Button>
           <Tierlist
             key={ranking.mediaId}
-            mediaId={ranking.mediaId}
-            title={ranking.title}
-            info={ranking.info}
-            initial={ranking.initial}
-            anime={ranking.anime}
+            ranking={ranking}
             onDirty={setDirty}
           />
         </Suspense>

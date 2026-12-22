@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode, type RefObject } from "react";
+import { useState, type ReactNode, type RefObject } from "react";
 import {
   Alert,
   Button,
@@ -12,13 +12,8 @@ import {
 } from "@mui/material";
 import SaveAlt from "@mui/icons-material/SaveAlt";
 import type { Board } from "./boardReducer";
-import {
-  defaultExport,
-  encodeImage,
-  renderBoard,
-  saveImage,
-  type ExportSettings,
-} from "./export";
+import { defaultExport, saveImage, type ExportSettings } from "./export";
+import { useExportPreview } from "./useExportPreview";
 import styles from "./ExportDialog.module.css";
 
 interface Props {
@@ -117,71 +112,20 @@ const ExportDialog = ({ title, mediaId, board, boardRef, onClose }: Props) => {
   const fullScreen = useMediaQuery("(max-width: 650px), (max-height: 500px)");
   const [settings, setSettings] = useState(lastSettings);
   const [webp] = useState(canWriteWebp);
-  const [source, setSource] = useState<{
-    key: string;
-    canvas: HTMLCanvasElement;
-  } | null>(null);
-  const [image, setImage] = useState<{
-    key: string;
-    url: string;
-    blob: Blob;
-    width: number;
-    height: number;
-  } | null>(null);
-  const [failed, setFailed] = useState(false);
-  const [attempt, setAttempt] = useState(0);
 
   const { format, quality, width, unranked } = settings;
   const emptyCount = board.tiers.filter((tier) => !tier.items.length).length;
   const canHideTiers = emptyCount > 0 && emptyCount < board.tiers.length;
   const emptyTiers = settings.emptyTiers || !canHideTiers;
-  const sourceKey = `${unranked} ${emptyTiers}`;
-  const imageKey = `${sourceKey} ${format} ${quality} ${width}`;
-  const ready = image?.key === imageKey;
+  const { image, ready, failed, maxWidth, retry } = useExportPreview(boardRef, {
+    ...settings,
+    emptyTiers,
+  });
 
   const update = (change: Partial<ExportSettings>) => {
     lastSettings = { ...settings, ...change };
     setSettings(lastSettings);
   };
-
-  useEffect(() => {
-    if (!boardRef.current) return;
-    let stale = false;
-    setFailed(false);
-    renderBoard(boardRef.current, { unranked, emptyTiers }).then(
-      (canvas) => !stale && setSource({ key: sourceKey, canvas }),
-      () => !stale && setFailed(true)
-    );
-    return () => {
-      stale = true;
-    };
-  }, [boardRef, unranked, emptyTiers, sourceKey, attempt]);
-
-  useEffect(() => {
-    if (source?.key !== sourceKey) return;
-    let stale = false;
-    setFailed(false);
-    encodeImage(source.canvas, { format, quality, width }).then(
-      (result) =>
-        !stale &&
-        setImage({
-          ...result,
-          key: imageKey,
-          url: URL.createObjectURL(result.blob),
-        }),
-      () => !stale && setFailed(true)
-    );
-    return () => {
-      stale = true;
-    };
-  }, [source, sourceKey, imageKey, format, quality, width]);
-
-  useEffect(
-    () => () => {
-      if (image) URL.revokeObjectURL(image.url);
-    },
-    [image]
-  );
 
   const download = () => {
     if (!image || !ready) return;
@@ -229,11 +173,13 @@ const ExportDialog = ({ title, mediaId, board, boardRef, onClose }: Props) => {
         <div className={styles.settings}>
           <Choice
             legend="File type"
-            options={webp ? formats : formats.filter((f) => f.value !== "webp")}
+            options={
+              webp ? formats : formats.filter(({ value }) => value !== "webp")
+            }
             value={format}
             onChange={(format) => update({ format })}
           >
-            <p>{formats.find((f) => f.value === format)?.hint}</p>
+            <p>{formats.find(({ value }) => value === format)?.hint}</p>
           </Choice>
           {format === "png" ? (
             <div className={styles.choice}>
@@ -256,10 +202,9 @@ const ExportDialog = ({ title, mediaId, board, boardRef, onClose }: Props) => {
             value={width}
             onChange={(width) => update({ width })}
           >
-            {source && source.canvas.width < width && (
+            {maxWidth !== undefined && maxWidth < width && (
               <p>
-                This list is very long, so the image will be{" "}
-                {source.canvas.width} px wide.
+                This list is very long, so the image will be {maxWidth} px wide.
               </p>
             )}
           </Choice>
@@ -301,10 +246,7 @@ const ExportDialog = ({ title, mediaId, board, boardRef, onClose }: Props) => {
           severity="error"
           className={styles.error}
           action={
-            <Button
-              color="inherit"
-              onClick={() => setAttempt((count) => count + 1)}
-            >
+            <Button color="inherit" onClick={retry}>
               Try again
             </Button>
           }
@@ -314,7 +256,7 @@ const ExportDialog = ({ title, mediaId, board, boardRef, onClose }: Props) => {
       )}
       <DialogActions className={styles.actions}>
         <p aria-live="polite">
-          {ready ? (
+          {image && ready ? (
             <>
               <strong>{fileSize(image.blob.size)}</strong> {image.width} ×{" "}
               {image.height} px

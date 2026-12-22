@@ -37,7 +37,7 @@ const QuickAssignMenu = ({ target, tiers, onAssign, onClose }: Props) => {
           sx: {
             width: 220,
             maxHeight: "calc(100dvh - 32px)",
-            bgcolor: "var(--dark-grey)",
+            bgcolor: "background.paper",
             backgroundImage: "none",
             border: 1,
             borderColor: "divider",

@@ -1,7 +1,8 @@
 import type { QueryClient, QueryFunctionContext } from "@tanstack/react-query";
 import { charts } from "./animeBoards";
-import { getAnimeCollection, getSeasonPreview } from "./media";
-import { seasons, type AnimeChart, type AnimeSeason } from "./Tenrai";
+import { currentSeason, isPastSeason, type AnimeSeason } from "./animeSeasons";
+import { getAnimeCollection, getSeasonPreview } from "./animeTitles";
+import type { AnimeChart } from "./Tenrai";
 
 // The tiles show these covers first, so they are worth loading early.
 export const FRONT_COVERS = 3;
@@ -11,15 +12,6 @@ const isOnScreen =
   ({ client, queryKey }: QueryFunctionContext) =>
   () =>
     !!client.getQueryCache().find({ queryKey })?.isActive();
-
-export function currentSeason(): AnimeSeason {
-  const now = new Date();
-  return {
-    year: now.getFullYear(),
-    season: seasons[Math.floor(now.getMonth() / 3)],
-    continuing: true,
-  };
-}
 
 // Load the longest chart once. Every shorter size is its first titles.
 export function chartQuery(chart: AnimeChart) {
@@ -31,13 +23,11 @@ export function chartQuery(chart: AnimeChart) {
 }
 
 export function seasonPreviewQuery(target: AnimeSeason) {
-  const pastYear = target.year < new Date().getFullYear();
   return {
     queryKey: ["anime-season", target],
     queryFn: (context: QueryFunctionContext) =>
       getSeasonPreview(target, context.signal, isOnScreen(context)),
-    // Past seasons are historical catalogs that rarely change.
-    staleTime: pastYear ? Infinity : 10 * 60 * 1000,
+    staleTime: isPastSeason(target) ? Infinity : 10 * 60 * 1000,
     gcTime: 60 * 60 * 1000,
   };
 }

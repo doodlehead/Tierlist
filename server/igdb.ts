@@ -6,18 +6,22 @@ const tokenSchema = z.object({
   expires_in: z.number().positive(),
 });
 
+class RateLimitError extends Error {}
+
+const isId = (value: string | null) => !!value && /^[1-9]\d{0,8}$/.test(value);
+
 function parseQuery(params: URLSearchParams) {
   if (params.size !== 1) return;
-  const id = params.get("game");
-  if (id && /^[1-9]\d{0,8}$/.test(id)) {
+  const gameId = params.get("game");
+  if (isId(gameId)) {
     return {
       endpoint: "characters",
-      query: `fields name,mug_shot.image_id; where games = (${id}); sort id asc;`,
+      query: `fields name,mug_shot.image_id; where games = (${gameId}); sort id asc;`,
     };
   }
 
   const titleId = params.get("title");
-  if (titleId && /^[1-9]\d{0,8}$/.test(titleId)) {
+  if (isId(titleId)) {
     return {
       endpoint: "games",
       query: `fields name,cover.image_id; where id = (${titleId});`,
@@ -124,14 +128,14 @@ export function createIgdbHandler(clientId = "", secret = "") {
       const limit = endpoint === "characters" ? 500 : 12;
       const items: unknown[] = [];
       // IGDB caps each page at 500. Keep the ordering stable across pages.
-      while (true) {
-        const page = await request(
+      let page: unknown[];
+      do {
+        page = await request(
           endpoint,
           `${query} limit ${limit}; offset ${items.length};`
         );
         items.push(...page);
-        if (endpoint === "games" || page.length < limit) break;
-      }
+      } while (endpoint === "characters" && page.length >= limit);
       res.setHeader(
         "Vercel-CDN-Cache-Control",
         "public, s-maxage=3600, stale-while-revalidate=86400"
@@ -147,5 +151,3 @@ export function createIgdbHandler(clientId = "", secret = "") {
     }
   };
 }
-
-class RateLimitError extends Error {}
