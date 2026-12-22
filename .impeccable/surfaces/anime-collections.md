@@ -18,8 +18,9 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 Operate. Compare four seasons together, each with three main covers and up to five smaller covers. Favor
 popular premieres from the first page and fill gaps with continuing shows.
 Keep popularity order on the board and continuing TV shows on by default.
-Hover or keyboard focus spreads the smaller covers in an arc to reveal the
-preview card. Touch users see the card immediately. The searchable dialog
+Tiles rest on the three main covers. Hover or keyboard focus spreads the smaller
+covers in an arc to reveal the preview card. Touch users and narrow tiles get a
+plain preview button under the label instead. The searchable dialog
 shows the chosen chart size or the entire season. Only an explicit choice changes the selection.
 Closing it preserves the configuration. Keep saves separate by collection,
 season, filter and size.
