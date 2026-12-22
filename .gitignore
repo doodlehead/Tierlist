@@ -8,6 +8,7 @@
 # testing
 /coverage
 /test-results
+/tests/*-snapshots
 /playwright-report
 
 # production

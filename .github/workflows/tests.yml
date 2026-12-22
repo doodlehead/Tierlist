@@ -1,10 +1,24 @@
-name: Browser tests
+name: Tests
 on: [push, pull_request]
 
 permissions:
   contents: read
 
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.30.1
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm lint
+
   chromium:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -23,6 +37,42 @@ jobs:
         if: failure()
         with:
           name: playwright-failures
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # Builds the base commit and this pull request on one runner, so fonts and
+  # rendering match. Intended design changes fail too and need a look.
+  visual:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # The checked-out merge commit's first parent is the base branch.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.30.1
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps --only-shell chromium
+      - name: Prepare the base commit
+        run: |
+          git worktree add "$RUNNER_TEMP/base" HEAD^1
+          cd "$RUNNER_TEMP/base"
+          pnpm install --frozen-lockfile --ignore-scripts
+      - name: Take reference screenshots of the base commit
+        run: APP_DIR="$RUNNER_TEMP/base" pnpm test:visual --update-snapshots
+      - name: Compare this pull request
+        run: pnpm test:visual
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: visual-differences
           path: test-results/
           retention-days: 7
           if-no-files-found: ignore

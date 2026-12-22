@@ -24,7 +24,8 @@
     "zod": "^4.6.7"
   },
   "scripts": {
-    "test": "tsc -p tests && playwright test",
+    "test": "tsc -p tests && playwright test --project=browser",
+    "test:visual": "playwright test --project=visual",
     "start": "vite",
     "build": "tsc -b && vite build",
     "serve": "vite preview",

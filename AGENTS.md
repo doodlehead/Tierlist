@@ -34,6 +34,8 @@ Use Node 26 and pnpm 12.30.1 to match CI. Run commands from the repository root.
 - Run `pnpm lint` for code changes and `pnpm build` for a production build.
 - Run `pnpm test` for browser checks. It builds the app and starts its own
   preview server. Use `pnpm test -g "touch controls"` for a focused run.
+- Run `pnpm test:visual` to compare screenshots after UI changes. Save
+  references first with `pnpm test:visual --update-snapshots`.
 - For board interactions, check mouse, touch, and keyboard behavior. Browser
-  tests live in `tests/board.spec.ts` and use mock API responses from
+  tests live in `tests/`, one file per feature, and use mock API responses from
   `tests/fixtures.ts`.
