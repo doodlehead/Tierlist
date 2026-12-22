@@ -310,7 +310,7 @@ h1 {
   font-size: 22px;
 }
 .lookup + [role],
-.lookup + .MuiAlert-root {
+.lookup + .castMessage:not(:empty) {
   margin-top: 20px;
 }
 .galleryTitle {
@@ -332,13 +332,16 @@ h1 {
   flex: 1;
   border-bottom: 1px solid var(--line);
 }
+.castMessage {
+  scroll-margin-top: 16px;
+}
 .pageRoot .more {
   display: flex;
   margin: 32px auto 0;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.pageRoot > button {
+.boardView > button {
   margin-top: 15px;
 }
 @media (max-width: 650px),
@@ -444,5 +447,76 @@ h1 {
   *::after {
     transition-duration: 0s !important;
     animation-duration: 0s !important;
+  }
+}
+
+/* Opening a board. The chosen cover or collection grows into the unranked tray,
+   while the picker fades and the tiers fade in around it. Back reverses it.
+   PickedTransition and ListMaker set these classes. Browsers ignore clicks and
+   touches until the transition ends, so keep it short. */
+::view-transition-group(.picked) {
+  z-index: 1;
+  overflow: clip;
+  border-radius: 15px;
+  animation-duration: 360ms;
+  animation-timing-function: cubic-bezier(0.45, 0.05, 0.1, 1);
+}
+/* The old side stays solid underneath, so nothing shows through mid-way. */
+::view-transition-old(.picked),
+::view-transition-new(.picked) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  mix-blend-mode: normal;
+}
+::view-transition-old(.picked) {
+  animation: none;
+}
+::view-transition-new(.picked) {
+  animation: view-in 130ms ease-out 110ms backwards;
+}
+::view-transition-old(.picker-out),
+::view-transition-old(.board-out) {
+  animation: view-out 110ms ease-in forwards;
+}
+::view-transition-new(.picker-in),
+::view-transition-new(.board-in) {
+  animation: view-in 220ms ease-out 70ms backwards;
+}
+/* The header slides when the page was scrolled, instead of fading into a copy.
+   Messages stay above the views that change under them. */
+.masthead {
+  view-transition-name: masthead;
+}
+#app .MuiSnackbar-root {
+  view-transition-name: message;
+}
+::view-transition-group(message) {
+  z-index: 2;
+}
+@keyframes view-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes view-out {
+  to {
+    opacity: 0;
+  }
+}
+/* Nothing travels. One view fades out, then the other fades in. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-group(.picked) {
+    animation: none;
+  }
+  ::view-transition-old(.picked) {
+    display: none;
+  }
+  ::view-transition-new(.picked),
+  ::view-transition-new(.picker-in),
+  ::view-transition-new(.board-in) {
+    animation: view-in 150ms ease-out 80ms backwards;
   }
 }

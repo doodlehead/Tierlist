@@ -21,6 +21,11 @@ FORM: Collector album, third grounded candidate, seed:7484f2663b83c78a.
 
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
 
+## Opening transition
+The chosen cover or collection grows into the unranked tray, and Back shrinks the
+tray into it at the same scroll position. The board ignores clicks and touches
+until the transition ends, so it stays under 400ms.
+
 ## Saved lists extension
 Operate. A quiet Saved button with a count sits beside the ranking mode switch
 on the start page and stays off the board. It opens a side panel over the
