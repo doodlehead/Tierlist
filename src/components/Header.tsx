@@ -62,9 +62,10 @@ const Header = () => {
           </p>
           <p>
             <strong>Save and share.</strong> Save keeps one ranking per title or
-            collection size in this browser. Resume or delete them under Saved
-            on the home page. Download image creates a JPEG to share. The
-            options button beside it changes the file type, quality and size.
+            collection size in this browser. Resume or delete them from Saved,
+            next to Anime titles on the first screen. Download image creates a
+            JPEG to share. The options button beside it changes the file type,
+            quality and size.
           </p>
         </DialogContent>
         <DialogActions>

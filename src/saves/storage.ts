@@ -29,16 +29,7 @@ export interface Ranking {
   initial: CharacterDragItem[] | Board;
 }
 
-export function saveBoard(mediaId: string, board: Board, info?: SaveInfo) {
-  const existing = localStorage.getItem(mediaId);
-  if (existing !== null) {
-    // An older tab must not overwrite a save from a newer app version.
-    try {
-      getSaveVersion(JSON.parse(existing));
-    } catch (error) {
-      if (!(error instanceof SyntaxError)) throw error;
-    }
-  }
+export function serializeBoard(board: Board, info?: SaveInfo) {
   // Zod strips runtime tier IDs and Sortable's transient flags from the snapshot.
   const result = saveSchema.safeParse({
     version: saveVersion,
@@ -52,13 +43,45 @@ export function saveBoard(mediaId: string, board: Board, info?: SaveInfo) {
     throw new SaveFormatError(
       "This tierlist contains invalid data and could not be saved.",
     );
-  localStorage.setItem(mediaId, JSON.stringify(result.data));
+  return JSON.stringify(result.data);
+}
+
+export function saveBoard(mediaId: string, board: Board, info?: SaveInfo) {
+  const existing = localStorage.getItem(mediaId);
+  if (existing !== null) {
+    // An older tab must not overwrite a save from a newer app version.
+    try {
+      getSaveVersion(JSON.parse(existing));
+    } catch (error) {
+      if (!(error instanceof SyntaxError)) throw error;
+    }
+  }
+  localStorage.setItem(mediaId, serializeBoard(board, info));
 }
 
 export function loadBoard(mediaId: string): Board | null {
   const raw = localStorage.getItem(mediaId);
   if (raw === null) return null;
   return restoreSave(JSON.parse(raw)).board;
+}
+
+type StoredSave =
+  | { status: "empty" | "unavailable" }
+  | { status: "saved"; board: Board; savedAt?: string }
+  | { status: "unreadable"; message: string };
+
+// Everything the board says about a save, including why it can't be opened.
+export function readSave(mediaId: string): StoredSave {
+  const status = getSaveStatus(mediaId);
+  if (status !== "saved") return { status };
+  try {
+    const { board, savedAt } = restoreSave(
+      JSON.parse(localStorage.getItem(mediaId) ?? ""),
+    );
+    return { status, board, savedAt };
+  } catch (error) {
+    return { status: "unreadable", message: storageErrorMessage(error) };
+  }
 }
 
 export function storageErrorMessage(error: unknown) {

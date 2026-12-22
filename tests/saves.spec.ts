@@ -45,9 +45,9 @@ for (const [kind, key] of [
     await page.reload();
     await openBoard(page, kind);
     await expect(page.getByAltText("Rae")).toBeVisible();
-    await expect(button(page, "Load")).toHaveCount(0);
+    await expect(button(page, "Resume")).toHaveCount(0);
     await button(page, "Save").click();
-    await expect(button(page, "Load")).toBeVisible();
+    await expect(page.getByText("Saved in this browser")).toBeVisible();
     expect(await readStorage(page, key)).not.toBeNull();
   });
 }
@@ -69,11 +69,12 @@ test("custom order and rankings survive reload and require confirmation to overw
   await page.reload();
   await openBoard(page);
   await page.getByText("Bob").dragTo(tier(page, "A"));
-  await button(page, "Load").click();
-  await button(page, "No").click();
+  const dialog = page.getByRole("dialog");
+  await button(page, "Resume").click();
+  await dialog.getByRole("button", { name: "Cancel" }).click();
   await expect(tier(page, "A").getByAltText("Bob")).toBeVisible();
-  await button(page, "Load").click();
-  await button(page, "Yes").click();
+  await button(page, "Resume").click();
+  await dialog.getByRole("button", { name: "Resume" }).click();
   await expect(labels(page)).toHaveText([
     "First",
     "S",
@@ -95,7 +96,7 @@ test("saves from before custom tiers still load", async ({ page }) => {
     );
   }, cast);
   await openBoard(page);
-  await button(page, "Load").click();
+  await button(page, "Resume").click();
   await expect(labels(page)).toHaveText(["S", "A", "B", "C", "D", "E", "F"]);
   await expect(tier(page, "A").getByAltText("Alice")).toBeVisible();
   await expect(page.locator("#unranked").getByAltText("Bob")).toBeVisible();
@@ -108,7 +109,7 @@ for (const { save, colors } of [
   test(`version ${save.version} saves still load`, async ({ page }) => {
     await seedStorage(page, { "tv-42": save });
     await openBoard(page);
-    await button(page, "Load").click();
+    await button(page, "Resume").click();
     await expect(labels(page)).toHaveText(["Top", "Rest"]);
     await expect(tier(page, "Top").getByAltText("Alice")).toBeVisible();
     await expect(page.locator("#unranked").getByAltText("Bob")).toBeVisible();
@@ -122,7 +123,7 @@ test("the stored format stays stable", async ({ page }) => {
   await openBoard(page);
   await page.getByText("Alice").dragTo(tier(page, "S"));
   await button(page, "Save").click();
-  await expect(button(page, "Load")).toBeVisible();
+  await expect(page.getByText("Saved in this browser")).toBeVisible();
   const colors = [
     "#ff7f7f",
     "#ffbf7f",
@@ -153,13 +154,12 @@ test("a save from a newer app version is never loaded or overwritten", async ({
   await seedStorage(page, { "tv-42": newer });
   await openBoard(page);
   const warning = page.getByText(/saved with a newer version/);
-  await button(page, "Load").click();
-  await expect(warning).toBeVisible();
-  await page.getByRole("alert").getByRole("button", { name: "Close" }).click();
-  await expect(warning).toHaveCount(0);
-  page.once("dialog", (dialog) => dialog.accept());
+  await expect(warning).toHaveCount(1);
+  await expect(button(page, "Resume")).toHaveCount(0);
   await button(page, "Save").click();
-  await expect(warning).toBeVisible();
+  await button(page, "Replace").click();
+  // The refused save adds its own message.
+  await expect(warning).toHaveCount(2);
   expect(await readStorage(page, "tv-42")).toBe(newer);
 });
 
@@ -168,8 +168,8 @@ test("a corrupted save explains itself and leaves the board usable", async ({
 }) => {
   await seedStorage(page, { "tv-42": "{nope" });
   await openBoard(page);
-  await button(page, "Load").click();
   await expect(page.getByText(/corrupted/)).toBeVisible();
+  await expect(button(page, "Resume")).toHaveCount(0);
   await expect(page.locator("#unranked").getByRole("img")).toHaveCount(2);
 });
 
@@ -177,12 +177,12 @@ test("saving over an unopened ranking asks first", async ({ page }) => {
   const original = JSON.stringify(v3);
   await seedStorage(page, { "tv-42": original });
   await openBoard(page);
-  page.once("dialog", (dialog) => dialog.dismiss());
   await button(page, "Save").click();
+  await button(page, "Cancel").click();
   expect(await readStorage(page, "tv-42")).toBe(original);
-  page.once("dialog", (dialog) => dialog.accept());
   await button(page, "Save").click();
-  await expect(page.getByText(/^Saved\. Find it/)).toBeVisible();
+  await button(page, "Replace").click();
+  await expect(page.getByText("Saved in this browser")).toBeVisible();
   expect(await readStorage(page, "tv-42")).not.toBe(original);
 });
 
@@ -198,8 +198,8 @@ test("unsaved changes are guarded until saved", async ({ page }) => {
   await page.getByText("Alice").dragTo(tier(page, "S"));
   await expect(page.getByText("Unsaved changes")).toBeVisible();
   expect(await blocksUnload()).toBe(true);
-  page.once("dialog", (dialog) => dialog.dismiss());
   await button(page, "Back to results").click();
+  await button(page, "Cancel").click();
   await expect(tier(page, "S").getByAltText("Alice")).toBeVisible();
   await button(page, "Save").click();
   await expect(page.getByText("Unsaved changes")).toHaveCount(0);

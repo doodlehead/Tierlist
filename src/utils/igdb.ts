@@ -8,7 +8,14 @@ const image = z.nullish(
   }),
 );
 const item = { id: z.int(), name: nonBlank };
-const games = z.array(z.object({ ...item, cover: image }));
+const games = z.array(
+  z.object({
+    ...item,
+    cover: image,
+    // Unix seconds.
+    first_release_date: z.nullish(z.number()),
+  }),
+);
 const characters = z.array(z.object({ ...item, mug_shot: image }));
 
 export function igdbImage(id: string) {

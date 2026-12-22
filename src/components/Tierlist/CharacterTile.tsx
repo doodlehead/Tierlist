@@ -10,9 +10,10 @@ export interface QuickAssignTarget {
 interface CharacterTileProps {
   onQuickAssign: (target: QuickAssignTarget) => void;
   char: CharacterDragItem;
+  hidden?: boolean;
 }
 
-const CharacterTile = ({ char, onQuickAssign }: CharacterTileProps) => {
+const CharacterTile = ({ char, hidden, onQuickAssign }: CharacterTileProps) => {
   const touchStart = useRef(false);
 
   const openMenu = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -31,6 +32,7 @@ const CharacterTile = ({ char, onQuickAssign }: CharacterTileProps) => {
     <button
       type="button"
       className={styles.tile}
+      hidden={hidden}
       data-character-id={char.id}
       aria-label={`Quick assign ${char.name}`}
       aria-haspopup="menu"

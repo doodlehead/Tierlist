@@ -1,18 +1,70 @@
 .heading {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 14px;
-  margin: 12px 0 24px;
+  gap: 4px 14px;
+  margin: 12px 0 8px;
 }
 .heading h1 {
   font-size: clamp(30px, 4vw, 46px);
   margin: 0;
   text-align: left;
   overflow-wrap: anywhere;
+  /* Focused for screen readers when the board opens. It isn't a control. */
+  outline: none;
 }
-.heading small {
+.toolbar {
+  margin-top: 5px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.saveStatus {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  margin-top: 6px;
+}
+.saveStatus small {
+  font-size: 14px;
+  color: var(--hint);
+}
+/* A full-size target that doesn't make the line taller. */
+.saveStatus button {
+  margin-block: -8px;
+}
+.fullRow,
+.saveOffer {
+  flex-basis: 100%;
+}
+.fullRow {
+  margin-bottom: 12px;
+}
+.saveOffer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 9px 9px 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--sheet);
+}
+.saveOffer p {
+  flex: 1 1 220px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin: 0;
+}
+.saveOffer span {
+  font-size: 14px;
+  line-height: 24px;
   color: var(--hint);
 }
 .workspace {
@@ -75,7 +127,7 @@
   .board:not(.print) .trayHeader small {
     display: none;
   }
-  .board:not(.print) .trayHeader p {
+  .board:not(.print) .trayHeader :is(p, .trayTools) {
     grid-column: 1 / -1;
   }
   .board:not(.print) .tray button.expandTray {
@@ -118,6 +170,49 @@
 .tray button.expandTray {
   display: none;
 }
+.trayTools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.trayTools > * {
+  flex: 1 1 116px;
+  min-width: 0;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+@media (max-width: 850px), (pointer: coarse) {
+  /* Phones zoom in on fields with smaller text. */
+  .trayTools > * {
+    height: 44px;
+    font-size: 16px;
+  }
+}
+.trayTools > ::placeholder {
+  color: var(--hint);
+  opacity: 1;
+}
+.trayTools > :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.noMatch:not(:empty) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--hint);
+  overflow-wrap: anywhere;
+}
 .list,
 .unrankedList {
   display: flex;
@@ -151,6 +246,9 @@
   color: white;
   user-select: none;
   -webkit-touch-callout: none;
+}
+.board:not(.print) .tile[hidden] {
+  display: none;
 }
 .tile:hover,
 .tile:focus-visible {
@@ -198,13 +296,10 @@
     );
   }
   .heading {
-    margin: 6px 0 16px;
+    margin: 6px 0 4px;
   }
   .heading button {
     padding: 6px 9px;
-  }
-  .heading small {
-    flex-basis: 100%;
   }
   .downloadSuffix {
     display: none;
@@ -215,6 +310,15 @@
   .board:not(.print) .heading button {
     min-height: 44px;
     padding-inline: 6px;
+  }
+  .saveOffer {
+    padding: 11px 13px;
+  }
+  .saveOffer p {
+    flex-basis: 100%;
+  }
+  .board:not(.print) .saveOffer button {
+    padding-inline: 14px;
   }
   .board:not(.print) .workspace {
     gap: 10px;
@@ -232,12 +336,15 @@
     text-overflow: ellipsis;
   }
 }
-/* Keep the toolbar on one row when a saved ranking adds the Load button. */
+/* Keep the toolbar on one row. */
 @media (max-width: 430px) {
-  .heading :global(.MuiButton-outlined) {
+  .actions :global(.MuiButton-outlined) {
     min-width: 0;
   }
-  .heading :global(.MuiButton-outlined .MuiButton-startIcon) {
+  .board:not(.print) .actions :global(.MuiButton-outlined) {
+    padding-inline: 10px;
+  }
+  .actions :global(.MuiButton-outlined .MuiButton-startIcon) {
     display: none;
   }
 }

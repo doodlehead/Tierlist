@@ -9,6 +9,13 @@
   font-weight: 700;
   overflow-wrap: anywhere;
 }
+.grid small {
+  display: block;
+  margin-top: 3px;
+  color: var(--hint);
+  font-size: 14px;
+  font-weight: 500;
+}
 .cover {
   display: block;
   position: relative;

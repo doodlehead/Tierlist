@@ -3,6 +3,7 @@ import { Alert, Button, LinearProgress } from "@mui/material";
 import ArrowForward from "@mui/icons-material/ArrowForward";
 import type { Size } from "../../utils/animeBoards";
 import type { RankingSelection } from "./rankingSelection";
+import { clearDraft, loadDraft } from "../../saves/drafts";
 import { getSaveStatus, type Ranking } from "../../saves/storage";
 import { useResumeSave } from "../../saves/useResumeSave";
 
@@ -22,6 +23,8 @@ export default function RankingOptions({
   const { label, board, size, sizes, items, query, showProgress } = selection;
   const resumeSave = useResumeSave();
   const saved = getSaveStatus(board.mediaId) === "saved";
+  // The board brings its own unsaved work back when it opens.
+  const resumable = saved || (!!items?.length && !!loadDraft(board.mediaId));
 
   const start = (
     { mediaId, title }: typeof board,
@@ -68,23 +71,28 @@ export default function RankingOptions({
           </select>
         </label>
         <div className="collectionActions">
-          {saved && (
+          {resumable && (
             <Button
               variant="contained"
-              onClick={(event) => resume(board, event.currentTarget)}
+              onClick={(event) => {
+                if (saved) resume(board, event.currentTarget);
+                else if (items) start(board, items, event.currentTarget);
+              }}
             >
               Resume
             </Button>
           )}
           <Button
-            variant={saved ? "outlined" : "contained"}
-            endIcon={!saved && <ArrowForward />}
+            variant={resumable ? "outlined" : "contained"}
+            endIcon={!resumable && <ArrowForward />}
             disabled={!items?.length}
             onClick={(event) => {
-              if (items?.length) start(board, items, event.currentTarget);
+              if (!items?.length) return;
+              clearDraft(board.mediaId);
+              start(board, items, event.currentTarget);
             }}
           >
-            {saved ? "Start fresh" : "Start ranking"}
+            {resumable ? "Start fresh" : "Start ranking"}
           </Button>
         </div>
       </div>
