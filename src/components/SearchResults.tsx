@@ -90,6 +90,7 @@ export default function SearchResults({
             <LinearProgress className={styles.opening} aria-hidden="true" />
           )}
           {item.label}
+          {item.detail && <small> {item.detail}</small>}
         </button>
       ))}
     </div>

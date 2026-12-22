@@ -199,7 +199,8 @@ test("quick assign supports dismissal and keyboard selection", async ({
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
   await expect(tier(page, "A").getByAltText("Bob")).toBeVisible();
-  await expect(bob).toBeFocused();
+  // Focus stays in the tray, ready for the next character.
+  await expect(button(page, "Quick assign Alice")).toBeFocused();
 });
 
 test("cards can be reordered within a tier", async ({ page }) => {
@@ -214,7 +215,7 @@ test("cards can be reordered within a tier", async ({ page }) => {
         images.map((image) => image.getAttribute("alt")),
       );
   await expect.poll(names).toEqual(["Alice", "Bob"]);
-  await page.getByText("Bob").dragTo(page.getByText("Alice"));
+  await page.getByText("Bob", { exact: true }).dragTo(page.getByText("Alice"));
   await expect.poll(names).toEqual(["Bob", "Alice"]);
 });
 

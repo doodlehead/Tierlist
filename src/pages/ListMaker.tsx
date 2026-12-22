@@ -4,13 +4,14 @@ import {
   Suspense,
   useDeferredValue,
   useEffect,
+  useEffectEvent,
   useLayoutEffect,
   useMemo,
   useRef,
   useState,
   ViewTransition,
 } from "react";
-import { skipToken, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, Button, LinearProgress } from "@mui/material";
 import ArrowBack from "@mui/icons-material/ArrowBack";
 import AnimeCollections from "../components/AnimeCollections/AnimeCollections";
@@ -20,24 +21,26 @@ import SavedLists from "../components/SavedLists/SavedLists";
 import SearchBar from "../components/SearchBar";
 import SearchResults from "../components/SearchResults";
 import { useSavedLists } from "../components/SavedLists/useSavedLists";
-import type { Ranking } from "../saves/storage";
+import { clearDraft } from "../saves/drafts";
+import { loadBoard as loadSave } from "../saves/storage";
 import { SearchType, type ResultItem } from "../utils/common";
 import { prefetchCollections } from "../utils/animeQueries";
 import { suggestions } from "../utils/suggestedSearches";
-import { getCharacters, searchMedia } from "../utils/media";
+import { castQuery } from "../utils/castQuery";
+import { searchMedia } from "../utils/media";
 import { titleMediaId } from "../utils/mediaIds";
+import {
+  clearEntry,
+  pushEntry,
+  readEntry,
+  reopenBoard,
+  type OpenBoard,
+} from "./boardHistory";
 
 const loadBoard = () => import("../components/Tierlist/Tierlist");
 const Tierlist = lazy(loadBoard);
 // Rendering the board tries again and reports a failure.
 const preloadBoard = () => void loadBoard().catch(() => {});
-
-interface OpenBoard {
-  from: "collections" | "saved lists" | "results" | "search";
-  // The cover or collection that grows into the tray.
-  pick?: string;
-  ranking: Ranking;
-}
 
 const categories = {
   [SearchType.Game]: "games",
@@ -47,9 +50,23 @@ const categories = {
 };
 const collapsedSuggestions = 6;
 
+// Going forward to a resumed save must not bring back an older version of it.
+function reread(board: OpenBoard): OpenBoard {
+  const { ranking } = board;
+  if (Array.isArray(ranking.initial)) return board;
+  try {
+    const initial = loadSave(ranking.mediaId) ?? ranking.initial;
+    return { ...board, ranking: { ...ranking, initial } };
+  } catch {
+    return board;
+  }
+}
+
 export default function ListMaker() {
   const queryClient = useQueryClient();
-  const [animeMode, setAnimeMode] = useState(false);
+  // A reload brings unsaved work straight back.
+  const [opened, setOpened] = useState(reopenBoard);
+  const [animeMode, setAnimeMode] = useState(opened?.from === "collections");
 
   // Character search
   const [type, setType] = useState(SearchType.TVshow);
@@ -57,8 +74,6 @@ export default function ListMaker() {
   const [expanded, setExpanded] = useState(false);
   const [selected, setSelected] = useState<ResultItem>();
 
-  // Collections and saves open right away. A selected title opens with its cast.
-  const [opened, setOpened] = useState<OpenBoard>();
   const [dirty, setDirty] = useState(false);
   const [saves, refreshSaves] = useSavedLists();
   const [savedOpen, setSavedOpen] = useState(false);
@@ -69,7 +84,7 @@ export default function ListMaker() {
     button: HTMLButtonElement | null;
     scroll: number;
     reopenSaved?: boolean;
-  }>({ button: null, scroll: 0 });
+  }>({ button: null, scroll: 0, reopenSaved: opened?.from === "saved lists" });
 
   // Give the first screen a head start, then get the board and the anime
   // collections ready.
@@ -87,10 +102,8 @@ export default function ListMaker() {
     enabled: !!term && !selected,
   });
   const cast = useQuery({
-    queryKey: ["characters", type, selected?.id],
-    queryFn: selected
-      ? ({ signal }) => getCharacters(type, selected.id, signal)
-      : skipToken,
+    ...castQuery(type, selected?.id ?? 0),
+    enabled: !!selected,
   });
 
   const castBoard = useMemo((): OpenBoard | undefined => {
@@ -109,6 +122,7 @@ export default function ListMaker() {
     };
   }, [selected, cast.data, type, term]);
 
+  // Collections and saves open right away. A selected title opens with its cast.
   // Deferring the switch lets React animate it. The picker stays on screen until
   // the board is ready. The saved lists panel already slides over the switch.
   const nextBoard = opened ?? castBoard;
@@ -122,10 +136,13 @@ export default function ListMaker() {
 
   // Runs inside the transition, so each side is captured where it will rest.
   const wasOpen = useRef(false);
+  const lastBoard = useRef<OpenBoard>(undefined);
   useLayoutEffect(() => {
     if (wasOpen.current === boardOpen) return;
     wasOpen.current = boardOpen;
-    if (boardOpen) {
+    if (board) {
+      pushEntry(board);
+      lastBoard.current = board;
       window.scrollTo(0, 0);
       return;
     }
@@ -134,7 +151,7 @@ export default function ListMaker() {
     button?.focus();
     // The panel returns focus to its button when it closes.
     if (reopenSaved) setSavedOpen(true);
-  }, [boardOpen]);
+  }, [boardOpen, board]);
 
   // A cover can be far below the messages about its cast.
   const castMessage = useRef<HTMLDivElement>(null);
@@ -148,17 +165,45 @@ export default function ListMaker() {
   const titles = term ? (search.data ?? []) : suggestions[type];
   const canExpand = !term && titles.length > collapsedSuggestions;
 
+  // Going back takes a moment. A second click must not leave the site.
+  const leaving = useRef(false);
   const goBack = () => {
+    if (leaving.current || !readEntry()) return;
+    leaving.current = true;
+    history.back();
+  };
+
+  // The browser's Back button and the one on the board both end up here.
+  const onHistoryMove = useEffectEvent((event: PopStateEvent) => {
+    leaving.current = false;
+    const entry = readEntry(event.state);
+    if (entry) {
+      // Someone stayed on the board, so its entry is current again.
+      if (nextBoard) return;
+      const last = lastBoard.current;
+      if (last?.ranking.mediaId === entry.ranking.mediaId)
+        setOpened(reread(last));
+      else history.back();
+      return;
+    }
+    if (!nextBoard) return;
     if (
       dirty &&
       !window.confirm("Leave this ranking and discard unsaved changes?")
     )
-      return;
+      return history.forward();
+    clearDraft(nextBoard.ranking.mediaId);
     setDirty(false);
     setOpened(undefined);
     setSelected(undefined);
     refreshSaves();
-  };
+  });
+  useEffect(() => {
+    // Without unsaved work, a reload starts over at the picker.
+    if (!wasOpen.current) clearEntry();
+    window.addEventListener("popstate", onHistoryMove);
+    return () => window.removeEventListener("popstate", onHistoryMove);
+  }, []);
 
   return (
     <main className="pageRoot">

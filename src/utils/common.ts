@@ -9,6 +9,8 @@ export interface ResultItem {
   id: number;
   label: string;
   imageUrl: string;
+  // Tells titles with the same name apart, such as "2005 · NBC".
+  detail?: string;
 }
 
 export type { CharacterDragItem } from "./characterSchema";

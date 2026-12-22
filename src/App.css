@@ -59,6 +59,15 @@ button:focus-visible,
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .masthead,
 .masthead svg,
 .lookup form,

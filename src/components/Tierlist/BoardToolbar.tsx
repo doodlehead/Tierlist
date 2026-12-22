@@ -22,6 +22,9 @@ import styles from "./Tierlist.module.css";
 
 interface Props {
   entry: "fresh" | "resumed" | "prompt";
+  // The board opened with unsaved work from an earlier visit.
+  draftRestored: boolean;
+  onDiscard: () => void;
   dirty: boolean;
   onSaved: (board: Board) => void;
   title: string;
@@ -33,8 +36,18 @@ interface Props {
   onLoad: (board: Board) => void;
 }
 
+const noticeStyle = {
+  display: "flex",
+  alignItems: "center",
+  flexWrap: "wrap",
+  gap: 1,
+  mb: 1,
+};
+
 const BoardToolbar = ({
   entry,
+  draftRestored,
+  onDiscard,
   dirty,
   onSaved,
   title,
@@ -58,7 +71,8 @@ const BoardToolbar = ({
     saveStatus === "saved" && entry !== "resumed",
   );
   const [promptDismissed, setPromptDismissed] = useState(entry === "fresh");
-  const promptToResume = unopened && !promptDismissed;
+  const [restored, setRestored] = useState(draftRestored);
+  const promptToResume = unopened && !promptDismissed && !restored;
 
   const handleExport = async () => {
     if (!boardRef.current || exporting) return;
@@ -84,6 +98,7 @@ const BoardToolbar = ({
     try {
       saveBoard(mediaId, board, info);
       setUnopened(false);
+      setRestored(false);
       onSaved(board);
       setSaveStatus("saved");
       showMessage({
@@ -104,6 +119,7 @@ const BoardToolbar = ({
         setSaveStatus("empty");
         return;
       }
+      setRestored(false);
       onLoad(saved);
       showMessage({ text: "Loaded saved tierlist!", severity: "success" });
     } catch (error) {
@@ -123,16 +139,22 @@ const BoardToolbar = ({
           {storageUnavailable}
         </Alert>
       )}
+      {restored && (
+        <Box sx={noticeStyle}>
+          <small>Restored your unsaved changes</small>
+          <Button
+            onClick={() => {
+              if (!window.confirm("Discard your unsaved changes?")) return;
+              setRestored(false);
+              onDiscard();
+            }}
+          >
+            Discard
+          </Button>
+        </Box>
+      )}
       {promptToResume && (
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            flexWrap: "wrap",
-            gap: 1,
-            mb: 1,
-          }}
-        >
+        <Box sx={noticeStyle}>
           <small>
             {dirty ? "Unsaved changes" : "Ranking saved in this browser"}
           </small>
@@ -147,7 +169,9 @@ const BoardToolbar = ({
       <Box
         sx={{ display: "flex", flexWrap: "wrap", gap: 1, alignItems: "center" }}
       >
-        {dirty && !promptToResume && <small>Unsaved changes</small>}
+        {dirty && !promptToResume && !restored && (
+          <small>Unsaved changes</small>
+        )}
         <ButtonGroup variant="contained" disableElevation disabled={exporting}>
           <Button onClick={handleExport} startIcon={<SaveAlt />}>
             {exporting ? "Creating" : "Download"}

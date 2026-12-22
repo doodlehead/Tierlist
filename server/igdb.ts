@@ -38,7 +38,7 @@ function parseQuery(params: URLSearchParams) {
   ) {
     return {
       endpoint: "games",
-      query: `fields name,cover.image_id; search "${term}";`,
+      query: `fields name,cover.image_id,first_release_date; search "${term}";`,
     };
   }
 }

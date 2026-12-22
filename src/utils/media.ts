@@ -27,6 +27,14 @@ const tenraiKind = {
   [SearchType.Manga]: "manga",
 } as const;
 
+export interface CastMember extends CharacterDragItem {
+  // Only anime and manga casts have this.
+  favorites?: number;
+}
+
+const joinDetails = (...parts: (string | number | null | undefined)[]) =>
+  parts.filter(Boolean).join(" · ") || undefined;
+
 export async function searchMedia(
   type: SearchType,
   term: string,
@@ -38,15 +46,20 @@ export async function searchMedia(
       id: show.id,
       label: show.name,
       imageUrl: tvMazeImage(show) || MISSING_IMAGE_PLACEHOLDER,
+      detail: joinDetails(
+        show.premiered?.slice(0, 4),
+        show.network?.name ?? show.webChannel?.name,
+      ),
     }));
   }
 
   if (type === SearchType.Game) {
     const games = await searchGames(term, signal);
-    return games.map(({ id, name, cover }) => ({
+    return games.map(({ id, name, cover, first_release_date: date }) => ({
       id,
       label: name,
       imageUrl: cover ? igdbImage(cover.image_id) : MISSING_IMAGE_PLACEHOLDER,
+      detail: joinDetails(date && new Date(date * 1000).getUTCFullYear()),
     }));
   }
 
@@ -55,6 +68,10 @@ export async function searchMedia(
     id: item.mal_id,
     label: item.title,
     imageUrl: tenraiImage(item) || MISSING_IMAGE_PLACEHOLDER,
+    detail: joinDetails(
+      (item.aired ?? item.published)?.from?.slice(0, 4),
+      item.type,
+    ),
   }));
 }
 
@@ -90,8 +107,8 @@ export async function getCharacters(
   type: SearchType,
   id: number,
   signal: AbortSignal,
-): Promise<CharacterDragItem[]> {
-  let cast: CharacterDragItem[];
+): Promise<CastMember[]> {
+  let cast: CastMember[];
   if (type === SearchType.TVshow) {
     const credits = await getShowCharacters(id, signal);
     cast = credits.map(({ character, person }) => ({
@@ -110,10 +127,11 @@ export async function getCharacters(
     }));
   } else {
     const credits = await getTenraiCharacters(tenraiKind[type], id, signal);
-    cast = credits.map(({ character }) => ({
+    cast = credits.map(({ character, favorites }) => ({
       id: character.mal_id,
       imageUrl: tenraiImage(character) || CHAR_PLACEHOLDER_IMG,
       name: character.name,
+      favorites: favorites ?? 0,
     }));
   }
 

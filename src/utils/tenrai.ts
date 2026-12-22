@@ -22,11 +22,18 @@ export function tenraiImage({
 }
 
 const titleResult = z.object({ mal_id: z.int(), title: nonBlank, images });
-const searchResults = z.object({ data: z.array(titleResult) });
+const dates = z.nullish(z.object({ from: z.nullish(z.string()) }));
+const searchResult = z.extend(titleResult, {
+  type: z.nullish(z.string()),
+  aired: dates,
+  published: dates,
+});
+const searchResults = z.object({ data: z.array(searchResult) });
 const cast = z.object({
   data: z.array(
     z.object({
       character: z.object({ mal_id: z.int(), name: nonBlank, images }),
+      favorites: z.nullish(z.number()),
     }),
   ),
 });

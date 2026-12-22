@@ -6,7 +6,13 @@ const baseUrl = "https://api.tvmaze.com";
 
 const image = z.nullish(z.object({ medium: z.nullish(z.string()) }));
 const entity = z.object({ id: z.int(), name: nonBlank, image });
-const searchResults = z.array(z.object({ show: entity }));
+const channel = z.nullish(z.object({ name: z.nullish(z.string()) }));
+const show = z.extend(entity, {
+  premiered: z.nullish(z.string()),
+  network: channel,
+  webChannel: channel,
+});
+const searchResults = z.array(z.object({ show }));
 const cast = z.array(
   z.object({
     character: entity,
