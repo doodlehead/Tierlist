@@ -174,7 +174,7 @@ The 5:7 title covers use 12px corners and a 1px translucent white frame inset by
 
 ## Components
 
-- **Buttons.** The solid ink button anchors Search and Download. Download joins an icon button that opens its options. Outlined buttons cover Save, Load and Add tier, and drop their icons at 430px and below. Utility actions use text buttons. Material UI buttons have a 42px minimum height. Keyboard focus uses a 3px teal outline with a 3px offset.
+- **Buttons.** The solid ink button anchors Search and Download. Download joins an icon button that opens its options. Outlined buttons cover Save and Add tier, and drop their icons at 430px and below. Utility actions use text buttons. Material UI buttons have a 42px minimum height. Keyboard focus uses a 3px teal outline with a 3px offset.
 - **Segmented choices.** A file tab green track with 4px padding and 13px corners holds equal options with 10px corners and a 44px minimum height. Mint fills the selection. Use it for the ranking mode and download settings.
 - **Media search.** A mint selected tab contains the media selector. Neighboring tabs change media directly and deepen to `#c7e4d7` on hover. A 2px ink border groups the icon, field and submit button. The whole field gains a 3px teal outline on focus. An inline alert handles short queries. Provider errors use an alert with Retry.
 - **Title cards.** The artwork, inset frame and caption form one button. Suggested TV covers can use CSS illustrations. Other cards use provider art with a pale fallback surface. The title caption remains visible when an image fails. Search results add a quiet 14px line with the year and network or format, so titles with the same name can be told apart.
@@ -182,8 +182,10 @@ The 5:7 title covers use 12px corners and a 1px translucent white frame inset by
 - **Tier row.** A colored rename and reorder label anchors a wrapping drop area with a settings button at the end. The label uses 28px for short ranks and 15px for longer names. Label text switches between dark ink and white based on contrast against the selected color. Reordering uses visible chevrons, a grab cursor and a pressed state.
 - **Cast tray and character tiles.** The tray groups unranked characters and reports the remaining count in mint. Show “Scroll for more” beside the count when the portrait area overflows. Casts over 12 add a name filter and a sort menu under the hint, 40px tall with a mouse and 44px on touch. Sorting changes only the view, and Default restores the original order. Portraits use square crops with a name beneath, set directly on the ink tile, and a teal hover and focus outline. A portrait can open the assignment menu or be dragged to a tier.
 - **Download options.** A preview of the actual file sits beside segmented choices on the file tab green, with mint marking each selection. The file size and dimensions sit with the actions. On narrow screens the dialog fills the viewport and the preview moves to the top.
+- **Save status.** A 28px line under the board’s buttons always keeps its space, so the board never shifts while someone ranks. It says how the board relates to its save, with at most one text button: Discard for unsaved changes, or View saved lists once saved, which slides the panel over the board.
+- **Saved ranking banner.** When a title already has a save, a full-width sheet strip with a divider border offers Resume and Start fresh, as the collections footer does. Resume appears nowhere else on the board.
 - **Saved lists.** A side panel up to 460px wide lists saves on the sheet surface, separated by divider lines. Each row pairs a 60px cover with its progress and actions.
-- **Dialogs.** Material UI dialogs place the title and content on the sheet surface, with actions grouped at the end.
+- **Dialogs.** Material UI dialogs place the title and content on the sheet surface, with actions grouped at the end. Confirmations name the action on the button, such as Replace or Discard, and start focus on Cancel. Leaving with unsaved changes offers Cancel, Discard and Save.
 
 ## Do's and Don'ts
 

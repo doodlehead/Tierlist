@@ -31,6 +31,7 @@ import { searchMedia } from "../utils/media";
 import { titleMediaId } from "../utils/mediaIds";
 import {
   clearEntry,
+  markSaved,
   pushEntry,
   readEntry,
   reopenBoard,
@@ -138,7 +139,11 @@ export default function ListMaker() {
   const wasOpen = useRef(false);
   const lastBoard = useRef<OpenBoard>(undefined);
   useLayoutEffect(() => {
-    if (wasOpen.current === boardOpen) return;
+    if (wasOpen.current === boardOpen) {
+      // The saved lists panel can swap one board for another.
+      const last = lastBoard.current?.ranking.mediaId;
+      if (!board || board.ranking.mediaId === last) return;
+    }
     wasOpen.current = boardOpen;
     if (board) {
       pushEntry(board);
@@ -148,9 +153,11 @@ export default function ListMaker() {
     }
     const { button, scroll, reopenSaved } = origin.current;
     window.scrollTo(0, scroll);
-    button?.focus();
-    // The panel returns focus to its button when it closes.
-    if (reopenSaved) setSavedOpen(true);
+    if (reopenSaved) {
+      // The panel returns focus to its button when it closes.
+      savedButton.current?.focus({ preventScroll: true });
+      setSavedOpen(true);
+    } else button?.focus();
   }, [boardOpen, board]);
 
   // A cover can be far below the messages about its cast.
@@ -165,16 +172,25 @@ export default function ListMaker() {
   const titles = term ? (search.data ?? []) : suggestions[type];
   const canExpand = !term && titles.length > collapsedSuggestions;
 
+  const openSaved = () => {
+    refreshSaves();
+    setSavedOpen(true);
+  };
+
   // Going back takes a moment. A second click must not leave the site.
   const leaving = useRef(false);
-  const goBack = () => {
+  const [askToLeave, setAskToLeave] = useState(false);
+  const leave = () => {
+    setAskToLeave(false);
     if (leaving.current || !readEntry()) return;
     leaving.current = true;
     history.back();
   };
+  const goBack = () => (dirty ? setAskToLeave(true) : leave());
 
   // The browser's Back button and the one on the board both end up here.
   const onHistoryMove = useEffectEvent((event: PopStateEvent) => {
+    const agreed = leaving.current;
     leaving.current = false;
     const entry = readEntry(event.state);
     if (entry) {
@@ -187,11 +203,16 @@ export default function ListMaker() {
       return;
     }
     if (!nextBoard) return;
-    if (
-      dirty &&
-      !window.confirm("Leave this ranking and discard unsaved changes?")
-    )
+    if (savedOpen) {
+      // Back closes the panel first, as it would on its own page.
+      setSavedOpen(false);
       return history.forward();
+    }
+    if (dirty && !agreed) {
+      // Stay on the board's entry while the question is open.
+      setAskToLeave(true);
+      return history.forward();
+    }
     clearDraft(nextBoard.ranking.mediaId);
     setDirty(false);
     setOpened(undefined);
@@ -220,10 +241,7 @@ export default function ListMaker() {
                   setAnimeMode(next);
                 }}
                 onAnimeIntent={() => prefetchCollections(queryClient)}
-                onOpenSaved={() => {
-                  refreshSaves();
-                  setSavedOpen(true);
-                }}
+                onOpenSaved={openSaved}
               />
               {animeMode && (
                 <AnimeCollections
@@ -341,6 +359,23 @@ export default function ListMaker() {
                 ranking={board.ranking}
                 pick={board.pick}
                 onDirty={setDirty}
+                onSynced={(initial) => {
+                  markSaved();
+                  refreshSaves();
+                  const last = lastBoard.current;
+                  if (last)
+                    lastBoard.current = {
+                      ...last,
+                      ranking: { ...last.ranking, initial },
+                    };
+                }}
+                askToLeave={askToLeave}
+                onLeave={leave}
+                onStay={() => setAskToLeave(false)}
+                saved={saves.some(
+                  ({ mediaId }) => mediaId === board.ranking.mediaId,
+                )}
+                onViewSaved={openSaved}
               />
             </div>
           </ViewTransition>
@@ -349,15 +384,19 @@ export default function ListMaker() {
       <SavedLists
         open={savedOpen}
         saves={saves}
+        overBoard={!!nextBoard}
         onChange={refreshSaves}
         onClose={() => setSavedOpen(false)}
         onResume={(next) => {
+          setSavedOpen(false);
+          // Already open, and saved.
+          if (next.mediaId === nextBoard?.ranking.mediaId) return;
           origin.current = {
             button: savedButton.current,
-            scroll: window.scrollY,
+            // From a board, keep the place it was opened from.
+            scroll: nextBoard ? origin.current.scroll : window.scrollY,
             reopenSaved: true,
           };
-          setSavedOpen(false);
           setOpened({ from: "saved lists", ranking: next });
         }}
       />

@@ -23,15 +23,26 @@ export function readEntry(state: unknown = history.state) {
 
 // Lets the browser's Back button close the board instead of leaving the site.
 export function pushEntry({ from, ranking }: OpenBoard) {
-  if (readEntry()?.ranking.mediaId === ranking.mediaId) return;
+  const current = readEntry();
+  if (current?.ranking.mediaId === ranking.mediaId) return;
   const { initial, ...rest } = ranking;
   const order = Array.isArray(initial)
     ? initial.map(({ id }) => id)
     : undefined;
   // ListMaker restores scroll itself, once the views have switched.
   history.scrollRestoration = "manual";
-  history.pushState(
-    { ...history.state, board: { from, ranking: rest, order } },
+  const state = { ...history.state, board: { from, ranking: rest, order } };
+  // A board opened from another takes its place, so Back still leads to the picker.
+  if (current) history.replaceState(state, "");
+  else history.pushState(state, "");
+}
+
+// Once a fresh cast is saved, a reload should compare against that save.
+export function markSaved() {
+  const entry = readEntry();
+  if (!entry) return;
+  history.replaceState(
+    { ...history.state, board: { ...entry, order: undefined } },
     "",
   );
 }

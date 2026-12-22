@@ -13,12 +13,20 @@ import styles from "./SavedLists.module.css";
 
 interface PanelProps {
   saves: SavedList[];
+  // Open over a board instead of the picker.
+  overBoard: boolean;
   onResume: (ranking: Ranking) => void;
   onChange: () => void;
   onClose: () => void;
 }
 
-function SavedPanel({ saves, onResume, onChange, onClose }: PanelProps) {
+function SavedPanel({
+  saves,
+  overBoard,
+  onResume,
+  onChange,
+  onClose,
+}: PanelProps) {
   const showMessage = useContext(MessageContext);
   // Rows keep their place while the panel is open, so Undo appears where the
   // deleted list was.
@@ -94,9 +102,11 @@ function SavedPanel({ saves, onResume, onChange, onClose }: PanelProps) {
             Pick a title, rank a few favorites, then choose Save. Your list will
             be here when you come back.
           </p>
-          <Button variant="outlined" onClick={onClose}>
-            Pick a title
-          </Button>
+          {!overBoard && (
+            <Button variant="outlined" onClick={onClose}>
+              Pick a title
+            </Button>
+          )}
         </div>
       )}
     </>

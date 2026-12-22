@@ -6,7 +6,12 @@ import {
   useState,
 } from "react";
 import { ReactSortable } from "react-sortablejs";
-import { boardReducer, createBoard, sameRanking } from "./boardReducer";
+import {
+  boardReducer,
+  createBoard,
+  sameRanking,
+  type Board,
+} from "./boardReducer";
 import BoardToolbar from "./BoardToolbar";
 import type { QuickAssignTarget } from "./CharacterTile";
 import { clearDraft, loadDraft, saveDraft } from "../../saves/drafts";
@@ -23,6 +28,15 @@ interface TierlistProps {
   // The cover or collection that grows into the tray.
   pick?: string;
   onDirty: (dirty: boolean) => void;
+  // The board was saved, or its save was opened.
+  onSynced: (board: Board) => void;
+  // Someone is trying to leave with unsaved changes.
+  askToLeave: boolean;
+  onLeave: () => void;
+  onStay: () => void;
+  // The save is still there. The saved lists panel can delete it.
+  saved: boolean;
+  onViewSaved: () => void;
 }
 
 // How the toolbar should treat a save that already exists for this title.
@@ -32,7 +46,17 @@ function boardEntry({ initial, anime }: Ranking) {
   return anime ? "fresh" : "prompt";
 }
 
-const Tierlist = ({ ranking, pick, onDirty }: TierlistProps) => {
+const Tierlist = ({
+  ranking,
+  pick,
+  onDirty,
+  onSynced,
+  askToLeave,
+  onLeave,
+  onStay,
+  saved,
+  onViewSaved,
+}: TierlistProps) => {
   const { title, mediaId, info, initial, anime } = ranking;
   const tierlistEl = useRef<HTMLDivElement>(null);
   // The reducer owns rankings. Open menus and dialogs are local UI state.
@@ -126,28 +150,33 @@ const Tierlist = ({ ranking, pick, onDirty }: TierlistProps) => {
           <h1 tabIndex={-1} ref={heading}>
             {title}
           </h1>
-          <div data-tier-control="">
-            <BoardToolbar
-              entry={boardEntry(ranking)}
-              draftRestored={!!start.draft}
-              onDiscard={() => {
-                setBaseline(start.board);
-                dispatch({ type: "load", board: start.board });
-              }}
-              dirty={dirty}
-              onSaved={setBaseline}
-              title={title}
-              mediaId={mediaId}
-              info={info}
-              board={board}
-              boardRef={tierlistEl}
-              onAdd={() => setEditor({ action: "add" })}
-              onLoad={(board) => {
-                setBaseline(board);
-                dispatch({ type: "load", board });
-              }}
-            />
-          </div>
+          <BoardToolbar
+            entry={boardEntry(ranking)}
+            draftRestored={!!start.draft}
+            dirty={dirty}
+            title={title}
+            mediaId={mediaId}
+            info={info}
+            board={board}
+            boardRef={tierlistEl}
+            onAdd={() => setEditor({ action: "add" })}
+            onSynced={(next) => {
+              setBaseline(next);
+              if (next !== board) dispatch({ type: "load", board: next });
+              onSynced(next);
+            }}
+            onDiscard={() => dispatch({ type: "load", board: baseline })}
+            onSettled={() =>
+              requestAnimationFrame(() =>
+                heading.current?.focus({ preventScroll: true }),
+              )
+            }
+            askToLeave={askToLeave}
+            onLeave={onLeave}
+            onStay={onStay}
+            saved={saved}
+            onViewSaved={onViewSaved}
+          />
         </div>
         {editor && (
           <TierEditor

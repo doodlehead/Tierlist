@@ -28,7 +28,7 @@ test("a chart can be ranked, saved and resumed", async ({ page }) => {
   await button(page, "Quick assign Rated 1").click();
   await page.getByRole("menuitemradio", { name: "Haven’t seen" }).click();
   await button(page, "Save").click();
-  await expect(button(page, "Load")).toBeVisible();
+  await expect(page.getByText("Saved in this browser")).toBeVisible();
   expect(await readStorage(page, "anime-chart-rated-50")).not.toBeNull();
   await button(page, "Back to collections").click();
   await button(page, "Resume").click();
@@ -44,7 +44,7 @@ test("a full season loads every page", async ({ page }) => {
   await button(page, "Start ranking").click();
   await expect(page.locator("#unranked").getByRole("img")).toHaveCount(120);
   await button(page, "Save").click();
-  await expect(button(page, "Load")).toBeVisible();
+  await expect(page.getByText("Saved in this browser")).toBeVisible();
   expect(
     await readStorage(page, "anime-season-2026-fall-inclusive-All"),
   ).not.toBeNull();
@@ -65,7 +65,7 @@ test("a short season limits sizes and premieres save separately", async ({
   ).toBeVisible();
   await expect(page.locator("#unranked").getByRole("img")).toHaveCount(25);
   await button(page, "Save").click();
-  await expect(button(page, "Load")).toBeVisible();
+  await expect(page.getByText("Saved in this browser")).toBeVisible();
   expect(
     await readStorage(page, "anime-season-2025-winter-premieres-25"),
   ).not.toBeNull();

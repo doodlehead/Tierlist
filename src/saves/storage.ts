@@ -65,6 +65,25 @@ export function loadBoard(mediaId: string): Board | null {
   return restoreSave(JSON.parse(raw)).board;
 }
 
+type StoredSave =
+  | { status: "empty" | "unavailable" }
+  | { status: "saved"; board: Board; savedAt?: string }
+  | { status: "unreadable"; message: string };
+
+// Everything the board says about a save, including why it can't be opened.
+export function readSave(mediaId: string): StoredSave {
+  const status = getSaveStatus(mediaId);
+  if (status !== "saved") return { status };
+  try {
+    const { board, savedAt } = restoreSave(
+      JSON.parse(localStorage.getItem(mediaId) ?? ""),
+    );
+    return { status, board, savedAt };
+  } catch (error) {
+    return { status: "unreadable", message: storageErrorMessage(error) };
+  }
+}
+
 export function storageErrorMessage(error: unknown) {
   if (error instanceof SaveFormatError) return error.message;
   if (error instanceof SyntaxError) {
