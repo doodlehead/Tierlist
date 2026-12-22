@@ -1,4 +1,3 @@
-import { saveAs } from "file-saver";
 import { createContext, domToCanvas } from "modern-screenshot";
 import { gameInitials } from "../../utils/igdb";
 import styles from "./Tierlist.module.css";
@@ -121,7 +120,12 @@ export function saveImage(
   mediaId: string,
   format: ExportSettings["format"]
 ) {
-  saveAs(blob, exportName(title, mediaId, format));
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = exportName(title, mediaId, format);
+  link.click();
+  // Some browsers read the blob after the click, so release it later.
+  setTimeout(() => URL.revokeObjectURL(link.href), 40_000);
 }
 
 export async function exportBoard(
