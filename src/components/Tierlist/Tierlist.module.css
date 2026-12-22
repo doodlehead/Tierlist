@@ -166,7 +166,6 @@
   font-weight: 700;
   overflow: hidden;
   overflow-wrap: anywhere;
-  background: rgb(7 33 33 / 85%);
   padding: 0 2px;
 }
 .image {
@@ -255,6 +254,13 @@
   --tile-gap: 6px;
   --tier-label-padding: 16px;
 }
+/* Fixed sizes keep exports identical on every screen. */
+.print .heading {
+  margin: 12px 0 24px;
+}
+.print .heading h1 {
+  font-size: 46px;
+}
 .print .workspace {
   display: flex;
   flex-direction: column-reverse;
@@ -263,9 +269,11 @@
 }
 .print .tray {
   margin-top: 18px;
+  padding: 16px;
   position: static;
 }
 .print .unrankedList {
+  margin-top: 14px;
   max-height: none;
   overflow: visible;
 }

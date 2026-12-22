@@ -113,6 +113,7 @@ const Tierlist = ({
               }
               dirty={dirty}
               onSaved={setBaseline}
+              title={title}
               mediaId={mediaId}
               info={info}
               board={board}

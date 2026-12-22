@@ -146,7 +146,7 @@ test("download produces a PNG of the board", async ({ page }) => {
   const pending = page.waitForEvent("download");
   await button(page, "Download image").click();
   const download = await pending;
-  expect(download.suggestedFilename()).toBe("tierlist-tv-42.png");
+  expect(download.suggestedFilename()).toBe("orbit-tierlist.png");
   const png = await readFile(await download.path());
   expect(png.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
   // The PNG header holds pixel width and height at offsets 16 and 20.

@@ -30,6 +30,7 @@ interface Props {
   entry: "fresh" | "resumed" | "prompt";
   dirty: boolean;
   onSaved: (board: Board) => void;
+  title: string;
   mediaId: string;
   info?: SaveInfo;
   board: Board;
@@ -42,6 +43,7 @@ const BoardToolbar = ({
   entry,
   dirty,
   onSaved,
+  title,
   mediaId,
   info,
   board,
@@ -64,7 +66,7 @@ const BoardToolbar = ({
     if (!boardRef.current || exporting) return;
     setExporting(true);
     try {
-      await exportBoard(boardRef.current, mediaId);
+      await exportBoard(boardRef.current, title, mediaId);
     } catch {
       setMessage?.({
         text: "Could not create the PNG. Try downloading again.",

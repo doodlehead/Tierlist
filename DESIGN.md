@@ -156,7 +156,7 @@ DM Sans carries the interface. Gallery headings use 24px at weight 800, stepping
 
 The masthead and content use 92% of the viewport width with limits of 1200px and 1120px respectively. Center the 720px search unit. The cover gallery uses six columns with gaps of 30px between rows and 20px between columns, three columns at 950px and below, and two at 530px and below. The gallery heading extends into a fine rule along the remaining width.
 
-On the board, the ranking area and sticky 312px cast tray share the page with a 24px gap. The tray precedes the rows in source order for keyboard navigation and occupies the right column visually. At 850px and below, place the tray above the rows in a single column. Portraits wrap on a 6px gap. The portrait dimension sets the tier label width and changes from 84px to 68px at 650px and below. PNG export uses a fixed 1100px surface with 30px padding and 100px portraits. The tray follows the tiers and displays its full contents.
+On the board, the ranking area and sticky 312px cast tray share the page with a 24px gap. The tray precedes the rows in source order for keyboard navigation and occupies the right column visually. At 850px and below, place the tray above the rows in a single column. Portraits wrap on a 6px gap. The portrait dimension sets the tier label width and changes from 84px to 68px at 650px and below. PNG export uses a fixed 1100px surface with 30px padding and 100px portraits. The tray follows the tiers and displays its full contents. Omit it when every character is ranked.
 
 ## Elevation & Depth
 

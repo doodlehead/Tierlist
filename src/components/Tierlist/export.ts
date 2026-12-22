@@ -7,7 +7,21 @@ import styles from "./Tierlist.module.css";
 const maxCanvasPixels = 4096 * 4096;
 const maxRedraws = 10;
 
-export async function exportBoard(element: HTMLElement, mediaId: string) {
+function exportName(title: string, mediaId: string) {
+  // Keep letters from any script. The limit leaves room for filesystem byte caps.
+  const words = title.normalize("NFC").toLowerCase().replace(/['’]/g, "");
+  const slug = [...words.replace(/[^\p{L}\p{M}\p{N}]+/gu, "-")]
+    .slice(0, 60)
+    .join("")
+    .replace(/^-+|-+$/g, "");
+  return slug ? `${slug}-tierlist.png` : `tierlist-${mediaId}.png`;
+}
+
+export async function exportBoard(
+  element: HTMLElement,
+  title: string,
+  mediaId: string
+) {
   // Lay out a full, uncropped copy so even a phone exports every character.
   const host = document.createElement("div");
   host.style.cssText = "position:fixed;left:-2000px;top:0;pointer-events:none";
@@ -15,7 +29,10 @@ export async function exportBoard(element: HTMLElement, mediaId: string) {
   const copy = element.cloneNode(true) as HTMLElement;
   copy.classList.add(styles.print);
   copy.querySelectorAll("[data-tier-control]").forEach((node) => node.remove());
-  copy.querySelector("#unranked")?.removeAttribute("id");
+  const unranked = copy.querySelector("#unranked");
+  if (unranked?.querySelector("[data-character-id]"))
+    unranked.removeAttribute("id");
+  else unranked?.closest("section")?.remove();
   // Failed requests are shared by URL. Unique URLs give each tile its own initials.
   copy.querySelectorAll("img").forEach((image, index) => {
     if (!image.src.startsWith("data:")) image.src += `#${index}`;
@@ -39,7 +56,7 @@ export async function exportBoard(element: HTMLElement, mediaId: string) {
       },
     });
     const blob = await domToBlob(context);
-    saveAs(blob, `tierlist-${mediaId}.png`);
+    saveAs(blob, exportName(title, mediaId));
   } finally {
     host.remove();
   }
