@@ -72,6 +72,13 @@ pnpm start
 
 Game search also needs `IGDB_CLIENT_ID` and `IGDB_CLIENT_SECRET` in `.env.local`. Everything else works without keys.
 
+### Checks
+
+```sh
+pnpm check    # lint, formatting and types
+pnpm format   # fix formatting
+```
+
 ### Browser tests
 
 ```sh

@@ -28,7 +28,10 @@
     "start": "vite",
     "build": "tsc -b && vite build",
     "serve": "vite preview",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm lint && pnpm format:check && tsc -b && tsc -p tests"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
