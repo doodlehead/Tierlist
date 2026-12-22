@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./App.css";
 import ListMaker from "./pages/ListMaker";
+import ErrorBoundary, { CrashAlert } from "./components/ErrorBoundary";
 import Header from "./components/Header";
 import MessageContext from "./contexts/MessageContext";
 import { Alert, CssBaseline, Snackbar } from "@mui/material";
@@ -22,7 +23,17 @@ const App = () => {
       <MessageContext.Provider value={setMessage}>
         <Header />
         <div id="appContent">
-          <ListMaker />
+          <ErrorBoundary
+            fallback={
+              <main className="pageRoot crash">
+                <CrashAlert>
+                  Something went wrong. Reload the page to continue.
+                </CrashAlert>
+              </main>
+            }
+          >
+            <ListMaker />
+          </ErrorBoundary>
         </div>
         <Snackbar
           key={message.text}
