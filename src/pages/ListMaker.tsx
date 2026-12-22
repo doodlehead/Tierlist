@@ -15,11 +15,14 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, Button, LinearProgress } from "@mui/material";
 import ArrowBack from "@mui/icons-material/ArrowBack";
 import AnimeCollections from "../components/AnimeCollections/AnimeCollections";
+import BoardCrash from "../components/BoardCrash";
+import ErrorBoundary from "../components/ErrorBoundary";
 import PickerHeader from "../components/PickerHeader";
 import QueryError from "../components/QueryError";
 import SavedLists from "../components/SavedLists/SavedLists";
 import SearchBar from "../components/SearchBar";
 import SearchResults from "../components/SearchResults";
+import SourceCredit from "../components/SourceCredit";
 import { useSavedLists } from "../components/SavedLists/useSavedLists";
 import { clearDraft } from "../saves/drafts";
 import { loadBoard as loadSave } from "../saves/storage";
@@ -76,6 +79,8 @@ export default function ListMaker() {
   const [selected, setSelected] = useState<ResultItem>();
 
   const [dirty, setDirty] = useState(false);
+  // A crashed board can't ask about unsaved changes, so leaving keeps its draft.
+  const [crashed, setCrashed] = useState(false);
   const [saves, refreshSaves] = useSavedLists();
   const [savedOpen, setSavedOpen] = useState(false);
 
@@ -186,7 +191,7 @@ export default function ListMaker() {
     leaving.current = true;
     history.back();
   };
-  const goBack = () => (dirty ? setAskToLeave(true) : leave());
+  const goBack = () => (dirty && !crashed ? setAskToLeave(true) : leave());
 
   // The browser's Back button and the one on the board both end up here.
   const onHistoryMove = useEffectEvent((event: PopStateEvent) => {
@@ -208,12 +213,12 @@ export default function ListMaker() {
       setSavedOpen(false);
       return history.forward();
     }
-    if (dirty && !agreed) {
+    if (dirty && !agreed && !crashed) {
       // Stay on the board's entry while the question is open.
       setAskToLeave(true);
       return history.forward();
     }
-    clearDraft(nextBoard.ranking.mediaId);
+    if (!crashed) clearDraft(nextBoard.ranking.mediaId);
     setDirty(false);
     setOpened(undefined);
     setSelected(undefined);
@@ -338,13 +343,8 @@ export default function ListMaker() {
                     {expanded ? "Show fewer" : "More suggestions"}
                   </Button>
                 )}
-                {type === SearchType.Game && (
-                  <p className="gameCredit">
-                    Game data and images from{" "}
-                    <a href="https://www.igdb.com/">IGDB</a>
-                  </p>
-                )}
               </div>
+              <SourceCredit />
             </div>
           </ViewTransition>
         </Activity>
@@ -354,29 +354,38 @@ export default function ListMaker() {
               <Button startIcon={<ArrowBack />} onClick={goBack}>
                 {`Back to ${board.from}`}
               </Button>
-              <Tierlist
+              <ErrorBoundary
                 key={board.ranking.mediaId}
-                ranking={board.ranking}
-                pick={board.pick}
-                onDirty={setDirty}
-                onSynced={(initial) => {
-                  markSaved();
-                  refreshSaves();
-                  const last = lastBoard.current;
-                  if (last)
-                    lastBoard.current = {
-                      ...last,
-                      ranking: { ...last.ranking, initial },
-                    };
-                }}
-                askToLeave={askToLeave}
-                onLeave={leave}
-                onStay={() => setAskToLeave(false)}
-                saved={saves.some(
-                  ({ mediaId }) => mediaId === board.ranking.mediaId,
-                )}
-                onViewSaved={openSaved}
-              />
+                fallback={
+                  <BoardCrash
+                    mediaId={board.ranking.mediaId}
+                    onCrashed={setCrashed}
+                  />
+                }
+              >
+                <Tierlist
+                  ranking={board.ranking}
+                  pick={board.pick}
+                  onDirty={setDirty}
+                  onSynced={(initial) => {
+                    markSaved();
+                    refreshSaves();
+                    const last = lastBoard.current;
+                    if (last)
+                      lastBoard.current = {
+                        ...last,
+                        ranking: { ...last.ranking, initial },
+                      };
+                  }}
+                  askToLeave={askToLeave}
+                  onLeave={leave}
+                  onStay={() => setAskToLeave(false)}
+                  saved={saves.some(
+                    ({ mediaId }) => mediaId === board.ranking.mediaId,
+                  )}
+                  onViewSaved={openSaved}
+                />
+              </ErrorBoundary>
             </div>
           </ViewTransition>
         )}

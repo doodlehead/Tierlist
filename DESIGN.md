@@ -185,6 +185,8 @@ The 5:7 title covers use 12px corners and a 1px translucent white frame inset by
 - **Save status.** A 28px line under the board’s buttons always keeps its space, so the board never shifts while someone ranks. It says how the board relates to its save, with at most one text button: Discard for unsaved changes, or View saved lists once saved, which slides the panel over the board.
 - **Saved ranking banner.** When a title already has a save, a full-width sheet strip with a divider border offers Resume and Start fresh, as the collections footer does. Resume appears nowhere else on the board.
 - **Saved lists.** A side panel up to 460px wide lists saves on the sheet surface, separated by divider lines. Each row pairs a 60px cover with its progress and actions.
+- **Crash message.** When the board or first screen fails to render, an error alert with a Reload action takes its place and the masthead stays. On a board, Back still works, and the alert says when unsaved changes are kept.
+- **Source credit.** One 13px muted line at the foot of the picker links to every data provider. It stays the same for all media types and rests at the bottom of tall windows, at least 64px below the picker. TVmaze’s licence requires its link.
 - **Dialogs.** Material UI dialogs place the title and content on the sheet surface, with actions grouped at the end. Confirmations name the action on the button, such as Replace or Discard, and start focus on Cancel. Leaving with unsaved changes offers Cancel, Discard and Save.
 
 ## Do's and Don'ts
