@@ -50,7 +50,7 @@ export function saveBoard(mediaId: string, board: Board, info?: SaveInfo) {
   });
   if (!result.success)
     throw new SaveFormatError(
-      "This tierlist contains invalid data and could not be saved."
+      "This tierlist contains invalid data and could not be saved.",
     );
   localStorage.setItem(mediaId, JSON.stringify(result.data));
 }

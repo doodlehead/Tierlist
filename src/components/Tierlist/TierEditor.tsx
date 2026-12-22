@@ -14,8 +14,7 @@ import { defaultTierColor, tierPalette } from "./constants";
 import type { BoardTier, TierAction, TierEdit } from "./boardReducer";
 
 export type EditorTarget =
-  | { action: "add" }
-  | { action: TierAction; tier: BoardTier };
+  { action: "add" } | { action: TierAction; tier: BoardTier };
 
 interface Props {
   editor: EditorTarget;
@@ -36,9 +35,9 @@ const TierEditor = ({ editor, tiers, onSubmit, onClose }: Props) => {
     () =>
       tier?.color ??
       tierPalette.find(
-        (preset) => !tiers.some((row) => row.color === preset.color)
+        (preset) => !tiers.some((row) => row.color === preset.color),
       )?.color ??
-      defaultTierColor(index)
+      defaultTierColor(index),
   );
   const [position, setPosition] = useState(index);
   const otherTiers = tiers.filter((row) => row.id !== tier?.id);

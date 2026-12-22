@@ -42,7 +42,7 @@ export default function AnimeCollections({
     period,
     seasonSize,
     seasonResult,
-    bySeason
+    bySeason,
   );
   const highlights = seasonResult.data?.highlights;
   // Keep the last covers on the By season tile while another season loads.
@@ -53,7 +53,7 @@ export default function AnimeCollections({
 
   const scrollToFooter = () =>
     requestAnimationFrame(() =>
-      footer.current?.scrollIntoView({ block: "nearest" })
+      footer.current?.scrollIntoView({ block: "nearest" }),
     );
 
   const chooseChart = (chart: Chart) => {

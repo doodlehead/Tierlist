@@ -32,7 +32,7 @@ function drainQueue() {
     const next = Math.max(
       pausedUntil,
       (starts[starts.length - perSecond] ?? 0) + 1100,
-      (starts[starts.length - perMinute] ?? 0) + 60_000
+      (starts[starts.length - perMinute] ?? 0) + 60_000,
     );
     if (next > now) {
       // Check again soon, because a waiting request can become urgent.
@@ -47,7 +47,7 @@ function drainQueue() {
 export function queuedGet(
   url: string,
   config: AxiosRequestConfig & { signal: AbortSignal },
-  isUrgent: IsUrgent = () => true
+  isUrgent: IsUrgent = () => true,
 ) {
   return new Promise<AxiosResponse<unknown>>((resolve, reject) => {
     if (config.signal.aborted) {

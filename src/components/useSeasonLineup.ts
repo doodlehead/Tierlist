@@ -34,7 +34,7 @@ export function useSeasonLineup(period: AnimeSeason, open: boolean) {
   useEffect(() => {
     if (!open || !settled) return;
     const adjacentYears = [year - 1, year + 1].filter(
-      (adjacent) => adjacent >= firstSeasonYear && adjacent <= lastSeasonYear()
+      (adjacent) => adjacent >= firstSeasonYear && adjacent <= lastSeasonYear(),
     );
     const timer = window.setTimeout(() => {
       for (const adjacent of adjacentYears)

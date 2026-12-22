@@ -79,7 +79,7 @@ export default function ListMaker() {
     };
   }
 
-  const titles = term ? search.data ?? [] : suggestions[type];
+  const titles = term ? (search.data ?? []) : suggestions[type];
   const canExpand = !term && titles.length > collapsedSuggestions;
   const backTo = opened?.from ?? (term ? "results" : "search");
 

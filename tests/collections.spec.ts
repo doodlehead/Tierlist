@@ -33,7 +33,7 @@ test("a chart can be ranked, saved and resumed", async ({ page }) => {
   await button(page, "Back to collections").click();
   await button(page, "Resume").click();
   await expect(
-    tier(page, "Haven’t seen").getByAltText("Rated 1")
+    tier(page, "Haven’t seen").getByAltText("Rated 1"),
   ).toBeVisible();
 });
 
@@ -46,7 +46,7 @@ test("a full season loads every page", async ({ page }) => {
   await button(page, "Save").click();
   await expect(button(page, "Load")).toBeVisible();
   expect(
-    await readStorage(page, "anime-season-2026-fall-inclusive-All")
+    await readStorage(page, "anime-season-2026-fall-inclusive-All"),
   ).not.toBeNull();
 });
 
@@ -61,13 +61,13 @@ test("a short season limits sizes and premieres save separately", async ({
   await expect(sizes.getByRole("option", { name: "Top 50" })).toBeDisabled();
   await button(page, "Start ranking").click();
   await expect(
-    page.getByRole("heading", { name: "Winter 2025 Anime Premieres · Top 25" })
+    page.getByRole("heading", { name: "Winter 2025 Anime Premieres · Top 25" }),
   ).toBeVisible();
   await expect(page.locator("#unranked").getByRole("img")).toHaveCount(25);
   await button(page, "Save").click();
   await expect(button(page, "Load")).toBeVisible();
   expect(
-    await readStorage(page, "anime-season-2025-winter-premieres-25")
+    await readStorage(page, "anime-season-2025-winter-premieres-25"),
   ).not.toBeNull();
 });
 
@@ -86,20 +86,20 @@ test("a collection preview can be filtered, listed and chosen", async ({
   await expect(dialog).toHaveCount(0);
   await expect(button(page, "Most popular")).toHaveAttribute(
     "aria-pressed",
-    "true"
+    "true",
   );
 });
 
 test("a failed collection can be retried", async ({ page }) => {
   let failing = true;
   await page.route("https://api.tenrai.org/v1/top/anime*", (route) =>
-    failing ? route.fulfill({ status: 500 }) : route.fallback()
+    failing ? route.fulfill({ status: 500 }) : route.fallback(),
   );
   await page.reload();
   await button(page, "Anime titles").click();
   await button(page, "Highest rated").click();
   await expect(
-    page.getByText("Could not load this anime collection.")
+    page.getByText("Could not load this anime collection."),
   ).toBeVisible({ timeout: 10_000 });
   failing = false;
   await button(page, "Retry").click();

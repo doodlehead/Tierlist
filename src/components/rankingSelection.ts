@@ -31,7 +31,7 @@ export interface RankingSelection {
 export function chartSelection(
   chart: (typeof charts)[number],
   size: number,
-  query: UseQueryResult<AnimePreviewItem[]>
+  query: UseQueryResult<AnimePreviewItem[]>,
 ): RankingSelection {
   return {
     label: chart.label,
@@ -49,7 +49,7 @@ export function useSeasonSelection(
   period: AnimeSeason,
   requestedSize: Size,
   result: SeasonResult,
-  open: boolean
+  open: boolean,
 ): RankingSelection {
   const first = result.data;
   const total = first?.total ?? Infinity;

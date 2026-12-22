@@ -12,7 +12,7 @@ export const charts = [
 // parseCollectionId in step with them.
 export function chartBoard(
   { id, label }: (typeof charts)[number],
-  size: number
+  size: number,
 ) {
   return {
     mediaId: `anime-chart-${id}-${size}`,
@@ -22,7 +22,7 @@ export function chartBoard(
 
 export function seasonBoard(
   { season, year, continuing }: AnimeSeason,
-  size: Size
+  size: Size,
 ) {
   return {
     mediaId: `anime-season-${year}-${season}-${
@@ -48,7 +48,7 @@ export function parseCollectionId(mediaId: string) {
         season: name as AnimeSeason["season"],
         continuing: filter === "inclusive",
       },
-      size === "All" ? size : Number(size)
+      size === "All" ? size : Number(size),
     );
   }
   const chart = chartPattern.exec(mediaId);

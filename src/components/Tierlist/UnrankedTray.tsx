@@ -24,7 +24,7 @@ const UnrankedTray = ({ items, anime, onChange, onQuickAssign }: Props) => {
     const pool = tray.current?.querySelector("#unranked");
     if (!pool) return;
     const observer = new ResizeObserver(() =>
-      setOverflow(pool.scrollHeight > pool.clientHeight)
+      setOverflow(pool.scrollHeight > pool.clientHeight),
     );
     observer.observe(pool);
     return () => observer.disconnect();

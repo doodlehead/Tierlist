@@ -33,7 +33,7 @@ export default function SeasonPicker({
   const full = useFullSeason(
     { ...value, season: target },
     resultForPreview,
-    !!preview
+    !!preview,
   );
 
   const lastYear = lastSeasonYear();

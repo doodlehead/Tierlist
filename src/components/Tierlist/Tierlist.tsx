@@ -28,7 +28,7 @@ const Tierlist = ({ ranking, onDirty }: TierlistProps) => {
   const tierlistEl = useRef<HTMLDivElement>(null);
   // The reducer owns rankings. Open menus and dialogs are local UI state.
   const [board, dispatch] = useReducer(boardReducer, initial, (source) =>
-    Array.isArray(source) ? createBoard(source, anime) : source
+    Array.isArray(source) ? createBoard(source, anime) : source,
   );
   const heading = useRef<HTMLHeadingElement>(null);
   const workspace = useRef<HTMLDivElement>(null);

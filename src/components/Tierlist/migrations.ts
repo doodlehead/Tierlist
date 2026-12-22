@@ -16,7 +16,7 @@ export function getSaveVersion(data: unknown) {
   if (data && typeof data === "object" && "version" in data) {
     if (typeof data.version === "number" && data.version > saveVersion) {
       throw new SaveFormatError(
-        "This tierlist was saved with a newer version of the app."
+        "This tierlist was saved with a newer version of the app.",
       );
     }
     if (data.version === 2) return 2;

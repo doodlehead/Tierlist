@@ -26,7 +26,7 @@ export default function RankingOptions({
   const start = (
     { mediaId, title }: typeof board,
     initial: Ranking["initial"],
-    button: HTMLButtonElement
+    button: HTMLButtonElement,
   ) =>
     onStart({ mediaId, title, info: { title }, anime: true, initial }, button);
 

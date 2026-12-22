@@ -12,7 +12,7 @@ export type SeasonResult = UseQueryResult<SeasonPreview>;
 export function useFullSeason(
   period: AnimeSeason,
   result: SeasonResult,
-  enabled: boolean
+  enabled: boolean,
 ) {
   const first = result.data;
   return useQuery({

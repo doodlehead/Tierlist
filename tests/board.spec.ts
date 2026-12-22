@@ -107,14 +107,14 @@ test.describe("touch controls", () => {
     // A preview clone lives outside the app until the finger lifts.
     const expected = ["S", "B", "C", "A", "D", "E", "F"];
     await expect(
-      page.locator("#app").getByRole("button", { name: /^Rename tier / })
+      page.locator("#app").getByRole("button", { name: /^Rename tier / }),
     ).toHaveText(expected);
     await touch("touchEnd");
     await expect(labels(page)).toHaveText(expected);
     await expect(page.getByRole("dialog")).toHaveCount(0);
     await handle(page, "A").tap();
     await expect(
-      page.getByRole("dialog", { name: /Rename tier/ })
+      page.getByRole("dialog", { name: /Rename tier/ }),
     ).toBeVisible();
   });
 
@@ -211,7 +211,7 @@ test("cards can be reordered within a tier", async ({ page }) => {
     tier(page, "S")
       .getByRole("img")
       .evaluateAll((images) =>
-        images.map((image) => image.getAttribute("alt"))
+        images.map((image) => image.getAttribute("alt")),
       );
   await expect.poll(names).toEqual(["Alice", "Bob"]);
   await page.getByText("Bob").dragTo(page.getByText("Alice"));
@@ -231,12 +231,12 @@ test("tier colors can come from the palette or a custom value", async ({
   await recolor(() => button(page, "Purple").click());
   await expect(handle(page, "S")).toHaveCSS(
     "background-color",
-    "rgb(191, 127, 191)"
+    "rgb(191, 127, 191)",
   );
   await recolor(() => page.getByLabel("Custom color").last().fill("#123456"));
   await expect(handle(page, "S")).toHaveCSS(
     "background-color",
-    "rgb(18, 52, 86)"
+    "rgb(18, 52, 86)",
   );
 });
 

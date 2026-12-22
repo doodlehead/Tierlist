@@ -91,7 +91,7 @@ test("saves from before custom tiers still load", async ({ page }) => {
   await page.evaluate(([alice, bob]) => {
     localStorage.setItem(
       "tv-42",
-      JSON.stringify({ sorted: [[], [alice]], unsorted: [bob] })
+      JSON.stringify({ sorted: [[], [alice]], unsorted: [bob] }),
     );
   }, cast);
   await openBoard(page);
@@ -207,7 +207,7 @@ test("unsaved changes are guarded until saved", async ({ page }) => {
   // Playwright dismisses dialogs by default, so a prompt here would block this.
   await button(page, "Back to results").click();
   await expect(
-    page.getByRole("heading", { name: "What are you ranking?" })
+    page.getByRole("heading", { name: "What are you ranking?" }),
   ).toBeVisible();
 });
 
@@ -252,6 +252,6 @@ test("older saves without a title look one up", async ({ page }) => {
   await button(page, "Saved lists (1)").click();
   await button(page, "Resume Orbit").click();
   await expect(
-    page.getByRole("heading", { name: "Orbit", level: 1 })
+    page.getByRole("heading", { name: "Orbit", level: 1 }),
   ).toBeVisible();
 });

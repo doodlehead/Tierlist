@@ -107,7 +107,10 @@ button:focus-visible,
   padding-bottom: 44px;
 }
 h1 {
-  font: 700 clamp(40px, 6vw, 72px) / 1.12 Fraunces, Georgia, serif;
+  font:
+    700 clamp(40px, 6vw, 72px) / 1.12 Fraunces,
+    Georgia,
+    serif;
   letter-spacing: -0.04em;
   margin: 65px auto 12px;
   text-align: center;
@@ -281,7 +284,9 @@ h1 {
   height: 46px;
   padding: 0 21px;
   gap: 8px;
-  font: 700 16px "DM Sans", sans-serif;
+  font:
+    700 16px "DM Sans",
+    sans-serif;
 }
 .formats button:hover {
   background: var(--tab-hover);

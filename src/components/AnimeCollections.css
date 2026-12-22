@@ -106,7 +106,8 @@
    them from flashing when covers are nearly ready. */
 .coverPlaceholder {
   background: color-mix(in srgb, var(--ink) 12%, var(--sheet));
-  animation: cover-in 180ms ease-out 150ms backwards,
+  animation:
+    cover-in 180ms ease-out 150ms backwards,
     cover-pulse 1.8s ease-in-out 330ms infinite;
 }
 .covers img,
@@ -209,7 +210,8 @@
   --lift: calc(-4cqw * var(--reveal));
   --zoom: 1;
   z-index: 0;
-  transition: transform 320ms var(--ease-fan),
+  transition:
+    transform 320ms var(--ease-fan),
     opacity 60ms linear calc(180ms * (1 - var(--reveal)));
   opacity: var(--reveal);
   display: flex;
@@ -219,7 +221,9 @@
   gap: 2px;
   background: var(--on-mint);
   color: white;
-  font: 700 clamp(10px, 4.2cqw, 14px) / 1.12 Oswald, sans-serif;
+  font:
+    700 clamp(10px, 4.2cqw, 14px) / 1.12 Oswald,
+    sans-serif;
   width: 16cqw;
   padding-left: 0.6cqw;
   letter-spacing: -0.025em;

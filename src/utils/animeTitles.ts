@@ -25,7 +25,7 @@ export async function getAnimeCollection(
   chart: AnimeChart,
   limit: number,
   signal: AbortSignal,
-  isUrgent?: IsUrgent
+  isUrgent?: IsUrgent,
 ): Promise<AnimePreviewItem[]> {
   const titles = await getTopAnime(chart, limit, signal, isUrgent);
   return animeTiles(titles).slice(0, limit);
@@ -67,7 +67,7 @@ function writeCachedSeason(season: AnimeSeason, preview: SeasonPreview) {
 export async function getSeasonPreview(
   season: AnimeSeason,
   signal: AbortSignal,
-  isUrgent?: IsUrgent
+  isUrgent?: IsUrgent,
 ): Promise<SeasonPreview> {
   const cached = readCachedSeason(season);
   if (cached) return cached;
@@ -77,9 +77,9 @@ export async function getSeasonPreview(
   const premiereIds = new Set(
     first.data
       .filter(
-        (item) => item.year === season.year && item.season === season.season
+        (item) => item.year === season.year && item.season === season.season,
       )
-      .map((item) => item.mal_id)
+      .map((item) => item.mal_id),
   );
   const premieres = items.filter((item) => premiereIds.has(item.id));
   const continuing = items.filter((item) => !premiereIds.has(item.id));
@@ -97,7 +97,7 @@ export async function getSeasonPreview(
 export async function getFullSeason(
   season: AnimeSeason,
   first: SeasonPreview,
-  signal: AbortSignal
+  signal: AbortSignal,
 ) {
   const items = [...first.items];
   let more = first.more;
@@ -113,19 +113,17 @@ export async function getFullSeason(
 
 function animeTiles(titles: Awaited<ReturnType<typeof getTopAnime>>) {
   return uniqueById(
-    titles.map(
-      (item): AnimePreviewItem => ({
-        id: item.mal_id,
-        name: item.title,
-        imageUrl: tenraiImage(item) ?? MISSING_IMAGE_PLACEHOLDER,
-        format: item.type ?? undefined,
-        premiere: item.year
-          ? capitalize([item.season, item.year].filter(Boolean).join(" "))
-          : undefined,
-        episodes: item.episodes ?? undefined,
-        score: item.score ?? undefined,
-        genres: item.genres?.map(({ name }) => name),
-      })
-    )
+    titles.map((item): AnimePreviewItem => ({
+      id: item.mal_id,
+      name: item.title,
+      imageUrl: tenraiImage(item) ?? MISSING_IMAGE_PLACEHOLDER,
+      format: item.type ?? undefined,
+      premiere: item.year
+        ? capitalize([item.season, item.year].filter(Boolean).join(" "))
+        : undefined,
+      episodes: item.episodes ?? undefined,
+      score: item.score ?? undefined,
+      genres: item.genres?.map(({ name }) => name),
+    })),
   );
 }

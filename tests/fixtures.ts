@@ -118,7 +118,7 @@ export const test = base.extend({
 
 export async function openBoard(
   page: Page,
-  kind: "TV show" | "Anime" | "Manga" | "Games" = "TV show"
+  kind: "TV show" | "Anime" | "Manga" | "Games" = "TV show",
 ) {
   if (kind !== "TV show") {
     await page.getByRole("combobox").click();
@@ -150,7 +150,7 @@ export async function seedStorage(page: Page, saves: Record<string, unknown>) {
     for (const [key, value] of Object.entries(saves))
       localStorage.setItem(
         key,
-        typeof value === "string" ? value : JSON.stringify(value)
+        typeof value === "string" ? value : JSON.stringify(value),
       );
   }, saves);
   await page.reload();
