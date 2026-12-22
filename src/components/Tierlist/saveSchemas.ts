@@ -26,7 +26,7 @@ export const legacySaveSchema = z
     unsorted: characters,
   })
   .check(
-    z.refine(({ sorted, unsorted }) => uniqueCharacters([...sorted, unsorted]))
+    z.refine(({ sorted, unsorted }) => uniqueCharacters([...sorted, unsorted])),
   );
 
 const savedTier = z.object({ name: nonBlank, items: characters });
@@ -64,7 +64,7 @@ export const saveSchema = z
     tiers: z.array(
       z.extend(savedTier, {
         color: z.string().check(z.regex(/^#[0-9a-f]{6}$/i)),
-      })
+      }),
     ),
   })
   .check(z.refine(hasUniqueCharacters));

@@ -29,7 +29,7 @@ function mockUpstream(reply: (body: string, call: number) => Response) {
 async function call(
   handler: ReturnType<typeof createIgdbHandler>,
   query: string,
-  method = "GET"
+  method = "GET",
 ) {
   const result = {
     status: 200,
@@ -50,7 +50,7 @@ async function call(
   };
   await handler(
     { method, url: "/api/igdb" + query } as IncomingMessage,
-    res as unknown as ServerResponse
+    res as unknown as ServerResponse,
   );
   return result;
 }
@@ -94,8 +94,8 @@ test("searches and title lookups share one token", async () => {
 test("large casts are read page by page", async () => {
   const upstream = mockUpstream((_, call) =>
     Response.json(
-      Array.from({ length: call === 1 ? 500 : 3 }, (_, id) => ({ id }))
-    )
+      Array.from({ length: call === 1 ? 500 : 3 }, (_, id) => ({ id })),
+    ),
   );
   const { body } = await call(createIgdbHandler("id", "secret"), "?game=42");
   expect(JSON.parse(body)).toHaveLength(503);
@@ -108,8 +108,8 @@ test("an expired token is refreshed once and upstream failures are reported", as
     call === 1
       ? new Response(null, { status: 401 })
       : call === 2
-      ? Response.json([])
-      : new Response(null, { status: call === 3 ? 429 : 500 })
+        ? Response.json([])
+        : new Response(null, { status: call === 3 ? 429 : 500 }),
   );
   const handler = createIgdbHandler("id", "secret");
   expect((await call(handler, "?q=orbit")).status).toBe(200);

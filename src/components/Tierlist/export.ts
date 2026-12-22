@@ -1,4 +1,3 @@
-import { saveAs } from "file-saver";
 import { createContext, domToCanvas } from "modern-screenshot";
 import { gameInitials } from "../../utils/igdb";
 import styles from "./Tierlist.module.css";
@@ -27,7 +26,7 @@ export const defaultExport: ExportSettings = {
 function exportName(
   title: string,
   mediaId: string,
-  format: ExportSettings["format"]
+  format: ExportSettings["format"],
 ) {
   const extension = format === "jpeg" ? "jpg" : format;
   // Keep letters from any script. The limit leaves room for filesystem byte caps.
@@ -43,7 +42,7 @@ function exportName(
 // without repeating this slower step.
 export async function renderBoard(
   element: HTMLElement,
-  { unranked, emptyTiers }: Pick<ExportSettings, "unranked" | "emptyTiers">
+  { unranked, emptyTiers }: Pick<ExportSettings, "unranked" | "emptyTiers">,
 ) {
   // Lay out a full, uncropped copy so even a phone exports every character.
   const host = document.createElement("div");
@@ -94,7 +93,7 @@ export async function encodeImage(
     format,
     quality,
     width,
-  }: Pick<ExportSettings, "format" | "quality" | "width">
+  }: Pick<ExportSettings, "format" | "quality" | "width">,
 ) {
   let canvas = source;
   if (width < source.width) {
@@ -108,7 +107,7 @@ export async function encodeImage(
   }
   const type = `image/${format}`;
   const blob = await new Promise<Blob | null>((resolve) =>
-    canvas.toBlob(resolve, type, quality)
+    canvas.toBlob(resolve, type, quality),
   );
   // Browsers silently substitute PNG for a type they cannot write.
   if (blob?.type !== type) throw new Error("Image encoding failed");
@@ -119,15 +118,20 @@ export function saveImage(
   blob: Blob,
   title: string,
   mediaId: string,
-  format: ExportSettings["format"]
+  format: ExportSettings["format"],
 ) {
-  saveAs(blob, exportName(title, mediaId, format));
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = exportName(title, mediaId, format);
+  link.click();
+  // Some browsers read the blob after the click, so release it later.
+  setTimeout(() => URL.revokeObjectURL(link.href), 40_000);
 }
 
 export async function exportBoard(
   element: HTMLElement,
   title: string,
-  mediaId: string
+  mediaId: string,
 ) {
   const canvas = await renderBoard(element, defaultExport);
   const { blob } = await encodeImage(canvas, defaultExport);

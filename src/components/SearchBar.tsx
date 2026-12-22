@@ -79,7 +79,7 @@ export default function SearchBar({
             return setInvalid("Enter at least three characters to search.");
           if (searchType === SearchType.Game && /["\\\p{Cc}]/u.test(value)) {
             return setInvalid(
-              "Remove double quotes, backslashes or control characters to search games."
+              "Remove double quotes, backslashes or control characters to search games.",
             );
           }
           onSearch(value.trim());

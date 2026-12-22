@@ -55,7 +55,7 @@ const BoardToolbar = ({
   const [optionsOpen, setOptionsOpen] = useState(false);
   // An unopened save is one this board would replace without showing it first.
   const [unopened, setUnopened] = useState(
-    saveStatus === "saved" && entry !== "resumed"
+    saveStatus === "saved" && entry !== "resumed",
   );
   const [promptDismissed, setPromptDismissed] = useState(entry === "fresh");
   const promptToResume = unopened && !promptDismissed;

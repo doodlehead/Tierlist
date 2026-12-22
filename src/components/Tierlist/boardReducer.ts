@@ -40,7 +40,7 @@ const unseenTier = "Haven’t seen";
 
 export function createBoard(
   characters: CharacterDragItem[],
-  anime = false
+  anime = false,
 ): Board {
   const labels = anime
     ? [...defaultTiers.slice(0, -1), unseenTier]
@@ -59,7 +59,7 @@ export function createBoard(
 
 export function findCharacterTier(tiers: BoardTier[], characterId: number) {
   return tiers.find((tier) =>
-    tier.items.some((item) => item.id === characterId)
+    tier.items.some((item) => item.id === characterId),
   );
 }
 
@@ -109,7 +109,7 @@ export function boardReducer(board: Board, action: BoardAction): Board {
       return {
         ...board,
         tiers: tiers.map((tier) =>
-          tier.id === action.id ? { ...tier, ...changes } : tier
+          tier.id === action.id ? { ...tier, ...changes } : tier,
         ),
       };
     }
@@ -139,7 +139,7 @@ export function boardReducer(board: Board, action: BoardAction): Board {
       return {
         ...board,
         tiers: tiers.map((tier) =>
-          tier.id === action.tierId ? { ...tier, items: action.items } : tier
+          tier.id === action.tierId ? { ...tier, items: action.items } : tier,
         ),
       };
     case "assign": {

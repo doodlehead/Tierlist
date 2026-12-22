@@ -59,8 +59,8 @@ export default function CollectionTile({
             error
               ? "Unavailable. Retry"
               : loading
-              ? "Loading"
-              : latest?.map((item) => item.name).join(", ")
+                ? "Loading"
+                : latest?.map((item) => item.name).join(", ")
           }
           onClick={onSelect}
         >
@@ -75,12 +75,12 @@ export default function CollectionTile({
                   />
                 ))
               : pending
-              ? Array.from({ length: FRONT_COVERS }, (_, index) => (
-                  <span key={index} className="coverPlaceholder" />
-                ))
-              : error
-              ? "Unavailable · Retry"
-              : "No titles available"}
+                ? Array.from({ length: FRONT_COVERS }, (_, index) => (
+                    <span key={index} className="coverPlaceholder" />
+                  ))
+                : error
+                  ? "Unavailable · Retry"
+                  : "No titles available"}
           </span>
         </button>
         <span className="collectionLabel">

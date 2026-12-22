@@ -134,7 +134,7 @@ const ExportDialog = ({ title, mediaId, board, boardRef, onClose }: Props) => {
   };
 
   const changed = (Object.keys(defaultExport) as (keyof ExportSettings)[]).some(
-    (key) => settings[key] !== defaultExport[key]
+    (key) => settings[key] !== defaultExport[key],
   );
 
   return (

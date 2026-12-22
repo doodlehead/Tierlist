@@ -159,7 +159,7 @@ export default function CollectionPreview({
 
   const query = search.trim().toLowerCase();
   const matches = items.filter((item) =>
-    item.name.toLowerCase().includes(query)
+    item.name.toLowerCase().includes(query),
   );
   return (
     <Dialog
@@ -223,10 +223,10 @@ export default function CollectionPreview({
           {matches.length
             ? null
             : loading
-            ? "Searching the remaining titles…"
-            : onRetry
-            ? "No matches among loaded titles"
-            : "No matching titles"}
+              ? "Searching the remaining titles…"
+              : onRetry
+                ? "No matches among loaded titles"
+                : "No matching titles"}
         </div>
         <div
           className={list ? "posterList" : "posterGrid"}

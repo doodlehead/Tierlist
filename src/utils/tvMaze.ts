@@ -11,7 +11,7 @@ const cast = z.array(
   z.object({
     character: entity,
     person: z.nullish(z.object({ name: z.nullish(z.string()), image })),
-  })
+  }),
 );
 
 export function tvMazeImage(source?: { image?: z.infer<typeof image> } | null) {

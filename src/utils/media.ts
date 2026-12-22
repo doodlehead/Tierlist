@@ -30,7 +30,7 @@ const tenraiKind = {
 export async function searchMedia(
   type: SearchType,
   term: string,
-  signal: AbortSignal
+  signal: AbortSignal,
 ): Promise<ResultItem[]> {
   if (type === SearchType.TVshow) {
     const shows = await searchShow(term, signal);
@@ -62,7 +62,7 @@ export async function searchMedia(
 export async function getTitleInfo(
   type: SearchType,
   id: number,
-  signal: AbortSignal
+  signal: AbortSignal,
 ) {
   if (type === SearchType.TVshow) {
     const show = await getShow(id, signal);
@@ -89,7 +89,7 @@ export async function getTitleInfo(
 export async function getCharacters(
   type: SearchType,
   id: number,
-  signal: AbortSignal
+  signal: AbortSignal,
 ): Promise<CharacterDragItem[]> {
   let cast: CharacterDragItem[];
   if (type === SearchType.TVshow) {

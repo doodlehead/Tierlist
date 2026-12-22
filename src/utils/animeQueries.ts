@@ -39,7 +39,7 @@ export function loadFrontCovers(items: { imageUrl: string }[]) {
       const image = new Image();
       image.src = imageUrl;
       return image.decode().catch(() => {});
-    })
+    }),
   );
 }
 

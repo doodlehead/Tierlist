@@ -73,7 +73,7 @@ export function readSavedLists(): SavedList[] {
   try {
     return Object.keys(localStorage)
       .flatMap(
-        (key) => readSavedList(key, localStorage.getItem(key) ?? "") ?? []
+        (key) => readSavedList(key, localStorage.getItem(key) ?? "") ?? [],
       )
       .sort((a, b) => (b.savedAt ?? "").localeCompare(a.savedAt ?? ""));
   } catch {

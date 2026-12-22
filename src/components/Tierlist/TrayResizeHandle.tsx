@@ -23,7 +23,7 @@ const TrayResizeHandle = ({
     const observer = new ResizeObserver(([entry]) => {
       // Reserve at least 45% of the workspace for the tiers and gutter.
       setMaxWidth(
-        Math.max(minWidth, Math.floor(entry.contentRect.width * 0.55))
+        Math.max(minWidth, Math.floor(entry.contentRect.width * 0.55)),
       );
     });
     observer.observe(element);
@@ -36,7 +36,7 @@ const TrayResizeHandle = ({
 
   const resize = (nextWidth: number) =>
     setPreferredWidth(
-      Math.min(maxWidth, Math.max(minWidth, Math.round(nextWidth)))
+      Math.min(maxWidth, Math.max(minWidth, Math.round(nextWidth))),
     );
 
   const resizeWithKeyboard = (event: KeyboardEvent<HTMLDivElement>) => {

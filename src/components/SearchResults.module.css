@@ -20,7 +20,9 @@
   margin-bottom: 13px;
   box-shadow: 0 5px 9px #12373220;
   text-align: center;
-  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+  transition:
+    transform 0.2s ease-out,
+    box-shadow 0.2s ease-out;
 }
 .cover:after {
   content: "";
@@ -52,7 +54,9 @@
     #101221 38.6%
   );
   color: #ff6654;
-  font: bold 14cqw/0.95 Georgia, serif;
+  font:
+    bold 14cqw/0.95 Georgia,
+    serif;
   padding-top: 20%;
   letter-spacing: -0.04em;
 }
@@ -64,7 +68,9 @@
 .severance {
   background: #9acac8;
   color: #133f4c;
-  font: 700 12cqw Georgia, serif;
+  font:
+    700 12cqw Georgia,
+    serif;
   padding-top: 18%;
   letter-spacing: 0.08em;
 }
@@ -88,7 +94,9 @@
     #a33e24 65% 76%,
     #6d281a 76%
   );
-  font: 700 16cqw/1.4 Oswald, sans-serif;
+  font:
+    700 16cqw/1.4 Oswald,
+    sans-serif;
   text-align: left;
   padding: 19% 0 0 12%;
   color: #231f18;
@@ -109,7 +117,9 @@
     #181423 27.5%
   );
   color: #fdd9a3;
-  font: 700 14cqw Oswald, sans-serif;
+  font:
+    700 14cqw Oswald,
+    sans-serif;
   padding-top: 12%;
   letter-spacing: 0.08em;
 }
@@ -120,7 +130,9 @@
 .bear {
   background: radial-gradient(circle at 50% 68%, #fbca41 0 26%, #193b7a 26.6%);
   color: white;
-  font: 700 19cqw/1 Oswald, sans-serif;
+  font:
+    700 19cqw/1 Oswald,
+    sans-serif;
   padding-top: 17%;
 }
 .bear svg {
@@ -133,7 +145,10 @@
 .lotus {
   background: #f799ad;
   color: #541f35;
-  font: 700 20cqw/0.94 Fraunces, Georgia, serif;
+  font:
+    700 20cqw/0.94 Fraunces,
+    Georgia,
+    serif;
   padding-top: 60%;
   letter-spacing: -0.04em;
 }

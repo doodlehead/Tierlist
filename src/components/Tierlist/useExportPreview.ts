@@ -18,7 +18,7 @@ interface PreviewImage {
 // available while the next one is prepared, so check `ready` before using it.
 export function useExportPreview(
   boardRef: RefObject<HTMLDivElement | null>,
-  { format, quality, width, unranked, emptyTiers }: ExportSettings
+  { format, quality, width, unranked, emptyTiers }: ExportSettings,
 ) {
   const [source, setSource] = useState<Source | null>(null);
   const [image, setImage] = useState<PreviewImage | null>(null);
@@ -33,7 +33,7 @@ export function useExportPreview(
     setFailed(false);
     renderBoard(boardRef.current, { unranked, emptyTiers }).then(
       (canvas) => !stale && setSource({ key: sourceKey, canvas }),
-      () => !stale && setFailed(true)
+      () => !stale && setFailed(true),
     );
     return () => {
       stale = true;
@@ -43,6 +43,8 @@ export function useExportPreview(
   useEffect(() => {
     if (source?.key !== sourceKey) return;
     let stale = false;
+    // Clear an earlier failure before trying the new settings.
+    // oxlint-disable-next-line react/set-state-in-effect
     setFailed(false);
     encodeImage(source.canvas, { format, quality, width }).then(
       (result) =>
@@ -52,7 +54,7 @@ export function useExportPreview(
           key: imageKey,
           url: URL.createObjectURL(result.blob),
         }),
-      () => !stale && setFailed(true)
+      () => !stale && setFailed(true),
     );
     return () => {
       stale = true;
@@ -63,7 +65,7 @@ export function useExportPreview(
     () => () => {
       if (image) URL.revokeObjectURL(image.url);
     },
-    [image]
+    [image],
   );
 
   return {

@@ -38,7 +38,7 @@ createRoot(root).render(
         </BrowserRouter>
       </QueryClientProvider>
     </ThemeProvider>
-  </StrictMode>
+  </StrictMode>,
 );
 
 // Retire service workers installed by earlier versions of the app.

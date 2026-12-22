@@ -69,7 +69,7 @@ export function createIgdbHandler(clientId = "", secret = "") {
   async function request(
     endpoint: string,
     body: string,
-    retry = true
+    retry = true,
   ): Promise<unknown[]> {
     // Share an in-flight token request across concurrent calls on this instance.
     token ??= authenticate().catch((error) => {
@@ -118,7 +118,7 @@ export function createIgdbHandler(clientId = "", secret = "") {
       return res.writeHead(405).end();
     }
     const input = parseQuery(
-      new URL(`http://localhost/${req.url}`).searchParams
+      new URL(`http://localhost/${req.url}`).searchParams,
     );
     if (!input) return res.writeHead(400).end();
     if (!clientId || !secret) return res.writeHead(503).end();
@@ -132,13 +132,13 @@ export function createIgdbHandler(clientId = "", secret = "") {
       do {
         page = await request(
           endpoint,
-          `${query} limit ${limit}; offset ${items.length};`
+          `${query} limit ${limit}; offset ${items.length};`,
         );
         items.push(...page);
       } while (endpoint === "characters" && page.length >= limit);
       res.setHeader(
         "Vercel-CDN-Cache-Control",
-        "public, s-maxage=3600, stale-while-revalidate=86400"
+        "public, s-maxage=3600, stale-while-revalidate=86400",
       );
       res.setHeader("Content-Type", "application/json");
       res.end(JSON.stringify(items));

@@ -27,7 +27,7 @@ for (const [name, options] of Object.entries({
       // Clear hover and focus styles left over from assigning the card.
       await page.mouse.move(0, 0);
       await page.evaluate(() =>
-        (document.activeElement as HTMLElement | null)?.blur()
+        (document.activeElement as HTMLElement | null)?.blur(),
       );
       await expect(page).toHaveScreenshot(`board-${name}.png`, {
         fullPage: true,
@@ -36,7 +36,7 @@ for (const [name, options] of Object.entries({
       await button(page, "Download options").click();
       const dialog = page.getByRole("dialog", { name: "Download options" });
       await expect(
-        dialog.getByRole("button", { name: "Download", exact: true })
+        dialog.getByRole("button", { name: "Download", exact: true }),
       ).toBeEnabled();
       await page.mouse.move(0, 0);
       await expect(page).toHaveScreenshot(`download-options-${name}.png`);

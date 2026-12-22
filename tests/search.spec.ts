@@ -11,7 +11,7 @@ test("a suggested title opens directly and Back returns to it", async ({
 }) => {
   await button(page, "Stranger Things").click();
   await expect(
-    page.getByRole("heading", { name: "Stranger Things", level: 1 })
+    page.getByRole("heading", { name: "Stranger Things", level: 1 }),
   ).toBeFocused();
   await expect(page.locator("#unranked").getByRole("img")).toHaveCount(2);
   await button(page, "Back to search").click();
@@ -38,11 +38,11 @@ test("a failed search and a failed cast can both be retried", async ({
 }) => {
   let failing = true;
   await page.route("https://api.tvmaze.com/**", (route) =>
-    failing ? route.fulfill({ status: 500 }) : route.fallback()
+    failing ? route.fulfill({ status: 500 }) : route.fallback(),
   );
   await search(page, "Orbit");
   await expect(
-    page.getByText("Search failed. Please try again.")
+    page.getByText("Search failed. Please try again."),
   ).toBeVisible();
   failing = false;
   await button(page, "Retry").click();
@@ -61,7 +61,7 @@ test("unexpected provider data and empty casts are explained", async ({
 }) => {
   let json: unknown = [{ character: { id: "one" } }];
   await page.route("https://api.tvmaze.com/shows/42/cast", (route) =>
-    route.fulfill({ json })
+    route.fulfill({ json }),
   );
   await search(page, "Orbit");
   await button(page, "Orbit").click();
@@ -69,7 +69,7 @@ test("unexpected provider data and empty casts are explained", async ({
   json = [];
   await button(page, "Retry").click();
   await expect(
-    page.getByText("Orbit has no characters available.")
+    page.getByText("Orbit has no characters available."),
   ).toBeVisible();
 });
 

@@ -10,7 +10,7 @@ type MediaKind = "anime" | "manga";
 const images = z.nullish(
   z.object({
     jpg: z.nullish(z.object({ image_url: z.nullish(z.string()) })),
-  })
+  }),
 );
 
 export function tenraiImage({
@@ -27,14 +27,14 @@ const cast = z.object({
   data: z.array(
     z.object({
       character: z.object({ mal_id: z.int(), name: nonBlank, images }),
-    })
+    }),
   ),
 });
 
 export async function searchTenrai(
   kind: MediaKind,
   query: string,
-  signal: AbortSignal
+  signal: AbortSignal,
 ) {
   const { data } = await axios.get<unknown>(`${baseUrl}/${kind}`, {
     signal,
@@ -46,13 +46,13 @@ export async function searchTenrai(
 export async function getTenraiTitle(
   kind: MediaKind,
   id: number,
-  signal: AbortSignal
+  signal: AbortSignal,
 ) {
   // A panel of older saves can ask for many titles at once.
   const { data } = await queuedGet(
     `${baseUrl}/${kind}/${id}`,
     { signal },
-    () => false
+    () => false,
   );
   return z.object({ data: titleResult }).parse(data).data;
 }
@@ -60,11 +60,11 @@ export async function getTenraiTitle(
 export async function getTenraiCharacters(
   kind: MediaKind,
   id: number,
-  signal: AbortSignal
+  signal: AbortSignal,
 ) {
   const { data } = await axios.get<unknown>(
     `${baseUrl}/${kind}/${id}/characters`,
-    { signal }
+    { signal },
   );
   return cast.parse(data).data;
 }
@@ -88,7 +88,7 @@ export async function getTopAnime(
   chart: AnimeChart,
   limit: number,
   signal: AbortSignal,
-  isUrgent?: IsUrgent
+  isUrgent?: IsUrgent,
 ) {
   const { data } = await queuedGet(
     `${baseUrl}/top/anime`,
@@ -100,7 +100,7 @@ export async function getTopAnime(
         filter: chart === "popular" ? "bypopularity" : undefined,
       },
     },
-    isUrgent
+    isUrgent,
   );
   return chartResults.parse(data).data;
 }
@@ -117,7 +117,7 @@ export async function getSeasonPage(
   { year, season, continuing }: AnimeSeason,
   page: number,
   signal: AbortSignal,
-  isUrgent?: IsUrgent
+  isUrgent?: IsUrgent,
 ) {
   const { data } = await queuedGet(
     `${baseUrl}/seasons/${year}/${season}`,
@@ -133,7 +133,7 @@ export async function getSeasonPage(
         limit: 100,
       },
     },
-    isUrgent
+    isUrgent,
   );
   return seasonalResults.parse(data);
 }

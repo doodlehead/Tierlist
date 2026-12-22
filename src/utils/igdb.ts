@@ -5,7 +5,7 @@ import { nonBlank } from "./characterSchema";
 const image = z.nullish(
   z.object({
     image_id: z.string().check(z.regex(/^[a-zA-Z0-9_-]+$/)),
-  })
+  }),
 );
 const item = { id: z.int(), name: nonBlank };
 const games = z.array(z.object({ ...item, cover: image }));
