@@ -1,26 +1,49 @@
 import { saveAs } from "file-saver";
-import { createContext, domToBlob } from "modern-screenshot";
+import { createContext, domToCanvas } from "modern-screenshot";
 import { gameInitials } from "../../utils/igdb";
 import styles from "./Tierlist.module.css";
 
 // iOS Safari returns a blank image for canvases above this pixel count.
 const maxCanvasPixels = 4096 * 4096;
 const maxRedraws = 10;
+const layoutWidth = 1100;
 
-function exportName(title: string, mediaId: string) {
+export interface ExportSettings {
+  format: "jpeg" | "png" | "webp";
+  quality: number;
+  width: number;
+  unranked: boolean;
+  emptyTiers: boolean;
+}
+
+export const defaultExport: ExportSettings = {
+  format: "jpeg",
+  quality: 0.85,
+  width: 1.5 * layoutWidth,
+  unranked: true,
+  emptyTiers: true,
+};
+
+function exportName(
+  title: string,
+  mediaId: string,
+  format: ExportSettings["format"]
+) {
+  const extension = format === "jpeg" ? "jpg" : format;
   // Keep letters from any script. The limit leaves room for filesystem byte caps.
   const words = title.normalize("NFC").toLowerCase().replace(/['’]/g, "");
   const slug = [...words.replace(/[^\p{L}\p{M}\p{N}]+/gu, "-")]
     .slice(0, 60)
     .join("")
     .replace(/^-+|-+$/g, "");
-  return slug ? `${slug}-tierlist.png` : `tierlist-${mediaId}.png`;
+  return `${slug ? `${slug}-tierlist` : `tierlist-${mediaId}`}.${extension}`;
 }
 
-export async function exportBoard(
+// Draws at the largest size. Encoding can then change format, quality and size
+// without repeating this slower step.
+export async function renderBoard(
   element: HTMLElement,
-  title: string,
-  mediaId: string
+  { unranked, emptyTiers }: Pick<ExportSettings, "unranked" | "emptyTiers">
 ) {
   // Lay out a full, uncropped copy so even a phone exports every character.
   const host = document.createElement("div");
@@ -29,10 +52,14 @@ export async function exportBoard(
   const copy = element.cloneNode(true) as HTMLElement;
   copy.classList.add(styles.print);
   copy.querySelectorAll("[data-tier-control]").forEach((node) => node.remove());
-  const unranked = copy.querySelector("#unranked");
-  if (unranked?.querySelector("[data-character-id]"))
-    unranked.removeAttribute("id");
-  else unranked?.closest("section")?.remove();
+  const isEmpty = (node: Element) => !node.querySelector("[data-character-id]");
+  const pool = copy.querySelector("#unranked");
+  if (pool && unranked && !isEmpty(pool)) pool.removeAttribute("id");
+  else pool?.closest("section")?.remove();
+  if (!emptyTiers)
+    copy.querySelectorAll(`.${styles.rows} > *`).forEach((tier) => {
+      if (isEmpty(tier)) tier.remove();
+    });
   // Failed requests are shared by URL. Unique URLs give each tile its own initials.
   copy.querySelectorAll("img").forEach((image, index) => {
     if (!image.src.startsWith("data:")) image.src += `#${index}`;
@@ -55,9 +82,54 @@ export async function exportBoard(
         context.drawImageCount = Math.min(context.drawImageCount, maxRedraws);
       },
     });
-    const blob = await domToBlob(context);
-    saveAs(blob, exportName(title, mediaId));
+    return await domToCanvas(context);
   } finally {
     host.remove();
   }
+}
+
+export async function encodeImage(
+  source: HTMLCanvasElement,
+  {
+    format,
+    quality,
+    width,
+  }: Pick<ExportSettings, "format" | "quality" | "width">
+) {
+  let canvas = source;
+  if (width < source.width) {
+    canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = Math.round((source.height * width) / source.width);
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("Canvas unavailable");
+    context.imageSmoothingQuality = "high";
+    context.drawImage(source, 0, 0, canvas.width, canvas.height);
+  }
+  const type = `image/${format}`;
+  const blob = await new Promise<Blob | null>((resolve) =>
+    canvas.toBlob(resolve, type, quality)
+  );
+  // Browsers silently substitute PNG for a type they cannot write.
+  if (blob?.type !== type) throw new Error("Image encoding failed");
+  return { blob, width: canvas.width, height: canvas.height };
+}
+
+export function saveImage(
+  blob: Blob,
+  title: string,
+  mediaId: string,
+  format: ExportSettings["format"]
+) {
+  saveAs(blob, exportName(title, mediaId, format));
+}
+
+export async function exportBoard(
+  element: HTMLElement,
+  title: string,
+  mediaId: string
+) {
+  const canvas = await renderBoard(element, defaultExport);
+  const { blob } = await encodeImage(canvas, defaultExport);
+  saveImage(blob, title, mediaId, defaultExport.format);
 }

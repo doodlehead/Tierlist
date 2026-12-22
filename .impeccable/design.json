@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-19T23:57:53Z",
+  "generatedAt": "2026-12-22T01:02:25Z",
   "title": "Design System: Tierlist Maker",
   "extensions": {
     "colorMeta": {
@@ -178,6 +178,16 @@
         "purpose": "Hovered or focused cover."
       },
       {
+        "name": "collection-cover",
+        "value": "0 5px 10px #07212140",
+        "purpose": "Fanned covers on a collection tile."
+      },
+      {
+        "name": "preview-fan",
+        "value": "0 3px 6px #13242745",
+        "purpose": "Small covers in a collection's preview fan."
+      },
+      {
         "name": "rank-label-inset",
         "value": "inset 0 0 0 2px rgba(255,255,255,0.65)",
         "purpose": "Hovered or focused reorder handle."
@@ -200,6 +210,16 @@
         "purpose": "Animate rank label filter, inset shadow and reorder chevrons."
       },
       {
+        "name": "preview-fan",
+        "value": "320ms cubic-bezier(0.22, 0.75, 0.24, 1)",
+        "purpose": "Spread a collection's preview covers and reveal its card."
+      },
+      {
+        "name": "download-preview",
+        "value": "150ms",
+        "purpose": "Dim the image preview while a new file is prepared."
+      },
+      {
         "name": "reduced-motion",
         "value": "0s",
         "purpose": "Disable animation and transition durations when reduced motion is requested."
@@ -215,12 +235,20 @@
         "value": "850px"
       },
       {
+        "name": "collections-compact",
+        "value": "800px"
+      },
+      {
         "name": "compact-controls",
         "value": "650px"
       },
       {
         "name": "gallery-two-columns",
         "value": "530px"
+      },
+      {
+        "name": "compact-toolbar",
+        "value": "430px"
       },
       {
         "name": "compact-search-icons",
@@ -234,8 +262,16 @@
       "kind": "button",
       "refersTo": "button-primary",
       "description": "Run the main action in the current view.",
-      "html": "<button class=\"ds-button\">Download image</button>",
+      "html": "<button class=\"ds-button\">Search</button>",
       "css": ".ds-button { min-height: 42px; padding: 6px 16px; border: 1px solid transparent; border-radius: 10px; font: 750 14px/1.75 'DM Sans', sans-serif; cursor: pointer; }\n.ds-button:focus-visible { outline: 3px solid var(--secondary, #007864); outline-offset: 3px; }\n.ds-button:active { box-shadow: inset 0 0 0 1px currentColor; }\n.ds-button:disabled { color: rgb(0 0 0 / 26%); cursor: default; }\n\n.ds-button { background: var(--ink, #103d3c); color: white; }\n.ds-button:hover { background: #0b2a2a; }\n.ds-button:disabled { background: rgb(0 0 0 / 12%); }"
+    },
+    {
+      "name": "Download button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Download at once, or open the options beside it.",
+      "html": "<div class=\"ds-split\"><button class=\"ds-button\">Download image</button><button class=\"ds-button ds-options\" aria-label=\"Download options\" aria-haspopup=\"dialog\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\"><path d=\"M3 7h10m4 0h4M13 4v6M3 17h4m4 0h10M11 14v6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg></button></div>",
+      "css": ".ds-button { min-height: 42px; padding: 6px 16px; border: 1px solid transparent; border-radius: 10px; font: 750 14px/1.75 'DM Sans', sans-serif; cursor: pointer; }\n.ds-button:focus-visible { outline: 3px solid var(--secondary, #007864); outline-offset: 3px; }\n.ds-button:active { box-shadow: inset 0 0 0 1px currentColor; }\n.ds-button:disabled { color: rgb(0 0 0 / 26%); cursor: default; }\n\n.ds-button { background: var(--ink, #103d3c); color: white; }\n.ds-button:hover { background: #0b2a2a; }\n.ds-button:disabled { background: rgb(0 0 0 / 12%); }\n\n.ds-split { display: inline-flex; }\n.ds-split .ds-button:first-child { border-radius: 10px 0 0 10px; border-right-color: #0b2a2a; }\n.ds-split .ds-options { display: grid; place-items: center; min-width: 40px; border-radius: 0 10px 10px 0; }\n.ds-split .ds-button:focus-visible { position: relative; z-index: 1; }"
     },
     {
       "name": "Outlined button",
@@ -244,6 +280,14 @@
       "description": "Save, load or add a tier alongside Download.",
       "html": "<button class=\"ds-button\">Add tier</button>",
       "css": ".ds-button { min-height: 42px; padding: 6px 16px; border: 1px solid transparent; border-radius: 10px; font: 750 14px/1.75 'DM Sans', sans-serif; cursor: pointer; }\n.ds-button:focus-visible { outline: 3px solid var(--secondary, #007864); outline-offset: 3px; }\n.ds-button:active { box-shadow: inset 0 0 0 1px currentColor; }\n.ds-button:disabled { color: rgb(0 0 0 / 26%); cursor: default; }\n\n.ds-button { background: transparent; color: var(--ink, #103d3c); border-color: rgb(16 61 60 / 50%); }\n.ds-button:hover { background: rgb(16 61 60 / 4%); border-color: var(--ink, #103d3c); }\n.ds-button:disabled { border-color: rgb(0 0 0 / 12%); }"
+    },
+    {
+      "name": "Segmented choice",
+      "kind": "custom",
+      "refersTo": "file-tab",
+      "description": "Pick one of a few settings, with mint on the selection.",
+      "html": "<fieldset class=\"ds-choice\"><legend class=\"ds-legend\">Quality</legend><div class=\"ds-segments\"><label class=\"ds-segment\"><input class=\"ds-radio\" type=\"radio\" name=\"ds-quality\">Smaller file</label><label class=\"ds-segment\"><input class=\"ds-radio\" type=\"radio\" name=\"ds-quality\" checked>Balanced</label><label class=\"ds-segment\"><input class=\"ds-radio\" type=\"radio\" name=\"ds-quality\">Best</label></div></fieldset>",
+      "css": ".ds-choice { min-width: 0; max-width: 340px; margin: 0; padding: 0; border: 0; color: var(--ink, #103d3c); font-family: 'DM Sans', sans-serif; }\n.ds-legend { padding: 0; margin-bottom: 6px; font-weight: 750; }\n.ds-segments { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4px; border-radius: 13px; background: var(--tab, #dce8de); }\n.ds-segment { position: relative; display: grid; place-items: center; min-height: 44px; border-radius: 10px; font-size: 15px; font-weight: 700; line-height: 1.2; text-align: center; cursor: pointer; }\n.ds-segment:hover { background: var(--tab-hover, #c7e4d7); }\n.ds-segment:has(:checked) { background: var(--mint, #19dabb); color: var(--on-mint, #103d3c); }\n.ds-segment:has(:focus-visible) { outline: 3px solid var(--focus, #007864); outline-offset: 1px; }\n.ds-segment:active { filter: brightness(.95); }\n.ds-radio { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }"
     },
     {
       "name": "Media tabs",
@@ -259,7 +303,7 @@
       "refersTo": "search",
       "description": "Frame the title query and its primary action as one control.",
       "html": "<form class=\"ds-search\" role=\"search\"><svg aria-hidden=\"true\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path d=\"M15.5 15.5 20 20M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg><input class=\"ds-query\" aria-label=\"Search titles\" placeholder=\"Search for a TV show\"><button class=\"ds-submit\" type=\"button\">Search</button></form>",
-      "css": ".ds-search { box-sizing: border-box; display: flex; align-items: center; gap: 14px; max-width: 720px; height: 72px; padding: 8px 8px 8px 21px; border: 2px solid var(--ink, #103d3c); border-radius: 13px; background: var(--sheet, #fffefa); color: var(--hint, #49645e); }\n.ds-search:focus-within { outline: 3px solid #008c75; outline-offset: 2px; }\n.ds-query { width: 0; flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: transparent; color: var(--ink, #103d3c); font: 18px 'DM Sans', sans-serif; }\n.ds-query::placeholder { color: var(--hint, #49645e); opacity: 1; }\n.ds-submit { height: 100%; width: 126px; max-width: 33%; border: 0; border-radius: 7px; background: var(--ink, #103d3c); color: white; font: 750 16px 'DM Sans', sans-serif; cursor: pointer; }\n.ds-submit:hover { background: #0b2a2a; }\n.ds-submit:focus-visible { outline: 3px solid #007864; outline-offset: 3px; }\n.ds-submit:active { box-shadow: inset 0 0 0 1px currentColor; }"
+      "css": ".ds-search { box-sizing: border-box; display: flex; align-items: center; gap: 14px; max-width: 720px; height: 72px; padding: 8px 8px 8px 21px; border: 2px solid var(--ink, #103d3c); border-radius: 13px; background: var(--sheet, #fffefa); color: var(--hint, #49645e); }\n.ds-search:focus-within { outline: 3px solid #007864; outline-offset: 2px; }\n.ds-query { width: 0; flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: transparent; color: var(--ink, #103d3c); font: 18px 'DM Sans', sans-serif; }\n.ds-query::placeholder { color: var(--hint, #49645e); opacity: 1; }\n.ds-submit { height: 100%; width: 126px; max-width: 33%; border: 0; border-radius: 7px; background: var(--ink, #103d3c); color: white; font: 750 16px 'DM Sans', sans-serif; cursor: pointer; }\n.ds-submit:hover { background: #0b2a2a; }\n.ds-submit:focus-visible { outline: 3px solid #007864; outline-offset: 3px; }\n.ds-submit:active { box-shadow: inset 0 0 0 1px currentColor; }"
     },
     {
       "name": "Illustrated title card",
@@ -275,14 +319,14 @@
       "refersTo": "character-tile",
       "description": "Rank a portrait through drag or quick assignment.",
       "html": "<button class=\"ds-tile\"><span class=\"ds-image\" aria-hidden=\"true\"><svg width=\"44\" height=\"44\" viewBox=\"0 0 24 24\"><path d=\"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8m0 2c-5 0-8 3-8 6h16c0-3-3-6-8-6\" fill=\"currentColor\"/></svg></span><span class=\"ds-name\">Joyce Byers</span></button>",
-      "css": ".ds-tile { display: flex; flex-direction: column; align-items: stretch; width: 84px; height: 116px; overflow: hidden; padding: 0; border: 0; border-radius: 8px; background: var(--ink, #103d3c); color: white; cursor: pointer; }\n.ds-image { display: grid; place-items: center; height: 84px; background: var(--ink, #103d3c); }\n.ds-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: auto; padding: 0 2px; background: rgb(7 33 33 / 85%); font: 700 12px/1.2 'DM Sans', sans-serif; }\n.ds-tile:is(:hover, :focus-visible) { outline: 3px solid #007864; }\n.ds-tile:active { filter: brightness(.92); }"
+      "css": ".ds-tile { display: flex; flex-direction: column; align-items: stretch; width: 84px; height: 116px; overflow: hidden; padding: 0; border: 0; border-radius: 8px; background: var(--ink, #103d3c); color: white; cursor: pointer; }\n.ds-image { display: grid; place-items: center; height: 84px; background: var(--ink, #103d3c); }\n.ds-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: auto; padding: 0 2px; font: 700 12px/1.2 'DM Sans', sans-serif; }\n.ds-tile:is(:hover, :focus-visible) { outline: 3px solid #007864; }\n.ds-tile:active { filter: brightness(.92); }"
     },
     {
       "name": "Cast tray",
       "kind": "custom",
       "refersTo": "cast-tray",
       "description": "Group available portraits and show how many remain.",
-      "html": "<aside class=\"ds-tray\"><h2 class=\"ds-tray-heading\">Unranked <span class=\"ds-count\" aria-live=\"polite\">19</span><small class=\"ds-scroll\">Scroll for more</small></h2><p class=\"ds-hint\">Drag a character or select one to pick a tier.</p></aside>",
+      "html": "<aside class=\"ds-tray\"><h2 class=\"ds-tray-heading\">Unranked <span class=\"ds-count\" aria-live=\"polite\">19</span><small class=\"ds-scroll\">Scroll for more</small></h2><p class=\"ds-hint\">Drag or select a portrait to rank it.</p></aside>",
       "css": ".ds-tray { box-sizing: border-box; width: 312px; max-width: 100%; padding: 16px; border-radius: 15px; background: #e1ece2; color: var(--ink, #103d3c); font-family: 'DM Sans', sans-serif; }\n.ds-tray-heading { margin: 0; font-size: 21px; letter-spacing: -.03em; }\n.ds-count { padding: 2px 8px; border-radius: 7px; background: var(--mint, #19dabb); font-size: 15px; }\n.ds-hint { color: var(--hint, #49645e); margin: 4px 0 0; font-size: 14px; }\n.ds-scroll { float: right; color: var(--hint, #49645e); font-size: 13px; font-weight: 600; line-height: 32px; letter-spacing: normal; }"
     },
     {

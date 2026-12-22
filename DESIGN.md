@@ -14,7 +14,7 @@ colors:
 typography:
   display:
     fontFamily: "Fraunces, Georgia, serif"
-    fontSize: "clamp(40px, 6vw, 72px)"
+    fontSize: "clamp(34px, 4vw, 52px)"
     fontWeight: 700
     lineHeight: 1.12
     letterSpacing: "-0.04em"
@@ -144,19 +144,21 @@ Cream, off-white and pale greens form the working surfaces. Deep teal keeps acti
 - **Album cream** fills the page and export background. **Sheet** fills the search field, tier rows and dialogs.
 - **Muted teal** supports placeholder text, instructions and board status. **Divider green** rules off sections and outlines tier rows.
 
+Dark mode keeps the same roles on deep teal: a `#101c1d` page, `#1b2c2d` sheet, `#203636` tray and `#293e3e` controls, with `#f2f6ec` text and `#60e4c9` primary buttons. Bright mint still marks selections. Exported images follow the active mode.
+
 **The Rank Color Rule.** Apply customizable tier colors to the rank label at the start of the row. Keep the portrait drop area on the sheet surface.
 
 ## Typography
 
-Use Fraunces 700 for the centered search headline and left-aligned board title. The search headline reaches 72px and the board title reaches 46px. At 650px and below, the search headline uses `clamp(30px, 9.3vw, 48px)`.
+Use Fraunces 700 for the centered search headline and left-aligned board title. The search headline reaches 52px and the board title reaches 46px. At 850px and below, the search headline uses `clamp(24px, 7.5vw, 34px)`.
 
 DM Sans carries the interface. Gallery headings use 24px at weight 800, stepping down to 20px on narrow screens. Supporting intro copy uses 19px and search input text uses 18px. Both use 16px on narrow screens. Controls use sentence case and a weight of 750 for Material UI buttons. Portrait captions use 12px at weight 700 and may occupy two lines. Oswald appears in selected cover illustrations.
 
 ## Layout
 
-The masthead and content use 92% of the viewport width with limits of 1200px and 1120px respectively. Center the 720px search unit. The cover gallery uses six columns with gaps of 30px between rows and 20px between columns, three columns at 950px and below, and two at 530px and below. The gallery heading extends into a fine rule along the remaining width.
+The masthead and content use 92% of the viewport width with limits of 1200px and 1120px respectively. Center the 720px search unit. The cover gallery uses six columns with gaps of 30px between rows and 20px between columns, three columns at 950px and below, and two at 530px and below with 20px and 14px gaps. The gallery heading extends into a fine rule along the remaining width.
 
-On the board, the ranking area and sticky 312px cast tray share the page with a 24px gap. The tray precedes the rows in source order for keyboard navigation and occupies the right column visually. At 850px and below, place the tray above the rows in a single column. Portraits wrap on a 6px gap. The portrait dimension sets the tier label width and changes from 84px to 68px at 650px and below. PNG export uses a fixed 1100px surface with 30px padding and 100px portraits. The tray follows the tiers and displays its full contents. Omit it when every character is ranked.
+On the board, the ranking area and sticky 312px cast tray share the page with a 24px gap. A handle in the gap resizes the tray from 232px to 55% of the workspace. The tray precedes the rows in source order for keyboard navigation and occupies the right column visually. At 850px and below, place the tray above the rows in a single column. Portraits wrap on a 6px gap. The portrait dimension sets the tier label width and changes from 84px to 48px at 650px and below and on short landscape touchscreens. Anime covers are 1.4 times as tall as they are wide and use a 68px width at 850px and below. Image export uses a fixed 1100px surface with 30px padding and 100px portraits. The tray follows the tiers and displays its full contents. Omit it when every character is ranked.
 
 ## Elevation & Depth
 
@@ -171,11 +173,15 @@ The 5:7 title covers use 12px corners and a 1px translucent white frame inset by
 
 ## Components
 
-- **Buttons.** The solid ink button anchors Search and Download. Outlined buttons cover Save, Load and Add tier. Utility actions use text buttons. Material UI buttons have a 42px minimum height. Keyboard focus uses a 3px teal outline with a 3px offset.
+- **Buttons.** The solid ink button anchors Search and Download. Download joins an icon button that opens its options. Outlined buttons cover Save, Load and Add tier, and drop their icons at 430px and below. Utility actions use text buttons. Material UI buttons have a 42px minimum height. Keyboard focus uses a 3px teal outline with a 3px offset.
+- **Segmented choices.** A file tab green track with 4px padding and 13px corners holds equal options with 10px corners and a 44px minimum height. Mint fills the selection. Use it for the ranking mode and download settings.
 - **Media search.** A mint selected tab contains the media selector. Neighboring tabs change media directly and deepen to `#c7e4d7` on hover. A 2px ink border groups the icon, field and submit button. The whole field gains a 3px teal outline on focus. An inline alert handles short queries. Provider errors use an alert with Retry.
 - **Title cards.** The artwork, inset frame and caption form one button. Suggested TV covers can use CSS illustrations. Other cards use provider art with a pale fallback surface. The title caption remains visible when an image fails.
+- **Collection tiles.** Anime charts and seasons use a sheet tile with a 2px divider border and a fan of covers. Hover, focus and selection turn the border focus teal, and selection fills the tile with cast tray green.
 - **Tier row.** A colored rename and reorder label anchors a wrapping drop area with a settings button at the end. The label uses 28px for short ranks and 15px for longer names. Label text switches between dark ink and white based on contrast against the selected color. Reordering uses visible chevrons, a grab cursor and a pressed state.
-- **Cast tray and character tiles.** The tray groups unranked characters and reports the remaining count in mint. Show “Scroll for more” beside the count when the portrait area overflows. Portraits use square crops with a name beneath and a teal hover and focus outline. A portrait can open the assignment menu or be dragged to a tier.
+- **Cast tray and character tiles.** The tray groups unranked characters and reports the remaining count in mint. Show “Scroll for more” beside the count when the portrait area overflows. Portraits use square crops with a name beneath, set directly on the ink tile, and a teal hover and focus outline. A portrait can open the assignment menu or be dragged to a tier.
+- **Download options.** A preview of the actual file sits beside segmented choices on the file tab green, with mint marking each selection. The file size and dimensions sit with the actions. On narrow screens the dialog fills the viewport and the preview moves to the top.
+- **Saved lists.** A side panel up to 460px wide lists saves on the sheet surface, separated by divider lines. Each row pairs a 60px cover with its progress and actions.
 - **Dialogs.** Material UI dialogs place the title and content on the sheet surface, with actions grouped at the end.
 
 ## Do's and Don'ts

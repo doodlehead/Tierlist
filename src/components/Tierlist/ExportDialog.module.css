@@ -1,0 +1,183 @@
+/* Repeated to outrank the tint Material UI adds to raised dark surfaces. */
+.paper.paper {
+  background: var(--sheet) none;
+}
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 74px;
+}
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+}
+.preview {
+  height: min(560px, 60dvh);
+  overflow: auto;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--tab);
+}
+.preview:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+.preview img {
+  display: block;
+  width: 100%;
+  border-radius: 4px;
+  transition: opacity 150ms;
+}
+.preview img[data-stale="true"] {
+  opacity: 0.45;
+}
+.preview p {
+  margin: 0;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+.settings {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+}
+.choice {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.choice legend,
+.choice > strong {
+  display: block;
+  padding: 0;
+  margin-bottom: 6px;
+  font-weight: 750;
+}
+.choice p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--hint);
+}
+.choice .fixedQuality {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  margin: 0;
+}
+.choice :global(.MuiFormControlLabel-root) {
+  display: flex;
+  min-height: 44px;
+  margin-right: 0;
+}
+.segments {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 4px;
+  border-radius: 13px;
+  background: var(--tab);
+}
+.segments label {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 44px;
+  padding: 4px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+}
+.segments label:hover {
+  background: var(--tab-hover);
+}
+.segments label:has(:checked) {
+  background: var(--mint);
+  color: var(--on-mint);
+}
+.segments label:has(:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+}
+.segments input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.segments small {
+  font-size: 13px;
+  font-weight: 500;
+}
+.error {
+  align-items: center;
+  margin: 0 24px;
+}
+.actions.actions {
+  padding: 16px 24px;
+}
+.actions p {
+  flex: 1;
+  margin: 0;
+  color: var(--hint);
+}
+.actions strong {
+  margin-right: 6px;
+  font-size: 18px;
+  color: var(--ink);
+}
+/* Short landscape phones keep the two columns. */
+@media (max-width: 650px), (max-width: 800px) and (min-height: 501px) {
+  .content {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+  .preview {
+    height: 30dvh;
+  }
+}
+@media (max-width: 650px), (max-height: 500px) {
+  .paper.paper {
+    border-radius: 0;
+  }
+}
+@media (max-width: 650px) {
+  .title.title {
+    min-height: 58px;
+    padding: 8px 16px;
+  }
+  .content.content {
+    padding: 0 16px 16px;
+    gap: 18px;
+  }
+  .settings {
+    gap: 16px;
+  }
+  .error {
+    margin: 0 16px;
+  }
+  .actions.actions {
+    flex-wrap: wrap;
+    padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+  }
+  .actions p {
+    flex-basis: 100%;
+  }
+  .actions button {
+    min-height: 44px;
+  }
+  .actions button:last-child {
+    flex: 1;
+  }
+}

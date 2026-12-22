@@ -63,7 +63,8 @@ const Header = () => {
           <p>
             <strong>Save and share.</strong> Save keeps one ranking per title or
             collection size in this browser. Resume or delete them under Saved
-            on the home page. Download image creates a PNG to share.
+            on the home page. Download image creates a JPEG to share. The
+            options button beside it changes the file type, quality and size.
           </p>
         </DialogContent>
         <DialogActions>

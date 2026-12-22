@@ -28,3 +28,11 @@ current search, newest save first. Each row shows its cover, progress and age,
 and can resume, preview its ranked tiers in place, or be deleted with Undo.
 Unreadable saves stay listed so they can be removed. Resumed boards return to
 the panel.
+
+## Export options extension
+Operate. Download image stays a single click and always creates a medium-size
+JPEG. A joined options button opens a dialog with a preview of the actual file
+beside plain choices for file type, quality, image size and what to include.
+The exact dimensions and file size update with each choice. Quality gives way
+to a note for PNG. Choices last until the page reloads. On phones the dialog
+fills the screen with the preview first and Download always in reach.

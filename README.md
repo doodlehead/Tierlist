@@ -21,7 +21,7 @@
 - **Rank anime titles:** Start from the highest rated, most popular, or a specific season.
 - **Customize tiers:** Add, rename, recolour, reorder, or delete them.
 - **Save:** Keep rankings in your browser, then preview, resume, or delete them from **Saved**.
-- **Share:** Download a PNG in light or dark mode ([*Game of Thrones* example](images/README/GameOfThronesTierlistExample.png)).
+- **Share:** Download an image in light or dark mode, or pick the file type, quality and size ([*Game of Thrones* example](images/README/GameOfThronesTierlistExample.png)).
 
 ### Anime by season
 
@@ -43,7 +43,7 @@ Dragging a long cast gets tedious. Click or tap a portrait and pick a tier inste
 
 ### On your phone
 
-The unranked tray sits above your tiers. Tap a portrait for Quick Assign, or hold briefly and drag. **Show all** expands the tray for big casts, and downloads are full-size PNGs with every tier.
+The unranked tray sits above your tiers. Tap a portrait for Quick Assign, or hold briefly and drag. **Show all** expands the tray for big casts, and downloads include every tier at full width.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/README/mobile-board-dark.png">
@@ -83,7 +83,7 @@ pnpm test -g "touch controls"                        # a subset
 <details>
 <summary>What the tests cover</summary>
 
-- Playwright runs the production build in Chromium to check dragging, touch, keyboard focus, saves, and PNG downloads.
+- Playwright runs the production build in Chromium to check dragging, touch, keyboard focus, saves, and image downloads.
 - [Fixtures](tests/fixtures.ts) mock the providers, so live APIs and pixel-level appearance aren't tested.
 - Add cases to [the board tests](tests/board.spec.ts). CI runs them on pushes and pull requests.
 - Failed runs keep traces in `test-results/`, or in the `playwright-failures` CI artifact for seven days. Open one with `pnpm exec playwright show-trace path/to/trace.zip`.

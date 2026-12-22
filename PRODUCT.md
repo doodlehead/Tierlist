@@ -12,7 +12,7 @@ Fans want to rank characters quickly and share the result with friends. Creators
 
 ## Product Purpose
 
-Turn an opinion about a cast into a shareable tier list. Success means someone can find a title, rank its characters, and download a PNG without creating an account or collecting character images by hand.
+Turn an opinion about a cast into a shareable tier list. Success means someone can find a title, rank its characters, and download an image without creating an account or collecting character images by hand.
 
 ## Positioning
 
@@ -27,7 +27,7 @@ People choose a media type, search for a title, and select a result. They move c
 - TVMaze supplies TV casts. Tenrai supplies anime and manga characters. Distinguish a title with no available characters from a failed request, and let users retry failed requests.
 - Users can add, rename, reorder, and remove tiers. Removing a tier keeps its characters available.
 - Saves belong to a media type and title in the current browser. Keep older saves readable and confirm before loading over unsaved edits.
-- Ranking and PNG export must remain available without an account.
+- Ranking and image export must remain available without an account.
 
 ## Brand Commitments
 
@@ -36,7 +36,7 @@ Use **Tierlist Maker** as the public name. The existing RankMaster header and Ti
 ## Evidence on Hand
 
 - `images/README/GameOfThronesTierlistExample.png` shows an example ranking.
-- `tests/fixtures.ts` provides repeatable sample casts. `tests/board.spec.ts` covers board interactions, save compatibility, and PNG downloads with mocked provider responses.
+- `tests/fixtures.ts` provides repeatable sample casts. `tests/board.spec.ts` covers board interactions, save compatibility, and image downloads with mocked provider responses.
 
 ## Product Principles
 

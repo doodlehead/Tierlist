@@ -3,6 +3,7 @@ import {
   Alert,
   Box,
   Button,
+  ButtonGroup,
   Dialog,
   DialogTitle,
   DialogContent,
@@ -13,6 +14,7 @@ import Add from "@mui/icons-material/Add";
 import Save from "@mui/icons-material/Save";
 import SaveAlt from "@mui/icons-material/SaveAlt";
 import Restore from "@mui/icons-material/Restore";
+import Tune from "@mui/icons-material/Tune";
 import AppContext from "../../contexts/AppContext";
 import type { Board } from "./boardReducer";
 import {
@@ -24,6 +26,7 @@ import {
   storageUnavailable,
 } from "./storage";
 import { exportBoard } from "./export";
+import ExportDialog from "./ExportDialog";
 import styles from "./Tierlist.module.css";
 
 interface Props {
@@ -59,6 +62,7 @@ const BoardToolbar = ({
 
   const [fresh, setFresh] = useState(entry === "fresh");
   const [exporting, setExporting] = useState(false);
+  const [optionsOpen, setOptionsOpen] = useState(false);
   const [unopened, setUnopened] = useState(
     saveStatus === "saved" && entry !== "resumed"
   );
@@ -69,7 +73,7 @@ const BoardToolbar = ({
       await exportBoard(boardRef.current, title, mediaId);
     } catch {
       setMessage?.({
-        text: "Could not create the PNG. Try downloading again.",
+        text: "Could not create the image. Try downloading again.",
         severity: "error",
       });
     } finally {
@@ -151,15 +155,20 @@ const BoardToolbar = ({
         sx={{ display: "flex", flexWrap: "wrap", gap: 1, alignItems: "center" }}
       >
         {dirty && (!unopened || fresh) && <small>Unsaved changes</small>}
-        <Button
-          disabled={exporting}
-          onClick={handleExport}
-          variant="contained"
-          startIcon={<SaveAlt />}
-        >
-          {exporting ? "Creating" : "Download"}
-          <span className={styles.downloadSuffix}>&nbsp;image</span>
-        </Button>
+        <ButtonGroup variant="contained" disableElevation disabled={exporting}>
+          <Button onClick={handleExport} startIcon={<SaveAlt />}>
+            {exporting ? "Creating" : "Download"}
+            <span className={styles.downloadSuffix}>&nbsp;image</span>
+          </Button>
+          <Button
+            aria-label="Download options"
+            aria-haspopup="dialog"
+            title="Download options"
+            onClick={() => setOptionsOpen(true)}
+          >
+            <Tune fontSize="small" />
+          </Button>
+        </ButtonGroup>
         <Button onClick={handleSave} variant="outlined" startIcon={<Save />}>
           Save
         </Button>
@@ -176,6 +185,15 @@ const BoardToolbar = ({
           Add tier
         </Button>
       </Box>
+      {optionsOpen && (
+        <ExportDialog
+          title={title}
+          mediaId={mediaId}
+          board={board}
+          boardRef={boardRef}
+          onClose={() => setOptionsOpen(false)}
+        />
+      )}
       <Dialog
         open={confirmLoadOpen}
         onClose={() => setConfirmLoadOpen(false)}
