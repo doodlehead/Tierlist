@@ -33,6 +33,9 @@ const savedTier = z.object({ name: nonBlank, items: characters });
 
 const saveFields = {
   savedAt: z.iso.datetime(),
+  // Optional because saves made before the Saved panel only had a media ID.
+  title: z.optional(nonBlank),
+  imageUrl: z.optional(nonBlank),
   unranked: characters,
 };
 

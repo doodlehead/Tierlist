@@ -13,7 +13,12 @@ export function getSaveStatus(mediaId: string) {
   }
 }
 
-export function saveBoard(mediaId: string, board: Board) {
+export interface SaveInfo {
+  title: string;
+  imageUrl?: string;
+}
+
+export function saveBoard(mediaId: string, board: Board, info?: SaveInfo) {
   const existing = localStorage.getItem(mediaId);
   if (existing !== null) {
     // An older tab must not overwrite a save from a newer app version.
@@ -27,6 +32,8 @@ export function saveBoard(mediaId: string, board: Board) {
   const result = saveSchema.safeParse({
     version: saveVersion,
     savedAt: new Date().toISOString(),
+    title: info?.title,
+    imageUrl: info?.imageUrl,
     tiers: board.tiers,
     unranked: board.unranked,
   });

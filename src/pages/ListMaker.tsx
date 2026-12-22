@@ -1,13 +1,16 @@
-import { lazy, Suspense, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { core } from "zod/mini";
 import { skipToken, useQuery } from "@tanstack/react-query";
 import { Alert, Button, LinearProgress } from "@mui/material";
 import ArrowBack from "@mui/icons-material/ArrowBack";
+import BookmarkBorder from "@mui/icons-material/BookmarkBorder";
 import AnimeCollections, {
   type AnimeSelection,
 } from "../components/AnimeCollections";
 import SearchBar from "../components/SearchBar";
 import SearchResults from "../components/SearchResults";
+import SavedLists, { type ResumedList } from "../components/SavedLists";
+import { readSavedLists } from "../components/Tierlist/savedLists";
 import { SearchType, type ResultItem } from "../utils/common";
 import { suggestions } from "../utils/SuggestedSearches";
 import { getCharacters, searchMedia } from "../utils/media";
@@ -37,6 +40,17 @@ function providerError(error: unknown, fallback: string) {
 export default function ListMaker() {
   const [animeMode, setAnimeMode] = useState(false);
   const [collection, setCollection] = useState<AnimeSelection>();
+  const [resumed, setResumed] = useState<ResumedList>();
+  const [saves, setSaves] = useState(readSavedLists);
+  const [savedOpen, setSavedOpen] = useState(false);
+  const savedButton = useRef<HTMLButtonElement>(null);
+  const refreshSaves = () => setSaves(readSavedLists());
+  // Keep the count right when another tab saves or deletes a list.
+  useEffect(() => {
+    const update = () => setSaves(readSavedLists());
+    window.addEventListener("storage", update);
+    return () => window.removeEventListener("storage", update);
+  }, []);
   const [type, setType] = useState(SearchType.TVshow);
   const [term, setTerm] = useState("");
   const [selected, setSelected] = useState<ResultItem>();
@@ -55,13 +69,17 @@ export default function ListMaker() {
       : skipToken,
   });
   const titles = term ? search.data ?? [] : suggestions[type];
-  const ranking =
-    collection ??
-    (selected && cast.data?.length
+  const ranking: (Omit<ResumedList, "initial"> & AnimeSelection) | undefined =
+    resumed ??
+    (collection
+      ? { ...collection, anime: true, info: { title: collection.title } }
+      : selected && cast.data?.length
       ? {
           mediaId: mediaTypePrefix[type] + selected.id,
           title: selected.label,
           initial: cast.data,
+          anime: false,
+          info: { title: selected.label, imageUrl: selected.imageUrl },
         }
       : undefined);
   const goBack = () => {
@@ -72,7 +90,15 @@ export default function ListMaker() {
       return;
     setDirty(false);
     setCollection(undefined);
-    requestAnimationFrame(() => origin.current?.focus());
+    setResumed(undefined);
+    refreshSaves();
+    requestAnimationFrame(() => {
+      // The panel returns focus to its button when it closes.
+      if (resumed) {
+        savedButton.current?.focus();
+        setSavedOpen(true);
+      } else origin.current?.focus();
+    });
     setSelected(undefined);
   };
   return (
@@ -80,18 +106,37 @@ export default function ListMaker() {
       <div hidden={!!ranking} className="picker">
         <header className="pickerHeader">
           <h1>What are you ranking?</h1>
-          <div className="switcher" role="group" aria-label="Ranking mode">
-            <button aria-pressed={!animeMode} onClick={() => setAnimeMode(false)}>
-              Characters
-            </button>
+          <div className="pickerModes">
+            <div className="switcher" role="group" aria-label="Ranking mode">
+              <button
+                aria-pressed={!animeMode}
+                onClick={() => setAnimeMode(false)}
+              >
+                Characters
+              </button>
+              <button
+                aria-pressed={animeMode}
+                onClick={() => {
+                  setSelected(undefined);
+                  setAnimeMode(true);
+                }}
+              >
+                Anime titles
+              </button>
+            </div>
             <button
-              aria-pressed={animeMode}
+              ref={savedButton}
+              className="savedButton"
+              aria-label={`Saved lists (${saves.length})`}
+              aria-haspopup="dialog"
               onClick={() => {
-                setSelected(undefined);
-                setAnimeMode(true);
+                refreshSaves();
+                setSavedOpen(true);
               }}
             >
-              Anime titles
+              <BookmarkBorder />
+              Saved
+              {saves.length > 0 && <span>{saves.length}</span>}
             </button>
           </div>
         </header>
@@ -191,10 +236,23 @@ export default function ListMaker() {
           )}
         </div>
       </div>
+      <SavedLists
+        open={savedOpen}
+        saves={saves}
+        onChange={refreshSaves}
+        onClose={() => setSavedOpen(false)}
+        onResume={(list) => {
+          setSavedOpen(false);
+          setResumed(list);
+          window.scrollTo(0, 0);
+        }}
+      />
       {ranking && (
         <Suspense fallback={<LinearProgress />}>
           <Button startIcon={<ArrowBack />} onClick={goBack}>
-            {collection
+            {resumed
+              ? "Back to saved lists"
+              : collection
               ? "Back to collections"
               : term
               ? "Back to results"
@@ -204,8 +262,9 @@ export default function ListMaker() {
             key={ranking.mediaId}
             mediaId={ranking.mediaId}
             title={ranking.title}
+            info={ranking.info}
             initial={ranking.initial}
-            anime={!!collection}
+            anime={ranking.anime}
             onDirty={setDirty}
           />
         </Suspense>

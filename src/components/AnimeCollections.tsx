@@ -7,6 +7,12 @@ import CollectionPreview from "./CollectionPreview";
 import { seasons, type AnimeChart, type AnimeSeason } from "../utils/Tenrai";
 import type { CharacterDragItem } from "../utils/common";
 import SeasonPicker from "./SeasonPicker";
+import {
+  chartBoard,
+  charts,
+  seasonBoard,
+  type Size,
+} from "../utils/animeBoards";
 import { useFullSeason } from "./useFullSeason";
 import { getAnimeCollection, getSeasonPreview } from "../utils/media";
 import AppContext from "../contexts/AppContext";
@@ -18,15 +24,9 @@ import {
 } from "./Tierlist/storage";
 import "./AnimeCollections.css";
 
-const charts = [
-  { id: "rated", label: "Highest rated" },
-  { id: "popular", label: "Most popular" },
-] as const;
-
 const seasonal = { id: "season", label: "By season" } as const;
 const collections = [...charts, seasonal];
 const sizes = [25, 50, 100] as const;
-type Size = number | "All";
 
 function currentSeason(): AnimeSeason {
   const now = new Date();
@@ -34,18 +34,6 @@ function currentSeason(): AnimeSeason {
     year: now.getFullYear(),
     season: seasons[Math.floor(now.getMonth() / 3)],
     continuing: true,
-  };
-}
-
-function seasonBoard({ season, year, continuing }: AnimeSeason, size: Size) {
-  const label = season[0].toUpperCase() + season.slice(1);
-  return {
-    mediaId: `anime-season-${year}-${season}-${
-      continuing ? "inclusive" : "premieres"
-    }-${size}`,
-    title: `${label} ${year} Anime${continuing ? "" : " Premieres"}${
-      size === "All" ? "" : " · Top " + size
-    }`,
   };
 }
 
@@ -183,10 +171,7 @@ export default function AnimeCollections({
     ? undefined
     : bySeason
     ? seasonBoard(period, size)
-    : {
-        mediaId: `anime-chart-${chart.id}-${size}`,
-        title: `${chart.label} anime · Top ${size}`,
-      };
+    : chartBoard(chart, chartSize);
   const saved = board && getSaveStatus(board.mediaId) === "saved";
   // A shortened catalogue can disable a size that still has a local snapshot.
   const unavailableSaves =

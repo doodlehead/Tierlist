@@ -1,6 +1,7 @@
 import { CharacterDragItem, ResultItem, SearchType } from "./common";
 import {
   gameInitials,
+  getGame,
   getGameCharacters,
   igdbImage,
   searchGames,
@@ -12,9 +13,11 @@ import {
   getSeasonPage,
   getTopAnime,
   getTenraiCharacters,
+  getTenraiTitle,
   searchTenrai,
 } from "./Tenrai";
 import {
+  getShow,
   searchShow,
   getShowCharacters,
   MISSING_IMAGE_PLACEHOLDER,
@@ -56,6 +59,34 @@ export async function searchMedia(
     label: item.title,
     imageUrl: item.images?.jpg?.image_url?.trim() || MISSING_IMAGE_PLACEHOLDER,
   }));
+}
+
+// Older saves only stored a media ID. Look up what to call them.
+export async function getTitleInfo(
+  type: SearchType,
+  id: number,
+  signal: AbortSignal
+) {
+  if (type === SearchType.TVshow) {
+    const show = await getShow(id, signal);
+    return {
+      title: show.name,
+      imageUrl: show.image?.medium?.trim() || undefined,
+    };
+  }
+  if (type === SearchType.Game) {
+    const game = await getGame(id, signal);
+    if (!game) throw new Error("Unknown game");
+    return {
+      title: game.name,
+      imageUrl: game.cover ? igdbImage(game.cover.image_id) : undefined,
+    };
+  }
+  const item = await getTenraiTitle(tenraiKind[type], id, signal);
+  return {
+    title: item.title,
+    imageUrl: item.images?.jpg?.image_url?.trim() || undefined,
+  };
 }
 
 export interface AnimePreviewItem extends CharacterDragItem {

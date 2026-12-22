@@ -12,6 +12,7 @@ import {
 } from "./boardReducer";
 import BoardToolbar from "./BoardToolbar";
 import CharacterTile, { type QuickAssignTarget } from "./CharacterTile";
+import type { SaveInfo } from "./storage";
 import { characterDragOptions } from "./constants";
 import QuickAssignMenu from "./QuickAssignMenu";
 import Tier from "./Tier";
@@ -23,6 +24,7 @@ interface TierlistProps {
   title: string;
   onDirty: (dirty: boolean) => void;
   mediaId: string;
+  info?: SaveInfo;
   anime: boolean;
   initial: CharacterDragItem[] | Board;
 }
@@ -31,6 +33,7 @@ const Tierlist = ({
   title,
   onDirty,
   mediaId,
+  info,
   initial,
   anime,
 }: TierlistProps) => {
@@ -102,15 +105,16 @@ const Tierlist = ({
           <div data-tier-control="">
             <BoardToolbar
               entry={
-                anime
-                  ? Array.isArray(initial)
-                    ? "fresh"
-                    : "resumed"
+                !Array.isArray(initial)
+                  ? "resumed"
+                  : anime
+                  ? "fresh"
                   : "prompt"
               }
               dirty={dirty}
               onSaved={setBaseline}
               mediaId={mediaId}
+              info={info}
               board={board}
               boardRef={tierlistEl}
               onAdd={() => setEditor({ action: "add" })}

@@ -16,6 +16,14 @@ function parseQuery(params: URLSearchParams) {
     };
   }
 
+  const titleId = params.get("title");
+  if (titleId && /^[1-9]\d{0,8}$/.test(titleId)) {
+    return {
+      endpoint: "games",
+      query: `fields name,cover.image_id; where id = (${titleId});`,
+    };
+  }
+
   // Only accept search text that cannot break out of the quoted IGDB string.
   const term = params.get("q")?.trim();
   if (

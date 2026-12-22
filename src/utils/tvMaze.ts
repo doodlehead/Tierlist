@@ -22,6 +22,13 @@ export async function searchShow(query: string, signal: AbortSignal) {
   return searchResults.parse(data);
 }
 
+export async function getShow(showId: number, signal: AbortSignal) {
+  const { data } = await axios.get<unknown>(`${baseUrl}/shows/${showId}`, {
+    signal,
+  });
+  return entity.parse(data);
+}
+
 export async function getShowCharacters(showId: number, signal: AbortSignal) {
   const { data } = await axios.get<unknown>(`${baseUrl}/shows/${showId}/cast`, {
     signal,

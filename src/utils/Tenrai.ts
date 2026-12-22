@@ -96,9 +96,8 @@ const images = z.nullish(
     jpg: z.nullish(z.object({ image_url: z.nullish(z.string()) })),
   })
 );
-const searchResults = z.object({
-  data: z.array(z.object({ mal_id: z.int(), title: nonBlank, images })),
-});
+const titleResult = z.object({ mal_id: z.int(), title: nonBlank, images });
+const searchResults = z.object({ data: z.array(titleResult) });
 const cast = z.object({
   data: z.array(
     z.object({
@@ -117,6 +116,20 @@ export async function searchTenrai(
     params: { q: query, limit: 10, sfw: true },
   });
   return searchResults.parse(data).data;
+}
+
+export async function getTenraiTitle(
+  kind: MediaKind,
+  id: number,
+  signal: AbortSignal
+) {
+  // A panel of older saves can ask for many titles at once.
+  const { data } = await collectionRequest(
+    `${baseUrl}/${kind}/${id}`,
+    { signal },
+    "low"
+  );
+  return z.object({ data: titleResult }).parse(data).data;
 }
 
 export async function getTenraiCharacters(

@@ -1,3 +1,4 @@
+import type { CharacterDragItem } from "../../utils/common";
 import type { Board } from "./boardReducer";
 import { defaultTierColor, DefaultTiers } from "./constants";
 import {
@@ -43,7 +44,15 @@ function readLegacySave(data: unknown) {
   };
 }
 
-function readSave(data: unknown) {
+interface SavedData {
+  tiers: { name: string; color?: string; items: CharacterDragItem[] }[];
+  unranked: CharacterDragItem[];
+  savedAt?: string;
+  title?: string;
+  imageUrl?: string;
+}
+
+function readSave(data: unknown): SavedData {
   const version = getSaveVersion(data);
   if (version === "legacy") return readLegacySave(data);
   const result = (version === 2 ? saveSchemaV2 : saveSchema).safeParse(data);
@@ -52,8 +61,12 @@ function readSave(data: unknown) {
 }
 
 export function restoreBoard(data: unknown): Board {
+  return restoreSave(data).board;
+}
+
+export function restoreSave(data: unknown) {
   const saved = readSave(data);
-  return {
+  const board: Board = {
     // Older boards derived colors from row position. Capture that color once.
     tiers: saved.tiers.map((tier, id) => ({
       color: defaultTierColor(id),
@@ -62,4 +75,6 @@ export function restoreBoard(data: unknown): Board {
     })),
     unranked: saved.unranked,
   };
+  const { title, imageUrl, savedAt } = saved;
+  return { board, title, imageUrl, savedAt };
 }

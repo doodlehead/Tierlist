@@ -40,6 +40,14 @@ export async function searchGames(term: string, signal: AbortSignal) {
   return games.parse(data);
 }
 
+export async function getGame(id: number, signal: AbortSignal) {
+  const { data } = await axios.get<unknown>("/api/igdb", {
+    params: { title: id },
+    signal,
+  });
+  return games.parse(data)[0];
+}
+
 export async function getGameCharacters(id: number, signal: AbortSignal) {
   const { data } = await axios.get<unknown>("/api/igdb", {
     params: { game: id },

@@ -20,7 +20,7 @@
 - **Rank characters:** Search for a TV show, anime, manga, or game to load its cast and portraits.
 - **Rank anime titles:** Start from the highest rated, most popular, or a specific season.
 - **Customize tiers:** Add, rename, recolour, reorder, or delete them.
-- **Save:** Keep a ranking in your browser and resume it later.
+- **Save:** Keep rankings in your browser, then preview, resume, or delete them from **Saved**.
 - **Share:** Download a PNG in light or dark mode ([*Game of Thrones* example](images/README/GameOfThronesTierlistExample.png)).
 
 ### Anime by season
@@ -115,10 +115,6 @@ pnpm test -g "touch controls"                        # a subset
 - Rank anything
   - use icons or emojis like Infinite Craft does in combination with a simple small LLM (local or something really cheap like Genma 4?)
 - Clear tier and clear all characters actions
-- "Saved lists" page?
-  - Resume/Load button
-  - Delete/clear button
-  - Look into durable versionning for a stored format?? Or just JSON?
 - Dynamic recommendations based on recent shows/anime?
 - Custom image generation with GenAI?
   - Separate versions for API fetched and GenAI versions?

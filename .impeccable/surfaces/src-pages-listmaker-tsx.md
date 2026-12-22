@@ -20,3 +20,11 @@ FIRST VIEWPORT: 1200px masthead, centered 72px title, 720px tabbed search, six i
 FORM: Collector album, third grounded candidate, seed:7484f2663b83c78a.
 
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
+
+## Saved lists extension
+Operate. A quiet Saved button with a count sits beside the ranking mode switch
+on the start page and stays off the board. It opens a side panel over the
+current search, newest save first. Each row shows its cover, progress and age,
+and can resume, preview its ranked tiers in place, or be deleted with Undo.
+Unreadable saves stay listed so they can be removed. Resumed boards return to
+the panel.

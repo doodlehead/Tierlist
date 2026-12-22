@@ -19,6 +19,7 @@ import {
   getSaveStatus,
   loadBoard,
   saveBoard,
+  type SaveInfo,
   storageErrorMessage,
   storageUnavailable,
 } from "./storage";
@@ -30,6 +31,7 @@ interface Props {
   dirty: boolean;
   onSaved: (board: Board) => void;
   mediaId: string;
+  info?: SaveInfo;
   board: Board;
   boardRef: RefObject<HTMLDivElement | null>;
   onAdd: () => void;
@@ -41,6 +43,7 @@ const BoardToolbar = ({
   dirty,
   onSaved,
   mediaId,
+  info,
   board,
   boardRef,
   onAdd,
@@ -79,11 +82,14 @@ const BoardToolbar = ({
         !window.confirm("Replace your saved ranking in this browser?")
       )
         return;
-      saveBoard(mediaId, board);
+      saveBoard(mediaId, board, info);
       setUnopened(false);
       onSaved(board);
       setSaveStatus("saved");
-      setMessage?.({ text: "Saved successfully!", severity: "success" });
+      setMessage?.({ 
+        text: "Saved. Find it under Saved on the home page.",
+        severity: "success",
+      });
     } catch (error) {
       setMessage?.({ text: storageErrorMessage(error), severity: "error" });
     }
