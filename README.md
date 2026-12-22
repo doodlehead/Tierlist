@@ -84,9 +84,25 @@ pnpm test -g "touch controls"                        # a subset
 <summary>What the tests cover</summary>
 
 - Playwright runs the production build in Chromium to check dragging, touch, keyboard focus, saves, and image downloads.
-- [Fixtures](tests/fixtures.ts) mock the providers, so live APIs and pixel-level appearance aren't tested.
-- Add cases to [the board tests](tests/board.spec.ts). CI runs them on pushes and pull requests.
+- They also cover search errors, anime collections, export options, and every save version. The [IGDB handler](server/igdb.ts) is tested in Node.
+- [Fixtures](tests/fixtures.ts) mock the providers, so live APIs aren't tested.
+- Tests are grouped by feature in [`tests/`](tests). CI runs them on pushes and pull requests.
+- The storage keys and saved format in [the save tests](tests/saves.spec.ts) must keep matching what people already have in their browsers.
 - Failed runs keep traces in `test-results/`, or in the `playwright-failures` CI artifact for seven days. Open one with `pnpm exec playwright show-trace path/to/trace.zip`.
+
+</details>
+
+<details>
+<summary>Screenshot comparisons</summary>
+
+On pull requests, CI builds the base commit and the pull request, then compares the home page, board and download options between them in light, dark and phone layouts. An intended design change fails this check too. Look at the images in the `visual-differences` artifact to decide.
+
+No reference images are committed, because each operating system draws text differently. To compare locally, take them before you start changing the UI, then compare as you go:
+
+```sh
+pnpm test:visual --update-snapshots   # save how the app looks now
+pnpm test:visual                      # compare after your changes
+```
 
 </details>
 

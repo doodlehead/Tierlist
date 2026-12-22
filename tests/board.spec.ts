@@ -1,26 +1,5 @@
-import { expect, type Page } from "@playwright/test";
-import { readFile } from "node:fs/promises";
-import { cast, openBoard, test } from "./fixtures";
-
-const tier = (page: Page, name: string) =>
-  page.getByRole("group", { name: "Tier " + name, exact: true });
-const handle = (page: Page, name: string) =>
-  tier(page, name).getByRole("button", { name: /Rename tier/ });
-const labels = (page: Page) =>
-  page.getByRole("button", { name: /^Rename tier / });
-const button = (page: Page, name: string) =>
-  page.getByRole("button", { name, exact: true });
-
-for (const kind of ["Anime", "Manga"] as const) {
-  test(kind + " search opens its own cast and save slot", async ({ page }) => {
-    await openBoard(page);
-    await button(page, "Save").click();
-    await page.reload();
-    await openBoard(page, kind);
-    await expect(page.getByAltText("Rae")).toBeVisible();
-    await expect(button(page, "Load")).toHaveCount(0);
-  });
-}
+import { expect } from "@playwright/test";
+import { button, handle, labels, openBoard, test, tier } from "./fixtures";
 
 test("TV cast is deduplicated and cards can move between tiers and back", async ({
   page,
@@ -92,65 +71,6 @@ test("dragging and keyboard moves preserve the row and focus", async ({
   await expect(tier(page, "S").getByAltText("Alice")).toBeVisible();
 });
 
-test("custom order and rankings survive reload and require confirmation to overwrite edits", async ({
-  page,
-}) => {
-  await openBoard(page);
-  await button(page, "Rename tier F").click();
-  await page.getByLabel("Tier name").fill("First");
-  await button(page, "Rename").click();
-  await button(page, "Actions for tier First").click();
-  await page.getByRole("menuitem", { name: "Move" }).click();
-  await page.getByRole("combobox", { name: "Position" }).click();
-  await page.getByRole("option", { name: "At the top" }).click();
-  await button(page, "Move").click();
-  await page.getByText("Alice").dragTo(tier(page, "First"));
-  await button(page, "Save").click();
-  await page.reload();
-  await openBoard(page);
-  await page.getByText("Bob").dragTo(tier(page, "A"));
-  await button(page, "Load").click();
-  await button(page, "No").click();
-  await expect(tier(page, "A").getByAltText("Bob")).toBeVisible();
-  await button(page, "Load").click();
-  await button(page, "Yes").click();
-  await expect(labels(page)).toHaveText([
-    "First",
-    "S",
-    "A",
-    "B",
-    "C",
-    "D",
-    "E",
-  ]);
-  await expect(tier(page, "First").getByAltText("Alice")).toBeVisible();
-  await expect(page.locator("#unranked").getByAltText("Bob")).toBeVisible();
-});
-
-test("saves from before custom tiers still load", async ({ page }) => {
-  await page.evaluate(([alice, bob]) => {
-    localStorage.setItem(
-      "tv-42",
-      JSON.stringify({ sorted: [[], [alice]], unsorted: [bob] })
-    );
-  }, cast);
-  await openBoard(page);
-  await button(page, "Load").click();
-  await expect(labels(page)).toHaveText(["S", "A", "B", "C", "D", "E", "F"]);
-  await expect(tier(page, "A").getByAltText("Alice")).toBeVisible();
-  await expect(page.locator("#unranked").getByAltText("Bob")).toBeVisible();
-});
-
-test("download produces a JPEG of the board", async ({ page }) => {
-  await openBoard(page);
-  const pending = page.waitForEvent("download");
-  await button(page, "Download image").click();
-  const download = await pending;
-  expect(download.suggestedFilename()).toBe("orbit-tierlist.jpg");
-  const jpeg = await readFile(await download.path());
-  expect(jpeg.subarray(0, 3).toString("hex")).toBe("ffd8ff");
-});
-
 test.describe("touch controls", () => {
   test.use({ hasTouch: true, viewport: { width: 375, height: 810 } });
 
@@ -196,6 +116,38 @@ test.describe("touch controls", () => {
     await expect(
       page.getByRole("dialog", { name: /Rename tier/ })
     ).toBeVisible();
+  });
+
+  test("holding a portrait drags it into a tier", async ({ page }) => {
+    await openBoard(page);
+    const start = await button(page, "Quick assign Alice").boundingBox();
+    const end = await tier(page, "A").boundingBox();
+    if (!start || !end) throw new Error("Expected a visible tile and tier");
+    const session = await page.context().newCDPSession(page);
+    const touch = (type: "touchStart" | "touchMove", x: number, y: number) =>
+      session.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints: [{ x, y }],
+      });
+    const x = start.x + start.width / 2;
+    const y = start.y + start.height / 2;
+    await touch("touchStart", x, y);
+    // Outlast the hold delay that lets quick swipes scroll the page.
+    await page.waitForTimeout(250);
+    await touch("touchMove", x, y + 12);
+    // Aim for the card area, to the right of the tier's label.
+    const targetX = end.x + end.width / 2;
+    const targetY = end.y + end.height / 2;
+    await touch("touchMove", targetX, targetY - 5);
+    await touch("touchMove", targetX, targetY);
+    await expect(tier(page, "A").getByAltText("Alice")).toBeVisible();
+    await session.send("Input.dispatchTouchEvent", {
+      type: "touchEnd",
+      touchPoints: [],
+    });
+    await expect(tier(page, "A").getByAltText("Alice")).toBeVisible();
+    await expect(page.getByAltText("Alice")).toHaveCount(1);
+    await expect(page.getByRole("menu")).toHaveCount(0);
   });
 });
 
@@ -248,4 +200,63 @@ test("quick assign supports dismissal and keyboard selection", async ({
   await page.keyboard.press("Enter");
   await expect(tier(page, "A").getByAltText("Bob")).toBeVisible();
   await expect(bob).toBeFocused();
+});
+
+test("cards can be reordered within a tier", async ({ page }) => {
+  await openBoard(page);
+  await page.getByText("Alice").dragTo(tier(page, "S"));
+  await button(page, "Quick assign Bob").click();
+  await page.getByRole("menuitemradio", { name: "S", exact: true }).click();
+  const names = () =>
+    tier(page, "S")
+      .getByRole("img")
+      .evaluateAll((images) =>
+        images.map((image) => image.getAttribute("alt"))
+      );
+  await expect.poll(names).toEqual(["Alice", "Bob"]);
+  await page.getByText("Bob").dragTo(page.getByText("Alice"));
+  await expect.poll(names).toEqual(["Bob", "Alice"]);
+});
+
+test("tier colors can come from the palette or a custom value", async ({
+  page,
+}) => {
+  await openBoard(page);
+  const recolor = async (choose: () => Promise<void>) => {
+    await button(page, "Actions for tier S").click();
+    await page.getByRole("menuitem", { name: "Change color" }).click();
+    await choose();
+    await button(page, "Apply").click();
+  };
+  await recolor(() => button(page, "Purple").click());
+  await expect(handle(page, "S")).toHaveCSS(
+    "background-color",
+    "rgb(191, 127, 191)"
+  );
+  await recolor(() => page.getByLabel("Custom color").last().fill("#123456"));
+  await expect(handle(page, "S")).toHaveCSS(
+    "background-color",
+    "rgb(18, 52, 86)"
+  );
+});
+
+test("the unranked tray resizes by mouse and keyboard", async ({ page }) => {
+  await openBoard(page);
+  const separator = page.getByRole("separator", {
+    name: "Resize unranked tray",
+  });
+  await expect(separator).toHaveAttribute("aria-valuenow", "312");
+  await separator.press("ArrowLeft");
+  await expect(separator).toHaveAttribute("aria-valuenow", "336");
+  await separator.press("Home");
+  await expect(separator).toHaveAttribute("aria-valuenow", "232");
+  const box = await separator.boundingBox();
+  if (!box) throw new Error("Expected a visible resize handle");
+  const x = box.x + box.width / 2;
+  const y = box.y + Math.min(box.height / 2, 100);
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x - 50, y);
+  await page.mouse.up();
+  await expect(separator).toHaveAttribute("aria-valuenow", "282");
 });
