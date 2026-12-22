@@ -43,6 +43,8 @@ export function useExportPreview(
   useEffect(() => {
     if (source?.key !== sourceKey) return;
     let stale = false;
+    // Clear an earlier failure before trying the new settings.
+    // oxlint-disable-next-line react/set-state-in-effect
     setFailed(false);
     encodeImage(source.canvas, { format, quality, width }).then(
       (result) =>

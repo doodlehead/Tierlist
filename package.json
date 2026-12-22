@@ -27,25 +27,21 @@
     "start": "vite",
     "build": "tsc -b && vite build",
     "serve": "vite preview",
-    "lint": "eslint .",
+    "lint": "oxlint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "pnpm lint && pnpm format:check && tsc -b && tsc -p tests"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.5",
     "@playwright/test": "1.66.1",
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "eslint": "^9.39.5",
-    "eslint-plugin-react-hooks": "^5.2.0",
-    "eslint-plugin-react-refresh": "^0.4.19",
-    "globals": "^16.0.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.1.2000",
     "prettier": "^2.0.5",
-    "typescript": "^5.8.2",
-    "typescript-eslint": "^8.76.0",
+    "typescript": "^7.1.2",
     "vite": "^8.4.4"
   }
 }

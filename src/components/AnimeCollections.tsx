@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useQueries } from "@tanstack/react-query";
 import CollectionTile from "./CollectionTile";
 import CollectionPreview from "./CollectionPreview";
@@ -46,10 +46,10 @@ export default function AnimeCollections({
   );
   const highlights = seasonResult.data?.highlights;
   // Keep the last covers on the By season tile while another season loads.
-  const lastSeasonCovers = useRef<CharacterDragItem[] | undefined>(undefined);
-  useEffect(() => {
-    if (highlights?.length) lastSeasonCovers.current = highlights;
-  }, [highlights]);
+  const [lastSeasonCovers, setLastSeasonCovers] =
+    useState<CharacterDragItem[]>();
+  if (highlights?.length && highlights !== lastSeasonCovers)
+    setLastSeasonCovers(highlights);
 
   const scrollToFooter = () =>
     requestAnimationFrame(() =>
@@ -98,7 +98,7 @@ export default function AnimeCollections({
             <CollectionTile
               label="By season"
               buttonRef={seasonButton}
-              covers={highlights ?? lastSeasonCovers.current}
+              covers={highlights ?? lastSeasonCovers}
               loading={seasonResult.isFetching && !seasonResult.data}
               error={seasonResult.isError}
               onSelect={() => {
