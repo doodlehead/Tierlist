@@ -1,10 +1,10 @@
 import { useContext, useEffect, useRef, useState } from "react";
-import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueries, useQueryClient } from "@tanstack/react-query";
 import { Alert, Button, LinearProgress } from "@mui/material";
 import ArrowForward from "@mui/icons-material/ArrowForward";
 import CollectionTile from "./CollectionTile";
 import CollectionPreview from "./CollectionPreview";
-import { seasons, type AnimeChart, type AnimeSeason } from "../utils/Tenrai";
+import { seasons } from "../utils/Tenrai";
 import type { CharacterDragItem } from "../utils/common";
 import SeasonPicker from "./SeasonPicker";
 import {
@@ -14,7 +14,12 @@ import {
   type Size,
 } from "../utils/animeBoards";
 import { useFullSeason } from "./useFullSeason";
-import { getAnimeCollection, getSeasonPreview } from "../utils/media";
+import {
+  chartQuery,
+  currentSeason,
+  prefetchSeason,
+  seasonPreviewQuery,
+} from "../utils/animeQueries";
 import AppContext from "../contexts/AppContext";
 import type { Board } from "./Tierlist/boardReducer";
 import {
@@ -28,42 +33,10 @@ const seasonal = { id: "season", label: "By season" } as const;
 const collections = [...charts, seasonal];
 const sizes = [25, 50, 100] as const;
 
-function currentSeason(): AnimeSeason {
-  const now = new Date();
-  return {
-    year: now.getFullYear(),
-    season: seasons[Math.floor(now.getMonth() / 3)],
-    continuing: true,
-  };
-}
-
 export interface AnimeSelection {
   mediaId: string;
   title: string;
   initial: CharacterDragItem[] | Board;
-}
-
-function chartQuery(chart: AnimeChart, size: number) {
-  return {
-    queryKey: ["anime-chart", chart, size],
-    queryFn: ({ signal }: { signal: AbortSignal }) =>
-      getAnimeCollection(chart, size, signal),
-  };
-}
-
-function seasonPreviewQuery(
-  target: AnimeSeason,
-  priority: "high" | "low" = "high"
-) {
-  const pastYear = target.year < new Date().getFullYear();
-  return {
-    queryKey: ["anime-season", target],
-    queryFn: ({ signal }: { signal: AbortSignal }) =>
-      getSeasonPreview(target, signal, priority),
-    // Past seasons are historical catalogs that rarely change.
-    staleTime: pastYear ? Infinity : 10 * 60 * 1000,
-    gcTime: 60 * 60 * 1000,
-  };
 }
 
 export default function AnimeCollections({
@@ -83,16 +56,17 @@ export default function AnimeCollections({
   const lastSeasonCovers = useRef<CharacterDragItem[] | undefined>(undefined);
   const bySeason = chart?.id === "season";
   const previews = useQueries({
-    queries: charts.map(({ id }) => chartQuery(id, 25)),
+    queries: charts.map(({ id }) => chartQuery(id)),
   });
-  const chartResults = useQuery({
-    ...chartQuery(!chart || bySeason ? "rated" : chart.id, chartSize),
-    enabled: !!chart && !bySeason,
-  });
-  const previewResults = useQuery({
-    ...chartQuery(preview?.id ?? "rated", chartSize),
-    enabled: !!preview,
-  });
+  const chartResult = (id?: string) =>
+    previews[
+      Math.max(
+        0,
+        charts.findIndex((option) => option.id === id)
+      )
+    ];
+  const chartResults = chartResult(chart?.id);
+  const previewResults = chartResult(preview?.id);
   const lineup = useQueries({
     queries: seasons.map((season) => {
       const target = { ...period, season };
@@ -111,6 +85,18 @@ export default function AnimeCollections({
   }, [first?.highlights]);
   const lineupSettled = lineup.every((entry) => !entry.isFetching);
 
+  // Have the rest of the year ready before By season opens.
+  const seasonReady = !!first;
+  useEffect(() => {
+    if (bySeason || !seasonReady) return;
+    for (const season of seasons)
+      void prefetchSeason(queryClient, {
+        year: period.year,
+        season,
+        continuing: period.continuing,
+      });
+  }, [bySeason, seasonReady, period.year, period.continuing, queryClient]);
+
   // Prefetch adjacent years after the active year settles, prioritizing the
   // previous year since users usually browse backward.
   useEffect(() => {
@@ -120,31 +106,16 @@ export default function AnimeCollections({
       (year) => year >= 1917 && year <= lastYear
     );
     if (!adjacentYears.length) return;
-    let cancelled = false;
     const timer = window.setTimeout(() => {
-      for (const year of adjacentYears) {
-        for (const season of seasons) {
-          const target = { year, season, continuing: period.continuing };
-          void queryClient
-            .fetchQuery(seasonPreviewQuery(target, "low"))
-            .then((preview) => {
-              if (cancelled) return;
-              const cover = preview.highlights[0]?.imageUrl;
-              if (cover) {
-                const img = new Image();
-                img.src = cover;
-              }
-            })
-            .catch(() => {
-              // Ignore aborted or failed background prefetches.
-            });
-        }
-      }
+      for (const year of adjacentYears)
+        for (const season of seasons)
+          void prefetchSeason(queryClient, {
+            year,
+            season,
+            continuing: period.continuing,
+          });
     }, 400);
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timer);
-    };
+    return () => window.clearTimeout(timer);
   }, [bySeason, lineupSettled, period.year, period.continuing, queryClient]);
   const count = first?.total;
   const needsMore = bySeason && seasonSize === "All" && first?.more;
@@ -253,7 +224,7 @@ export default function AnimeCollections({
       {preview && (
         <CollectionPreview
           title={`${preview.label} anime · Top ${chartSize}`}
-          items={previewResults.data ?? []}
+          items={previewResults.data?.slice(0, chartSize) ?? []}
           loading={previewResults.isFetching}
           onRetry={
             previewResults.isError

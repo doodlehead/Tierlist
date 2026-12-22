@@ -92,10 +92,9 @@
   align-items: center;
   justify-content: center;
   color: var(--hint);
-  transition: opacity 150ms ease;
 }
 
-.covers img {
+.covers > * {
   width: 43%;
   aspect-ratio: 5/7;
   object-fit: cover;
@@ -103,17 +102,38 @@
   box-shadow: 0 5px 10px #07212140;
   transition: transform 200ms ease-out;
 }
-.covers img + img {
+/* Opaque, so the overlapping placeholders read as separate cards. The delay keeps
+   them from flashing when covers are nearly ready. */
+.coverPlaceholder {
+  background: color-mix(in srgb, var(--ink) 12%, var(--sheet));
+  animation: cover-in 180ms ease-out 150ms backwards,
+    cover-pulse 1.8s ease-in-out 330ms infinite;
+}
+.covers img,
+.previewFan img {
+  animation: cover-in 180ms ease-out;
+}
+@keyframes cover-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes cover-pulse {
+  50% {
+    background: color-mix(in srgb, var(--ink) 6%, var(--sheet));
+  }
+}
+.covers > * + * {
   margin-left: -18%;
 }
-.covers img:first-child:not(:only-child) {
+.covers > :first-child:not(:only-child) {
   transform: rotate(-9deg);
 }
-.covers img:nth-child(2) {
+.covers > :nth-child(2) {
   z-index: 1;
   transform: translateY(-4%);
 }
-.covers img:nth-child(3) {
+.covers > :nth-child(3) {
   transform: rotate(9deg);
 }
 
@@ -123,7 +143,12 @@
 .chooseCollection:hover .covers img:nth-child(3) {
   transform: translateX(4%) rotate(11deg);
 }
-.chooseCollection[aria-busy="true"] img {
+.covers,
+.previewFan {
+  transition: opacity 180ms ease-out;
+}
+/* Dim each fan as a whole. Fading single covers would show the ones behind. */
+.collectionTile[data-pending="true"] :is(.covers, .previewFan):has(img) {
   opacity: 0.45;
 }
 
@@ -162,7 +187,8 @@
       calc(var(--radius) - var(--lift))
     )
     rotate(calc(var(--slot) * var(--angle)))
-    translateY(calc(-1 * var(--radius))) scale(calc(var(--zoom) * var(--poster-scale, 1)));
+    translateY(calc(-1 * var(--radius)))
+    scale(calc(var(--zoom) * var(--poster-scale, 1)));
   transition: transform 320ms var(--ease-fan);
 }
 .previewFan img {
@@ -193,7 +219,7 @@
   gap: 2px;
   background: var(--on-mint);
   color: white;
-  font: 700 clamp(10px, 4.2cqw, 14px)/1.12 Oswald, sans-serif;
+  font: 700 clamp(10px, 4.2cqw, 14px) / 1.12 Oswald, sans-serif;
   width: 16cqw;
   padding-left: 0.6cqw;
   letter-spacing: -0.025em;
@@ -258,7 +284,7 @@
 @media (prefers-reduced-motion: reduce) {
   .previewFan img,
   .previewCard,
-  .covers img {
+  .covers > * {
     transition: none;
   }
 }

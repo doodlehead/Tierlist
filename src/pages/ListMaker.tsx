@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { core } from "zod/mini";
-import { skipToken, useQuery } from "@tanstack/react-query";
+import { skipToken, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, Button, LinearProgress } from "@mui/material";
 import ArrowBack from "@mui/icons-material/ArrowBack";
 import BookmarkBorder from "@mui/icons-material/BookmarkBorder";
@@ -12,6 +12,7 @@ import SearchResults from "../components/SearchResults";
 import SavedLists, { type ResumedList } from "../components/SavedLists";
 import { readSavedLists } from "../components/Tierlist/savedLists";
 import { SearchType, type ResultItem } from "../utils/common";
+import { prefetchCollections } from "../utils/animeQueries";
 import { suggestions } from "../utils/SuggestedSearches";
 import { getCharacters, searchMedia } from "../utils/media";
 
@@ -39,6 +40,12 @@ function providerError(error: unknown, fallback: string) {
 
 export default function ListMaker() {
   const [animeMode, setAnimeMode] = useState(false);
+  const queryClient = useQueryClient();
+  // Give the first screen a head start, then get the anime collections ready.
+  useEffect(() => {
+    const timer = setTimeout(() => prefetchCollections(queryClient), 1000);
+    return () => clearTimeout(timer);
+  }, [queryClient]);
   const [collection, setCollection] = useState<AnimeSelection>();
   const [resumed, setResumed] = useState<ResumedList>();
   const [saves, setSaves] = useState(readSavedLists);
@@ -116,6 +123,8 @@ export default function ListMaker() {
               </button>
               <button
                 aria-pressed={animeMode}
+                onPointerEnter={() => prefetchCollections(queryClient)}
+                onFocus={() => prefetchCollections(queryClient)}
                 onClick={() => {
                   setSelected(undefined);
                   setAnimeMode(true);

@@ -1,8 +1,8 @@
-import type { CSSProperties, Ref } from "react";
+import { useEffect, useState, type CSSProperties, type Ref } from "react";
 import ArrowForward from "@mui/icons-material/ArrowForward";
 import CheckCircle from "@mui/icons-material/CheckCircle";
-import { Skeleton } from "@mui/material";
 import type { CharacterDragItem } from "../utils/common";
+import { FRONT_COVERS, loadFrontCovers } from "../utils/animeQueries";
 
 interface Props {
   label: string;
@@ -19,7 +19,7 @@ interface Props {
 
 export default function CollectionTile({
   label,
-  covers = [],
+  covers: latest,
   total,
   selected,
   loading,
@@ -29,41 +29,58 @@ export default function CollectionTile({
   onPreview,
   previewLabel,
 }: Props) {
-  const main = covers.slice(0, 3);
-  const extras = covers.slice(3, 8);
+  // Swap covers in as a set once they can paint. Until then the previous set
+  // stays in place, dimmed.
+  const [shown, setShown] = useState<CharacterDragItem[]>();
+  useEffect(() => {
+    if (!latest) return;
+    let current = true;
+    void loadFrontCovers(latest).then(() => {
+      if (current) setShown(latest);
+    });
+    return () => {
+      current = false;
+    };
+  }, [latest]);
+  const pending = loading || (!!latest && latest !== shown);
+  const covers = (pending ? shown : latest) ?? [];
+  const main = covers.slice(0, FRONT_COVERS);
+  const extras = covers.slice(FRONT_COVERS, 8);
   return (
-    <div className="collectionTile">
+    <div className="collectionTile" data-pending={pending}>
       <div className="tileBody">
         <button
           className="chooseCollection"
           ref={buttonRef}
           aria-label={label}
           aria-pressed={selected}
-          aria-busy={loading}
+          aria-busy={pending}
           aria-description={
             error
               ? "Unavailable. Retry"
-              : covers.map((item) => item.name).join(", ")
+              : loading
+              ? "Loading"
+              : latest?.map((item) => item.name).join(", ")
           }
           onClick={onSelect}
         >
           <span className="covers" aria-hidden="true">
-            {main.length ? (
-              main.map((item) => (
-                <img
-                  key={item.id}
-                  src={item.imageUrl}
-                  alt=""
-                  title={item.name}
-                />
-              ))
-            ) : loading ? (
-              <Skeleton variant="rounded" width="80%" height="90%" />
-            ) : error ? (
-              "Unavailable · Retry"
-            ) : (
-              "No titles available"
-            )}
+            {main.length
+              ? main.map((item) => (
+                  <img
+                    key={item.id}
+                    src={item.imageUrl}
+                    alt=""
+                    title={item.name}
+                  />
+                ))
+              : pending
+              ? Array.from({ length: FRONT_COVERS }, (_, index) => (
+                  <span key={index} className="coverPlaceholder" />
+                ))
+              : error
+              ? "Unavailable · Retry"
+              : "No titles available"}
           </span>
         </button>
         <span className="collectionLabel">

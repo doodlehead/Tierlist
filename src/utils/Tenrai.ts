@@ -5,47 +5,54 @@ import { nonBlank } from "./characterSchema";
 const baseUrl = "https://api.tenrai.org/v1";
 type MediaKind = "anime" | "manga";
 
-// Chart previews and seasonal pages share Tenrai's request budget. Active UI
-// requests run ahead of background prefetches, and aborted waits exit right away.
-export type RequestPriority = "high" | "low";
+// Tenrai allows 4 requests a second and 120 a minute. Stay under both, since
+// searches and casts skip this queue. Background requests get a smaller share so
+// that opening a view never waits on them.
+const limits = {
+  urgent: { perSecond: 4, perMinute: 100 },
+  background: { perSecond: 2, perMinute: 60 },
+};
+type IsUrgent = () => boolean;
 
 interface QueuedRequest {
-  priority: RequestPriority;
+  isUrgent: IsUrgent;
   run: () => void;
 }
 
 const requestQueue: QueuedRequest[] = [];
-let draining = false;
-let nextRequest = 0;
+let starts: number[] = [];
+let pausedUntil = 0;
+let drainTimer: ReturnType<typeof setTimeout> | undefined;
 
 function drainQueue() {
-  if (draining || !requestQueue.length) return;
-  draining = true;
-  const index = requestQueue.findIndex((item) => item.priority === "high");
-  const entry = requestQueue.splice(index >= 0 ? index : 0, 1)[0];
-  entry.run();
-}
-
-function waitUntil(time: number, signal: AbortSignal) {
-  const wait = time - Date.now();
-  if (wait <= 0) return Promise.resolve();
-  return new Promise<void>((resolve, reject) => {
-    const onAbort = () => {
-      clearTimeout(timer);
-      reject(signal.reason);
-    };
-    const timer = setTimeout(() => {
-      signal.removeEventListener("abort", onAbort);
-      resolve();
-    }, wait);
-    signal.addEventListener("abort", onAbort, { once: true });
-  });
+  clearTimeout(drainTimer);
+  while (requestQueue.length) {
+    const now = Date.now();
+    starts = starts.filter((time) => time > now - 60_000);
+    const urgent = requestQueue.findIndex((item) => item.isUrgent());
+    const { perSecond, perMinute } =
+      limits[urgent >= 0 ? "urgent" : "background"];
+    // Look back to the request that has to leave each window before another fits.
+    // The extra 100ms absorbs network jitter.
+    const next = Math.max(
+      pausedUntil,
+      (starts[starts.length - perSecond] ?? 0) + 1100,
+      (starts[starts.length - perMinute] ?? 0) + 60_000
+    );
+    if (next > now) {
+      // Check again soon, because a waiting request can become urgent.
+      drainTimer = setTimeout(drainQueue, Math.min(next - now, 100));
+      return;
+    }
+    starts.push(now);
+    requestQueue.splice(Math.max(urgent, 0), 1)[0].run();
+  }
 }
 
 function collectionRequest(
   url: string,
   config: AxiosRequestConfig & { signal: AbortSignal },
-  priority: RequestPriority = "high"
+  isUrgent: IsUrgent = () => true
 ) {
   return new Promise<Awaited<ReturnType<typeof axios.get<unknown>>>>(
     (resolve, reject) => {
@@ -54,34 +61,21 @@ function collectionRequest(
         return;
       }
       const onAbort = () => {
-        const index = requestQueue.indexOf(entry);
-        if (index !== -1) {
-          requestQueue.splice(index, 1);
-          reject(config.signal.reason);
-        }
+        requestQueue.splice(requestQueue.indexOf(entry), 1);
+        reject(config.signal.reason);
       };
       const entry: QueuedRequest = {
-        priority,
+        isUrgent,
         run: () => {
+          // Axios handles the signal from here.
           config.signal.removeEventListener("abort", onAbort);
-          void (async () => {
-            try {
-              config.signal.throwIfAborted();
-              await waitUntil(nextRequest, config.signal);
-              config.signal.throwIfAborted();
-              nextRequest = Date.now() + 500;
-              resolve(await axios.get<unknown>(url, config));
-            } catch (error) {
-              if (axios.isAxiosError(error)) {
-                const retry = Number(error.response?.headers["retry-after"]);
-                if (retry > 0) nextRequest = Date.now() + retry * 1000;
-              }
-              reject(error);
-            } finally {
-              draining = false;
-              drainQueue();
+          axios.get<unknown>(url, config).then(resolve, (error) => {
+            if (axios.isAxiosError(error)) {
+              const retry = Number(error.response?.headers["retry-after"]);
+              if (retry > 0) pausedUntil = Date.now() + retry * 1000;
             }
-          })();
+            reject(error);
+          });
         },
       };
       requestQueue.push(entry);
@@ -127,7 +121,7 @@ export async function getTenraiTitle(
   const { data } = await collectionRequest(
     `${baseUrl}/${kind}/${id}`,
     { signal },
-    "low"
+    () => false
   );
   return z.object({ data: titleResult }).parse(data).data;
 }
@@ -162,16 +156,21 @@ const chartResults = z.object({ data: z.array(animeResult) });
 export async function getTopAnime(
   chart: AnimeChart,
   limit: number,
-  signal: AbortSignal
+  signal: AbortSignal,
+  isUrgent?: IsUrgent
 ) {
-  const { data } = await collectionRequest(`${baseUrl}/top/anime`, {
-    signal,
-    params: {
-      limit,
-      sfw: true,
-      filter: chart === "popular" ? "bypopularity" : undefined,
+  const { data } = await collectionRequest(
+    `${baseUrl}/top/anime`,
+    {
+      signal,
+      params: {
+        limit,
+        sfw: true,
+        filter: chart === "popular" ? "bypopularity" : undefined,
+      },
     },
-  });
+    isUrgent
+  );
   return chartResults.parse(data).data;
 }
 
@@ -195,7 +194,7 @@ export async function getSeasonPage(
   { year, season, continuing }: AnimeSeason,
   page: number,
   signal: AbortSignal,
-  priority: RequestPriority = "high"
+  isUrgent?: IsUrgent
 ) {
   const { data } = await collectionRequest(
     `${baseUrl}/seasons/${year}/${season}`,
@@ -211,7 +210,7 @@ export async function getSeasonPage(
         limit: 100,
       },
     },
-    priority
+    isUrgent
   );
   return seasonalResults.parse(data);
 }

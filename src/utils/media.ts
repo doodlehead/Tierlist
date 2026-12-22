@@ -9,7 +9,6 @@ import {
 import {
   type AnimeChart,
   type AnimeSeason,
-  type RequestPriority,
   getSeasonPage,
   getTopAnime,
   getTenraiCharacters,
@@ -100,9 +99,10 @@ export interface AnimePreviewItem extends CharacterDragItem {
 export async function getAnimeCollection(
   chart: AnimeChart,
   limit: number,
-  signal: AbortSignal
+  signal: AbortSignal,
+  isUrgent?: () => boolean
 ): Promise<AnimePreviewItem[]> {
-  const titles = await getTopAnime(chart, limit, signal);
+  const titles = await getTopAnime(chart, limit, signal, isUrgent);
   return animeTiles(titles).slice(0, limit);
 }
 
@@ -146,11 +146,11 @@ function writeCachedSeason(season: AnimeSeason, preview: SeasonPreview) {
 export async function getSeasonPreview(
   season: AnimeSeason,
   signal: AbortSignal,
-  priority: RequestPriority = "high"
+  isUrgent?: () => boolean
 ): Promise<SeasonPreview> {
   const cached = readCachedSeason(season);
   if (cached) return cached;
-  const first = await getSeasonPage(season, 1, signal, priority);
+  const first = await getSeasonPage(season, 1, signal, isUrgent);
   // Highlight premieres without changing the popularity order used for ranking.
   const items = animeTiles(first.data);
   const premiereIds = new Set(
