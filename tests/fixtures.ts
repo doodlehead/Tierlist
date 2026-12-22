@@ -130,6 +130,8 @@ export async function openBoard(
   const title = kind === "TV show" ? "Orbit" : "Orbit " + kind.toLowerCase();
   await page.getByText(title, { exact: true }).click();
   await page.getByRole("button", { name: "Add tier" }).waitFor();
+  // Raw mouse and touch input can't reach the board while it is still opening.
+  await page.waitForFunction(() => !document.activeViewTransition);
 }
 
 export const tier = (page: Page, name: string) =>

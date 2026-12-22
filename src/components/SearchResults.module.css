@@ -31,7 +31,7 @@
   border-radius: 7px;
   border: 1px solid #fff6;
 }
-.grid button:is(:hover, :focus-visible) .cover {
+.grid button:is(:hover, :focus-visible, [aria-busy="true"]) .cover {
   transform: translateY(-5px);
   box-shadow: 0 10px 15px #12373230;
 }
@@ -41,6 +41,27 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+/* The chosen cover stays lifted while its cast loads. Quick loads finish before the
+   other covers dim. */
+.grid button {
+  transition: opacity 200ms ease-out;
+}
+.grid:has([aria-busy="true"]) button:not([aria-busy="true"]) {
+  opacity: 0.5;
+  transition-delay: 150ms;
+}
+/* Fits in the space under the cover, so the title stays put. */
+.grid .opening {
+  height: 4px;
+  margin: -9px 0 5px;
+  border-radius: 2px;
+  animation: opening 150ms ease-out 150ms backwards;
+}
+@keyframes opening {
+  from {
+    opacity: 0;
+  }
 }
 .stranger {
   background: radial-gradient(

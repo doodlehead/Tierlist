@@ -35,16 +35,36 @@ export const suggestions: Record<SearchType, ResultItem[]> = {
       imageUrl:
         "https://static.tvmaze.com/uploads/images/medium_portrait/595/1489169.jpg",
     },
-    { id: 44933, label: "Severance", imageUrl: "" },
+    {
+      id: 44933,
+      label: "Severance",
+      imageUrl:
+        "https://static.tvmaze.com/uploads/images/medium_portrait/548/1371406.jpg",
+    },
     {
       id: 169,
       label: "Breaking Bad",
       imageUrl:
         "https://static.tvmaze.com/uploads/images/medium_portrait/501/1253519.jpg",
     },
-    { id: 305, label: "Black Mirror", imageUrl: "" },
-    { id: 54198, label: "The Bear", imageUrl: "" },
-    { id: 51394, label: "The White Lotus", imageUrl: "" },
+    {
+      id: 305,
+      label: "Black Mirror",
+      imageUrl:
+        "https://static.tvmaze.com/uploads/images/medium_portrait/564/1411764.jpg",
+    },
+    {
+      id: 54198,
+      label: "The Bear",
+      imageUrl:
+        "https://static.tvmaze.com/uploads/images/medium_portrait/629/1574642.jpg",
+    },
+    {
+      id: 51394,
+      label: "The White Lotus",
+      imageUrl:
+        "https://static.tvmaze.com/uploads/images/medium_portrait/557/1393876.jpg",
+    },
     {
       id: 82,
       label: "Game of Thrones",

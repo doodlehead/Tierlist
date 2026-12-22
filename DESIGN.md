@@ -165,6 +165,7 @@ On the board, the ranking area and sticky 312px cast tray share the page with a 
 - **Cover resting shadow** uses `0 5px 9px #12373220`.
 - **Cover lift** uses `0 10px 15px #12373230` and a 5px rise on hover or visible focus. Both changes use 200ms ease-out and respect reduced motion.
 - **Board title entry** settles into place from 6px above at 65% opacity over 220ms with `cubic-bezier(0.2, 0.9, 0.3, 1)`. This animation runs when the board opens and the user allows motion.
+- **Opening a board** grows the chosen cover or collection tile into the unranked tray over 360ms with `cubic-bezier(0.45, 0.05, 0.1, 1)`. The picker fades out in 110ms and the tiers fade in around the tray. Back reverses it. While a cast loads, the chosen cover stays lifted above a progress bar and the other covers dim to 50%. Resumed lists skip this, since the closing panel already reveals the board. With reduced motion the two views cross-fade in place.
 - Tier rows gain definition through a 1px divider border. The cast tray uses a tonal fill.
 
 ## Shapes

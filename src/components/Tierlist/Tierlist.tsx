@@ -1,4 +1,10 @@
-import { useEffect, useReducer, useRef, useState } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useReducer,
+  useRef,
+  useState,
+} from "react";
 import { ReactSortable } from "react-sortablejs";
 import { boardReducer, createBoard, sameRanking } from "./boardReducer";
 import BoardToolbar from "./BoardToolbar";
@@ -13,6 +19,8 @@ import styles from "./Tierlist.module.css";
 
 interface TierlistProps {
   ranking: Ranking;
+  // The cover or collection that grows into the tray.
+  pick?: string;
   onDirty: (dirty: boolean) => void;
 }
 
@@ -23,7 +31,7 @@ function boardEntry({ initial, anime }: Ranking) {
   return anime ? "fresh" : "prompt";
 }
 
-const Tierlist = ({ ranking, onDirty }: TierlistProps) => {
+const Tierlist = ({ ranking, pick, onDirty }: TierlistProps) => {
   const { title, mediaId, info, initial, anime } = ranking;
   const tierlistEl = useRef<HTMLDivElement>(null);
   // The reducer owns rankings. Open menus and dialogs are local UI state.
@@ -31,9 +39,9 @@ const Tierlist = ({ ranking, onDirty }: TierlistProps) => {
     Array.isArray(source) ? createBoard(source, anime) : source,
   );
   const heading = useRef<HTMLHeadingElement>(null);
-  const workspace = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  // Effects wait for the opening transition. Layout effects run as it starts.
+  useLayoutEffect(() => {
     heading.current?.focus({ preventScroll: true });
   }, []);
 
@@ -107,11 +115,12 @@ const Tierlist = ({ ranking, onDirty }: TierlistProps) => {
             onClose={() => setTarget(null)}
           />
         )}
-        <div ref={workspace} className={styles.workspace}>
-          <TrayResizeHandle workspace={workspace} />
+        <div className={styles.workspace}>
+          <TrayResizeHandle />
           <UnrankedTray
             items={board.unranked}
             anime={anime}
+            pick={pick}
             onChange={(items) =>
               dispatch({ type: "sortCharacters", tierId: null, items })
             }

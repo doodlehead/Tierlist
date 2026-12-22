@@ -1,5 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { KeyboardEvent, RefObject } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+import type { KeyboardEvent } from "react";
 import DragIndicator from "@mui/icons-material/DragIndicator";
 import styles from "./Tierlist.module.css";
 
@@ -7,32 +7,32 @@ const minWidth = 232;
 const defaultWidth = 312;
 const keyboardStep = 24;
 
-const TrayResizeHandle = ({
-  workspace,
-}: {
-  workspace: RefObject<HTMLDivElement | null>;
-}) => {
+const TrayResizeHandle = () => {
+  const handle = useRef<HTMLDivElement>(null);
   const [maxWidth, setMaxWidth] = useState(defaultWidth);
   const [preferredWidth, setPreferredWidth] = useState(defaultWidth);
   const width = Math.min(preferredWidth, maxWidth);
   const drag = useRef({ x: 0, width });
 
-  useEffect(() => {
-    const element = workspace.current;
-    if (!element) return;
-    const observer = new ResizeObserver(([entry]) => {
-      // Reserve at least 45% of the workspace for the tiers and gutter.
-      setMaxWidth(
-        Math.max(minWidth, Math.floor(entry.contentRect.width * 0.55)),
-      );
-    });
-    observer.observe(element);
+  // Effects wait for the opening transition, but the handle works right away.
+  useLayoutEffect(() => {
+    const workspace = handle.current?.parentElement;
+    if (!workspace) return;
+    // Reserve at least 45% of the workspace for the tiers and gutter.
+    const measure = () =>
+      setMaxWidth(Math.max(minWidth, Math.floor(workspace.clientWidth * 0.55)));
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(workspace);
     return () => observer.disconnect();
-  }, [workspace]);
+  }, []);
 
   useLayoutEffect(() => {
-    workspace.current?.style.setProperty("--tray-width", `${width}px`);
-  }, [width, workspace]);
+    handle.current?.parentElement?.style.setProperty(
+      "--tray-width",
+      `${width}px`,
+    );
+  }, [width]);
 
   const resize = (nextWidth: number) =>
     setPreferredWidth(
@@ -61,6 +61,7 @@ const TrayResizeHandle = ({
 
   return (
     <div
+      ref={handle}
       className={styles.trayResize}
       data-tier-control=""
       role="separator"

@@ -1,4 +1,6 @@
+import { LinearProgress } from "@mui/material";
 import Restaurant from "@mui/icons-material/Restaurant";
+import PickedTransition from "./PickedTransition";
 import { type ResultItem } from "../utils/common";
 import styles from "./SearchResults.module.css";
 
@@ -51,28 +53,42 @@ interface Props {
   data: ResultItem[];
   onSelect: (item: ResultItem, origin: HTMLButtonElement) => void;
   illustrated?: boolean;
+  // The chosen title while its cast loads.
+  openingId?: number;
 }
 
-export default function SearchResults({ data, onSelect, illustrated }: Props) {
+export default function SearchResults({
+  data,
+  onSelect,
+  illustrated,
+  openingId,
+}: Props) {
   return (
     <div className={styles.grid}>
       {data.map((item) => (
         <button
           key={item.id}
+          aria-busy={item.id === openingId}
+          aria-description={item.id === openingId ? "Loading" : undefined}
           onClick={(event) => onSelect(item, event.currentTarget)}
         >
-          <span className={styles.cover} aria-hidden="true">
-            {(illustrated && artwork.get(item.id)) || (
-              <img
-                key={item.imageUrl}
-                src={item.imageUrl}
-                alt=""
-                onError={(event) => {
-                  event.currentTarget.hidden = true;
-                }}
-              />
-            )}
-          </span>
+          <PickedTransition name={String(item.id)}>
+            <span className={styles.cover} aria-hidden="true">
+              {(illustrated && artwork.get(item.id)) || (
+                <img
+                  key={item.imageUrl}
+                  src={item.imageUrl}
+                  alt=""
+                  onError={(event) => {
+                    event.currentTarget.hidden = true;
+                  }}
+                />
+              )}
+            </span>
+          </PickedTransition>
+          {item.id === openingId && (
+            <LinearProgress className={styles.opening} aria-hidden="true" />
+          )}
           {item.label}
         </button>
       ))}

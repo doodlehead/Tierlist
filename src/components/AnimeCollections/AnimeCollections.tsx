@@ -10,7 +10,7 @@ import { useSeasonLineup } from "./useSeasonLineup";
 import { charts, type Size } from "../../utils/animeBoards";
 import { chartQuery } from "../../utils/animeQueries";
 import { currentSeason, seasons } from "../../utils/animeSeasons";
-import type { CharacterDragItem } from "../../utils/common";
+import { capitalize, type CharacterDragItem } from "../../utils/common";
 import "./AnimeCollections.css";
 
 type Chart = (typeof charts)[number];
@@ -18,7 +18,8 @@ type Chart = (typeof charts)[number];
 export default function AnimeCollections({
   onStart,
 }: {
-  onStart: (ranking: Ranking, button: HTMLButtonElement) => void;
+  // Also names the tile that was chosen.
+  onStart: (ranking: Ranking, button: HTMLButtonElement, tile: string) => void;
 }) {
   const [collection, setCollection] = useState<Chart | "season">();
   const [preview, setPreview] = useState<Chart>();
@@ -161,7 +162,13 @@ export default function AnimeCollections({
             onChangeSize={(size) =>
               bySeason ? setSeasonSize(size) : setChartSize(Number(size))
             }
-            onStart={onStart}
+            onStart={(ranking, button) =>
+              onStart(
+                ranking,
+                button,
+                bySeason ? capitalize(period.season) : collection.label,
+              )
+            }
           />
         </div>
       )}

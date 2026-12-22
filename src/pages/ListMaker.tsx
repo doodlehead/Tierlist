@@ -1,4 +1,15 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import {
+  Activity,
+  lazy,
+  Suspense,
+  useDeferredValue,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  ViewTransition,
+} from "react";
 import { skipToken, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, Button, LinearProgress } from "@mui/material";
 import ArrowBack from "@mui/icons-material/ArrowBack";
@@ -16,7 +27,17 @@ import { suggestions } from "../utils/suggestedSearches";
 import { getCharacters, searchMedia } from "../utils/media";
 import { titleMediaId } from "../utils/mediaIds";
 
-const Tierlist = lazy(() => import("../components/Tierlist/Tierlist"));
+const loadBoard = () => import("../components/Tierlist/Tierlist");
+const Tierlist = lazy(loadBoard);
+// Rendering the board tries again and reports a failure.
+const preloadBoard = () => void loadBoard().catch(() => {});
+
+interface OpenBoard {
+  from: "collections" | "saved lists" | "results" | "search";
+  // The cover or collection that grows into the tray.
+  pick?: string;
+  ranking: Ranking;
+}
 
 const categories = {
   [SearchType.Game]: "games",
@@ -37,21 +58,26 @@ export default function ListMaker() {
   const [selected, setSelected] = useState<ResultItem>();
 
   // Collections and saves open right away. A selected title opens with its cast.
-  const [opened, setOpened] = useState<{
-    from: "collections" | "saved lists";
-    ranking: Ranking;
-  }>();
+  const [opened, setOpened] = useState<OpenBoard>();
   const [dirty, setDirty] = useState(false);
   const [saves, refreshSaves] = useSavedLists();
   const [savedOpen, setSavedOpen] = useState(false);
 
-  // Leaving a board returns focus to the button that opened it.
+  // Leaving a board returns to the button that opened it and its place on the page.
   const savedButton = useRef<HTMLButtonElement>(null);
-  const origin = useRef<HTMLButtonElement | null>(null);
+  const origin = useRef<{
+    button: HTMLButtonElement | null;
+    scroll: number;
+    reopenSaved?: boolean;
+  }>({ button: null, scroll: 0 });
 
-  // Give the first screen a head start, then get the anime collections ready.
+  // Give the first screen a head start, then get the board and the anime
+  // collections ready.
   useEffect(() => {
-    const timer = setTimeout(() => prefetchCollections(queryClient), 1000);
+    const timer = setTimeout(() => {
+      preloadBoard();
+      prefetchCollections(queryClient);
+    }, 1000);
     return () => clearTimeout(timer);
   }, [queryClient]);
 
@@ -67,21 +93,60 @@ export default function ListMaker() {
       : skipToken,
   });
 
-  let ranking = opened?.ranking;
-  if (!ranking && selected && cast.data?.length) {
+  const castBoard = useMemo((): OpenBoard | undefined => {
+    if (!selected || !cast.data?.length) return undefined;
     const { id, label: title, imageUrl } = selected;
-    ranking = {
-      mediaId: titleMediaId(type, id),
-      title,
-      info: { title, imageUrl },
-      anime: false,
-      initial: cast.data,
+    return {
+      from: term ? "results" : "search",
+      pick: String(id),
+      ranking: {
+        mediaId: titleMediaId(type, id),
+        title,
+        info: { title, imageUrl },
+        anime: false,
+        initial: cast.data,
+      },
     };
-  }
+  }, [selected, cast.data, type, term]);
+
+  // Deferring the switch lets React animate it. The picker stays on screen until
+  // the board is ready. The saved lists panel already slides over the switch.
+  const nextBoard = opened ?? castBoard;
+  const deferredBoard = useDeferredValue(nextBoard);
+  const board =
+    (nextBoard ?? deferredBoard)?.from === "saved lists"
+      ? nextBoard
+      : deferredBoard;
+  const boardOpen = !!board;
+  const openingCast = cast.isFetching || (!!castBoard && !board);
+
+  // Runs inside the transition, so each side is captured where it will rest.
+  const wasOpen = useRef(false);
+  useLayoutEffect(() => {
+    if (wasOpen.current === boardOpen) return;
+    wasOpen.current = boardOpen;
+    if (boardOpen) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    const { button, scroll, reopenSaved } = origin.current;
+    window.scrollTo(0, scroll);
+    button?.focus();
+    // The panel returns focus to its button when it closes.
+    if (reopenSaved) setSavedOpen(true);
+  }, [boardOpen]);
+
+  // A cover can be far below the messages about its cast.
+  const castMessage = useRef<HTMLDivElement>(null);
+  const castUnavailable =
+    !cast.isFetching && (cast.isError || cast.data?.length === 0);
+  useEffect(() => {
+    if (castUnavailable)
+      castMessage.current?.scrollIntoView({ block: "nearest" });
+  }, [castUnavailable]);
 
   const titles = term ? (search.data ?? []) : suggestions[type];
   const canExpand = !term && titles.length > collapsedSuggestions;
-  const backTo = opened?.from ?? (term ? "results" : "search");
 
   const goBack = () => {
     if (
@@ -93,144 +158,164 @@ export default function ListMaker() {
     setOpened(undefined);
     setSelected(undefined);
     refreshSaves();
-    requestAnimationFrame(() => {
-      // The panel returns focus to its button when it closes.
-      if (opened?.from === "saved lists") {
-        savedButton.current?.focus();
-        setSavedOpen(true);
-      } else origin.current?.focus();
-    });
   };
 
   return (
     <main className="pageRoot">
-      <div hidden={!!ranking} className="picker">
-        <PickerHeader
-          animeMode={animeMode}
-          savedCount={saves.length}
-          savedButtonRef={savedButton}
-          onChangeMode={(next) => {
-            if (next) setSelected(undefined);
-            setAnimeMode(next);
-          }}
-          onAnimeIntent={() => prefetchCollections(queryClient)}
-          onOpenSaved={() => {
-            refreshSaves();
-            setSavedOpen(true);
-          }}
-        />
-        {animeMode && (
-          <AnimeCollections
-            onStart={(next, button) => {
-              origin.current = button;
-              setOpened({ from: "collections", ranking: next });
-              window.scrollTo(0, 0);
-            }}
-          />
-        )}
-        <div hidden={animeMode}>
-          <p className="intro">
-            Choose a title, then drag your favorite characters into tiers.
-          </p>
-          <SearchBar
-            key={type}
-            searchType={type}
-            onChangeSearchType={(next) => {
-              if (next === type) return;
-              setType(next);
-              setTerm("");
-              setExpanded(false);
-              setSelected(undefined);
-            }}
-            onSearch={(value) => {
-              setSelected(undefined);
-              setTerm(value);
-              if (term === value) void search.refetch();
-            }}
-          />
-          {(search.isFetching || cast.isFetching) && (
-            <LinearProgress aria-label="Loading titles or cast" />
-          )}
-          <QueryError
-            query={search}
-            message="Search failed. Please try again."
-          />
-          <QueryError
-            query={cast}
-            message="Could not load characters. Select a title to try again."
-          />
-          {cast.data?.length === 0 && (
-            <Alert severity="info">
-              {selected?.label} has no characters available.
-            </Alert>
-          )}
-          <div className="galleryTitle">
-            <h2>
-              {term ? `Results for “${term}”` : `Suggested ${categories[type]}`}
-            </h2>
-            {term && (
-              <Button
-                onClick={() => {
-                  setTerm("");
-                  setSelected(undefined);
+      <Suspense fallback={<LinearProgress />}>
+        <Activity mode={board ? "hidden" : "visible"}>
+          <ViewTransition enter="picker-in" exit="picker-out" default="none">
+            <div className="picker">
+              <PickerHeader
+                animeMode={animeMode}
+                savedCount={saves.length}
+                savedButtonRef={savedButton}
+                onChangeMode={(next) => {
+                  if (next) setSelected(undefined);
+                  setAnimeMode(next);
                 }}
-              >
-                Suggestions
+                onAnimeIntent={() => prefetchCollections(queryClient)}
+                onOpenSaved={() => {
+                  refreshSaves();
+                  setSavedOpen(true);
+                }}
+              />
+              {animeMode && (
+                <AnimeCollections
+                  onStart={(next, button, pick) => {
+                    origin.current = { button, scroll: window.scrollY };
+                    setOpened({ from: "collections", pick, ranking: next });
+                  }}
+                />
+              )}
+              <div hidden={animeMode}>
+                <p className="intro">
+                  Choose a title, then drag your favorite characters into tiers.
+                </p>
+                <SearchBar
+                  key={type}
+                  searchType={type}
+                  onChangeSearchType={(next) => {
+                    if (next === type) return;
+                    setType(next);
+                    setTerm("");
+                    setExpanded(false);
+                    setSelected(undefined);
+                  }}
+                  onSearch={(value) => {
+                    setSelected(undefined);
+                    setTerm(value);
+                    if (term === value) void search.refetch();
+                  }}
+                />
+                {search.isFetching && (
+                  <LinearProgress aria-label="Loading titles" />
+                )}
+                <QueryError
+                  query={search}
+                  message="Search failed. Please try again."
+                />
+                <div ref={castMessage} className="castMessage">
+                  {/* Retry can be far from the cover that shows progress. */}
+                  {cast.isFetching && cast.errorUpdateCount > 0 && (
+                    <LinearProgress aria-label="Loading characters" />
+                  )}
+                  <QueryError
+                    query={cast}
+                    message="Could not load characters. Select a title to try again."
+                  />
+                  {cast.data?.length === 0 && (
+                    <Alert severity="info">
+                      {selected?.label} has no characters available.
+                    </Alert>
+                  )}
+                </div>
+                <div className="galleryTitle">
+                  <h2>
+                    {term
+                      ? `Results for “${term}”`
+                      : `Suggested ${categories[type]}`}
+                  </h2>
+                  {term && (
+                    <Button
+                      onClick={() => {
+                        setTerm("");
+                        setSelected(undefined);
+                      }}
+                    >
+                      Suggestions
+                    </Button>
+                  )}
+                </div>
+                {term && search.data?.length === 0 && (
+                  <p role="status">
+                    No matches. Try another spelling or media type.
+                  </p>
+                )}
+                <SearchResults
+                  data={
+                    canExpand && !expanded
+                      ? titles.slice(0, collapsedSuggestions)
+                      : titles
+                  }
+                  illustrated={!term && type === SearchType.TVshow}
+                  openingId={openingCast ? selected?.id : undefined}
+                  onSelect={(item, button) => {
+                    origin.current = { button, scroll: window.scrollY };
+                    preloadBoard();
+                    if (item.id === selected?.id) void cast.refetch();
+                    else setSelected(item);
+                  }}
+                />
+                {canExpand && (
+                  <Button
+                    className="more"
+                    onClick={() => setExpanded(!expanded)}
+                  >
+                    {expanded ? "Show fewer" : "More suggestions"}
+                  </Button>
+                )}
+                {type === SearchType.Game && (
+                  <p className="gameCredit">
+                    Game data and images from{" "}
+                    <a href="https://www.igdb.com/">IGDB</a>
+                  </p>
+                )}
+              </div>
+            </div>
+          </ViewTransition>
+        </Activity>
+        {board && (
+          <ViewTransition enter="board-in" exit="board-out" default="none">
+            <div className="boardView">
+              <Button startIcon={<ArrowBack />} onClick={goBack}>
+                {`Back to ${board.from}`}
               </Button>
-            )}
-          </div>
-          {term && search.data?.length === 0 && (
-            <p role="status">No matches. Try another spelling or media type.</p>
-          )}
-          <SearchResults
-            data={
-              canExpand && !expanded
-                ? titles.slice(0, collapsedSuggestions)
-                : titles
-            }
-            illustrated={!term && type === SearchType.TVshow}
-            onSelect={(item, button) => {
-              origin.current = button;
-              if (item.id === selected?.id) void cast.refetch();
-              else setSelected(item);
-              window.scrollTo(0, 0);
-            }}
-          />
-          {canExpand && (
-            <Button className="more" onClick={() => setExpanded(!expanded)}>
-              {expanded ? "Show fewer" : "More suggestions"}
-            </Button>
-          )}
-          {type === SearchType.Game && (
-            <p className="gameCredit">
-              Game data and images from <a href="https://www.igdb.com/">IGDB</a>
-            </p>
-          )}
-        </div>
-      </div>
+              <Tierlist
+                key={board.ranking.mediaId}
+                ranking={board.ranking}
+                pick={board.pick}
+                onDirty={setDirty}
+              />
+            </div>
+          </ViewTransition>
+        )}
+      </Suspense>
       <SavedLists
         open={savedOpen}
         saves={saves}
         onChange={refreshSaves}
         onClose={() => setSavedOpen(false)}
         onResume={(next) => {
+          origin.current = {
+            button: savedButton.current,
+            scroll: window.scrollY,
+            reopenSaved: true,
+          };
           setSavedOpen(false);
           setOpened({ from: "saved lists", ranking: next });
-          window.scrollTo(0, 0);
         }}
       />
-      {ranking && (
-        <Suspense fallback={<LinearProgress />}>
-          <Button startIcon={<ArrowBack />} onClick={goBack}>
-            {`Back to ${backTo}`}
-          </Button>
-          <Tierlist
-            key={ranking.mediaId}
-            ranking={ranking}
-            onDirty={setDirty}
-          />
-        </Suspense>
-      )}
     </main>
   );
 }
