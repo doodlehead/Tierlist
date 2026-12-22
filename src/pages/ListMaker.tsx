@@ -26,12 +26,17 @@ import SourceCredit from "../components/SourceCredit";
 import { useSavedLists } from "../components/SavedLists/useSavedLists";
 import { clearDraft } from "../saves/drafts";
 import { loadBoard as loadSave } from "../saves/storage";
-import { SearchType, type ResultItem } from "../utils/common";
+import {
+  MISSING_IMAGE_PLACEHOLDER,
+  SearchType,
+  type ResultItem,
+} from "../utils/common";
 import { prefetchCollections } from "../utils/animeQueries";
 import { suggestions } from "../utils/suggestedSearches";
-import { castQuery } from "../utils/castQuery";
+import { castQuery, titleInfoQuery } from "../utils/castQuery";
 import { searchMedia } from "../utils/media";
 import { titleMediaId } from "../utils/mediaIds";
+import { parseTitlePath } from "../utils/paths";
 import {
   clearEntry,
   markSaved,
@@ -66,14 +71,23 @@ function reread(board: OpenBoard): OpenBoard {
   }
 }
 
-export default function ListMaker() {
+interface Props {
+  // A board to open right away, from someone's shared ranking.
+  start?: OpenBoard;
+}
+
+export default function ListMaker({ start }: Props) {
   const queryClient = useQueryClient();
-  // A reload brings unsaved work straight back.
-  const [opened, setOpened] = useState(reopenBoard);
+  // A reload brings unsaved work and saves straight back.
+  const [opened, setOpened] = useState(() => start ?? reopenBoard());
+  // Otherwise a title's address loads its cast, without showing the picker.
+  const [link, setLink] = useState(() =>
+    opened ? undefined : parseTitlePath(location.pathname),
+  );
   const [animeMode, setAnimeMode] = useState(opened?.from === "collections");
 
   // Character search
-  const [type, setType] = useState(SearchType.TVshow);
+  const [type, setType] = useState(link?.type ?? SearchType.TVshow);
   const [term, setTerm] = useState("");
   const [expanded, setExpanded] = useState(false);
   const [selected, setSelected] = useState<ResultItem>();
@@ -95,26 +109,37 @@ export default function ListMaker() {
   // Give the first screen a head start, then get the board and the anime
   // collections ready.
   useEffect(() => {
+    if (link) preloadBoard();
     const timer = setTimeout(() => {
       preloadBoard();
       prefetchCollections(queryClient);
     }, 1000);
     return () => clearTimeout(timer);
-  }, [queryClient]);
+  }, [queryClient, link]);
 
   const search = useQuery({
     queryKey: ["search", type, term],
     queryFn: ({ signal }) => searchMedia(type, term, signal),
     enabled: !!term && !selected,
   });
+  const linked = useQuery({
+    ...titleInfoQuery(link),
+    select: ({ title, imageUrl = MISSING_IMAGE_PLACEHOLDER }): ResultItem => ({
+      id: link?.id ?? 0,
+      label: title,
+      imageUrl,
+    }),
+  });
+  const chosen = selected ?? (link && linked.data);
+  const castId = selected?.id ?? link?.id;
   const cast = useQuery({
-    ...castQuery(type, selected?.id ?? 0),
-    enabled: !!selected,
+    ...castQuery(type, castId ?? 0),
+    enabled: !!castId,
   });
 
   const castBoard = useMemo((): OpenBoard | undefined => {
-    if (!selected || !cast.data?.length) return undefined;
-    const { id, label: title, imageUrl } = selected;
+    if (!chosen || !cast.data?.length) return undefined;
+    const { id, label: title, imageUrl } = chosen;
     return {
       from: term ? "results" : "search",
       pick: String(id),
@@ -126,7 +151,7 @@ export default function ListMaker() {
         initial: cast.data,
       },
     };
-  }, [selected, cast.data, type, term]);
+  }, [chosen, cast.data, type, term]);
 
   // Collections and saves open right away. A selected title opens with its cast.
   // Deferring the switch lets React animate it. The picker stays on screen until
@@ -165,6 +190,11 @@ export default function ListMaker() {
     } else button?.focus();
   }, [boardOpen, board]);
 
+  const boardTitle = board?.ranking.title;
+  useEffect(() => {
+    document.title = [boardTitle, "Tierlist Maker"].filter(Boolean).join(" · ");
+  }, [boardTitle]);
+
   // A cover can be far below the messages about its cast.
   const castMessage = useRef<HTMLDivElement>(null);
   const castUnavailable =
@@ -182,14 +212,30 @@ export default function ListMaker() {
     setSavedOpen(true);
   };
 
+  const close = () => {
+    if (nextBoard && !crashed) clearDraft(nextBoard.ranking.mediaId);
+    setDirty(false);
+    setOpened(undefined);
+    setSelected(undefined);
+    setLink(undefined);
+    refreshSaves();
+  };
+
   // Going back takes a moment. A second click must not leave the site.
   const leaving = useRef(false);
   const [askToLeave, setAskToLeave] = useState(false);
   const leave = () => {
     setAskToLeave(false);
-    if (leaving.current || !readEntry()) return;
-    leaving.current = true;
-    history.back();
+    if (leaving.current) return;
+    const entry = readEntry();
+    if (entry && !entry.direct) {
+      leaving.current = true;
+      history.back();
+      return;
+    }
+    // There is no picker to go back to, so this entry becomes it.
+    clearEntry();
+    close();
   };
   const goBack = () => (dirty && !crashed ? setAskToLeave(true) : leave());
 
@@ -202,12 +248,17 @@ export default function ListMaker() {
       // Someone stayed on the board, so its entry is current again.
       if (nextBoard) return;
       const last = lastBoard.current;
+      const title = parseTitlePath(location.pathname);
       if (last?.ranking.mediaId === entry.ranking.mediaId)
         setOpened(reread(last));
-      else history.back();
+      else if (title) {
+        setType(title.type);
+        setTerm("");
+        setLink(title);
+      } else history.back();
       return;
     }
-    if (!nextBoard) return;
+    if (!nextBoard && !link) return;
     if (savedOpen) {
       // Back closes the panel first, as it would on its own page.
       setSavedOpen(false);
@@ -218,15 +269,14 @@ export default function ListMaker() {
       setAskToLeave(true);
       return history.forward();
     }
-    if (!crashed) clearDraft(nextBoard.ranking.mediaId);
-    setDirty(false);
-    setOpened(undefined);
-    setSelected(undefined);
-    refreshSaves();
+    close();
+  });
+  const clearUnused = useEffectEvent(() => {
+    // An entry with nothing to reopen starts over at the picker.
+    if (!wasOpen.current && !link) clearEntry();
   });
   useEffect(() => {
-    // Without unsaved work, a reload starts over at the picker.
-    if (!wasOpen.current) clearEntry();
+    clearUnused();
     window.addEventListener("popstate", onHistoryMove);
     return () => window.removeEventListener("popstate", onHistoryMove);
   }, []);
@@ -234,7 +284,7 @@ export default function ListMaker() {
   return (
     <main className="pageRoot">
       <Suspense fallback={<LinearProgress />}>
-        <Activity mode={board ? "hidden" : "visible"}>
+        <Activity mode={board || link ? "hidden" : "visible"}>
           <ViewTransition enter="picker-in" exit="picker-out" default="none">
             <div className="picker">
               <PickerHeader
@@ -348,6 +398,26 @@ export default function ListMaker() {
             </div>
           </ViewTransition>
         </Activity>
+        {link && !board && (
+          <div className="boardView">
+            <Button startIcon={<ArrowBack />} onClick={leave}>
+              Back to search
+            </Button>
+            {linked.isFetching || cast.isFetching ? (
+              <LinearProgress aria-label="Loading title" />
+            ) : (
+              <QueryError
+                query={linked.isError ? linked : cast}
+                message="Could not load this title. Check the address or try again."
+              />
+            )}
+            {cast.data?.length === 0 && linked.data && (
+              <Alert severity="info">
+                {linked.data.label} has no characters available.
+              </Alert>
+            )}
+          </div>
+        )}
         {board && (
           <ViewTransition enter="board-in" exit="board-out" default="none">
             <div className="boardView">

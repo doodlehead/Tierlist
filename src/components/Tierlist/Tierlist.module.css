@@ -338,13 +338,16 @@
 }
 /* Keep the toolbar on one row. */
 @media (max-width: 430px) {
+  .actions {
+    gap: 6px;
+  }
   .actions :global(.MuiButton-outlined) {
     min-width: 0;
   }
-  .board:not(.print) .actions :global(.MuiButton-outlined) {
-    padding-inline: 10px;
+  .board:not(.print) .actions :global(.MuiButton-root) {
+    padding-inline: 8px;
   }
-  .actions :global(.MuiButton-outlined .MuiButton-startIcon) {
+  .actions :global(.MuiButton-startIcon) {
     display: none;
   }
 }

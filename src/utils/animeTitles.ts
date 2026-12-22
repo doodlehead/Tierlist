@@ -7,6 +7,7 @@ import {
 } from "./common";
 import type { IsUrgent } from "./tenraiQueue";
 import {
+  getAnimeByIds,
   getSeasonPage,
   getTopAnime,
   tenraiImage,
@@ -29,6 +30,17 @@ export async function getAnimeCollection(
 ): Promise<AnimePreviewItem[]> {
   const titles = await getTopAnime(chart, limit, signal, isUrgent);
   return animeTiles(titles).slice(0, limit);
+}
+
+// A shared collection keeps the titles it had. Its own order stays out of the
+// tray, where it would give the ranking away.
+export async function getSharedCollection(
+  mediaId: string,
+  ids: number[],
+  signal: AbortSignal,
+) {
+  const order = mediaId.startsWith("anime-chart-rated-") ? "score" : "members";
+  return animeTiles(await getAnimeByIds(ids, order, signal));
 }
 
 export interface SeasonPreview {

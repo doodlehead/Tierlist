@@ -11,6 +11,7 @@ import type { Board } from "./boardReducer";
 import ConfirmDialog from "./ConfirmDialog";
 import { exportBoard } from "./export";
 import ExportDialog from "./ExportDialog";
+import ShareButton from "./ShareButton";
 import { useBoardSave } from "./useBoardSave";
 import styles from "./Tierlist.module.css";
 
@@ -126,6 +127,7 @@ const BoardToolbar = ({
               <Tune fontSize="small" />
             </Button>
           </ButtonGroup>
+          <ShareButton title={title} mediaId={mediaId} board={board} />
           <Button
             onClick={() => (unopened ? setAsking("replace") : saving.write())}
             variant="outlined"

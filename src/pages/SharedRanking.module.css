@@ -1,0 +1,60 @@
+.page {
+  padding-top: 20px;
+}
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 12px 0 18px;
+}
+.heading h1 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 46px);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.note {
+  margin: 6px 0 0;
+  color: var(--hint);
+}
+.tier {
+  display: flex;
+  min-height: calc(var(--image-tile-size) + 10px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--sheet);
+}
+.tier h2 {
+  flex: 0 0 var(--image-tile-size);
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: var(--tier-label-padding) 4px;
+  border-radius: 11px 0 0 11px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.tier h2[data-short="true"] {
+  font-size: 28px;
+}
+.tier ul {
+  margin: 0;
+  list-style: none;
+}
+.tier li {
+  text-align: center;
+}
+/* These tiles can't be picked up or opened. */
+.tier li:hover {
+  outline: none;
+}

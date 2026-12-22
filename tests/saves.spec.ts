@@ -42,7 +42,7 @@ for (const [kind, key] of [
   test(kind + " search opens its own cast and save slot", async ({ page }) => {
     await openBoard(page);
     await button(page, "Save").click();
-    await page.reload();
+    await page.goto("/");
     await openBoard(page, kind);
     await expect(page.getByAltText("Rae")).toBeVisible();
     await expect(button(page, "Resume")).toHaveCount(0);
@@ -66,7 +66,7 @@ test("custom order and rankings survive reload and require confirmation to overw
   await button(page, "Move").click();
   await page.getByText("Alice").dragTo(tier(page, "First"));
   await button(page, "Save").click();
-  await page.reload();
+  await page.goto("/");
   await openBoard(page);
   await page.getByText("Bob").dragTo(tier(page, "A"));
   const dialog = page.getByRole("dialog");
