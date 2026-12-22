@@ -2,7 +2,7 @@ import type { QueryClient, QueryFunctionContext } from "@tanstack/react-query";
 import { charts } from "./animeBoards";
 import { currentSeason, isPastSeason, type AnimeSeason } from "./animeSeasons";
 import { getAnimeCollection, getSeasonPreview } from "./animeTitles";
-import type { AnimeChart } from "./Tenrai";
+import type { AnimeChart } from "./tenrai";
 
 // The tiles show these covers first, so they are worth loading early.
 export const FRONT_COVERS = 3;

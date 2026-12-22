@@ -11,8 +11,8 @@ import Close from "@mui/icons-material/Close";
 import GridView from "@mui/icons-material/GridView";
 import ViewList from "@mui/icons-material/ViewList";
 import Star from "@mui/icons-material/Star";
-import type { AnimePreviewItem } from "../utils/animeTitles";
-import type { CharacterDragItem } from "../utils/common";
+import type { AnimePreviewItem } from "../../utils/animeTitles";
+import type { CharacterDragItem } from "../../utils/common";
 
 interface Props {
   title: string;

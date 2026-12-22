@@ -3,8 +3,8 @@ import {
   useQuery,
   type UseQueryResult,
 } from "@tanstack/react-query";
-import type { AnimeSeason } from "../utils/animeSeasons";
-import { getFullSeason, type SeasonPreview } from "../utils/animeTitles";
+import type { AnimeSeason } from "../../utils/animeSeasons";
+import { getFullSeason, type SeasonPreview } from "../../utils/animeTitles";
 
 export type SeasonResult = UseQueryResult<SeasonPreview>;
 

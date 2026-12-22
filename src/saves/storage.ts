@@ -1,5 +1,5 @@
-import type { CharacterDragItem } from "../../utils/common";
-import type { Board } from "./boardReducer";
+import type { CharacterDragItem } from "../utils/common";
+import type { Board } from "../components/Tierlist/boardReducer";
 import { getSaveVersion, restoreSave, SaveFormatError } from "./migrations";
 import { saveSchema, saveVersion } from "./saveSchemas";
 

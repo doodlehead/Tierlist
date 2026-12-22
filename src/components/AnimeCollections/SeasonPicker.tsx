@@ -10,8 +10,8 @@ import {
   lastSeasonYear,
   seasons,
   type AnimeSeason,
-} from "../utils/animeSeasons";
-import { capitalize } from "../utils/common";
+} from "../../utils/animeSeasons";
+import { capitalize } from "../../utils/common";
 import { useFullSeason, type SeasonResult } from "./useFullSeason";
 
 export default function SeasonPicker({

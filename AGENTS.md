@@ -16,10 +16,13 @@ commands from the repository root.
 
 - Start in `src/pages/ListMaker.tsx` for search and cast selection.
 - Board components live in `src/components/Tierlist/`. `Tierlist.tsx` connects
-  the UI to `boardReducer.ts`. Local saves live in `storage.ts` and PNG export
-  lives in `export.ts`. Keep older saves readable.
+  the UI to `boardReducer.ts`. PNG export lives in `export.ts`.
+- Anime title rankings live in `src/components/AnimeCollections/`, and the saved
+  lists panel lives in `src/components/SavedLists/`.
+- Local saves live in `src/saves/`. `storage.ts` reads and writes them, and
+  `migrations.ts` upgrades older formats. Keep older saves readable.
 - Keep provider-specific API calls in `src/utils/tvMaze.ts`,
-  `src/utils/Tenrai.ts`, and `src/utils/igdb.ts`. Normalize titles and casts in
+  `src/utils/tenrai.ts`, and `src/utils/igdb.ts`. Normalize titles and casts in
   `src/utils/media.ts`, and anime collections in `src/utils/animeTitles.ts`.
 - Saves use media IDs as storage keys. `src/utils/mediaIds.ts` and
   `src/utils/animeBoards.ts` build and parse them. Keep the formats stable.

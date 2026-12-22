@@ -14,7 +14,7 @@ import {
   type SaveInfo,
   storageErrorMessage,
   storageUnavailable,
-} from "./storage";
+} from "../../saves/storage";
 import ConfirmLoadDialog from "./ConfirmLoadDialog";
 import { exportBoard } from "./export";
 import ExportDialog from "./ExportDialog";

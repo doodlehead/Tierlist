@@ -1,6 +1,9 @@
-import type { CharacterDragItem } from "../../utils/common";
-import type { Board } from "./boardReducer";
-import { defaultTierColor, defaultTiers } from "./constants";
+import type { CharacterDragItem } from "../utils/common";
+import type { Board } from "../components/Tierlist/boardReducer";
+import {
+  defaultTierColor,
+  defaultTiers,
+} from "../components/Tierlist/constants";
 import {
   legacySaveSchema,
   saveSchema,

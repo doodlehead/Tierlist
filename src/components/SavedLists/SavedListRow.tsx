@@ -3,12 +3,12 @@ import { skipToken, useQuery } from "@tanstack/react-query";
 import { Button, Collapse, IconButton, Skeleton } from "@mui/material";
 import DeleteOutline from "@mui/icons-material/DeleteOutlineOutlined";
 import ExpandMore from "@mui/icons-material/ExpandMore";
-import { getTitleInfo } from "../utils/media";
-import type { Board } from "./Tierlist/boardReducer";
-import { tierTextColor } from "./Tierlist/constants";
-import type { SavedList } from "./Tierlist/savedLists";
-import type { Ranking, SaveInfo } from "./Tierlist/storage";
-import { useResumeSave } from "./Tierlist/useResumeSave";
+import { getTitleInfo } from "../../utils/media";
+import type { Board } from "../Tierlist/boardReducer";
+import { tierTextColor } from "../Tierlist/constants";
+import type { SavedList } from "../../saves/savedLists";
+import type { Ranking, SaveInfo } from "../../saves/storage";
+import { useResumeSave } from "../../saves/useResumeSave";
 import styles from "./SavedLists.module.css";
 
 function timeAgo(savedAt: string) {

@@ -3,7 +3,7 @@ import { ReactSortable } from "react-sortablejs";
 import { boardReducer, createBoard, sameRanking } from "./boardReducer";
 import BoardToolbar from "./BoardToolbar";
 import type { QuickAssignTarget } from "./CharacterTile";
-import type { Ranking } from "./storage";
+import type { Ranking } from "../../saves/storage";
 import QuickAssignMenu from "./QuickAssignMenu";
 import Tier from "./Tier";
 import TierEditor, { type EditorTarget } from "./TierEditor";

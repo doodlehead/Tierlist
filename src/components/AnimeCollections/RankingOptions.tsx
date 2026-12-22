@@ -1,10 +1,10 @@
 import type { Ref } from "react";
 import { Alert, Button, LinearProgress } from "@mui/material";
 import ArrowForward from "@mui/icons-material/ArrowForward";
-import type { Size } from "../utils/animeBoards";
+import type { Size } from "../../utils/animeBoards";
 import type { RankingSelection } from "./rankingSelection";
-import { getSaveStatus, type Ranking } from "./Tierlist/storage";
-import { useResumeSave } from "./Tierlist/useResumeSave";
+import { getSaveStatus, type Ranking } from "../../saves/storage";
+import { useResumeSave } from "../../saves/useResumeSave";
 
 interface Props {
   selection: RankingSelection;

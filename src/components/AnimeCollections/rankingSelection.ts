@@ -4,10 +4,10 @@ import {
   seasonBoard,
   type charts,
   type Size,
-} from "../utils/animeBoards";
-import type { AnimeSeason } from "../utils/animeSeasons";
-import type { AnimePreviewItem } from "../utils/animeTitles";
-import { getSaveStatus } from "./Tierlist/storage";
+} from "../../utils/animeBoards";
+import type { AnimeSeason } from "../../utils/animeSeasons";
+import type { AnimePreviewItem } from "../../utils/animeTitles";
+import { getSaveStatus } from "../../saves/storage";
 import { useFullSeason, type SeasonResult } from "./useFullSeason";
 
 const fixedSizes = [25, 50, 100];

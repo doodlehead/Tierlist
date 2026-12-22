@@ -5,12 +5,12 @@ import CollectionPreview from "./CollectionPreview";
 import RankingOptions from "./RankingOptions";
 import { chartSelection, useSeasonSelection } from "./rankingSelection";
 import SeasonPicker from "./SeasonPicker";
-import type { Ranking } from "./Tierlist/storage";
+import type { Ranking } from "../../saves/storage";
 import { useSeasonLineup } from "./useSeasonLineup";
-import { charts, type Size } from "../utils/animeBoards";
-import { chartQuery } from "../utils/animeQueries";
-import { currentSeason, seasons } from "../utils/animeSeasons";
-import type { CharacterDragItem } from "../utils/common";
+import { charts, type Size } from "../../utils/animeBoards";
+import { chartQuery } from "../../utils/animeQueries";
+import { currentSeason, seasons } from "../../utils/animeSeasons";
+import type { CharacterDragItem } from "../../utils/common";
 import "./AnimeCollections.css";
 
 type Chart = (typeof charts)[number];
