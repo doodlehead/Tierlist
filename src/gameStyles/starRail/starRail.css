@@ -24,7 +24,6 @@
   --g-primary-hover: #fddc77;
   --g-on-primary: #17140d;
   --g-focus: #7a5a1c;
-  --g-track: #c39a45;
   --g-tray: #17161b;
   --g-tab: #17161b;
   --g-tab-hover: #34323c;
@@ -401,7 +400,21 @@
   border-radius: 0 20px 0 0;
 }
 
-/* Switching: the Express's doors. */
+/* Switching: the Express's doors, seen through the star punched in the ticket. */
+[data-cover="starrail"] {
+  --grow: 520vmax;
+  --waist: calc(var(--grow) * 0.2);
+  clip-path: polygon(
+    var(--x) calc(var(--y) - var(--grow)),
+    calc(var(--x) + var(--waist)) calc(var(--y) - var(--waist)),
+    calc(var(--x) + var(--grow)) var(--y),
+    calc(var(--x) + var(--waist)) calc(var(--y) + var(--waist)),
+    var(--x) calc(var(--y) + var(--grow)),
+    calc(var(--x) - var(--waist)) calc(var(--y) + var(--waist)),
+    calc(var(--x) - var(--grow)) var(--y),
+    calc(var(--x) - var(--waist)) calc(var(--y) - var(--waist))
+  );
+}
 .sr-door {
   position: absolute;
   inset: 0 50% 0 0;
@@ -409,7 +422,6 @@
     linear-gradient(#e4cc96, #e4cc96) calc(100% - 16px) 0 / 2px 100% no-repeat,
     linear-gradient(#e4cc96, #e4cc96) calc(100% - 23px) 0 / 1px 100% no-repeat,
     linear-gradient(90deg, #0d1120, #1c2547);
-  animation: sr-shut 380ms cubic-bezier(0.3, 0, 0.1, 1) backwards;
   transition: translate 500ms cubic-bezier(0.6, 0, 0.1, 1);
   --away: -101%;
 }
@@ -458,11 +470,6 @@
 [data-open="true"] .sr-seal {
   opacity: 0;
   scale: 1.25;
-}
-@keyframes sr-shut {
-  from {
-    translate: var(--away);
-  }
 }
 @keyframes sr-flare {
   0% {

@@ -14,7 +14,7 @@ export function gachaGameId(mediaId?: string) {
   return type === SearchType.Gacha ? id : undefined;
 }
 
-// The look that a board has right now, if custom style is on and it has loaded.
+// The look that a board has right now, if game themes are on and it has loaded.
 export function useGameStyle(mediaId?: string) {
   const gameId = gachaGameId(mediaId);
   const enabled = useSyncExternalStore(onCustomStyleChange, customStyleEnabled);

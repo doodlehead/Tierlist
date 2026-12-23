@@ -42,11 +42,12 @@ commands from the repository root.
   `src/utils/gachaFilters.ts` says how each game sorts and filters by them, in
   that game's own words and order, and `src/utils/rosterFilters.ts` applies it.
   Traits stay out of saves, so the tray reads them from the roster.
-- Custom style gives each gacha board its game's look. `src/gameStyles/gameStyle.ts`
+- Game themes give each gacha board its game's look. `src/gameStyles/gameStyle.ts`
   lists the looks, and each folder beside it holds one, loaded only when used.
   Their CSS applies while `<html>` has `data-game`, and finds the board's parts by
   their `data-ui` attributes. `base.css` passes each look's colors on to the rest of
   the app. Draw all ornament from scratch, never from game artwork.
+  `themeSwitch/` holds the switch, which is a different object for each game.
 - Game requests go through `/api/igdb`. `server/igdb.ts` holds the handler,
   used by `api/igdb.ts` on Vercel and by `vite.config.ts` in development. It
   needs `IGDB_CLIENT_ID` and `IGDB_CLIENT_SECRET`, for example in `.env.local`.

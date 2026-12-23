@@ -170,13 +170,6 @@
 :root[data-game] .MuiButton-root.Mui-disabled {
   opacity: 0.55;
 }
-:root[data-game] .styleSwitch .MuiSwitch-thumb {
-  background: var(--g-thumb, #fff);
-}
-:root[data-game] .styleSwitch .Mui-checked + .MuiSwitch-track {
-  background: var(--g-track, var(--g-accent));
-  opacity: 1;
-}
 
 /* The header stays in view while the whole cast scrolls beneath it. */
 :root[data-game] [data-ui="tray"][data-expanded="true"] {
