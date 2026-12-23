@@ -1,4 +1,9 @@
-import { useState, type ReactNode, type RefObject } from "react";
+import {
+  useState,
+  type CSSProperties,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import {
   Alert,
   Button,
@@ -166,6 +171,7 @@ const ExportDialog = ({ title, mediaId, board, boardRef, onClose }: Props) => {
               src={image.url}
               alt={`Preview of the ${title} tier list`}
               data-stale={!ready}
+              style={{ "--ratio": image.width / image.height } as CSSProperties}
             />
           )}
           {!image && !failed && <p>Preparing preview…</p>}
@@ -209,7 +215,7 @@ const ExportDialog = ({ title, mediaId, board, boardRef, onClose }: Props) => {
             )}
           </Choice>
           {(board.unranked.length > 0 || canHideTiers) && (
-            <fieldset className={styles.choice}>
+            <fieldset className={`${styles.choice} ${styles.include}`}>
               <legend>Include</legend>
               {board.unranked.length > 0 && (
                 <FormControlLabel
