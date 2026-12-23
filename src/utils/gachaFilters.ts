@@ -21,7 +21,7 @@ const inColor = (values: string[], icon: Icons): FilterOption[] =>
     value,
     icon: icon(value),
     colored: true,
-    ground: "#103d3c",
+    ground: "var(--symbol-ground, #103d3c)",
   }));
 
 const stars = (from: number, to: number): FilterOption[] =>

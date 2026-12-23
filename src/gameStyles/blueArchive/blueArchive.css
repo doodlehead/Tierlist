@@ -1,0 +1,485 @@
+@font-face {
+  font-family: "Noto Sans";
+  src: url("/fonts/games/noto-sans.woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+/* A school tablet on a clear day: white paper, sky blue glass, navy type and
+   one stroke of yellow highlighter. By night, the lobby's navy plates. */
+:root[data-game="bluearchive"] {
+  --g-text: "Noto Sans", "DM Sans", sans-serif;
+  --g-display: "Noto Sans", "DM Sans", sans-serif;
+  --g-page: #dcf0fa;
+  --g-ink: 43 67 98;
+  --g-hint: #4b6079;
+  --g-line: #a5cfe6;
+  --g-sheet: #f8fcfe;
+  --g-primary: 43 67 98;
+  --g-primary-hover: #8fe5ff;
+  --g-on-primary: #1d3450;
+  --g-focus: #0a6fb0;
+  --g-track: #3bbdf5;
+  --g-tray: #f8fcfef2;
+  --g-tab: #fff;
+  --g-tab-hover: #d6f2ff;
+  --g-on-tab: #2b4362;
+  --g-accent: #2b4362;
+  --g-on-accent: #fff;
+  --g-symbol: brightness(0) opacity(0.75);
+  --g-symbol-on: brightness(0) invert(1);
+  --paper: #fbfeff;
+  --facet: #a9e0fa;
+  --key: #fff;
+  --key-ink: #2b4362;
+  --marker: #ffeb3b;
+  --g-ground-pad: 3px;
+}
+:root[data-game="bluearchive"].dark {
+  --g-page: #0f1e33;
+  --g-ink: 234 246 255;
+  --g-hint: #a9c1d6;
+  --g-line: #3d628b;
+  --g-sheet: #1b3557;
+  --g-primary: 234 246 255;
+  --g-focus: #77ddff;
+  --g-tray: #1b3557f0;
+  --g-tab: #27466f;
+  --g-tab-hover: #345a8a;
+  --g-on-tab: #eaf6ff;
+  --g-accent: #77ddff;
+  --g-on-accent: #0f1e33;
+  --g-symbol: brightness(0) invert(1);
+  --g-symbol-on: brightness(0);
+  --paper: #1b3557;
+  --facet: #356394;
+  --key: #2c4f7c;
+  --key-ink: #eaf6ff;
+  --marker: #e0c60f;
+}
+:root[data-game="bluearchive"] :is(.gameBackdrop, [data-print]) {
+  background: linear-gradient(115deg, #bfe6fa, #e6f3fb 48%, #efe6f6);
+}
+:root[data-game="bluearchive"].dark :is(.gameBackdrop, [data-print]) {
+  background: linear-gradient(115deg, #0d1b30, #16305a 55%, #2a2b5c);
+}
+
+/* Header and title */
+:root[data-game="bluearchive"] .masthead {
+  border: 0;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+:root[data-game="bluearchive"] .masthead > svg {
+  border-radius: 50%;
+  background: #2b4362;
+  color: #fff;
+  transform: none;
+}
+:root[data-game="bluearchive"].dark .masthead > svg {
+  background: #77ddff;
+  color: #0f1e33;
+}
+:root[data-game="bluearchive"] .masthead .savedButton {
+  border-radius: 11px;
+  box-shadow: 0 2px 5px #2b436233;
+}
+:root[data-game="bluearchive"] [data-ui="heading"] {
+  margin-bottom: 14px;
+}
+/* The highlighter runs under exactly the title's own width. */
+:root[data-game="bluearchive"] [data-ui="heading"] h1 {
+  flex: 0 1 auto;
+  margin-right: auto;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: linear-gradient(var(--marker), var(--marker)) 0 94% / 100% 0.13em
+    no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-game="bluearchive"] :not([data-print]) > [data-ui="heading"] h1 {
+    animation: ba-mark 620ms cubic-bezier(0.3, 0, 0.1, 1) 260ms backwards;
+  }
+}
+@keyframes ba-mark {
+  from {
+    background-size: 0 0.13em;
+  }
+}
+
+/* Leaning keys. The lean is behind the label, so the label stays upright. */
+:root[data-game="bluearchive"]
+  .MuiButton-root:is(.MuiButton-contained, .MuiButton-outlined) {
+  isolation: isolate;
+  border: 0;
+  background: none;
+  color: var(--key-ink);
+  font-weight: 700;
+  letter-spacing: 0;
+  box-shadow: none;
+}
+:root[data-game="bluearchive"]
+  .MuiButton-root:is(.MuiButton-contained, .MuiButton-outlined)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: skewX(-9deg);
+  border-radius: 9px;
+  background:
+    linear-gradient(
+      122deg,
+      transparent 72%,
+      rgb(from var(--facet) r g b / 0.4) 0 86%,
+      rgb(from var(--facet) r g b / 0.65) 0
+    ),
+    var(--key);
+  box-shadow: 0 3px 5px #1c345640;
+  transition: filter 140ms;
+}
+:root[data-game="bluearchive"] .MuiButton-root.MuiButton-contained {
+  color: #1d3450;
+}
+:root[data-game="bluearchive"] .MuiButton-root.MuiButton-contained::before {
+  background: linear-gradient(122deg, #77ddff 68%, #65d2ff 0 84%, #55c7fb 0);
+}
+:root[data-game="bluearchive"]
+  .MuiButton-root:is(.MuiButton-contained, .MuiButton-outlined):hover::before {
+  filter: brightness(1.08) saturate(1.2);
+}
+:root[data-game="bluearchive"]
+  .MuiButton-root:is(.MuiButton-contained, .MuiButton-outlined):active {
+  scale: 0.96;
+}
+:root[data-game="bluearchive"]
+  .MuiButton-root.MuiButtonGroup-firstButton::before {
+  right: -1px;
+  border-radius: 9px 0 0 9px;
+}
+:root[data-game="bluearchive"]
+  .MuiButton-root.MuiButtonGroup-lastButton::before {
+  border-left: 2px solid #fff;
+  border-radius: 0 9px 9px 0;
+}
+
+/* Tiers are paper sheets with a leaning tab. */
+:root[data-game="bluearchive"] [data-ui="tier"] {
+  border: 2px solid var(--g-line);
+  border-radius: 13px;
+  background:
+    linear-gradient(
+      128deg,
+      transparent calc(100% - 190px),
+      rgb(from var(--facet) r g b / 0.16) 0 calc(100% - 100px),
+      rgb(from var(--facet) r g b / 0.34) 0
+    ),
+    var(--paper);
+  box-shadow: 0 3px 8px #2b436226;
+}
+:root[data-game="bluearchive"] [data-ui="tier-label"] {
+  color: oklch(from var(--tier) 0.28 calc(c * 0.75) h);
+  overflow: clip;
+  border-radius: 11px 0 0 11px;
+  font-style: italic;
+  font-weight: 800;
+}
+:root[data-game="bluearchive"] [data-ui="tier-label"][data-short="true"] {
+  font-size: calc(var(--image-tile-size) * 0.56);
+}
+:root[data-game="bluearchive"] [data-ui="tier-label"]::before {
+  --tone: oklch(from var(--tier) max(l, 0.8) c h);
+  inset: 0 5px 0 -16px;
+  transform: skewX(-9deg);
+  border-radius: 0 10px 10px 0;
+  background: linear-gradient(
+    122deg,
+    var(--tone) 58%,
+    oklch(from var(--tone) calc(l - 0.035) c h) 0 78%,
+    oklch(from var(--tone) calc(l - 0.07) c h) 0
+  );
+}
+
+/* Student cards. Upright, with one corner cut and stars on a navy strip. */
+:root[data-game="bluearchive"] [data-ui="tile"] {
+  --stars: 1;
+  border-radius: 5px;
+  background: #fff;
+  color: #2b4362;
+  box-shadow: 0 2px 5px #1c345640;
+}
+:root[data-game="bluearchive"] [data-ui="tile"][data-rarity="2"] {
+  --stars: 2;
+}
+:root[data-game="bluearchive"] [data-ui="tile"][data-rarity="3"] {
+  --stars: 3;
+}
+:root[data-game="bluearchive"] [data-ui="tile-image"] {
+  width: calc(100% - 6px);
+  height: calc(var(--image-tile-size) - 3px);
+  margin: 3px 3px 0;
+  border-radius: 3px;
+  background: linear-gradient(#d9f0fb, #a8c9dc);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 13px),
+    calc(100% - 13px) 100%,
+    0 100%
+  );
+}
+:root[data-game="bluearchive"] [data-ui="tile"]::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--image-tile-size) * 0.8);
+  left: 3px;
+  right: 3px;
+  height: calc(var(--image-tile-size) * 0.2);
+  z-index: 1;
+  background: #20385ac9;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 13px),
+    calc(100% - 13px) 100%,
+    0 100%
+  );
+}
+:root[data-game="bluearchive"] [data-ui="tile"]::after {
+  --star: calc(var(--image-tile-size) * 0.17);
+  content: "";
+  position: absolute;
+  top: calc(var(--image-tile-size) * 0.9 - var(--star) / 2);
+  left: 6px;
+  z-index: 2;
+  width: calc(var(--star) * var(--stars));
+  height: var(--star);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m10 2.6 2.2 4.7 5.1.6-3.8 3.5 1 5L10 13.9l-4.5 2.5 1-5L2.7 7.9l5.1-.6Z' fill='%23ffd84a' stroke='%23ffd84a' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E")
+    0 0 / var(--star) var(--star) repeat-x;
+}
+:root[data-game="bluearchive"] [data-ui="tile-name"] {
+  padding: 0 1px 1px;
+  background: linear-gradient(#ffe94a, #ffe94a) 0 100% / 100% 3px no-repeat;
+  font-size: 11px;
+  letter-spacing: -0.02em;
+}
+:root[data-game="bluearchive"] [data-print] [data-ui="tile-name"] {
+  font-size: 13px;
+}
+:root[data-game="bluearchive"] [data-ui="badges"] {
+  top: 5px;
+  left: 5px;
+}
+:root[data-game="bluearchive"] [data-ui="badges"] img {
+  padding: 2px;
+  border-radius: 4px;
+  background: #2b4362;
+}
+:root[data-game="bluearchive"]
+  [data-ui="tile"]:is(:hover, :focus-visible, .sortable-chosen) {
+  outline: 3px solid #86c900;
+}
+
+/* The tray */
+:root[data-game="bluearchive"] [data-ui="tray"] {
+  border: 2px solid var(--g-line);
+  border-radius: 17px;
+  background:
+    linear-gradient(
+        128deg,
+        transparent 62%,
+        rgb(from var(--facet) r g b / 0.2) 0 80%,
+        rgb(from var(--facet) r g b / 0.4) 0
+      )
+      0 0 / 100% 210px no-repeat,
+    var(--g-tray);
+  box-shadow: 0 6px 18px #2b43622e;
+}
+:root[data-game="bluearchive"] [data-ui="tray"] h2 {
+  font-weight: 700;
+}
+:root[data-game="bluearchive"] [data-ui="tray"] h2 span {
+  border-radius: 6px;
+}
+:root[data-game="bluearchive"] [data-ui="tray-tools"] > :not(button) {
+  border: 1.5px solid var(--g-line);
+  border-radius: 9px;
+}
+:root[data-game="bluearchive"] [data-ui="toggles"] button {
+  isolation: isolate;
+  position: relative;
+  background: none;
+}
+:root[data-game="bluearchive"] [data-ui="toggles"] button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: skewX(-9deg);
+  border-radius: 7px;
+  background: var(--key);
+  box-shadow: 0 1px 3px #1c345647;
+}
+:root[data-game="bluearchive"] [data-ui="toggles"] button:hover::before {
+  background: var(--g-tab-hover);
+}
+:root[data-game="bluearchive"]
+  :is([data-ui="toggles"], [data-ui="options"])
+  button[aria-pressed="true"] {
+  color: var(--g-on-accent);
+}
+:root[data-game="bluearchive"]
+  [data-ui="toggles"]
+  button[aria-pressed="true"]::before,
+:root[data-game="bluearchive"] [data-ui="options"] button[aria-pressed="true"] {
+  background: var(--g-accent);
+}
+:root[data-game="bluearchive"]
+  :is([data-ui="options"], [data-ui="chips"])
+  button {
+  border-radius: 8px;
+}
+
+/* Dialogs: white paper, a centered title and its highlighter. */
+:root[data-game="bluearchive"] :is(.MuiDialog-paper, .MuiPopover-paper) {
+  border-radius: 17px;
+  background:
+    linear-gradient(
+      128deg,
+      transparent 70%,
+      rgb(from var(--facet) r g b / 0.14) 0 86%,
+      rgb(from var(--facet) r g b / 0.3) 0
+    ),
+    var(--g-sheet);
+  color: rgb(var(--g-ink));
+  box-shadow: 0 18px 50px #0f1e338c;
+}
+:root[data-game="bluearchive"] .MuiPopover-paper {
+  border-radius: 12px;
+}
+:root[data-game="bluearchive"] .MuiDialogTitle-root {
+  width: fit-content;
+  margin: 12px auto 8px;
+  padding: 0 4px 3px;
+  background: linear-gradient(var(--marker), var(--marker)) 0 100% / 100% 5px
+    no-repeat;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Switching */
+[data-cover="bluearchive"] {
+  overflow: hidden;
+}
+.ba-sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(120deg, #67d5ff, #b9ecff 60%, #ffe3f4);
+  color: #fff;
+  clip-path: circle(100vmax at 50% 50%);
+  animation: ba-open 420ms cubic-bezier(0.5, 0, 0.2, 1);
+}
+[data-open="true"] .ba-sky {
+  clip-path: circle(0 at 50% 50%);
+  transition: clip-path 440ms cubic-bezier(0.6, 0, 0.3, 1);
+}
+.ba-sky i {
+  position: absolute;
+  aspect-ratio: 1.15;
+  background: #ffffff52;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.ba-sky svg {
+  width: min(210px, 42vw);
+  filter: drop-shadow(0 4px 12px #1b7fb466);
+  animation: ba-halo 900ms cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+@keyframes ba-open {
+  from {
+    clip-path: circle(0 at 50% 50%);
+  }
+}
+@keyframes ba-halo {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(-220deg);
+  }
+}
+
+/* A student joining. */
+.ba-form {
+  --ink-color: #3ccbeb;
+  --flash: #9beaff;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  perspective: 600px;
+}
+.ba-form[data-rarity="2"] {
+  --ink-color: #e6b400;
+  --flash: #ffe270;
+}
+.ba-form[data-rarity="3"] {
+  --ink-color: #e85fb8;
+  --flash: linear-gradient(120deg, #7ce8ff, #b58cff, #ff8fd8, #ffe270);
+}
+.ba-form div {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 4px solid #fff;
+  border-radius: 5px;
+  background: linear-gradient(#ffffffb0, #ffffffb0), var(--flash);
+  color: var(--ink-color);
+  box-shadow: 0 8px 22px #1c345659;
+  animation: ba-sheet 780ms cubic-bezier(0.3, 0.9, 0.3, 1) both;
+}
+.ba-form svg {
+  width: 76%;
+}
+.ba-form i {
+  position: absolute;
+  width: 15px;
+  aspect-ratio: 1.15;
+  background: var(--ink-color);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  animation: ba-chip 640ms ease-out 330ms both;
+}
+.ba-form i:nth-of-type(3n) {
+  background: #ffe04a;
+}
+@keyframes ba-sheet {
+  0% {
+    opacity: 0;
+    transform: translateY(-70px) rotate(-19deg) scale(1.35);
+  }
+  35%,
+  50% {
+    opacity: 1;
+    transform: rotate(5deg) scale(1.06);
+  }
+  85% {
+    opacity: 1;
+    transform: rotateY(90deg);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateY(90deg);
+  }
+}
+@keyframes ba-chip {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.6);
+  }
+}

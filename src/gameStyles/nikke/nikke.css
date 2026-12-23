@@ -1,0 +1,573 @@
+@font-face {
+  font-family: Barlow;
+  src: url("/fonts/games/barlow-600.woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Big Shoulders Display";
+  src: url("/fonts/games/big-shoulders-800.woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+/* White data sheets set in black hardware, with one blue. The roster screens
+   are light in the game, and the lobby and the lift are dark. */
+:root[data-game="nikke"] {
+  --g-text: Barlow, "DM Sans", sans-serif;
+  --g-display: "Big Shoulders Display", Oswald, sans-serif;
+  --g-page: #f3f3f4;
+  --g-ink: 40 41 46;
+  --g-hint: #595a61;
+  --g-line: #b9bbc2;
+  --g-sheet: #fff;
+  --g-primary: 40 41 46;
+  --g-primary-hover: #0a6cad;
+  --g-on-primary: #fff;
+  --g-focus: #0a6cad;
+  --g-track: #18aafa;
+  --g-tray: #fafafb;
+  --g-tab: #3a3b40;
+  --g-tab-hover: #55575e;
+  --g-on-tab: #fff;
+  --g-accent: #18aafa;
+  --g-on-accent: #03202f;
+  --g-symbol: brightness(0) opacity(0.8);
+  --g-symbol-on: brightness(0) invert(1);
+  --chrome: #1b1c1b;
+  --plate: #fff;
+  --cut: 18px;
+}
+:root[data-game="nikke"].dark {
+  --g-page: #0d0d0e;
+  --g-ink: 242 242 242;
+  --g-hint: #aeb0b7;
+  --g-line: #4a4c52;
+  --g-sheet: #242528;
+  --g-primary: 242 242 242;
+  --g-focus: #4bbdff;
+  --g-tray: #1f2022;
+  --g-symbol: brightness(0) invert(1);
+  --chrome: #050505;
+  --plate: #1f2022f2;
+}
+:root[data-game="nikke"] :is(.gameBackdrop, [data-print]) {
+  background: linear-gradient(#f7f7f8, #eceef2);
+}
+:root[data-game="nikke"].dark :is(.gameBackdrop, [data-print]) {
+  background: linear-gradient(#0a0e12, #101113 60%, #1b1108);
+}
+
+/* The header is hardware, from edge to edge. */
+:root[data-game="nikke"] .masthead {
+  --ink: #fff;
+  --mui-palette-text-primary: #fff;
+  --mui-palette-primary-main: #fff;
+  --mui-palette-action-active: #fff;
+  --focus: #4bbdff;
+  border: 0;
+  background: var(--chrome);
+  color: #fff;
+  font-family: var(--g-display);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  box-shadow: 0 0 0 100vmax var(--chrome);
+  clip-path: inset(0 -100vmax);
+}
+:root[data-game="nikke"] .masthead > svg {
+  border-radius: 0;
+  background: #18aafa;
+  color: #03202f;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  transform: none;
+}
+:root[data-game="nikke"] .masthead .savedButton {
+  border-radius: 5px;
+}
+:root[data-game="nikke"] [data-ui="heading"] {
+  margin-bottom: 14px;
+}
+:root[data-game="nikke"] [data-ui="heading"] h1 {
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+/* Flat keys: blue for the main action, near-black for the rest. */
+:root[data-game="nikke"]
+  .MuiButton-root:is(.MuiButton-contained, .MuiButton-outlined) {
+  border: 1px solid #5d5f66;
+  border-radius: 5px;
+  background: linear-gradient(#47494f, #34353a);
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  box-shadow: 0 2px 4px #0000003d;
+  transition: background-color 120ms;
+}
+:root[data-game="nikke"]
+  .MuiButton-root:is(.MuiButton-contained, .MuiButton-outlined):hover {
+  border-color: #18aafa;
+  background: #26272b;
+}
+:root[data-game="nikke"] .MuiButton-root.MuiButton-contained {
+  border-color: #8ed8ff;
+  background:
+    radial-gradient(#ffffff4d 1px, transparent 1.4px) 100% 0 / 5px 5px,
+    linear-gradient(90deg, #18aafa, #18aafa);
+  background-size:
+    5px 5px,
+    100% 100%;
+  color: #03202f;
+}
+:root[data-game="nikke"] .MuiButton-root.MuiButton-contained:hover {
+  background: #4bbdff;
+}
+:root[data-game="nikke"] .MuiButton-root.MuiButtonGroup-firstButton {
+  border-radius: 5px 0 0 5px;
+}
+:root[data-game="nikke"] .MuiButton-root.MuiButtonGroup-lastButton {
+  border-left-color: #03202f66;
+  border-radius: 0 5px 5px 0;
+}
+
+/* Tiers are level plates, with corners cut at 45 degrees. */
+:root[data-game="nikke"] [data-ui="tier"] {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  filter: drop-shadow(0 2px 4px #14161c33);
+}
+:root[data-game="nikke"] [data-ui="tier"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+        135deg,
+        transparent calc(50% - 5px),
+        var(--tier) 0 calc(50% + 5px),
+        transparent 0
+      )
+      100% 100% / 36px 36px no-repeat,
+    repeating-linear-gradient(
+        135deg,
+        rgb(from var(--g-line) r g b / 0.5) 0 2px,
+        transparent 2px 7px
+      )
+      calc(100% - 46px) 100% / 120px 9px no-repeat,
+    linear-gradient(var(--g-line), var(--g-line)) 0 0 / 100% 1px no-repeat,
+    var(--plate);
+  clip-path: polygon(
+    var(--cut) 0,
+    100% 0,
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    0 100%,
+    0 var(--cut)
+  );
+}
+:root[data-game="nikke"] [data-ui="tier-label"] {
+  color: #fff;
+  font-family: var(--g-display);
+  font-weight: 800;
+}
+:root[data-game="nikke"] [data-ui="tier-label"][data-short="true"] {
+  font-size: calc(var(--image-tile-size) * 0.82);
+}
+:root[data-game="nikke"] [data-ui="tier-label"]::before {
+  background:
+    repeating-linear-gradient(135deg, var(--tier) 0 7px, #1b1c1b 7px 14px) 0
+      100% / 100% 8px no-repeat,
+    linear-gradient(
+        rgb(from var(--tier) r g b / 0),
+        rgb(from var(--tier) r g b / 0.42)
+      )
+      0 calc(100% - 8px) / 100% 60% no-repeat,
+    #1b1c1b;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
+}
+:root[data-game="nikke"] [data-ui="tier-label"] > svg:last-child {
+  margin-bottom: 9px;
+}
+:root[data-game="nikke"] [data-ui="tier"] > div {
+  padding: 9px 8px 13px 13px;
+}
+
+/* Nikke cards. Hexagons hang on the left edge over a glossy rarity bar. */
+:root[data-game="nikke"] [data-ui="tile"] {
+  --rare: #2fa8f5;
+  overflow: visible;
+  border-radius: 0;
+  background: #1b1c1b;
+  color: #fff;
+  box-shadow:
+    0 0 0 1px #0000002e,
+    0 2px 5px #14161c4d;
+}
+:root[data-game="nikke"] [data-ui="tile"][data-rarity="SR"] {
+  --rare: #c945f5;
+}
+:root[data-game="nikke"] [data-ui="tile"][data-rarity="SSR"] {
+  --rare: #f7cf00;
+}
+:root[data-game="nikke"] [data-ui="tile-image"] {
+  border-radius: 0;
+  background: linear-gradient(#fdfdfd 45%, #d5d7dc);
+}
+/* The wedge that carries the name. */
+:root[data-game="nikke"] [data-ui="tile"]::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--image-tile-size) - 15px) 0 auto;
+  height: 16px;
+  z-index: 1;
+  background: linear-gradient(
+    to bottom right,
+    transparent calc(50% - 2px),
+    var(--rare) 0 calc(50% + 1px),
+    #1b1c1b 0
+  );
+  scale: -1 1;
+}
+:root[data-game="nikke"] [data-ui="tile"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 6px;
+  background: linear-gradient(
+    oklch(from var(--rare) calc(l + 0.12) c h) 40%,
+    oklch(from var(--rare) calc(l - 0.12) c h)
+  );
+}
+:root[data-game="nikke"] [data-ui="tile-name"] {
+  z-index: 2;
+  margin-block: 1px auto;
+  letter-spacing: 0;
+}
+:root[data-game="nikke"] [data-ui="badges"] {
+  top: 2px;
+  left: -3px;
+  z-index: 2;
+}
+:root[data-game="nikke"] [data-ui="badges"] > * {
+  width: calc(var(--image-tile-size) * 0.25);
+  height: calc(var(--image-tile-size) * 0.27);
+  padding: 4%;
+  background: #1b1c1b;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+:root[data-game="nikke"] [data-badge="Fire"] {
+  background: #e0262b;
+}
+:root[data-game="nikke"] [data-badge="Water"] {
+  background: #1c6fe0;
+}
+:root[data-game="nikke"] [data-badge="Wind"] {
+  background: #128a3a;
+}
+:root[data-game="nikke"] [data-badge="Electric"] {
+  background: #b322cf;
+}
+:root[data-game="nikke"] [data-badge="Iron"] {
+  background: #d2700c;
+}
+:root[data-game="nikke"] [data-ui="badges"] b {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: #fff;
+  font:
+    600 calc(var(--image-tile-size) * 0.14) / 1 Barlow,
+    sans-serif;
+}
+/* The numeral is too small to read on a phone's tiles. */
+@media (max-width: 850px) {
+  :root[data-game="nikke"]
+    [data-ui="board"]:not([data-print])
+    [data-ui="badges"]
+    b {
+    display: none;
+  }
+}
+:root[data-game="nikke"]
+  [data-ui="tile"]:is(:hover, :focus-visible, .sortable-chosen) {
+  outline: 3px solid #18aafa;
+}
+
+/* The tray: a white sheet under a black tab bar. */
+:root[data-game="nikke"] [data-ui="tray"] {
+  border: 0;
+  border-radius: 7px;
+  background: linear-gradient(var(--chrome) 53px, #18aafa 0 56px, transparent 0)
+    var(--g-tray);
+  box-shadow:
+    0 0 0 1px var(--g-line),
+    0 6px 18px #14161c2e;
+}
+:root[data-game="nikke"] [data-ui="board"] [data-ui="tray"][data-expanded] {
+  background: linear-gradient(var(--chrome) 53px, #18aafa 0 56px, transparent 0)
+    var(--g-tray);
+}
+:root[data-game="nikke"]
+  [data-ui="board"]
+  [data-ui="tray"][data-expanded="true"]
+  [data-ui="tray-header"] {
+  margin-inline: -10px;
+  padding-inline: 10px;
+  background: linear-gradient(var(--chrome) 45px, #18aafa 0 48px, transparent 0)
+    var(--g-tray);
+}
+:root[data-game="nikke"] [data-ui="tray"] h2 {
+  margin-bottom: 17px;
+  color: #fff;
+  font-size: 24px;
+  height: 1.3em;
+  letter-spacing: 0.01em;
+}
+:root[data-game="nikke"] [data-ui="tray"] h2 span {
+  border-radius: 3px;
+  font-size: 17px;
+}
+:root[data-game="nikke"] [data-ui="tray"] h2 small {
+  color: #c9cbd1;
+  font-family: var(--g-text);
+}
+:root[data-game="nikke"] [data-ui="tray-header"] > .MuiButton-root {
+  color: #fff;
+}
+:root[data-game="nikke"] [data-ui="tray-tools"] > :not(button) {
+  border-radius: 5px;
+}
+:root[data-game="nikke"] [data-ui="tray-tools"] > select {
+  border-color: #5d5f66;
+  background: #3a3b40;
+  color: #fff;
+}
+:root[data-game="nikke"] select option {
+  background: #3a3b40;
+  color: #fff;
+}
+:root[data-game="nikke"]
+  :is([data-ui="toggles"], [data-ui="options"], [data-ui="chips"])
+  button {
+  border-radius: 5px;
+}
+:root[data-game="nikke"] [data-ui="toggles"] button {
+  background: linear-gradient(#47494f, #34353a);
+  color: #fff;
+}
+:root[data-game="nikke"] [data-ui="toggles"] button:hover {
+  background: #5a5c63;
+}
+:root[data-game="nikke"]
+  :is([data-ui="toggles"], [data-ui="options"])
+  button[aria-pressed="true"] {
+  background: #18aafa;
+  color: #03202f;
+}
+:root[data-game="nikke"]
+  [data-ui="tray"]
+  [data-ui="toggles"]
+  button[aria-pressed]
+  [data-ui="mark"]:not([data-colored])
+  img {
+  filter: brightness(0) invert(1);
+}
+
+/* Dialogs */
+:root[data-game="nikke"] :is(.MuiDialog-paper, .MuiPopover-paper) {
+  border-radius: 7px;
+  background: var(--g-sheet);
+  color: rgb(var(--g-ink));
+  box-shadow:
+    0 0 0 1px var(--g-line),
+    0 20px 60px #00000080;
+}
+:root[data-game="nikke"] .MuiDialogTitle-root {
+  margin-bottom: 14px;
+  border-bottom: 3px solid #18aafa;
+  background: var(--chrome);
+  color: #fff;
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+/* Switching: the gate. */
+[data-cover="nikke"] {
+  --seam:
+    100% 0, 46% 0, 54% 12.5%, 46% 25%, 54% 37.5%, 46% 50%, 54% 62.5%, 46% 75%,
+    54% 87.5%, 46% 100%, 100% 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+[data-cover="nikke"] i {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(#ffffff0f 1px, transparent 1.5px) 0 0 / 9px 9px,
+    repeating-linear-gradient(#ffffff0d 0 1px, transparent 1px 25vh),
+    linear-gradient(90deg, #2b2d31, #141516 46%, #3a3c41);
+  clip-path: polygon(var(--seam));
+  animation: nk-shut 300ms cubic-bezier(0.5, 0, 0.1, 1) backwards;
+  transition: translate 460ms cubic-bezier(0.7, 0, 0.2, 1);
+  --away: 60% 0;
+}
+[data-cover="nikke"] i:nth-of-type(1) {
+  clip-path: polygon(
+    0 0,
+    46.2% 0,
+    54.2% 12.5%,
+    46.2% 25%,
+    54.2% 37.5%,
+    46.2% 50%,
+    54.2% 62.5%,
+    46.2% 75%,
+    54.2% 87.5%,
+    46.2% 100%,
+    0 100%
+  );
+  --away: -60% 0;
+}
+[data-cover="nikke"][data-open="true"] i {
+  translate: var(--away);
+}
+[data-cover="nikke"] b {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 30%,
+    #ffd27a 44%,
+    #fff 50%,
+    #ffd27a 56%,
+    transparent 70%
+  );
+  animation: nk-fade 200ms 220ms backwards;
+  transition: opacity 460ms ease-in;
+}
+[data-cover="nikke"][data-open="true"] b {
+  opacity: 0;
+}
+[data-cover="nikke"] svg {
+  position: relative;
+  width: 150px;
+  color: #18aafa;
+  animation: nk-turn 440ms cubic-bezier(0.3, 0, 0.1, 1) 240ms backwards;
+  transition:
+    opacity 160ms,
+    scale 260ms;
+}
+[data-cover="nikke"][data-open="true"] svg {
+  opacity: 0;
+  scale: 1.5;
+}
+@keyframes nk-shut {
+  from {
+    translate: var(--away);
+  }
+}
+@keyframes nk-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes nk-turn {
+  from {
+    opacity: 0;
+    transform: rotate(-120deg) scale(0.6);
+  }
+}
+
+/* A Nikke recruited. */
+.nk-lock {
+  --light: #46b9ff;
+  inset: 0;
+}
+.nk-lock[data-rarity="SR"] {
+  --light: #cf52f7;
+}
+.nk-lock[data-rarity="SSR"] {
+  --light: #ffcf1a;
+}
+.nk-lock > * {
+  position: absolute;
+}
+.nk-lock i {
+  inset: 0;
+  background: linear-gradient(#3a3c41, #1b1c1b);
+  clip-path: polygon(0 0, 40% 0, 62% 25%, 40% 50%, 62% 75%, 40% 100%, 0 100%);
+  animation: nk-part 760ms cubic-bezier(0.7, 0, 0.2, 1) both;
+  --away: -70% 0;
+}
+.nk-lock i + i {
+  clip-path: polygon(
+    100% 0,
+    40% 0,
+    62% 25%,
+    40% 50%,
+    62% 75%,
+    40% 100%,
+    100% 100%
+  );
+  --away: 70% 0;
+}
+.nk-lock b {
+  inset: -40% -12%;
+  background: radial-gradient(50% 50%, #fff, var(--light) 40%, transparent);
+  animation: nk-blast 820ms ease-out both;
+}
+.nk-lock svg {
+  inset: 50% -14% auto;
+  translate: 0 -50%;
+  color: var(--light);
+  animation: nk-unlock 820ms cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+@keyframes nk-part {
+  0%,
+  42% {
+    opacity: 1;
+    translate: 0;
+  }
+  100% {
+    opacity: 0;
+    translate: var(--away);
+  }
+}
+@keyframes nk-blast {
+  0%,
+  34% {
+    opacity: 0;
+    transform: scaleX(0.05);
+  }
+  52% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+}
+@keyframes nk-unlock {
+  0% {
+    opacity: 0;
+    transform: scale(1.5) rotate(-90deg);
+  }
+  38% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  52% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.7) rotate(60deg);
+  }
+}

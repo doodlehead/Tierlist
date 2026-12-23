@@ -38,6 +38,8 @@ const TierLabel = ({
 
   return (
     <ButtonBase
+      data-ui="tier-label"
+      data-short={name.length <= 3}
       aria-label={`Rename tier ${name}`}
       {...reorderProps}
       disableRipple

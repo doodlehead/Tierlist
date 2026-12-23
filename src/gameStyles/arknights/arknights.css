@@ -1,0 +1,511 @@
+@font-face {
+  font-family: "Noto Sans";
+  src: url("/fonts/games/noto-sans.woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+/* A field terminal. White and charcoal slabs, hard corners, one blue, and a
+   thick bar in the tier's color where the game puts its orange notice. */
+:root[data-game="arknights"] {
+  --g-text: "Noto Sans", "DM Sans", sans-serif;
+  --g-display: Oswald, sans-serif;
+  --g-page: #c3d1d6;
+  --g-ink: 28 28 28;
+  --g-hint: #45525a;
+  --g-line: #8a989e;
+  --g-sheet: #f3f3f3;
+  --g-primary: 28 28 28;
+  --g-primary-hover: #0a6b9f;
+  --g-on-primary: #fff;
+  --g-focus: #075d8c;
+  --g-track: #0b7fba;
+  --g-tray: #f1f1f1f2;
+  --g-tab: #313131;
+  --g-tab-hover: #4a4a4a;
+  --g-on-tab: #fff;
+  --g-accent: #313131;
+  --g-on-accent: #fff;
+  --g-symbol: brightness(0) opacity(0.82);
+  --g-symbol-on: brightness(0) invert(1);
+  --slab: #f1f1f1;
+  --tile-caption-height: 30px;
+}
+:root[data-game="arknights"].dark {
+  --g-page: #101315;
+  --g-ink: 244 244 244;
+  --g-hint: #b2b9bd;
+  --g-line: #50575b;
+  --g-sheet: #292929;
+  --g-primary: 244 244 244;
+  --g-focus: #18d1ff;
+  --g-tray: #1d1f20f2;
+  --g-tab: #ececee;
+  --g-tab-hover: #fff;
+  --g-on-tab: #1c1c1c;
+  --g-accent: #18d1ff;
+  --g-on-accent: #06222b;
+  --g-symbol: brightness(0) invert(1);
+  --g-symbol-on: brightness(0);
+  --slab: #292b2c;
+}
+:root[data-game="arknights"] :is(.gameBackdrop, [data-print]) {
+  background: linear-gradient(120deg, #a9bbc2, #d5e0e3 60%, #b9ccd1);
+}
+:root[data-game="arknights"].dark :is(.gameBackdrop, [data-print]) {
+  background: linear-gradient(120deg, #0b0d0e, #1a2125 60%, #0d1012);
+}
+
+/* Header and title */
+:root[data-game="arknights"] .masthead {
+  border: 0;
+  font-family: var(--g-display);
+  font-weight: 600;
+}
+:root[data-game="arknights"] .masthead > svg {
+  border-radius: 0;
+  background: #1c1c1c;
+  color: #fff;
+  transform: none;
+}
+:root[data-game="arknights"].dark .masthead > svg {
+  background: #ececee;
+  color: #1c1c1c;
+}
+:root[data-game="arknights"] .masthead .savedButton {
+  border-radius: 0;
+}
+:root[data-game="arknights"] [data-ui="heading"] {
+  margin-bottom: 14px;
+}
+:root[data-game="arknights"] [data-ui="heading"] h1 {
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* The home screen's slabs. */
+:root[data-game="arknights"]
+  .MuiButton-root:is(.MuiButton-contained, .MuiButton-outlined) {
+  border: 0;
+  border-radius: 0;
+  background: #f1f1f1;
+  color: #1c1c1c;
+  font-family: var(--g-display);
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  box-shadow: 0 3px 8px #0b141852;
+  transition: background-color 140ms;
+}
+:root[data-game="arknights"].dark .MuiButton-root.MuiButton-outlined {
+  background: #3a3c3d;
+  color: #fff;
+}
+:root[data-game="arknights"] .MuiButton-root.MuiButton-outlined:hover {
+  background: #fff;
+}
+:root[data-game="arknights"].dark .MuiButton-root.MuiButton-outlined:hover {
+  background: #4f5254;
+}
+:root[data-game="arknights"] .MuiButton-root.MuiButton-contained {
+  background:
+    radial-gradient(#ffffff40 1px, transparent 1.4px) 0 0 / 5px 5px,
+    linear-gradient(100deg, #0a78b0 60%, #0a8bca);
+  color: #fff;
+}
+:root[data-game="arknights"] .MuiButton-root.MuiButton-contained:hover {
+  background: #08699b;
+}
+/* Only the slabs tilt, so what people aim at never moves. */
+:root[data-game="arknights"]
+  [data-ui="toolbar"]
+  :is(.MuiButtonGroup-root, .MuiButton-outlined) {
+  position: relative;
+  isolation: isolate;
+  background: none;
+  box-shadow: none;
+}
+:root[data-game="arknights"]
+  [data-ui="toolbar"]
+  :is(.MuiButtonGroup-root, .MuiButton-outlined)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--key, #f1f1f1);
+  box-shadow: 0 3px 8px #0b141852;
+  transform: perspective(260px) rotateY(var(--turn, -13deg));
+  transition: transform 200ms var(--ease);
+}
+:root[data-game="arknights"]
+  [data-ui="toolbar"]
+  :is(.MuiButtonGroup-root, .MuiButton-outlined):hover::before {
+  transform: none;
+}
+:root[data-game="arknights"].dark [data-ui="toolbar"] .MuiButton-outlined {
+  --key: #3a3c3d;
+}
+:root[data-game="arknights"] [data-ui="toolbar"] .MuiButtonGroup-root {
+  --turn: -5deg;
+  --key:
+    radial-gradient(#ffffff40 1px, transparent 1.4px) 0 0 / 5px 5px,
+    linear-gradient(100deg, #0a78b0 60%, #0a8bca);
+}
+:root[data-game="arknights"]
+  [data-ui="toolbar"]
+  .MuiButton-root.MuiButton-contained {
+  background: none;
+  box-shadow: none;
+}
+:root[data-game="arknights"]
+  [data-ui="toolbar"]
+  .MuiButton-root.MuiButton-contained:hover {
+  background: #0000002e;
+}
+
+/* Tier slabs, with a rook printed faintly on each. */
+:root[data-game="arknights"] [data-ui="tier"] {
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120' fill='%23808a8e' fill-opacity='.17'%3E%3Cpath d='M12 6H30V18H41V6H59V18H70V6H88V34L76 46V86L90 98V120H10V98L24 86V46L12 34Z'/%3E%3C/svg%3E")
+      calc(100% - 46px) -6px / auto 150% no-repeat,
+    linear-gradient(100deg, transparent 64%, var(--slab)),
+    radial-gradient(#808a8e42 1.2px, transparent 1.5px) 0 0 / 7px 7px,
+    var(--slab);
+  background-blend-mode: normal;
+  box-shadow: 0 3px 9px #0b141842;
+}
+:root[data-game="arknights"] [data-ui="tier-label"] {
+  color: #fff;
+  font-family: var(--g-display);
+  font-weight: 600;
+}
+:root[data-game="arknights"] [data-ui="tier-label"][data-short="true"] {
+  font-size: calc(var(--image-tile-size) * 0.62);
+}
+:root[data-game="arknights"] [data-ui="tier-label"]::before {
+  background:
+    linear-gradient(
+      155deg,
+      transparent 62%,
+      oklch(from var(--tier) 0.6 calc(c * 0.9) h / 0.75) 130%
+    ),
+    #1c1c1c;
+}
+:root[data-game="arknights"] [data-ui="tier"]::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: calc(var(--image-tile-size) * 2.1);
+  height: 6px;
+  background: var(--tier);
+  pointer-events: none;
+}
+:root[data-game="arknights"] [data-ui="tier"] > div {
+  padding: 10px 8px 12px 10px;
+}
+
+/* Operator cards. The black foot is cut on a slant, and rarity glows above. */
+:root[data-game="arknights"] [data-ui="tile"] {
+  --glow: #a9afb1;
+  --stars: 1;
+  overflow: visible;
+  border-radius: 0;
+  background: linear-gradient(#5b6165, #2c2f31);
+  color: #fff;
+  box-shadow: 0 2px 6px #0b141866;
+}
+:root[data-game="arknights"] [data-ui="tile"][data-rarity="2"] {
+  --glow: #c3d14a;
+  --stars: 2;
+}
+:root[data-game="arknights"] [data-ui="tile"][data-rarity="3"] {
+  --glow: #35a7e6;
+  --stars: 3;
+}
+:root[data-game="arknights"] [data-ui="tile"][data-rarity="4"] {
+  --glow: #b79be8;
+  --stars: 4;
+}
+:root[data-game="arknights"] [data-ui="tile"][data-rarity="5"] {
+  --glow: #f0d878;
+  --stars: 5;
+}
+:root[data-game="arknights"] [data-ui="tile"][data-rarity="6"] {
+  --glow: #f08a1f;
+  --stars: 6;
+}
+:root[data-game="arknights"] [data-ui="tile-image"] {
+  border-radius: 0;
+  background: none;
+}
+:root[data-game="arknights"] [data-ui="tile"]::before {
+  --foot: calc(var(--tile-caption-height) + var(--image-tile-size) * 0.3);
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--foot) + 5px);
+  background: linear-gradient(
+    18deg,
+    #121212 calc(50% - 1px),
+    var(--glow) 50% calc(50% + 3px),
+    rgb(from var(--glow) r g b / 0.6) calc(50% + 3px),
+    transparent 78%
+  );
+  transform: none;
+  z-index: 1;
+  scale: -1 1;
+  pointer-events: none;
+}
+:root[data-game="arknights"] [data-ui="tile-name"] {
+  z-index: 2;
+  margin-right: 0;
+  padding-inline: 6px 5px;
+  font-family: var(--g-display);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-align: right;
+}
+:root[data-game="arknights"] [data-ui="badges"] {
+  top: 0;
+  left: 0;
+  z-index: 2;
+  padding: 2px;
+  background: #121212;
+}
+:root[data-game="arknights"] [data-ui="tile"]::after {
+  --star: calc(var(--image-tile-size) * 0.115);
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: calc(var(--image-tile-size) * 0.27);
+  z-index: 2;
+  width: calc(var(--star) * var(--stars));
+  height: var(--star);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m10 1.5 2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7Z' fill='%23f5db1d' stroke='%23000' stroke-opacity='.65' stroke-width='2' paint-order='stroke'/%3E%3C/svg%3E")
+    0 0 / var(--star) var(--star) repeat-x;
+}
+:root[data-game="arknights"]
+  [data-ui="tile"]:is(:hover, :focus-visible, .sortable-chosen) {
+  outline: 3px solid #0e97dd;
+}
+
+/* The tray */
+:root[data-game="arknights"] [data-ui="tray"] {
+  border: 0;
+  border-top: 4px solid #1c1c1c;
+  border-radius: 0;
+  background:
+    linear-gradient(200deg, transparent 90px, var(--slab) 260px),
+    radial-gradient(#808a8e52 1.2px, transparent 1.5px) 0 0 / 7px 7px,
+    var(--slab);
+  box-shadow: 0 6px 20px #0b141852;
+}
+:root[data-game="arknights"].dark [data-ui="tray"] {
+  border-top-color: #18d1ff;
+}
+:root[data-game="arknights"] [data-ui="tray"] h2 {
+  font-weight: 600;
+  letter-spacing: 0;
+}
+:root[data-game="arknights"] [data-ui="tray"] h2 span,
+:root[data-game="arknights"] [data-ui="tray-tools"] > :not(button),
+:root[data-game="arknights"]
+  :is([data-ui="toggles"], [data-ui="options"], [data-ui="chips"])
+  button {
+  border-radius: 0;
+}
+:root[data-game="arknights"] [data-ui="toggles"] button {
+  background: rgb(var(--p-ink) / 0.1);
+}
+:root[data-game="arknights"] [data-ui="toggles"] button:hover {
+  background: rgb(var(--p-ink) / 0.2);
+}
+:root[data-game="arknights"]
+  :is([data-ui="toggles"], [data-ui="options"])
+  button[aria-pressed="true"] {
+  background: #0a78b0;
+  color: #fff;
+}
+:root[data-game="arknights"].dark
+  :is([data-ui="tray"], .MuiPopover-paper, .MuiDrawer-paper)
+  [aria-pressed="true"]
+  [data-ui="mark"]:not([data-colored])
+  img {
+  filter: brightness(0) invert(1);
+}
+
+/* Dialogs: a slab with a charcoal head. */
+:root[data-game="arknights"] :is(.MuiDialog-paper, .MuiPopover-paper) {
+  border: 0;
+  border-radius: 0;
+  background: var(--g-sheet);
+  color: rgb(var(--g-ink));
+  box-shadow: 0 20px 60px #00000080;
+}
+:root[data-game="arknights"] .MuiDialogTitle-root {
+  margin-bottom: 14px;
+  background:
+    repeating-linear-gradient(135deg, #fff2 0 5px, transparent 5px 10px) 100%
+      0 / 96px 100% no-repeat,
+    #1c1c1c;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Switching: the bag. */
+[data-cover="arknights"] {
+  overflow: hidden;
+}
+[data-cover="arknights"] i {
+  position: absolute;
+  inset: -60vmax -30vmax 50%;
+  background:
+    repeating-linear-gradient(90deg, #6d6d6d 0 7px, #161616 7px 14px) 0 100% /
+      100% 9px no-repeat,
+    linear-gradient(#050505, #1d1f20);
+  transform-origin: 100% 100%;
+  animation: ak-drop 240ms ease-out backwards;
+  transition: transform 520ms cubic-bezier(0.6, 0, 0.2, 1);
+  --from: -30px;
+  --open: 48deg;
+}
+[data-cover="arknights"] i + i {
+  inset: 50% -30vmax -60vmax;
+  background:
+    repeating-linear-gradient(90deg, #161616 0 7px, #6d6d6d 7px 14px) 0 0 / 100%
+      9px no-repeat,
+    linear-gradient(#1d1f20, #050505);
+  transform-origin: 100% 0;
+  --from: 30px;
+  --open: -48deg;
+}
+[data-cover="arknights"][data-open="true"] i {
+  transform: rotate(var(--open));
+}
+[data-cover="arknights"] b {
+  position: absolute;
+  inset: calc(50% - 46px) 0;
+  background:
+    linear-gradient(#fff6d8, #fff6d8) 50% / 100% 3px no-repeat,
+    radial-gradient(60% 50%, #ff9a2ccc, transparent);
+  clip-path: inset(0 100% 0 0);
+  animation: ak-zip 460ms cubic-bezier(0.6, 0, 0.3, 1) 240ms forwards;
+  transition: opacity 320ms;
+}
+[data-cover="arknights"] span {
+  position: absolute;
+  top: calc(50% - 15px);
+  left: -44px;
+  width: 44px;
+  height: 30px;
+  background: #ececee;
+  clip-path: polygon(0 34%, 62% 0, 100% 0, 100% 100%, 62% 100%, 0 66%);
+  animation: ak-pull 460ms cubic-bezier(0.6, 0, 0.3, 1) 240ms forwards;
+}
+[data-cover="arknights"][data-open="true"] b {
+  opacity: 0;
+}
+@keyframes ak-drop {
+  from {
+    opacity: 0;
+    translate: 0 var(--from);
+  }
+}
+@keyframes ak-zip {
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes ak-pull {
+  to {
+    left: 100%;
+  }
+}
+
+/* An operator arriving. */
+.ak-reveal {
+  --glow: #fff;
+  inset: 0;
+}
+.ak-reveal[data-rarity="4"] {
+  --glow: #c9b0ff;
+}
+.ak-reveal[data-rarity="5"] {
+  --glow: #ffe88f;
+}
+.ak-reveal[data-rarity="6"] {
+  --glow: #ff9330;
+}
+.ak-reveal :is(i, b) {
+  position: absolute;
+  inset: 0;
+  background: #0b0b0b;
+  animation: ak-dark 520ms ease-in both;
+}
+.ak-reveal b {
+  inset: -14px -40px;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    var(--glow) 42%,
+    #fff 50%,
+    var(--glow) 58%,
+    transparent 70%
+  );
+  background-size: 300% 100%;
+  animation: ak-light 640ms ease-out 200ms both;
+}
+.ak-reveal span {
+  position: absolute;
+  inset: auto -20px calc(100% + 5px);
+  display: flex;
+  justify-content: center;
+}
+.ak-reveal svg {
+  width: 17px;
+  fill: #f5db1d;
+  stroke: #121212;
+  stroke-width: 2;
+  paint-order: stroke;
+  animation: ak-star 880ms var(--ease) both;
+}
+@keyframes ak-dark {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes ak-light {
+  0% {
+    opacity: 0;
+    background-position: 100% 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    background-position: 0 0;
+  }
+}
+@keyframes ak-star {
+  0% {
+    opacity: 0;
+    transform: scale(3);
+  }
+  30%,
+  75% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}

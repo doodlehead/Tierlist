@@ -1,0 +1,560 @@
+@font-face {
+  font-family: Barlow;
+  src: url("/fonts/games/barlow-500.woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  src: url("/fonts/games/barlow-600.woff2");
+  font-weight: 600 900;
+  font-display: swap;
+}
+/* A rail ticket for an astronomer. Card stock by day, deep space by night, and
+   black footers, brass and one rounded corner in both. */
+:root[data-game="starrail"] {
+  --g-text: Barlow, "DM Sans", sans-serif;
+  --g-display: Barlow, "DM Sans", sans-serif;
+  --g-page: #d9dce5;
+  --g-ink: 18 18 22;
+  --g-hint: #4c5062;
+  --g-line: #a3a8b8;
+  --g-sheet: #eceef3;
+  --g-primary: 18 18 22;
+  --g-primary-hover: #fddc77;
+  --g-on-primary: #17140d;
+  --g-focus: #7a5a1c;
+  --g-track: #c39a45;
+  --g-tray: #17161b;
+  --g-tab: #17161b;
+  --g-tab-hover: #34323c;
+  --g-on-tab: #f3f3f6;
+  --g-accent: #fbd673;
+  --g-on-accent: #17140d;
+  --p-ink: 243 243 246;
+  --p-hint: #b4bac0;
+  --p-line: #45434c;
+  --p-sheet: #232229;
+  --p-primary: 243 243 246;
+  --p-focus: #fcde9c;
+  --brass: #8b682a;
+  --ticket: #eceef3;
+  --ticket-line: #b1b6c6;
+  --tile-caption-height: 41px;
+  --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M5 0C5.3 3.3 6.7 4.7 10 5 6.7 5.3 5.3 6.7 5 10 4.7 6.7 3.3 5.3 0 5 3.3 4.7 4.7 3.3 5 0Z' fill='%23ffd98a'/%3E%3C/svg%3E");
+}
+:root[data-game="starrail"].dark {
+  --g-page: #10152a;
+  --g-ink: 243 243 246;
+  --g-hint: #b4bac0;
+  --g-line: #4a5272;
+  --g-sheet: #1a1d30;
+  --g-primary: 243 243 246;
+  --g-focus: #fcde9c;
+  --g-tray: #151416f2;
+  --g-tab: #e3e3e7;
+  --g-tab-hover: #fff;
+  --g-on-tab: #0c0c0c;
+  --brass: #e4cc96;
+  --ticket: #171a2ce6;
+  --ticket-line: #4e5575;
+}
+:root[data-game="starrail"] .gameBackdrop {
+  background: var(--g-page);
+}
+:root[data-game="starrail"] [data-print] {
+  --tile-caption-height: 46px;
+  background:
+    radial-gradient(70% 420px at 85% 0, #bccdec, transparent),
+    radial-gradient(60% 420px at 0 100%, #d6ccec, transparent), #d9dce5;
+}
+:root[data-game="starrail"].dark [data-print] {
+  background:
+    radial-gradient(70% 420px at 85% 0, #2c4888, transparent),
+    radial-gradient(60% 420px at 0 100%, #453579, transparent), #10152a;
+}
+/* The hairline that frames the game's screens. */
+:root[data-game="starrail"] .gameBackdrop::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid var(--brass);
+  opacity: 0.25;
+}
+
+@media (max-width: 899px) {
+  :root[data-game="starrail"] .gameBackdrop::after {
+    content: none;
+  }
+}
+
+/* Header and title */
+:root[data-game="starrail"] .masthead {
+  border: 0;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+:root[data-game="starrail"] .masthead > svg {
+  border-radius: 50%;
+  background: #0c0c0c;
+  color: #fff;
+  box-shadow:
+    0 0 0 2px var(--g-page),
+    0 0 0 3px var(--brass);
+  transform: none;
+}
+:root[data-game="starrail"] .masthead .savedButton {
+  border-radius: 0 13px 0 0;
+}
+:root[data-game="starrail"] [data-ui="heading"] h1 {
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+/* A hairline with a small cluster of moons at its center. */
+:root[data-game="starrail"] [data-ui="heading"]::after {
+  content: "";
+  flex: 0 0 100%;
+  height: 11px;
+  margin: 2px 0 12px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='11'%3E%3Ccircle cx='23' cy='5.5' r='4' fill='none' stroke='%23b08f4c'/%3E%3Ccircle cx='10' cy='5.5' r='1.7' fill='%23b08f4c'/%3E%3Ccircle cx='36' cy='5.5' r='1.7' fill='%23b08f4c'/%3E%3C/svg%3E")
+      50% / 46px 11px no-repeat,
+    radial-gradient(circle at 2.5px 50%, #b08f4c 2px, transparent 2.5px),
+    radial-gradient(
+      circle at calc(100% - 2.5px) 50%,
+      #b08f4c 2px,
+      transparent 2.5px
+    ),
+    linear-gradient(#b08f4c, #b08f4c) 4px 50% / calc(50% - 30px) 1px no-repeat,
+    linear-gradient(#b08f4c, #b08f4c) calc(100% - 4px) 50% / calc(50% - 30px)
+      1px no-repeat;
+}
+
+/* White pills with a fine line just inside the edge. Brass marks the main one. */
+:root[data-game="starrail"]
+  .MuiButton-root:is(.MuiButton-contained, .MuiButton-outlined) {
+  --pill: #f2f2f5;
+  border: 0;
+  border-radius: 99px;
+  background: var(--pill);
+  color: #0c0c0c;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow:
+    inset 0 0 0 3px var(--pill),
+    inset 0 0 0 4px #0c0c0c42,
+    0 3px 9px #0b102440;
+  transition: box-shadow 160ms;
+}
+:root[data-game="starrail"] .MuiButton-root.MuiButton-contained {
+  --pill: #fbd673;
+}
+:root[data-game="starrail"]
+  .MuiButton-root:is(.MuiButton-contained, .MuiButton-outlined):hover {
+  box-shadow:
+    inset 0 0 0 3px var(--pill),
+    inset 0 0 0 5px #9a7328,
+    0 3px 9px #0b102440;
+}
+:root[data-game="starrail"] .MuiButton-root.MuiButtonGroup-firstButton {
+  border-radius: 99px 0 0 99px;
+}
+:root[data-game="starrail"] .MuiButton-root.MuiButtonGroup-lastButton {
+  border-left: 1px dashed #0c0c0c66;
+  border-radius: 0 99px 99px 0;
+}
+:root[data-game="starrail"]
+  :is(.MuiButton-contained, .MuiButton-outlined)
+  .MuiButton-startIcon {
+  width: 22px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #0c0c0c;
+  color: #fff;
+}
+:root[data-game="starrail"] .MuiButton-startIcon svg {
+  font-size: 14px;
+}
+:root[data-game="starrail"] .MuiButton-text .MuiButton-startIcon svg {
+  font-size: 18px;
+}
+
+/* Each tier is a ticket. The stub tears off along the dots, and only the top
+   right corner is round. */
+:root[data-game="starrail"] [data-ui="tier"] {
+  --stub: var(--image-tile-size);
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  border-radius: 0 26px 0 0;
+  background: none;
+}
+:root[data-game="starrail"] [data-ui="tier"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    linear-gradient(var(--tier), var(--tier)) var(--stub) 100% / 100% 5px
+      no-repeat,
+    repeating-linear-gradient(var(--ticket-line) 0 3px, transparent 3px 8px)
+      var(--stub) 0 / 1.5px 100% no-repeat,
+    linear-gradient(
+      115deg,
+      transparent calc(100% - 92px),
+      rgb(from var(--ticket-line) r g b / 0.35) 0 calc(100% - 91px),
+      transparent 0 calc(100% - 82px),
+      rgb(from var(--ticket-line) r g b / 0.35) 0 calc(100% - 81px),
+      transparent 0
+    ),
+    linear-gradient(90deg, #131217 var(--stub), var(--ticket) 0);
+  mask:
+    radial-gradient(circle at var(--stub) 0, transparent 7px, #000 7.5px) 0 0 /
+      100% 51% no-repeat,
+    radial-gradient(circle at var(--stub) 100%, transparent 7px, #000 7.5px) 0
+      100% / 100% 50% no-repeat;
+}
+:root[data-game="starrail"] [data-ui="tier"] > div {
+  padding: 9px 8px 13px 10px;
+}
+:root[data-game="starrail"] [data-ui="tier-label"] {
+  border-radius: 0;
+  color: oklch(from var(--tier) max(l, 0.84) c h);
+  font-weight: 600;
+}
+:root[data-game="starrail"] [data-ui="tier-label"][data-short="true"] {
+  font-size: calc(var(--image-tile-size) * 0.38);
+}
+/* The selection dial, with a moon on each side. */
+:root[data-game="starrail"] [data-ui="tier-label"][data-short="true"]::before {
+  inset: 50% auto auto 50%;
+  width: calc(var(--image-tile-size) * 0.76);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 3px, var(--tier) 2.5px, transparent 3px),
+    radial-gradient(
+      circle at 50% calc(100% - 3px),
+      var(--tier) 2.5px,
+      transparent 3px
+    ),
+    radial-gradient(
+      closest-side,
+      rgb(from var(--tier) r g b / 0.28),
+      rgb(from var(--tier) r g b / 0.05) calc(100% - 5px),
+      transparent calc(100% - 4.5px) calc(100% - 4px),
+      rgb(from var(--tier) r g b / 0.7) calc(100% - 3.5px) calc(100% - 3px),
+      transparent calc(100% - 2.5px)
+    );
+}
+:root[data-game="starrail"] [data-ui="tier-label"] > svg {
+  opacity: 0.6;
+}
+
+/* Character cards stay dark. Rarity rises from the foot, over a solid bar. */
+:root[data-game="starrail"] [data-ui="tile"] {
+  --rare: #6f9ad6;
+  --haze: #2c4467;
+  border-radius: 0 12px 0 0;
+  background:
+    linear-gradient(var(--rare), var(--rare)) 0 100% / 100% 4px no-repeat,
+    linear-gradient(#1b1f31 30%, var(--haze));
+  color: #fff;
+}
+:root[data-game="starrail"] [data-ui="tile"][data-rarity="4"] {
+  --rare: #b690fd;
+  --haze: #54457d;
+}
+:root[data-game="starrail"] [data-ui="tile"][data-rarity="5"] {
+  --rare: #ffd06f;
+  --haze: #6d5428;
+}
+:root[data-game="starrail"] [data-ui="tile-name"] {
+  margin-block: auto 15px;
+  font-weight: 600;
+  text-shadow: 0 1px 2px #0c0c1499;
+}
+:root[data-game="starrail"] [data-ui="tile-image"] {
+  mask: linear-gradient(#000 78%, transparent);
+}
+:root[data-game="starrail"] [data-ui="tile"]::after {
+  content: "";
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  width: 27px;
+  height: 7px;
+  translate: -50%;
+  background: var(--star) 0 0 / 9px 7px repeat-x;
+}
+:root[data-game="starrail"] [data-ui="tile"][data-rarity="4"]::after {
+  width: 36px;
+}
+:root[data-game="starrail"] [data-ui="tile"][data-rarity="5"]::after {
+  width: 45px;
+}
+:root[data-game="starrail"] [data-ui="badges"] img:nth-child(2) {
+  width: calc(var(--image-tile-size) * 0.18);
+  height: calc(var(--image-tile-size) * 0.18);
+  margin-left: 1px;
+}
+:root[data-game="starrail"]
+  [data-ui="tile"]:is(:hover, :focus-visible, .sortable-chosen) {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+
+/* The tray is the pause menu's black phone. */
+:root[data-game="starrail"] [data-ui="tray"] {
+  border: 1px solid #3a3529;
+  border-radius: 0 28px 0 0;
+  background:
+    repeating-linear-gradient(45deg, #ffffff06 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(-45deg, #ffffff05 0 1px, transparent 1px 4px),
+    var(--g-tray);
+}
+:root[data-game="starrail"] [data-ui="tray"] h2 {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+:root[data-game="starrail"] [data-ui="tray"] h2 span {
+  border-radius: 0;
+}
+:root[data-game="starrail"] [data-ui="tray-tools"] > :not(button) {
+  border-radius: 0 10px 0 0;
+}
+:root[data-game="starrail"] [data-ui="toggles"] button {
+  border-radius: 99px;
+  background: none;
+}
+:root[data-game="starrail"] [data-ui="toggles"] button:hover {
+  background: #ffffff1f;
+}
+:root[data-game="starrail"]
+  :is([data-ui="toggles"], [data-ui="options"])
+  button[aria-pressed="true"] {
+  background: #f4f4f7;
+  color: #0c0c0c;
+}
+:root[data-game="starrail"] [data-ui="toggles"] button[aria-pressed="true"] {
+  box-shadow:
+    inset 0 0 0 2px #17161b,
+    inset 0 0 0 3px #f4f4f7;
+}
+:root[data-game="starrail"]
+  [aria-pressed="true"]
+  [data-ui="mark"][data-colored]
+  img {
+  filter: saturate(1.4) brightness(0.72);
+}
+:root[data-game="starrail"] [data-ui="options"] button {
+  border-radius: 0 10px 0 0;
+}
+:root[data-game="starrail"] [data-ui="chips"] button {
+  border-radius: 0;
+}
+
+/* Dialogs are white card with a black footer and a frame that printed askew. */
+:root[data-game="starrail"] .MuiDialog-paper {
+  --p-ink: 18 18 22;
+  --p-hint: #4c5062;
+  --p-line: #a3a8b8;
+  --p-sheet: #eceef3;
+  --p-primary: 18 18 22;
+  --p-focus: #7a5a1c;
+  border-radius: 0 34px 0 0;
+  background: #e3e4e8;
+  color: rgb(var(--p-ink));
+  box-shadow:
+    -7px 7px 0 -1px #1c2137,
+    -7px 7px 0 #8f97b4,
+    0 26px 60px #050814a6;
+}
+:root[data-game="starrail"] .MuiDialogTitle-root {
+  text-align: center;
+  background:
+    radial-gradient(circle, #8b8f9e 2px, transparent 2.5px) 50% 100% / 26px 8px
+      no-repeat,
+    linear-gradient(#aeb2c0, #aeb2c0) 50% calc(100% - 4px) / calc(100% - 48px)
+      1px no-repeat;
+}
+:root[data-game="starrail"] .MuiDialogActions-root {
+  --ink: #f3f3f6;
+  --hint: #c6c9d2;
+  --mui-palette-primary-main: #f3f3f6;
+  --mui-palette-text-secondary: #c6c9d2;
+  padding: 14px 20px;
+  background: #262626;
+  color: #f3f3f6;
+}
+:root[data-game="starrail"] .MuiPopover-paper,
+:root[data-game="starrail"] .MuiDrawer-paper {
+  border: 1px solid #3a3a48;
+  background: #17161b;
+  color: rgb(var(--p-ink));
+}
+:root[data-game="starrail"] .MuiPopover-paper {
+  border-radius: 0 20px 0 0;
+}
+
+/* Switching: the Express's doors. */
+.sr-door {
+  position: absolute;
+  inset: 0 50% 0 0;
+  background:
+    linear-gradient(#e4cc96, #e4cc96) calc(100% - 16px) 0 / 2px 100% no-repeat,
+    linear-gradient(#e4cc96, #e4cc96) calc(100% - 23px) 0 / 1px 100% no-repeat,
+    linear-gradient(90deg, #0d1120, #1c2547);
+  animation: sr-shut 380ms cubic-bezier(0.3, 0, 0.1, 1) backwards;
+  transition: translate 500ms cubic-bezier(0.6, 0, 0.1, 1);
+  --away: -101%;
+}
+.sr-door + .sr-door {
+  inset: 0 0 0 50%;
+  background:
+    linear-gradient(#e4cc96, #e4cc96) 16px 0 / 2px 100% no-repeat,
+    linear-gradient(#e4cc96, #e4cc96) 23px 0 / 1px 100% no-repeat,
+    linear-gradient(270deg, #0d1120, #1c2547);
+  --away: 101%;
+}
+[data-open="true"] .sr-door {
+  translate: var(--away);
+}
+.sr-flare {
+  position: absolute;
+  inset: calc(50% - 60px) 0;
+  background:
+    linear-gradient(90deg, transparent, #cfe6ff 50%, transparent) 50% / 100% 2px
+      no-repeat,
+    radial-gradient(50% 50%, #5aa4ffb3, transparent);
+  animation: sr-flare 700ms ease-out 280ms both;
+}
+.sr-seal {
+  position: absolute;
+  inset: calc(50% - 74px) calc(50% - 74px);
+  transition:
+    opacity 180ms,
+    scale 300ms;
+}
+.sr-seal svg {
+  position: absolute;
+  inset: 0;
+  color: #f0dba9;
+  mix-blend-mode: screen;
+  animation: sr-ghost 620ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both;
+}
+.sr-seal svg:nth-child(1) {
+  color: #ff4b4b;
+  --from: -90px;
+}
+.sr-seal svg:nth-child(2) {
+  color: #4b8dff;
+  --from: 90px;
+}
+[data-open="true"] .sr-seal {
+  opacity: 0;
+  scale: 1.25;
+}
+@keyframes sr-shut {
+  from {
+    translate: var(--away);
+  }
+}
+@keyframes sr-flare {
+  0% {
+    opacity: 0;
+    scale: 0 1;
+  }
+  35% {
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1 0.2;
+  }
+}
+@keyframes sr-ghost {
+  from {
+    opacity: 0;
+    translate: var(--from, 0);
+    rotate: -60deg;
+    scale: 1.5;
+  }
+}
+
+/* A warp result landing. */
+.sr-warp {
+  --light: #7fb2ff;
+  inset: 0;
+}
+.sr-warp[data-rarity="4"] {
+  --light: #bd8dff;
+}
+.sr-warp[data-rarity="5"] {
+  --light: #ffd06f;
+}
+.sr-warp > * {
+  position: absolute;
+  inset: -3px;
+  border: 3px solid #ff4b4b;
+  border-radius: 0 14px 0 0;
+  mix-blend-mode: screen;
+  animation: sr-land 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.sr-warp i:nth-child(1) {
+  --from: -70px 12px;
+}
+.sr-warp i:nth-child(2) {
+  --from: 70px -12px;
+  border-color: #4b8dff;
+}
+.sr-warp i:nth-child(3) {
+  --from: 0 -46px;
+  border-color: var(--light);
+  box-shadow: 0 2px 26px 2px var(--light);
+}
+.sr-warp b {
+  border: 0;
+  mix-blend-mode: normal;
+  background: linear-gradient(
+      102deg,
+      transparent 40%,
+      #ffffffd9 50%,
+      transparent 60%
+    )
+    0 / 300% no-repeat;
+  animation: sr-shine 620ms ease-out 200ms both;
+}
+@keyframes sr-land {
+  0% {
+    opacity: 0;
+    translate: var(--from);
+    rotate: -13deg;
+    scale: 1.5;
+  }
+  45% {
+    opacity: 1;
+    translate: 0;
+    rotate: 0deg;
+    scale: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes sr-shine {
+  from {
+    background-position: 100%;
+  }
+  to {
+    background-position: 0;
+  }
+}

@@ -17,6 +17,8 @@ import ArrowBack from "@mui/icons-material/ArrowBack";
 import AnimeCollections from "../components/AnimeCollections/AnimeCollections";
 import BoardCrash from "../components/BoardCrash";
 import ErrorBoundary from "../components/ErrorBoundary";
+import GameStage from "../gameStyles/GameStage";
+import { useGameStyle } from "../gameStyles/useGameStyle";
 import CategoryPicker from "../components/CustomLists/CategoryPicker";
 import PickerHeader, { type PickerMode } from "../components/PickerHeader";
 import QueryError from "../components/QueryError";
@@ -153,6 +155,8 @@ export default function ListMaker({ start, headerActions }: Props) {
     ...castQuery(type, castId ?? 0),
     enabled: !!castId,
   });
+  // Loads beside the cast, so the board opens in the look it will have.
+  useGameStyle(castId ? titleMediaId(type, castId) : undefined);
 
   const castBoard = useMemo((): OpenBoard | undefined => {
     if (!chosen || !cast.data?.length) return undefined;
@@ -493,9 +497,15 @@ export default function ListMaker({ start, headerActions }: Props) {
         {board && (
           <ViewTransition enter="board-in" exit="board-out" default="none">
             <div className="boardView">
-              <Button startIcon={<ArrowBack />} onClick={goBack}>
-                {`Back to ${board.from}`}
-              </Button>
+              <div className="boardBar">
+                <Button startIcon={<ArrowBack />} onClick={goBack}>
+                  {`Back to ${board.from}`}
+                </Button>
+                <GameStage
+                  key={board.ranking.mediaId}
+                  mediaId={board.ranking.mediaId}
+                />
+              </div>
               <ErrorBoundary
                 key={board.ranking.mediaId}
                 fallback={

@@ -50,6 +50,7 @@ export async function renderBoard(
   host.inert = true;
   const copy = element.cloneNode(true) as HTMLElement;
   copy.classList.add(styles.print);
+  copy.dataset.print = "";
   copy.querySelectorAll("[data-tier-control]").forEach((node) => node.remove());
   const isEmpty = (node: Element) => !node.querySelector("[data-character-id]");
   const pool = copy.querySelector("#unranked");

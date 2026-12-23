@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { Box, ButtonBase } from "@mui/material";
 import SettingsOutlined from "@mui/icons-material/SettingsOutlined";
 import { ReactSortable } from "react-sortablejs";
@@ -38,6 +38,8 @@ const Tier = ({
     <Box
       {...sortableProps}
       role="group"
+      data-ui="tier"
+      style={{ "--tier": color } as CSSProperties}
       aria-label={`Tier ${name}`}
       sx={{
         display: "flex",
@@ -72,6 +74,7 @@ const Tier = ({
         ))}
       </ReactSortable>
       <ButtonBase
+        data-ui="tier-menu"
         data-tier-control=""
         sx={{
           flex: "0 0 44px",

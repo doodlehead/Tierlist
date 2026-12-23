@@ -42,6 +42,11 @@
       "rules": { "react/jsx-key": "off" }
     },
     {
+      // Each one exports its parts as a single GameStyle.
+      "files": ["src/gameStyles/*/index.tsx"],
+      "rules": { "react/only-export-components": "off" }
+    },
+    {
       // Mocked fetch arguments are always strings.
       "files": ["tests/igdb.spec.ts"],
       "rules": {

@@ -1,0 +1,444 @@
+@font-face {
+  font-family: "Archivo Black";
+  src: url("/fonts/games/archivo-black-400.woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Rubik;
+  src: url("/fonts/games/rubik-600.woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+/* New Eridu hardware. Black machines with a double edge, on concrete by day and
+   a dark shop by night. Acid yellow means on. */
+:root[data-game="zzz"] {
+  --g-text: Rubik, "DM Sans", sans-serif;
+  --g-display: "Archivo Black", "DM Sans", sans-serif;
+  --g-page: #d9d9d4;
+  --g-ink: 14 14 14;
+  --g-hint: #46463f;
+  --g-line: #77776f;
+  --g-sheet: #f0f0ea;
+  --g-primary: 14 14 14;
+  --g-primary-hover: #fff200;
+  --g-on-primary: #0c0c0c;
+  --g-focus: #2453d6;
+  --g-track: #d5e300;
+  --g-tray: #161617;
+  --g-tab: #0e0e0e;
+  --g-tab-hover: #2e2e2e;
+  --g-on-tab: #fff;
+  --g-accent: #d5e300;
+  --g-on-accent: #0c0c0c;
+  --p-ink: 255 255 255;
+  --p-hint: #b8b8b4;
+  --p-line: #48484a;
+  --p-sheet: #232324;
+  --p-primary: 255 255 255;
+  --p-focus: #fff200;
+  --edge: #0c0c0c;
+  --rim: #77776f;
+  --deck: #ecece6;
+  --image-tile-radius: 9px;
+}
+:root[data-game="zzz"].dark {
+  --g-page: #0d0d0e;
+  --g-ink: 255 255 255;
+  --g-hint: #b8b8b4;
+  --g-line: #565658;
+  --g-sheet: #1b1b1c;
+  --g-primary: 255 255 255;
+  --g-focus: #fff200;
+  --g-tab: #fff;
+  --g-tab-hover: #d5e300;
+  --g-on-tab: #0c0c0c;
+  --rim: #515153;
+  --deck: #1b1b1c;
+}
+:root[data-game="zzz"] :is(.gameBackdrop, [data-print]) {
+  background: var(--g-page);
+}
+:root[data-game="zzz"] [data-print] {
+  background: radial-gradient(#0000001f 2px, transparent 2.5px) 0 0 / 13px 13px
+    var(--g-page);
+}
+:root[data-game="zzz"].dark [data-print] {
+  background: radial-gradient(#d5e3001f 2px, transparent 2.5px) 0 0 / 13px 13px
+    var(--g-page);
+}
+
+/* Header and title */
+:root[data-game="zzz"] .masthead {
+  border: 0;
+  font-family: var(--g-display);
+  font-style: italic;
+}
+:root[data-game="zzz"] .masthead > svg {
+  border-radius: 9px;
+  background: #0c0c0c;
+  color: #d5e300;
+  box-shadow: 0 0 0 2px var(--rim);
+}
+:root[data-game="zzz"] .masthead .savedButton {
+  border-radius: 99px;
+}
+:root[data-game="zzz"] [data-ui="heading"] h1 {
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+:root[data-game="zzz"] [data-ui="heading"] {
+  margin-bottom: 14px;
+}
+/* The game's back key is always this red outline. */
+:root[data-game="zzz"] .boardBar > .MuiButton-root {
+  border-radius: 14px 22px 22px 14px;
+  background: #0c0c0c;
+  color: #fff;
+  box-shadow: inset 0 0 0 2.5px #ff3522;
+}
+:root[data-game="zzz"] .boardBar > .MuiButton-root:hover {
+  background: #ff3522;
+  color: #0c0c0c;
+}
+:root[data-game="zzz"] .styleSwitch {
+  padding-left: 14px;
+  border-radius: 99px;
+  background: var(--g-page);
+}
+
+/* Black keys with a rim. The main one is lit. */
+:root[data-game="zzz"]
+  .MuiButton-root:is(.MuiButton-contained, .MuiButton-outlined) {
+  border: 2.5px solid #0c0c0c;
+  border-radius: 99px;
+  background: linear-gradient(#2d2d2e, #171718);
+  color: #fff;
+  font-family: var(--g-display);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  box-shadow: 0 0 0 1.5px var(--rim);
+  transition: scale 120ms var(--ease);
+}
+:root[data-game="zzz"] .MuiButton-root.MuiButton-outlined:hover {
+  background: #d5e300;
+  color: #0c0c0c;
+}
+/* The lit key leans, behind an upright hit area. */
+:root[data-game="zzz"] .MuiButton-root.MuiButton-contained:is(*, :hover) {
+  isolation: isolate;
+  border-color: transparent;
+  background: none;
+  color: #0c0c0c;
+  box-shadow: none;
+}
+:root[data-game="zzz"] .MuiButton-root.MuiButton-contained::before {
+  content: "";
+  position: absolute;
+  inset: -2.5px;
+  z-index: -1;
+  border: 2.5px solid #0c0c0c;
+  border-radius: 13px;
+  background: #d5e300;
+  box-shadow: 0 0 0 1.5px var(--rim);
+  transform: skewX(-12deg);
+}
+:root[data-game="zzz"] .MuiButton-root.MuiButton-contained:hover::before {
+  background: #fff200;
+}
+:root[data-game="zzz"]
+  .MuiButton-root:is(.MuiButton-contained, .MuiButton-outlined):active {
+  scale: 0.95;
+}
+:root[data-game="zzz"]
+  .MuiButton-root.MuiButton-contained.MuiButtonGroup-firstButton::before {
+  right: 0;
+  border-right-width: 1px;
+  border-radius: 13px 0 0 13px;
+}
+:root[data-game="zzz"]
+  .MuiButton-root.MuiButton-contained.MuiButtonGroup-lastButton::before {
+  left: 0;
+  border-left-width: 1px;
+  border-radius: 0 13px 13px 0;
+}
+
+/* Each tier is a machine. Its slanted key is lit in the tier's color. */
+:root[data-game="zzz"] [data-ui="tier"] {
+  border: 3px solid var(--edge);
+  border-radius: 15px;
+  background:
+    linear-gradient(90deg, var(--deck) 60%, transparent),
+    repeating-linear-gradient(
+      118deg,
+      rgb(from var(--rim) r g b / 0.2) 0 9px,
+      transparent 9px 18px
+    ),
+    var(--deck);
+  box-shadow: 0 0 0 1.5px var(--rim);
+}
+:root[data-game="zzz"] [data-ui="tier-label"] {
+  color: #0c0c0c;
+  font-family: var(--g-display);
+  font-style: italic;
+}
+:root[data-game="zzz"] [data-ui="tier-label"][data-short="true"] {
+  font-size: calc(var(--image-tile-size) * 0.55);
+}
+:root[data-game="zzz"] [data-ui="tier-label"]::before {
+  inset: 0 -1px 0 0;
+  border-radius: 11px 0 0 11px;
+  background:
+    radial-gradient(#0000002b 1.4px, transparent 1.8px) 0 0 / 6px 6px,
+    oklch(from var(--tier) max(l, 0.74) c h);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 15px) 100%, 0 100%);
+}
+:root[data-game="zzz"] [data-ui="tier-label"]::after {
+  content: "";
+  position: absolute;
+  inset: 0 -1px 0 0;
+  z-index: -2;
+  border-radius: 11px 0 0 11px;
+  background: #0c0c0c;
+  clip-path: polygon(0 0, calc(100% + 6px) 0, calc(100% - 9px) 100%, 0 100%);
+}
+:root[data-game="zzz"] [data-ui="tier"] > div {
+  padding-left: 12px;
+}
+
+/* Signal cards. The rank letter leans over the picture. */
+:root[data-game="zzz"] [data-ui="tile"] {
+  --rank: #1f9bff;
+  border: 2.5px solid #0c0c0c;
+  border-radius: 11px;
+  background: #0c0c0c;
+  color: #fff;
+  box-shadow: 0 0 0 1.5px #6b6b6d;
+}
+:root[data-game="zzz"] [data-ui="tile"][data-rarity="A"] {
+  --rank: #d63cff;
+}
+:root[data-game="zzz"] [data-ui="tile"][data-rarity="S"] {
+  --rank: #ffb300;
+}
+:root[data-game="zzz"] [data-ui="tile-image"] {
+  border-bottom: 3px solid var(--rank);
+  border-radius: 8px 8px 0 0;
+  background:
+    radial-gradient(#00000038 1.4px, transparent 1.8px) 0 0 / 6px 6px,
+    linear-gradient(#2a2a2c 25%, var(--rank) 140%);
+}
+:root[data-game="zzz"] [data-ui="tile"][data-rarity]::after {
+  content: attr(data-rarity);
+  position: absolute;
+  right: 4px;
+  top: calc(var(--image-tile-size) * 0.66);
+  color: var(--rank);
+  font: italic 400 calc(var(--image-tile-size) * 0.29) / 1 var(--g-display);
+  -webkit-text-stroke: 4px #0c0c0c;
+  paint-order: stroke fill;
+}
+:root[data-game="zzz"]
+  [data-ui="tile"]:is(:hover, :focus-visible, .sortable-chosen) {
+  outline: 3px solid #fff200;
+  outline-offset: 0;
+}
+:root[data-game="zzz"] [data-ui="badges"] {
+  padding: 2px;
+  border-radius: 7px;
+  background: #0c0c0cb3;
+}
+
+/* The storage drawer */
+:root[data-game="zzz"] [data-ui="tray"] {
+  border: 3px solid #0c0c0c;
+  border-radius: 19px;
+  background:
+    radial-gradient(#ffffff0d 1px, transparent 1.4px) 0 0 / 5px 5px,
+    var(--g-tray);
+  box-shadow:
+    0 0 0 1.5px var(--rim),
+    inset 0 0 0 1.5px #3a3a3c;
+}
+:root[data-game="zzz"] [data-ui="tray"] h2 {
+  font-style: italic;
+  font-weight: 400;
+}
+:root[data-game="zzz"] [data-ui="tray"] h2 span {
+  border-radius: 99px;
+}
+:root[data-game="zzz"] [data-ui="tray-tools"] > :not(button) {
+  border: 2px solid #48484a;
+  border-radius: 99px;
+  padding-left: 15px;
+  background: #0c0c0c;
+}
+:root[data-game="zzz"] [data-ui="tray-tools"] > select {
+  padding: 0 4px 0 9px;
+}
+:root[data-game="zzz"] [data-ui="toggles"] button,
+:root[data-game="zzz"] :is([data-ui="options"], [data-ui="chips"]) button {
+  border-radius: 99px;
+}
+:root[data-game="zzz"] [data-ui="toggles"] button {
+  background: #0c0c0c;
+  box-shadow: inset 0 0 0 1.5px #48484a;
+}
+:root[data-game="zzz"] [data-ui="toggles"] button:hover {
+  background: #353537;
+}
+:root[data-game="zzz"]
+  :is([data-ui="toggles"], [data-ui="options"])
+  button[aria-pressed="true"] {
+  position: relative;
+  isolation: isolate;
+  background: none;
+  color: #0c0c0c;
+  box-shadow: none;
+}
+:root[data-game="zzz"]
+  :is([data-ui="toggles"], [data-ui="options"])
+  button[aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 9px;
+  background: #d5e300;
+  transform: skewX(-12deg);
+}
+:root[data-game="zzz"]
+  [aria-pressed="true"]
+  [data-ui="mark"][data-colored]
+  img {
+  filter: brightness(0.72) saturate(1.3);
+}
+
+/* Dialogs and menus */
+:root[data-game="zzz"] :is(.MuiDialog-paper, .MuiPopover-paper) {
+  border: 3px solid #0c0c0c;
+  border-radius: 21px;
+  background:
+    radial-gradient(#ffffff0d 1px, transparent 1.4px) 0 0 / 5px 5px,
+    #1b1b1c;
+  color: #fff;
+  box-shadow:
+    0 0 0 2px #6b6b6d,
+    0 24px 60px #000000b3;
+}
+:root[data-game="zzz"] .MuiPopover-paper {
+  border-radius: 15px;
+}
+:root[data-game="zzz"] .MuiDrawer-paper {
+  background: #1b1b1c;
+  color: #fff;
+}
+:root[data-game="zzz"] :is(.MuiDialogTitle-root, .MuiDialog-paper h2) {
+  font-style: italic;
+  font-weight: 400;
+}
+:root[data-game="zzz"] .MuiMenuItem-root.Mui-selected {
+  background: #d5e300;
+  color: #0c0c0c;
+}
+
+/* Switching: a wall of televisions. */
+[data-cover="zzz"] {
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(5, 1fr);
+}
+@media (max-width: 699px) {
+  [data-cover="zzz"] {
+    grid-template: repeat(5, 1fr) / repeat(3, 1fr);
+  }
+}
+[data-cover="zzz"] i {
+  margin: -0.5px;
+  background:
+    repeating-linear-gradient(#0c0c0c59 0 2px, transparent 2px 5px),
+    radial-gradient(#fff, currentColor 85%);
+  outline: 7px solid #0c0c0c;
+  outline-offset: -7px;
+  animation: zz-on 300ms var(--ease) backwards;
+  transition:
+    scale 190ms cubic-bezier(0.7, 0, 0.9, 0.4),
+    filter 190ms;
+}
+[data-cover="zzz"][data-open="true"] i {
+  scale: 1 0;
+  filter: brightness(3);
+}
+@keyframes zz-on {
+  0% {
+    scale: 0 0.02;
+    filter: brightness(4);
+  }
+  40% {
+    scale: 1 0.02;
+    filter: brightness(4);
+  }
+}
+
+/* A rank landing. */
+.zz-rank {
+  --rank: #1f9bff;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.zz-rank[data-rarity="A"] {
+  --rank: #d63cff;
+}
+.zz-rank[data-rarity="S"] {
+  --rank: #ffb300;
+}
+.zz-rank svg {
+  position: absolute;
+  inset: -58%;
+  z-index: -1;
+  fill: var(--rank);
+  stroke: #0c0c0c;
+  stroke-width: 5;
+  animation: zz-burst 800ms var(--ease) both;
+}
+.zz-rank b {
+  color: #fff;
+  font:
+    italic 400 calc(var(--image-tile-size) * 1.15) / 1 "Archivo Black",
+    sans-serif;
+  -webkit-text-stroke: 12px #0c0c0c;
+  paint-order: stroke fill;
+  animation: zz-slam 800ms var(--ease) both;
+}
+@keyframes zz-burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-30deg);
+  }
+  35%,
+  70% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.12) rotate(4deg);
+  }
+}
+@keyframes zz-slam {
+  0% {
+    opacity: 0;
+    transform: scale(3.4) rotate(-14deg);
+  }
+  28%,
+  70% {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.85) rotate(-6deg);
+  }
+}

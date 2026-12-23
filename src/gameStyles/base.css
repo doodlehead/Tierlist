@@ -1,0 +1,189 @@
+/* Turns each game's tokens into the app's. A game sets --g-* for the page, and
+   --p-* for panels, where those differ. Colors that need transparency are
+   written as channels. */
+:root[data-game] {
+  --mui-palette-text-primary: rgb(var(--g-ink));
+  --mui-palette-text-primaryChannel: var(--g-ink);
+  --mui-palette-text-secondary: var(--g-hint);
+  --mui-palette-divider: var(--g-line);
+  --mui-palette-background-default: var(--g-page);
+  --mui-palette-background-paper: var(--g-sheet);
+  --mui-palette-primary-main: rgb(var(--g-primary));
+  --mui-palette-primary-mainChannel: var(--g-primary);
+  --mui-palette-primary-dark: var(--g-primary-hover);
+  --mui-palette-primary-contrastText: var(--g-on-primary);
+  --mui-palette-secondary-main: var(--g-focus);
+  --mui-palette-action-active: rgb(var(--g-ink));
+  --mui-palette-action-activeChannel: var(--g-ink);
+  --mui-palette-action-hover: rgb(var(--g-ink) / 0.08);
+  --mui-palette-action-selected: rgb(var(--g-ink) / 0.14);
+  --tray: var(--g-tray);
+  --tab: var(--g-tab);
+  --tab-hover: var(--g-tab-hover);
+  --mint: var(--g-accent);
+  --on-mint: var(--g-on-accent);
+  --p-ink: var(--g-ink);
+  --p-hint: var(--g-hint);
+  --p-line: var(--g-line);
+  --p-sheet: var(--g-sheet);
+  --p-primary: var(--g-primary);
+  --p-focus: var(--g-focus);
+  /* How filter symbols look on panels, and on a filter that is on. */
+  --g-symbol: brightness(0) invert(1);
+  --g-symbol-on: brightness(0);
+  /* Panels are dark enough for light symbols without the app's own ground. */
+  --symbol-ground: transparent;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  scrollbar-color: var(--g-hint) transparent;
+}
+:root[data-game]
+  :is([data-ui="tray"], .MuiDialog-paper, .MuiPopover-paper, .MuiDrawer-paper) {
+  --mui-palette-text-primary: rgb(var(--p-ink));
+  --mui-palette-text-primaryChannel: var(--p-ink);
+  --mui-palette-text-secondary: var(--p-hint);
+  --mui-palette-divider: var(--p-line);
+  --mui-palette-background-paper: var(--p-sheet);
+  --mui-palette-primary-main: rgb(var(--p-primary));
+  --mui-palette-primary-mainChannel: var(--p-primary);
+  --mui-palette-action-active: rgb(var(--p-ink));
+  --mui-palette-action-activeChannel: var(--p-ink);
+  --mui-palette-action-hover: rgb(var(--p-ink) / 0.1);
+  --mui-palette-action-selected: rgb(var(--p-ink) / 0.18);
+  --ink: rgb(var(--p-ink));
+  --hint: var(--p-hint);
+  --line: var(--p-line);
+  --sheet: var(--p-sheet);
+  --focus: var(--p-focus);
+  --tab: rgb(var(--p-ink) / 0.1);
+  --tab-hover: rgb(var(--p-ink) / 0.2);
+  color: var(--ink);
+}
+/* These keep dark panels by day, where the app's red is too deep to read. */
+:root:is(
+    [data-game="genshin"],
+    [data-game="starrail"],
+    [data-game="zzz"],
+    [data-game="fgo"]
+  )
+  :is([data-ui="tray"], .MuiPopover-paper, .MuiDrawer-paper) {
+  --mui-palette-error-main: #ff9d94;
+}
+:root[data-game] body,
+:root[data-game]
+  body
+  :where(button, input, select, textarea, legend, [class*="Mui"]:not(svg)) {
+  font-family: var(--g-text);
+}
+:root[data-game] body :where(h1, h2, .MuiDialogTitle-root) {
+  font-family: var(--g-display);
+}
+:root[data-game] select option {
+  background: var(--g-page);
+  color: rgb(var(--g-ink));
+}
+:root[data-game] .masthead .savedButton {
+  color: var(--g-on-tab, var(--ink));
+}
+/* Shapes live on pseudo-elements, so a mask never cuts off a focus ring. */
+:root[data-game] [data-ui="tier-label"] {
+  position: relative;
+  isolation: isolate;
+  background: none;
+}
+:root[data-game] [data-ui="tier-label"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+/* Deleting never looks like a game's friendly main action. */
+:root[data-game]
+  .MuiButton-root.MuiButton-contained.MuiButton-colorError:is(*, :hover) {
+  --danger: #b3261e;
+  border-color: #ef8d86;
+  background: var(--danger);
+  color: #fff;
+}
+:root[data-game]
+  .MuiButton-root.MuiButton-contained.MuiButton-colorError:is(
+    *,
+    :hover
+  )::before {
+  background: var(--danger);
+}
+/* The ring already shows focus, and a ripple would wash out the label. */
+:root[data-game] .MuiButton-colorError.Mui-focusVisible .MuiTouchRipple-root {
+  display: none;
+}
+/* These draw their keys behind the label. */
+:root:is([data-game="bluearchive"], [data-game="wuwa"], [data-game="zzz"])
+  .MuiButton-root.MuiButton-contained.MuiButton-colorError:is(*, :hover) {
+  border-color: transparent;
+  background: none;
+}
+/* A square highlight would not fit these. */
+:root[data-game] [data-ui="tier-label"][data-tier-handle]:hover {
+  box-shadow: none;
+}
+:root[data-game] [data-ui="tier-label"]:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -1px;
+}
+:root[data-game] [data-ui="tier-label"] > svg {
+  color: inherit;
+}
+/* Keeps each card's own layers inside it, beneath the pinned tray header. */
+:root[data-game] [data-ui="tile"] {
+  position: relative;
+  isolation: isolate;
+}
+:root[data-game] [data-ui="badges"] {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  display: grid;
+  gap: 1px;
+  pointer-events: none;
+}
+:root[data-game] [data-ui="badges"] img {
+  width: calc(var(--image-tile-size) * 0.21);
+  height: calc(var(--image-tile-size) * 0.21);
+  object-fit: contain;
+}
+:root[data-game]
+  :is([data-ui="tray"], .MuiPopover-paper, .MuiDrawer-paper)
+  [data-ui="mark"]:not([data-colored])
+  img {
+  filter: var(--g-symbol);
+}
+:root[data-game]
+  :is([data-ui="tray"], .MuiPopover-paper, .MuiDrawer-paper)
+  [aria-pressed="true"]
+  [data-ui="mark"]:not([data-colored])
+  img {
+  filter: var(--g-symbol-on);
+}
+/* Only grounds that mean something, such as an attack type, need room. */
+:root[data-game] [data-ui="mark"][data-ground] {
+  padding: var(--g-ground-pad, 0);
+}
+:root[data-game] .MuiButton-root.Mui-disabled {
+  opacity: 0.55;
+}
+:root[data-game] .styleSwitch .MuiSwitch-thumb {
+  background: var(--g-thumb, #fff);
+}
+:root[data-game] .styleSwitch .Mui-checked + .MuiSwitch-track {
+  background: var(--g-track, var(--g-accent));
+  opacity: 1;
+}
+
+/* The header stays in view while the whole cast scrolls beneath it. */
+:root[data-game] [data-ui="tray"][data-expanded="true"] {
+  --tray: oklch(from var(--g-tray) l c h / 1);
+  background: var(--tray);
+}
+/* A downloaded image shows how things end up, not how they start. */
+:root[data-game] [data-print] * {
+  animation: none;
+}
