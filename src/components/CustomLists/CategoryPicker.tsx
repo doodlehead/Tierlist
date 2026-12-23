@@ -144,6 +144,9 @@ export default function CategoryPicker({ onStart, onIntent }: Props) {
             event.preventDefault();
             const problem = categoryProblem(value);
             if (problem) return setInvalid(problem);
+            // The on-screen keyboard would cover the names as they come in.
+            if (matchMedia("(pointer: coarse)").matches)
+              (document.activeElement as HTMLElement | null)?.blur();
             void make(value.trim(), submit.current);
           }}
         >

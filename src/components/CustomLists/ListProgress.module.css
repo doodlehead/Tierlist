@@ -4,21 +4,33 @@
 .album :global(.galleryTitle) {
   margin-bottom: 16px;
 }
-/* Room at the edges for shadows and the tilt of a landing picture. */
+/* The same count as the unranked tray. */
+.count {
+  min-width: 2ch;
+  margin-left: -8px;
+  padding: 2px 8px;
+  border-radius: 7px;
+  background: var(--mint);
+  color: var(--on-mint);
+  text-align: center;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+/* Looks like the unranked tray it becomes. The height is set from the start, so
+   nothing around it moves, and later rows scroll inside. */
 .page {
+  --frame: var(--sheet);
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
   align-content: start;
   gap: 18px 14px;
-  /* Four rows, or as much as fits in the window below the title. */
-  max-height: min(640px, calc(100dvh - 120px));
-  margin: 0 -6px;
-  padding: 6px 6px 10px;
-  overflow: hidden;
-}
-/* Earlier rows slide away under the title. */
-.page[data-scrolled="true"] {
-  mask-image: linear-gradient(transparent, #000 70px);
+  box-sizing: border-box;
+  height: clamp(200px, calc(100svh - var(--top, 0px) - 16px), 640px);
+  padding: 16px;
+  overflow: hidden auto;
+  background: var(--tray);
+  border-radius: 15px;
+  outline: none;
 }
 .page figure {
   min-width: 0;
@@ -40,7 +52,7 @@
   place-items: center;
   aspect-ratio: 1;
   border-radius: 10px;
-  background: var(--tab);
+  background: var(--frame);
 }
 /* The same inset line as the title covers. */
 .frame::after {
@@ -50,6 +62,9 @@
   border: 1px solid #ffffff80;
   border-radius: 6px;
 }
+:global(.dark) .page {
+  --frame: var(--tab);
+}
 :global(.dark) .frame::after {
   border-color: #ffffff2e;
 }
@@ -58,7 +73,7 @@
     700 46px / 1 Fraunces,
     Georgia,
     serif;
-  color: color-mix(in srgb, var(--ink) 38%, var(--tab));
+  color: color-mix(in srgb, var(--ink) 38%, var(--frame));
 }
 .frame img {
   position: absolute;
@@ -93,13 +108,18 @@
   color: var(--hint);
   white-space: nowrap;
 }
-@media (max-width: 650px) {
+/* Smaller frames, so a short page still shows about two rows. */
+@media (max-width: 650px), (max-height: 840px) {
   .page {
-    grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
     gap: 14px 10px;
+    padding: 12px;
   }
   .page figcaption {
+    /* Uses some of the gap, so a word like Newfoundland fits on one line. */
+    margin-inline: -5px;
     font-size: 12px;
+    letter-spacing: -0.02em;
   }
   .frame b {
     font-size: 36px;
