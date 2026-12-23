@@ -1,0 +1,154 @@
+{
+  "sorted": [
+    [
+      {
+        "id": 11,
+        "name": "Elric, Edward",
+        "imageUrl": "https://cdn.myanimelist.net/images/characters/9/72533.jpg"
+      },
+      {
+        "id": 68,
+        "name": "Mustang, Roy",
+        "imageUrl": "https://cdn.myanimelist.net/images/characters/11/510227.jpg"
+      },
+      {
+        "id": 69,
+        "name": "Hughes, Maes",
+        "imageUrl": "https://cdn.myanimelist.net/images/characters/13/73469.jpg"
+      }
+    ],
+    [
+      {
+        "id": 70,
+        "name": "Hawkeye, Riza",
+        "imageUrl": "https://cdn.myanimelist.net/images/characters/3/83615.jpg"
+      },
+      {
+        "id": 3934,
+        "name": "Armstrong, Olivier Mira",
+        "imageUrl": "https://cdn.myanimelist.net/images/characters/7/83953.jpg"
+      },
+      {
+        "id": 351,
+        "name": "Greed",
+        "imageUrl": "https://cdn.myanimelist.net/images/characters/10/78721.jpg"
+      },
+      {
+        "id": 12,
+        "name": "Elric, Alphonse",
+        "imageUrl": "https://cdn.myanimelist.net/images/characters/5/54265.jpg"
+      }
+    ],
+    [
+      {
+        "id": 2079,
+        "name": "Armstrong, Alex Louis",
+        "imageUrl": "https://cdn.myanimelist.net/images/characters/2/71066.jpg"
+      },
+      {
+        "id": 63,
+        "name": "Rockbell, Winry",
+        "imageUrl": "https://cdn.myanimelist.net/images/characters/15/84336.jpg"
+      },
+      {
+        "id": 66,
+        "name": "Scar",
+        "imageUrl": "https://cdn.myanimelist.net/images/characters/3/31591.jpg"
+      }
+    ],
+    [
+      {
+        "id": 5103,
+        "name": "Bradley, King",
+        "imageUrl": "https://cdn.myanimelist.net/images/characters/11/62053.jpg"
+      },
+      {
+        "id": 651,
+        "name": "Envy",
+        "imageUrl": "https://cdn.myanimelist.net/images/characters/14/79027.jpg"
+      }
+    ],
+    [
+      {
+        "id": 650,
+        "name": "Lust",
+        "imageUrl": "https://cdn.myanimelist.net/images/characters/13/81112.jpg"
+      }
+    ],
+    [],
+    [
+      {
+        "id": 3696,
+        "name": "Tucker, Shou",
+        "imageUrl": "https://cdn.myanimelist.net/images/characters/14/52232.jpg"
+      }
+    ]
+  ],
+  "unsorted": [
+    {
+      "id": 3293,
+      "name": "Yao, Ling",
+      "imageUrl": "https://cdn.myanimelist.net/images/characters/15/62602.jpg"
+    },
+    {
+      "id": 67,
+      "name": "Curtis, Izumi",
+      "imageUrl": "https://cdn.myanimelist.net/images/characters/5/85257.jpg"
+    },
+    {
+      "id": 15532,
+      "name": "Chang, Mei",
+      "imageUrl": "https://cdn.myanimelist.net/images/characters/10/80248.jpg"
+    },
+    {
+      "id": 9792,
+      "name": "Hohenheim, Van",
+      "imageUrl": "https://cdn.myanimelist.net/images/characters/3/80676.jpg"
+    },
+    {
+      "id": 4685,
+      "name": "Havoc, Jean",
+      "imageUrl": "https://cdn.myanimelist.net/images/characters/8/76640.jpg"
+    },
+    {
+      "id": 6590,
+      "name": "Kimblee, Solf J.",
+      "imageUrl": "https://cdn.myanimelist.net/images/characters/13/73900.jpg"
+    },
+    {
+      "id": 5411,
+      "name": "Gluttony",
+      "imageUrl": "https://cdn.myanimelist.net/images/characters/2/74580.jpg"
+    },
+    {
+      "id": 15543,
+      "name": "Sloth",
+      "imageUrl": "https://cdn.myanimelist.net/images/characters/12/72474.jpg"
+    },
+    {
+      "id": 10982,
+      "name": "Bradley, Selim",
+      "imageUrl": "https://cdn.myanimelist.net/images/characters/9/71041.jpg"
+    },
+    {
+      "id": 7203,
+      "name": "Black Hayate",
+      "imageUrl": "https://cdn.myanimelist.net/images/characters/12/81547.jpg"
+    },
+    {
+      "id": 10956,
+      "name": "Marcoh, Tim",
+      "imageUrl": "https://cdn.myanimelist.net/images/characters/8/63841.jpg"
+    },
+    {
+      "id": 65,
+      "name": "Rockbell, Pinako",
+      "imageUrl": "https://cdn.myanimelist.net/images/characters/6/81200.jpg"
+    },
+    {
+      "id": 15542,
+      "name": "Homunculus",
+      "imageUrl": "https://cdn.myanimelist.net/images/characters/13/80675.jpg"
+    }
+  ]
+}

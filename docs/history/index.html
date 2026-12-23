@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<!-- Built by build.ts from milestones.ts. Edit those, then run pnpm history. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tierlist Maker milestones</title>
+<meta name="claude:search" content="An illustrated project history of Tierlist Maker, a web app for ranking characters and anything else in tiers. One ranking can be flipped through six versions of the app, then six chapters tell the story in short dated entries with screenshots and links to commits. Also a changelog or timeline. Cream paper, teal ink and mint.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..800&family=Fraunces:wght@700&display=swap">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<header class="top">
+  <h1>How Tierlist Maker got here</h1>
+  <p>It began in May 2020 as a way to rank anime characters. After two long breaks it was rebuilt in December 2026, and it can now rank anything.</p>
+</header>
+<nav aria-label="On this page"><ol><li><a href="#versions">Six versions</a></li><li><a href="#first-version">The first version<small>May–Jun 2020</small></a></li><li><a href="#revival">Back to life<small>Mar 2025</small></a></li><li><a href="#rebuild">Rebuilt in two days<small>18–19 Dec 2026</small></a></li><li><a href="#beyond-casts">More than casts<small>20–21 Dec 2026</small></a></li><li><a href="#dependable">Made dependable<small>21–22 Dec 2026</small></a></li><li><a href="#rank-anything">Rank anything<small>22–23 Dec 2026</small></a></li><li><a href="#technology">What it ran on</a></li><li><a href="#wishes">The 2020 wish list</a></li></ol></nav>
+<main>
+  <section id="versions" aria-labelledby="versions-title">
+    <h2 id="versions-title">The same ranking in six versions</h2>
+    
+  <fieldset>
+    <legend class="hidden">Version</legend>
+    
+    <label><input type="radio" name="version" id="version-0" checked><span>First release<small>May 2020</small></span></label>
+    <label><input type="radio" name="version" id="version-1"><span>New tooling<small>Mar 2025</small></span></label>
+    <label><input type="radio" name="version" id="version-2"><span>RankMaster<small>Feb 2026</small></span></label>
+    <label><input type="radio" name="version" id="version-3"><span>Editable tiers<small>Dec 2026</small></span></label>
+    <label><input type="radio" name="version" id="version-4"><span>Redesign<small>Dec 2026</small></span></label>
+    <label><input type="radio" name="version" id="version-5"><span>Latest<small>Dec 2026</small></span></label>
+  </fieldset>
+  <div class="frames">
+    <figure class="frame">
+      <img src="shots/board-2020-05.webp" alt="The same ranking in the version from 21 May 2020.">
+      <figcaption><strong>First release, 21 May 2020.</strong> Seven fixed tiers under the search bar. The unranked cast is far below, out of sight.</figcaption>
+    </figure>
+    <figure class="frame" hidden>
+      <img src="shots/board-2025-03-02.webp" alt="The same ranking in the version from 2 March 2025.">
+      <figcaption><strong>New tooling, 2 March 2025.</strong> Everything underneath was replaced. The board hardly moved.</figcaption>
+    </figure>
+    <figure class="frame" hidden>
+      <img src="shots/board-2026-02.webp" alt="The same ranking in the version from 10 February 2026.">
+      <figcaption><strong>RankMaster, 10 February 2026.</strong> Navy, with an outline around each tier. Still seven fixed tiers, and still two buttons.</figcaption>
+    </figure>
+    <figure class="frame" hidden>
+      <img src="shots/board-2026-12-19a.webp" alt="The same ranking in the version from 19 December 2026.">
+      <figcaption><strong>Editable tiers, 19 December 2026.</strong> Rows can be renamed, moved, added and removed.</figcaption>
+    </figure>
+    <figure class="frame" hidden>
+      <img src="shots/board-2026-12-19b.webp" alt="The same ranking in the version from 19 December 2026.">
+      <figcaption><strong>Redesign, 19 December 2026.</strong> The title gets a heading, and the unranked cast moves beside the tiers.</figcaption>
+    </figure>
+    <figure class="frame" hidden>
+      <img src="shots/board-2026-12-23.webp" alt="The same ranking in the version from 23 December 2026.">
+      <figcaption><strong>Latest, 23 December 2026.</strong> Sharing, a save status, download options, and a filter for big casts.</figcaption>
+    </figure>
+  </div>
+  </section>
+
+  
+  
+  <section class="chapter" id="first-version" aria-labelledby="first-version-title">
+    <h2 id="first-version-title">The first version</h2>
+    <p class="intro"><strong>May–Jun 2020.</strong> Five weeks took the app from an empty template to a live site for anime, manga and TV.</p>
+    <figure class="lead">
+      <button type="button" class="zoom" aria-label="Enlarge: A finished Game of Thrones ranking in the June 2020 app."><img src="shots/tv-2020-06.webp" alt="A finished Game of Thrones ranking in the June 2020 app." loading="lazy"></button>
+      <figcaption>A finished ranking in June 2020, from the original README</figcaption>
+    </figure>
+    <ol>
+    <li id="drag-and-drop">
+      <p class="date">15–18 May</p>
+      <div>
+        <h3>Characters become tiles you can drag</h3>
+        <p>Three days after the repo was created, a MyAnimeList search could load a cast as portraits to drag into seven fixed tiers. That is still the core of the app.</p>
+      </div>
+      
+    </li>
+    <li id="save-and-share">
+      <p class="date">20–22 May</p>
+      <div>
+        <h3>Download, save, and go live</h3>
+        <p>Within four days the board could be downloaded as an image and saved in the browser. It also gained manga, a phone layout, and a public home on GitHub Pages.</p>
+      </div>
+      
+    </li>
+    <li id="tv-shows">
+      <p class="date">13–17 Jun</p>
+      <div>
+        <h3>TV shows join, through a small backend</h3>
+        <p>TheTVDB needs a login token, so a Firebase function made the requests. Saves also gained a prefix for each type, such as “tv-”, and those storage keys are still in use.</p>
+      </div>
+      
+    </li></ol>
+    
+    <details>
+      <summary>15 commits behind this chapter</summary>
+      <ul><li><span>15 May</span><a href="https://github.com/doodlehead/Tierlist/commit/0aec5efcae3d06a6502208980ea4770f51a253eb">Initialize project using Create React App</a></li><li><span>18 May</span><a href="https://github.com/doodlehead/Tierlist/commit/cbee0e3aac5a73e180e6911075046c5675962b22">Add basic MAL search</a></li><li><span>18 May</span><a href="https://github.com/doodlehead/Tierlist/commit/d2605e20b1abb00d28694ae2d9840708ae9f4f73">Display character tiles</a></li><li><span>18 May</span><a href="https://github.com/doodlehead/Tierlist/commit/bbf9c74690db5d8cbbac5abae406d3ab671da39e">Basic drag and drop tierlist</a></li><li><span>20 May</span><a href="https://github.com/doodlehead/Tierlist/commit/101e420fba3bd868b9e5c2e85eda315b96b6ee78">Basic image export</a></li><li><span>20 May</span><a href="https://github.com/doodlehead/Tierlist/commit/38e75a88fb05725ca2b725e74eea7d86109fe56b">Manga search</a></li><li><span>21 May</span><a href="https://github.com/doodlehead/Tierlist/commit/ae44d9c927e1a8fae967f7d04db11791c63ff48a">Save to browser</a></li><li><span>21 May</span><a href="https://github.com/doodlehead/Tierlist/commit/917a84b0236019f13f108975b7a6d9e9b703d575">Configure to deploy on Github Pages</a></li><li><span>22 May</span><a href="https://github.com/doodlehead/Tierlist/commit/270c24ff66708e2117d50118ddcd320b1080b264">Basic mobile styling</a></li><li><span>13 Jun</span><a href="https://github.com/doodlehead/Tierlist/commit/b3d013ce2284446bc53e9aa9d80aed3953a32cba">Fetch auth token from Firebase backend</a></li><li><span>13 Jun</span><a href="https://github.com/doodlehead/Tierlist/commit/78f392253afee7df637d69c225cd460c80949c4e">Search and display series from TVDB (locally)</a></li><li><span>14 Jun</span><a href="https://github.com/doodlehead/Tierlist/commit/137e2cd76112767ab9accb2ae8620c24dfaa03d9">Load TV show character data into tierlist (locally)</a></li><li><span>14 Jun</span><a href="https://github.com/doodlehead/Tierlist/commit/66882b86e7ed8663bb9987f6975adc5a874d5b13">Save to localStorage using media type prefix for the id, update README, remove movie search type</a></li><li><span>16 Jun</span><a href="https://github.com/doodlehead/Tierlist/commit/1569f351d458ded99a714addadcab27f41982c93">Add search suggestions</a></li><li><span>17 Jun</span><a href="https://github.com/doodlehead/Tierlist/commit/b6036701860694d43c1c7d6d2600a98c71c2e9c0">Update Firebase url to prod</a></li></ul>
+      
+    </details>
+  </section>
+  <p class="gap"><strong>4 years, 8 months</strong> without a commit</p>
+  <section class="chapter" id="revival" aria-labelledby="revival-title">
+    <h2 id="revival-title">Back to life</h2>
+    <p class="intro"><strong>Mar 2025.</strong> The first job was to make a five-year-old project build again. The second was to need no backend.</p>
+    <figure class="lead">
+      <button type="button" class="zoom" aria-label="Enlarge: Search results for Stranger Things as a grid of posters on a dark navy page."><img src="shots/tv-2025.webp" alt="Search results for Stranger Things as a grid of posters on a dark navy page." loading="lazy"></button>
+      <figcaption>TVmaze results in the navy RankMaster design</figcaption>
+    </figure>
+    <ol>
+    <li id="modern-tooling">
+      <p class="date">2 Mar 2025</p>
+      <div>
+        <h3>Five years of upgrades in one day</h3>
+        <p>Vite replaced Create React App, pnpm replaced npm, and React went from 16 to 19. The board looked almost the same afterwards, which was the point.</p>
+      </div>
+      
+    </li>
+    <li id="tvmaze">
+      <p class="date">10 Mar 2025</p>
+      <div>
+        <h3>TV without a backend</h3>
+        <p>TVmaze needs no key, so the browser can ask it directly. TV search worked again with nothing extra to host.</p>
+      </div>
+      
+    </li>
+    <li id="rankmaster">
+      <p class="date">22 Mar 2025 to 10 Feb 2026</p>
+      <div>
+        <h3>RankMaster, and a search box that stopped working</h3>
+        <p>A navy restyle renamed the header to RankMaster. It also disabled the search form, so typed searches did nothing and only the suggestions worked. The fix came in February 2026, the only commit between April 2025 and that December.</p>
+      </div>
+      
+    </li></ol>
+    
+    <details>
+      <summary>10 commits behind this chapter</summary>
+      <ul><li><span>2 Mar</span><a href="https://github.com/doodlehead/Tierlist/commit/d38ac383124ed4981fc3cec231a54e6cd47bdb41">update deps</a></li><li><span>2 Mar</span><a href="https://github.com/doodlehead/Tierlist/commit/666e8a99c173640b244d0fea30a1b6515c31cd6b">change to pnpm</a></li><li><span>2 Mar</span><a href="https://github.com/doodlehead/Tierlist/commit/d66e6a42c33cd7b7fd69e1ec5e2e7b0f0b504ca8">remove firebase</a></li><li><span>2 Mar</span><a href="https://github.com/doodlehead/Tierlist/commit/4ee381fd56e2ace6365a9fe9658b5565827d4b6f">replace CRA with Vite</a></li><li><span>2 Mar</span><a href="https://github.com/doodlehead/Tierlist/commit/ea6e17746ef19b9cfd3c70d2c8a8fce657263435">migrate to @mui v5 (pain)</a></li><li><span>2 Mar</span><a href="https://github.com/doodlehead/Tierlist/commit/6b47a0807f2f6f87911c31451d3836b39f935b4c">fix: anime use case</a></li><li><span>10 Mar</span><a href="https://github.com/doodlehead/Tierlist/commit/e838604bbf53867b190ff9b3b18f32eadf179e3d">fix: replace tvdb api with tvMaze</a></li><li><span>22 Mar</span><a href="https://github.com/doodlehead/Tierlist/commit/050647cda72868a56de69a85c1f9ec1cc220720d">refactor: styling updates</a></li><li><span>22 Mar</span><a href="https://github.com/doodlehead/Tierlist/commit/195a2a96601c59054029763c6eda5cee59b8e60f">refactor: more styling updates</a></li><li><span>10 Feb</span><a href="https://github.com/doodlehead/Tierlist/commit/7292df09cccab25c23094ec68bdeafdae2a1e16b">fix: search box submit, temp disable filter</a></li></ul>
+      
+    </details>
+  </section>
+  <p class="gap"><strong>10 months</strong> without a commit</p>
+  <section class="chapter" id="rebuild" aria-labelledby="rebuild-title">
+    <h2 id="rebuild-title">Rebuilt in two days</h2>
+    <p class="intro"><strong>18–19 Dec 2026.</strong> The first commit in ten months replaced a data source. By the next evening the app had editable tiers, tests, a new core and a new look.</p>
+    <figure class="lead">
+      <button type="button" class="zoom" aria-label="Enlarge: The redesigned first screen: Pick a cast to rank, with illustrated covers for suggested shows."><img src="shots/home-light.webp" alt="The redesigned first screen: Pick a cast to rank, with illustrated covers for suggested shows." loading="lazy"></button>
+      <figcaption>The first screen after the redesign</figcaption>
+    </figure>
+    <ol>
+    <li id="tenrai">
+      <p class="date">18 Dec</p>
+      <div>
+        <h3>A new source for anime and manga</h3>
+        <p>Casts for anime and manga had come from the Jikan API since the first week. They now come from Tenrai, which uses the same MyAnimeList IDs, so existing saves still match.</p>
+      </div>
+      
+    </li>
+    <li id="editable-tiers">
+      <p class="date">19 Dec</p>
+      <div>
+        <h3>Tiers you can edit, and the first tests</h3>
+        <p>Tiers can be added, renamed, reordered, removed and recolored. The same commit brought the first browser tests and ran them on every push.</p>
+      </div>
+      
+    </li>
+    <li id="quick-assign">
+      <p class="date">19 Dec</p>
+      <div>
+        <h3>Quick assign</h3>
+        <p>Pick a tier from a menu instead of dragging. It opens with a right-click, a tap or the keyboard, which makes long casts and phones far easier.</p>
+      </div>
+      <button type="button" class="zoom" aria-label="Enlarge: A menu over the board listing tiers S to F and Unranked for Alphonse Elric."><img src="shots/quick-assign.webp" alt="A menu over the board listing tiers S to F and Unranked for Alphonse Elric." loading="lazy"></button>
+    </li>
+    <li id="foundations">
+      <p class="date">19 Dec</p>
+      <div>
+        <h3>A new core under the board</h3>
+        <p>About 900 lines of unused code went first. Then one reducer took over every board change, saves gained a version number and checks, and TanStack Query took over requests. Every older save format can still be opened.</p>
+      </div>
+      
+    </li>
+    <li id="collector-album">
+      <p class="date">19 Dec</p>
+      <div>
+        <h3>The collector album redesign</h3>
+        <p>Cream paper, teal ink and mint tabs replaced the navy. The unranked cast moved beside the tiers, so both stay in view. The name went back to Tierlist Maker, and dark mode followed that evening.</p>
+      </div>
+      
+    </li></ol>
+    
+    <details>
+      <summary>11 commits behind this chapter</summary>
+      <ul><li><span>18 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/ec35df4fdbc18048ae419b5f3d61f968979e33f0">fix: migrate from Jikan API to Tenrai API</a></li><li><span>19 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/2b66a3b9a38cabde415881800c3d5ecebc0a9663">feat: add, remove and rename Tiers and add tests</a></li><li><span>19 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/9766c83f4f4c1b30c7b9f379ba6584213cbf913f">refactor: update tier actions to be easier to use</a></li><li><span>19 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/928ddeefc0b38b8b81e47b1001aaad8e2600a3f0">refactor: cleanup unused code</a></li><li><span>19 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/80fba096ec6028184a40d53bb3809109c8ab4dd8">refactor: use TanstackQuery to clean up request making code</a></li><li><span>19 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/0fc2e4b738937dc6ebc09b713a3136e8965f1253">feat: add quick-assign</a></li><li><span>19 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/b8ddd1ad8e51184779f12f2667d71899e21b6f93">refactor: vite, react and mui upgrade</a></li><li><span>19 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/0f3c511a5d04b8a16e3db3ba88870c62f2c6a43b">refactor: centralize tierlist logic and use schema validation</a></li><li><span>19 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/ac470255ee48ed8223f2d5d34088d163000d0761">feat: add ability to set custom tier colors</a></li><li><span>19 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/8219b3d79973c59fdacc5dc1b991f32866ced9aa">feat: UI redesign</a></li><li><span>19 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/1cf32604843d2131971ccfb8921fd9f029dec084">feat: add dark mode and update README</a></li></ul>
+      
+    </details>
+  </section>
+  
+  <section class="chapter" id="beyond-casts" aria-labelledby="beyond-casts-title">
+    <h2 id="beyond-casts-title">More than casts</h2>
+    <p class="intro"><strong>20–21 Dec 2026.</strong> The board stopped being only for TV, anime and manga characters.</p>
+    <figure class="lead">
+      <button type="button" class="zoom" aria-label="Enlarge: Pick a season: four tiles for winter, spring, summer and fall 2026, each with a fan of covers."><img src="shots/seasons.webp" alt="Pick a season: four tiles for winter, spring, summer and fall 2026, each with a fan of covers." loading="lazy"></button>
+      <figcaption>Picking an anime season to rank</figcaption>
+    </figure>
+    <ol>
+    <li id="games">
+      <p class="date">20 Dec</p>
+      <div>
+        <h3>Game characters</h3>
+        <p>IGDB supplies games and their casts. Its key has to stay secret, so this added the app’s first server route.</p>
+      </div>
+      <button type="button" class="zoom" aria-label="Enlarge: The Games tab with covers for suggested games, including The Witcher 3 and The Last of Us."><img src="shots/games.webp" alt="The Games tab with covers for suggested games, including The Witcher 3 and The Last of Us." loading="lazy"></button>
+    </li>
+    <li id="anime-titles">
+      <p class="date">20–21 Dec</p>
+      <div>
+        <h3>Rank the shows themselves</h3>
+        <p>Anime titles became something to rank: the highest rated, the most popular, or any season back to 1917. The season picker was rebuilt within the day, around fans of covers.</p>
+      </div>
+      
+    </li>
+    <li id="lists-and-downloads">
+      <p class="date">21 Dec</p>
+      <div>
+        <h3>Saved lists and download options</h3>
+        <p>Saves used to be invisible until you searched for the same title again. A panel now lists them all. Downloads gained a live preview with a choice of file type, quality and size.</p>
+      </div>
+      <button type="button" class="zoom" aria-label="Enlarge: Download options: a preview of the image beside settings for type, quality and size."><img src="shots/export.webp" alt="Download options: a preview of the image beside settings for type, quality and size." loading="lazy"></button>
+    </li></ol>
+    
+    <details>
+      <summary>9 commits behind this chapter</summary>
+      <ul><li><span>20 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/e598803dffeed4b0521a84d31aa54437b0fcae82">feat: add basic tier list for games using the IGDB API</a></li><li><span>20 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/2da8d09a94f5697282f0b6ab298574cefe237ab5">feat: make unsorted section resizable on desktop</a></li><li><span>20 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/92662c74a67aa9c8ec02bcf0f7b589bfad38c316">feat: rank top or popular anime</a></li><li><span>21 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/5b122f0be9a8e9af423d96aa60e96e667936afe9">feat: add anime seasons ranking v1</a></li><li><span>21 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/35b108ff167c1ef34756db7b35b2cc1007de5d88">refactor: anime season ranking v2</a></li><li><span>21 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/6c301b2fabc5cd5314db91167c217eef0004bae5">feat: collection preview improvements</a></li><li><span>21 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/4574e19fb6e94b0c5e4f111a573965cd1a5f98f5">feat: saved lists and swap dom-to-image to modern-screenshot</a></li><li><span>21 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/65ffa325837ce8d3f933b6bb053bb79d4ef22395">feat: export options overhaul</a></li><li><span>21 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/b651cee0510928f873015eb7a5f8267e1da81a26">feat: improve perceived performance for loading</a></li></ul>
+      
+    </details>
+  </section>
+  
+  <section class="chapter" id="dependable" aria-labelledby="dependable-title">
+    <h2 id="dependable-title">Made dependable</h2>
+    <p class="intro"><strong>21–22 Dec 2026.</strong> With the features in place, the work turned to not losing anything: not behavior in a refactor, and not anyone’s ranking.</p>
+    <figure class="lead">
+      <button type="button" class="zoom" aria-label="Enlarge: A shared ranking, read-only at full width, with a Make your own button."><img src="shots/shared.webp" alt="A shared ranking, read-only at full width, with a Make your own button." loading="lazy"></button>
+      <figcaption>What a friend sees when they open a shared link</figcaption>
+    </figure>
+    <ol>
+    <li id="safety-net">
+      <p class="date">21–22 Dec</p>
+      <div>
+        <h3>Tests first, then the big refactor</h3>
+        <p>The suite went from 12 tests to 43 before any code moved. Then came a readability pass, new folders, Vite 8, TypeScript 7 and Oxlint. Code checks dropped from about 4.5 seconds to 1.5.</p>
+      </div>
+      
+    </li>
+    <li id="unsaved-work">
+      <p class="date">22 Dec</p>
+      <div>
+        <h3>Unsaved work survives</h3>
+        <p>Pressing Back or reloading used to lose a ranking. Unsaved work is now kept for each title, a status line says whether the board is saved, and a banner offers to resume an earlier save.</p>
+      </div>
+      <button type="button" class="zoom" aria-label="Enlarge: An empty board with a banner: You have a saved ranking, 14 of 27 ranked, with Resume and Start fresh."><img src="shots/save-banner.webp" alt="An empty board with a banner: You have a saved ranking, 14 of 27 ranked, with Resume and Start fresh." loading="lazy"></button>
+    </li>
+    <li id="share-links">
+      <p class="date">22 Dec</p>
+      <div>
+        <h3>A whole ranking in a link</h3>
+        <p>Share puts the ranking itself in the address, so nothing is stored on a server. The one pictured above takes about 130 characters. Titles also got addresses of their own, so a reload returns to the board.</p>
+      </div>
+      
+    </li></ol>
+    
+    <details>
+      <summary>11 commits behind this chapter</summary>
+      <ul><li><span>21 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/f3a21574e0a27f39bc5d344fb1b71ae0beb6db09">test: cover saves, search, collections and export before refactor</a></li><li><span>22 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/fc9b2085a632bc2342056de913918986d7d1be57">refactor: readability refactor</a></li><li><span>22 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/d8369ad5fa5bf2e3263dce08f427f08bee5d6cb7">build: upgrade to Vite 8 and its React plugin 6</a></li><li><span>22 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/f3be763d0c576c3e064fa099861175329312133b">build: switch to Oxlint and TypeScript 7</a></li><li><span>22 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/994c6230e05942cfa409014d535a77b169b1fc1e">refactor: file structure update</a></li><li><span>22 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/8f6521d833645fd6d7b29687d3712c39a8d8f0d3">feat: animate opening a board from a title or collection</a></li><li><span>22 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/0a1f05d96fb7ad0f47693d35a2c27e9b40ec9656">feat: keep unsaved rankings and make big casts easier to rank</a></li><li><span>22 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/2b3e7faebc4e996392aa056a981d25435db7ceac">feat: give saving one clear path on the board</a></li><li><span>22 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/c36497d862f66219187b866a7e7ae7abe6d2a6e1">feat: recover from crashes and credit data sources</a></li><li><span>22 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/78b6e3e41955525d1b5bf738b2c8e319871943a7">feat: share rankings by link and give titles addresses</a></li><li><span>22 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/3b3ddaa15645a6b59c239433ddef516570faa192">feat: keep saved lists in the top bar and show saves landing there</a></li></ul>
+      <p>Pull requests: <a href="https://github.com/doodlehead/Tierlist/pull/14">14</a>, <a href="https://github.com/doodlehead/Tierlist/pull/15">15</a>, <a href="https://github.com/doodlehead/Tierlist/pull/16">16</a>, <a href="https://github.com/doodlehead/Tierlist/pull/18">18</a>, <a href="https://github.com/doodlehead/Tierlist/pull/21">21</a>, <a href="https://github.com/doodlehead/Tierlist/pull/20">20</a></p>
+    </details>
+  </section>
+  
+  <section class="chapter" id="rank-anything" aria-labelledby="rank-anything-title">
+    <h2 id="rank-anything-title">Rank anything</h2>
+    <p class="intro"><strong>22–23 Dec 2026.</strong> The app no longer needs a database of titles to start from. Any category will do.</p>
+    <figure class="lead">
+      <button type="button" class="zoom" aria-label="Enlarge: A pizza toppings board with pepperoni and mozzarella in S tier and pineapple in C."><img src="shots/anything.webp" alt="A pizza toppings board with pepperoni and mozzarella in S tier and pineapple in C." loading="lazy"></button>
+      <figcaption>A list made from the words “pizza toppings”</figcaption>
+    </figure>
+    <ol>
+    <li id="any-category">
+      <p class="date">22–23 Dec</p>
+      <div>
+        <h3>A list for any category</h3>
+        <p>Type “pizza toppings” and an AI model, Gemma 4, writes the list while Wikipedia supplies the pictures. Items can be added, renamed or removed, and the board saves and shares like any other.</p>
+      </div>
+      
+    </li>
+    <li id="live-lists">
+      <p class="date">23 Dec</p>
+      <div>
+        <h3>Watch the list being written</h3>
+        <p>Making a list could mean over 20 seconds of progress bar. Names now appear as the model writes them, and pictures fill in behind.</p>
+      </div>
+      <button type="button" class="zoom" aria-label="Enlarge: Pizza toppings arriving one by one: eight with pictures, eight still showing a first letter."><img src="shots/streaming.webp" alt="Pizza toppings arriving one by one: eight with pictures, eight still showing a first letter." loading="lazy"></button>
+    </li>
+    <li id="collection-preview">
+      <p class="date">23 Dec</p>
+      <div>
+        <h3>A closer look at each anime</h3>
+        <p>The collection preview was a plain grid that hid scores behind a second view. Each title now shows large beside the grid with its rank, details and score, on a panel colored from its artwork.</p>
+      </div>
+      <button type="button" class="zoom" aria-label="Enlarge: Highest rated anime: a large cover of Frieren with rank 1 and score 9.24 beside a grid of 25 covers."><img src="shots/preview.webp" alt="Highest rated anime: a large cover of Frieren with rank 1 and score 9.24 beside a grid of 25 covers." loading="lazy"></button>
+    </li></ol>
+    
+    <details>
+      <summary>10 commits behind this chapter</summary>
+      <ul><li><span>22 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/335b5ddb7ef966aac7b4209886474e55dfbfd95d">feat: add an API route that lists items for any category</a></li><li><span>23 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/721f30c1129d55cd776cc181e55bdea9df930a34">feat: rank a list for any category</a></li><li><span>23 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/9a83062cf293c9dae76be043ea66aec239d29267">test: cover custom lists, shared links and gaps in the main flows</a></li><li><span>23 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/fefacfb52567f23e131db18c9312213355f78999">feat: show a custom list while it is being written</a></li><li><span>23 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/9d0a6e70d7811ee158cd4b14f2d439c8cf149dd1">fix: scroll a streaming list inside its own box</a></li><li><span>23 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/ddba8c85eb49ffd736903878c4f3e7a47525c75d">fix: adapt the download options to small screens</a></li><li><span>23 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/bd109678f1447a728ddf0da79134d310934d37da">fix: load every title when previewing the current season</a></li><li><span>23 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/c4f221f2607cae38bc36e2ed83380c3719abfe04">feat: redesign the collection preview around the picked title</a></li><li><span>23 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/94f15ddc08643d44a08a18eb6388e1e8c1fb2cb1">feat: leave continuing shows out of seasons by default</a></li><li><span>23 Dec</span><a href="https://github.com/doodlehead/Tierlist/commit/c4689ea9162af009a72c62e87c76b3c9a7fb0165">feat: let people choose the picture for an item</a></li></ul>
+      <p>Pull requests: <a href="https://github.com/doodlehead/Tierlist/pull/22">22</a>, <a href="https://github.com/doodlehead/Tierlist/pull/23">23</a>, <a href="https://github.com/doodlehead/Tierlist/pull/24">24</a>, <a href="https://github.com/doodlehead/Tierlist/pull/25">25</a>, <a href="https://github.com/doodlehead/Tierlist/pull/27">27</a></p>
+    </details>
+  </section>
+
+  <section id="technology" aria-labelledby="technology-title">
+    <h2 id="technology-title">What it ran on</h2>
+    <p class="intro">Each column shows how a chapter ended. Mint is still in use.</p>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="technology-title">
+  <table>
+    <thead>
+      <tr><td></td><th scope="colgroup" colspan="1">2020</th><th scope="colgroup" colspan="1">2025</th><th scope="colgroup" colspan="4">2026</th></tr>
+      <tr><td></td><th scope="col">May–Jun</th><th scope="col">Mar</th><th scope="col">18–19 Dec</th><th scope="col">20–21 Dec</th><th scope="col">21–22 Dec</th><th scope="col">22–23 Dec</th></tr>
+    </thead>
+    <tbody>
+      <tr class="sizes"><th scope="row">Lines of code</th><td><span class="bar" style="height:14px"></span><b>1,806</b></td><td><span class="bar" style="height:16px"></span><b>2,009</b></td><td><span class="bar" style="height:23px"></span><b>3,022</b></td><td><span class="bar" style="height:55px"></span><b>7,092</b></td><td><span class="bar" style="height:75px"></span><b>9,672</b></td><td><span class="bar" style="height:96px"></span><b>12,394</b></td></tr>
+      <tr><th scope="row">TV casts</th><td colspan="1"><span class="span">TheTVDB + Firebase</span></td><td colspan="5"><span class="span current">TVmaze</span></td></tr><tr><th scope="row">Anime and manga</th><td colspan="2"><span class="span">Jikan</span></td><td colspan="4"><span class="span current">Tenrai</span></td></tr><tr><th scope="row">Games</th><td></td><td></td><td></td><td colspan="3"><span class="span current">IGDB</span></td></tr><tr><th scope="row">Any category</th><td></td><td></td><td></td><td></td><td></td><td colspan="1"><span class="span current">Gemma 4 + Wikipedia</span></td></tr><tr><th scope="row">Build</th><td colspan="1"><span class="span">Create React App</span></td><td colspan="3"><span class="span">Vite 6</span></td><td colspan="2"><span class="span current">Vite 8</span></td></tr><tr><th scope="row">Material UI</th><td colspan="1"><span class="span">4</span></td><td colspan="1"><span class="span">6</span></td><td colspan="4"><span class="span current">9</span></td></tr><tr><th scope="row">Browser tests</th><td></td><td></td><td colspan="4"><span class="span current">Playwright</span></td></tr><tr><th scope="row">Hosting</th><td colspan="1"><span class="span">GitHub Pages</span></td><td colspan="5"><span class="span current">Vercel</span></td></tr>
+    </tbody>
+  </table></div>
+  </section>
+
+  <section id="wishes" aria-labelledby="wishes-title">
+    <h2 id="wishes-title">The 2020 wish list</h2>
+    <p class="intro">The last README of 2020 ended with things to do one day. 8 of these 11 are done, all in December 2026.</p>
+    <ul><li class="done"><q>Customizable tiers, add/remove and rename</q><span><a href="https://github.com/doodlehead/Tierlist/commit/2b66a3b9a38cabde415881800c3d5ecebc0a9663">Editable tiers</a>, 19 December 2026</span></li><li class="done"><q>Customizable appearance of the list</q><span><a href="https://github.com/doodlehead/Tierlist/commit/ac470255ee48ed8223f2d5d34088d163000d0761">Tier colors</a>, 19 December 2026</span></li><li class="done"><q>Fast tier assignment using right-click</q><span><a href="https://github.com/doodlehead/Tierlist/commit/0fc2e4b738937dc6ebc09b713a3136e8965f1253">Quick assign</a>, 19 December 2026</span></li><li class="done"><q>Automated testing?</q><span><a href="https://github.com/doodlehead/Tierlist/commit/2b66a3b9a38cabde415881800c3d5ecebc0a9663">Playwright</a>, 19 December 2026</span></li><li class="done"><q>Use CI + CD?</q><span><a href="https://github.com/doodlehead/Tierlist/commit/2b66a3b9a38cabde415881800c3d5ecebc0a9663">GitHub Actions</a>, 19 December 2026</span></li><li class="done"><q>Manage/delete old localStorage data?</q><span><a href="https://github.com/doodlehead/Tierlist/commit/4574e19fb6e94b0c5e4f111a573965cd1a5f98f5">Saved lists</a>, 21 December 2026</span></li><li class="done"><q>How to handle the refresh use-case?</q><span><a href="https://github.com/doodlehead/Tierlist/commit/78b6e3e41955525d1b5bf738b2c8e319871943a7">Title addresses</a>, 22 December 2026</span></li><li class="done"><q>“Fork” a tierlist</q><span><a href="https://github.com/doodlehead/Tierlist/commit/78b6e3e41955525d1b5bf738b2c8e319871943a7">Make your own</a>, 22 December 2026</span></li><li><q>Custom images upload</q><span>Still open</span></li><li><q>“Show more” for search results</q><span>Still open</span></li><li><q>Progressive Web App?</q><span>Still open</span></li></ul>
+  </section>
+</main>
+<footer>
+  <p>Up to date with <a href="https://github.com/doodlehead/Tierlist/commits/master">the commits</a> of 23 December 2026. Screenshots come from real builds with sample rankings. Data sources that no longer answer were replaced with stand-ins. Versions from March 2025 on open one save, stored exactly as the June 2020 app wrote it.</p>
+</footer>
+<dialog id="viewer" aria-label="Screenshot"><button type="button" id="close">Close</button><img alt=""></dialog>
+<script src="page.js"></script>
+</body>
+</html>

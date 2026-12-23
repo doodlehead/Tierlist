@@ -62,6 +62,10 @@ The unranked tray sits above your tiers. Tap a portrait for Quick Assign, or hol
 - TV data from [TVMaze](https://www.tvmaze.com/api), anime and manga from [Tenrai](https://api.tenrai.org/documentation), games from [IGDB](https://www.igdb.com/)
 - UI designed using Impeccable
 
+## History
+
+The app started in 2020 and has been rebuilt since. [The history page](docs/history/) follows it through screenshots of every era, and explains how to add the next milestone.
+
 ## Run it locally
 
 Needs Node 26 and pnpm 12.30.1.

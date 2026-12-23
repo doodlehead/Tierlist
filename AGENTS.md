@@ -41,6 +41,8 @@ commands from the repository root.
   reads them. It needs `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_AUTH_TOKEN`, with
   `AI_GATEWAY_API_KEY` as the backup. Its free limits are small, so mock it in
   tests and repeated checks.
+- The project history page lives in `docs/history/`. Its README explains how to
+  add a milestone.
 - Read `PRODUCT.md` and `DESIGN.md` before changing the UI.
 - Follow nearby component and styling patterns. Reuse Material UI components
   and the shared colors and tile sizes in `src/App.css`.
