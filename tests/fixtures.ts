@@ -121,8 +121,7 @@ export async function openBoard(
   kind: "TV show" | "Anime" | "Manga" | "Games" = "TV show",
 ) {
   if (kind !== "TV show") {
-    await page.getByRole("combobox").click();
-    await page.getByRole("option", { name: kind }).click();
+    await page.getByRole("button", { name: kind, exact: true }).click();
   }
   const search = page.getByPlaceholder("Search");
   await search.fill("Orbit");

@@ -27,6 +27,7 @@ import { useSavedLists } from "../components/SavedLists/useSavedLists";
 import { clearDraft } from "../saves/drafts";
 import { loadBoard as loadSave } from "../saves/storage";
 import {
+  categories,
   MISSING_IMAGE_PLACEHOLDER,
   SearchType,
   type ResultItem,
@@ -35,6 +36,7 @@ import { prefetchCollections } from "../utils/animeQueries";
 import { suggestions } from "../utils/suggestedSearches";
 import { castQuery, titleInfoQuery } from "../utils/castQuery";
 import { searchMedia } from "../utils/media";
+import { searchProblem } from "../utils/searchTerm";
 import { titleMediaId } from "../utils/mediaIds";
 import { parseTitlePath } from "../utils/paths";
 import {
@@ -51,12 +53,6 @@ const Tierlist = lazy(loadBoard);
 // Rendering the board tries again and reports a failure.
 const preloadBoard = () => void loadBoard().catch(() => {});
 
-const categories = {
-  [SearchType.Game]: "games",
-  [SearchType.TVshow]: "TV shows",
-  [SearchType.Anime]: "anime",
-  [SearchType.Manga]: "manga",
-};
 const collapsedSuggestions = 6;
 
 // Going forward to a resumed save must not bring back an older version of it.
@@ -311,12 +307,12 @@ export default function ListMaker({ start }: Props) {
                   Choose a title, then drag your favorite characters into tiers.
                 </p>
                 <SearchBar
-                  key={type}
                   searchType={type}
                   onChangeSearchType={(next) => {
                     if (next === type) return;
                     setType(next);
-                    setTerm("");
+                    // The same search carries over when the new type allows it.
+                    if (searchProblem(next, term)) setTerm("");
                     setExpanded(false);
                     setSelected(undefined);
                   }}
@@ -388,6 +384,7 @@ export default function ListMaker({ start }: Props) {
                 {canExpand && (
                   <Button
                     className="more"
+                    aria-expanded={expanded}
                     onClick={() => setExpanded(!expanded)}
                   >
                     {expanded ? "Show fewer" : "More suggestions"}

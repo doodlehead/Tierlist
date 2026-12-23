@@ -5,6 +5,14 @@ export enum SearchType {
   Game = "Game",
 }
 
+// How each type reads in a sentence.
+export const categories: Record<SearchType, string> = {
+  [SearchType.Game]: "games",
+  [SearchType.TVshow]: "TV shows",
+  [SearchType.Anime]: "anime",
+  [SearchType.Manga]: "manga",
+};
+
 export interface ResultItem {
   id: number;
   label: string;

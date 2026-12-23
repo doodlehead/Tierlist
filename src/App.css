@@ -74,7 +74,6 @@ button:focus-visible,
 .lookup form,
 .formats,
 .formats button,
-.formats .MuiSelect-select,
 .galleryTitle,
 .galleryTitle h2 {
   display: flex;
@@ -231,7 +230,8 @@ h1 {
     font-size: clamp(24px, 7.5vw, 34px);
   }
 }
-@media (min-width: 851px) and (max-height: 780px) {
+/* Keeps the cover titles in view on short laptop screens. */
+@media (min-width: 851px) and (max-height: 840px) {
   .pickerHeader {
     margin: 12px 0;
     gap: 10px;
@@ -287,8 +287,7 @@ h1 {
   gap: 5px;
   padding-left: 13px;
 }
-.formats button,
-.formats .MuiInput-root {
+.formats button {
   background: var(--tab);
   border-radius: 13px 13px 0 0;
   height: 46px;
@@ -301,20 +300,9 @@ h1 {
 .formats button:hover {
   background: var(--tab-hover);
 }
-.formats .MuiInput-root {
+.formats button[aria-pressed="true"] {
   background: var(--mint);
   color: var(--on-mint);
-  padding-right: 10px;
-}
-.formats .MuiSelect-icon {
-  color: var(--on-mint);
-}
-.formats .MuiSelect-select {
-  gap: 8px;
-  height: 100%;
-}
-.formats .MuiInput-root:focus-within {
-  outline: 3px solid var(--ink);
 }
 .formats svg {
   font-size: 22px;
@@ -398,15 +386,11 @@ h1 {
     padding-left: 5px;
     gap: 3px;
   }
-  .formats button,
-  .formats .MuiInput-root {
+  .formats button {
     padding: 0 9px;
     font-size: 14px;
     gap: 4px;
     height: 44px;
-  }
-  .formats .MuiSelect-select {
-    gap: 4px;
   }
   .formats svg {
     font-size: 18px;
@@ -456,12 +440,11 @@ h1 {
   text-decoration-color: currentColor;
 }
 @media (max-width: 430px) {
-  .formats svg:not(.MuiSelect-icon) {
+  .formats svg {
     display: none;
   }
-  .formats button,
-  .formats .MuiInput-root {
-    padding-inline: 6px;
+  .formats button {
+    padding-inline: 12px;
   }
 }
 @media (max-width: 365px) {
@@ -469,6 +452,9 @@ h1 {
     font-size: 16px;
     gap: 5px;
     white-space: nowrap;
+  }
+  .formats button {
+    padding-inline: 9px;
   }
   .masthead .MuiButton-endIcon,
   .lookup form > svg {
