@@ -55,12 +55,17 @@ test("download options control the exported image", async ({ page }) => {
   expect(await previewShows(page, bottom)).toBe(true);
   const height = async () =>
     Number(/× (\d+) px/.exec((await size.textContent()) ?? "")?.[1]);
-  const full = await height();
-
-  await dialog.getByRole("checkbox", { name: "Unranked (1)" }).uncheck();
-  await expect(download).toBeEnabled();
   const ranked = await height();
-  expect(ranked).toBeLessThan(full);
+
+  // Unranked characters are left out unless someone asks for them.
+  const unranked = dialog.getByRole("checkbox", { name: "Unranked (1)" });
+  await expect(unranked).not.toBeChecked();
+  await unranked.check();
+  await expect(download).toBeEnabled();
+  expect(await height()).toBeGreaterThan(ranked);
+  await unranked.uncheck();
+  await expect(download).toBeEnabled();
+  expect(await height()).toBe(ranked);
   await dialog.getByRole("checkbox", { name: "Empty tiers (6)" }).uncheck();
   await expect(download).toBeEnabled();
   const compact = await height();
