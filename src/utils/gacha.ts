@@ -1,5 +1,11 @@
 import type { CharacterDragItem } from "./characterSchema";
+import * as filters from "./gachaFilters";
 import { igdbImage } from "./igdb";
+import type { RosterControls, Traits } from "./rosterFilters";
+
+export interface RosterCharacter extends CharacterDragItem {
+  traits?: Traits;
+}
 
 interface GachaGame {
   // Saves and shared links use these IDs, so never change or reuse one.
@@ -10,7 +16,9 @@ interface GachaGame {
   // Other names people search for.
   aliases: string[];
   // Each roster is its own download. `pnpm rosters` writes them.
-  load: () => Promise<{ default: CharacterDragItem[] }>;
+  load: () => Promise<{ default: RosterCharacter[] }>;
+  // How its players sort and filter.
+  controls: RosterControls;
 }
 
 export const gachaGames: GachaGame[] = [
@@ -21,6 +29,7 @@ export const gachaGames: GachaGame[] = [
     detail: "2020 · HoYoverse",
     aliases: ["gi", "yuanshen"],
     load: () => import("../rosters/genshin-impact.json"),
+    controls: filters.genshinImpact,
   },
   {
     id: 2,
@@ -29,6 +38,7 @@ export const gachaGames: GachaGame[] = [
     detail: "2023 · HoYoverse",
     aliases: ["hsr"],
     load: () => import("../rosters/honkai-star-rail.json"),
+    controls: filters.honkaiStarRail,
   },
   {
     id: 3,
@@ -37,6 +47,7 @@ export const gachaGames: GachaGame[] = [
     detail: "2024 · HoYoverse",
     aliases: ["zzz"],
     load: () => import("../rosters/zenless-zone-zero.json"),
+    controls: filters.zenlessZoneZero,
   },
   {
     id: 4,
@@ -45,6 +56,7 @@ export const gachaGames: GachaGame[] = [
     detail: "2024 · Kuro Games",
     aliases: ["wuwa", "ww"],
     load: () => import("../rosters/wuthering-waves.json"),
+    controls: filters.wutheringWaves,
   },
   {
     id: 5,
@@ -53,6 +65,7 @@ export const gachaGames: GachaGame[] = [
     detail: "2015 · Aniplex",
     aliases: ["fgo"],
     load: () => import("../rosters/fate-grand-order.json"),
+    controls: filters.fateGrandOrder,
   },
   {
     id: 6,
@@ -61,6 +74,7 @@ export const gachaGames: GachaGame[] = [
     detail: "2019 · Hypergryph",
     aliases: ["ak"],
     load: () => import("../rosters/arknights.json"),
+    controls: filters.arknights,
   },
   {
     id: 7,
@@ -69,6 +83,7 @@ export const gachaGames: GachaGame[] = [
     detail: "2021 · Nexon",
     aliases: ["ba"],
     load: () => import("../rosters/blue-archive.json"),
+    controls: filters.blueArchive,
   },
   {
     id: 8,
@@ -77,6 +92,7 @@ export const gachaGames: GachaGame[] = [
     detail: "2022 · Shift Up",
     aliases: [],
     load: () => import("../rosters/nikke.json"),
+    controls: filters.nikke,
   },
 ];
 

@@ -1,317 +1,65 @@
 [
-  {
-    "id": 1402,
-    "name": "Yangyang",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_1_UI.webp"
-  },
-  {
-    "id": 1202,
-    "name": "Chixia",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_2_UI.webp"
-  },
-  {
-    "id": 1503,
-    "name": "Verina",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_3_UI.webp"
-  },
-  {
-    "id": 1501,
-    "name": "Rover: Spectro",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_4_UI.webp"
-  },
-  {
-    "id": 1102,
-    "name": "Sanhua",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_7_UI.webp"
-  },
-  {
-    "id": 1601,
-    "name": "Taoqi",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_9_UI.webp"
-  },
-  {
-    "id": 1103,
-    "name": "Baizhi",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_6_UI.webp"
-  },
-  {
-    "id": 1203,
-    "name": "Encore",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_8_UI.webp"
-  },
-  {
-    "id": 1602,
-    "name": "Danjin",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_10_UI.webp"
-  },
-  {
-    "id": 1403,
-    "name": "Aalto",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_12_UI.webp"
-  },
-  {
-    "id": 1404,
-    "name": "Jiyan",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_11_UI.webp"
-  },
-  {
-    "id": 1204,
-    "name": "Mortefi",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_13_UI.webp"
-  },
-  {
-    "id": 1603,
-    "name": "Camellya",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_29_UI.webp"
-  },
-  {
-    "id": 1301,
-    "name": "Calcharo",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_18_UI.webp"
-  },
-  {
-    "id": 1302,
-    "name": "Yinlin",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_17_UI.webp"
-  },
-  {
-    "id": 1104,
-    "name": "Lingyang",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_14_UI.webp"
-  },
-  {
-    "id": 1303,
-    "name": "Yuanwu",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_15_UI.webp"
-  },
-  {
-    "id": 1604,
-    "name": "Rover: Havoc",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_5_UI.webp"
-  },
-  {
-    "id": 1405,
-    "name": "Jianxin",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_23_UI.webp"
-  },
-  {
-    "id": 1304,
-    "name": "Jinhsi",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_24_UI.webp"
-  },
-  {
-    "id": 1305,
-    "name": "Xiangli Yao",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_25_UI.webp"
-  },
-  {
-    "id": 1205,
-    "name": "Changli",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_26_UI.webp"
-  },
-  {
-    "id": 1105,
-    "name": "Zhezhi",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_27_UI.webp"
-  },
-  {
-    "id": 1504,
-    "name": "Lumi",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_30_UI.webp"
-  },
-  {
-    "id": 1106,
-    "name": "Youhu",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_31_UI.webp"
-  },
-  {
-    "id": 1505,
-    "name": "Shorekeeper",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_28_UI.webp"
-  },
-  {
-    "id": 1606,
-    "name": "Roccia",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_33_UI.webp"
-  },
-  {
-    "id": 1107,
-    "name": "Carlotta",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_32_UI.webp"
-  },
-  {
-    "id": 1206,
-    "name": "Brant",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_44_UI.webp"
-  },
-  {
-    "id": 1506,
-    "name": "Phoebe",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_45_UI.webp"
-  },
-  {
-    "id": 1406,
-    "name": "Rover: Aero",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_4_UI.webp"
-  },
-  {
-    "id": 1607,
-    "name": "Cantarella",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_34_UI.webp"
-  },
-  {
-    "id": 1407,
-    "name": "Ciaccona",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_37_UI.webp"
-  },
-  {
-    "id": 1507,
-    "name": "Zani",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_38_UI.webp"
-  },
-  {
-    "id": 1207,
-    "name": "Lupa",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_46_UI.webp"
-  },
-  {
-    "id": 1608,
-    "name": "Phrolova",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_41_UI.webp"
-  },
-  {
-    "id": 1409,
-    "name": "Cartethyia",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_40_UI.webp"
-  },
-  {
-    "id": 1306,
-    "name": "Augusta",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_51_UI.webp"
-  },
-  {
-    "id": 1410,
-    "name": "Iuno",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_48_UI.webp"
-  },
-  {
-    "id": 1307,
-    "name": "Buling",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_58_UI.webp"
-  },
-  {
-    "id": 1208,
-    "name": "Galbrena",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_55_UI.webp"
-  },
-  {
-    "id": 1508,
-    "name": "Chisa",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_57_UI.webp"
-  },
-  {
-    "id": 1411,
-    "name": "Qiuyuan",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_56_UI.webp"
-  },
-  {
-    "id": 1509,
-    "name": "Lynae",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_60_UI.webp"
-  },
-  {
-    "id": 1209,
-    "name": "Mornye",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_61_UI.webp"
-  },
-  {
-    "id": 1510,
-    "name": "Luuk Herssen",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_54_UI.webp"
-  },
-  {
-    "id": 1210,
-    "name": "Aemeath",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_53_UI.webp"
-  },
-  {
-    "id": 1412,
-    "name": "Sigrika",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_65_UI.webp"
-  },
-  {
-    "id": 1211,
-    "name": "Denia",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_64_UI.webp"
-  },
-  {
-    "id": 1308,
-    "name": "Rebecca",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_69_UI.webp"
-  },
-  {
-    "id": 1109,
-    "name": "Lucilla",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_66_UI.webp"
-  },
-  {
-    "id": 1511,
-    "name": "Lucy",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_68_UI.webp"
-  },
-  {
-    "id": 1108,
-    "name": "Hiyuki",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_67_UI.webp"
-  },
-  {
-    "id": 1309,
-    "name": "Rover: Electro",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_4_UI.webp"
-  },
-  {
-    "id": 1610,
-    "name": "Yangyang: Xuanling",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_70_UI.webp"
-  },
-  {
-    "id": 1110,
-    "name": "Suisui",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_71_UI.webp"
-  },
-  {
-    "id": 1413,
-    "name": "Qingxiao",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_73_UI.webp"
-  },
-  {
-    "id": 1311,
-    "name": "Hsin",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_75_UI.webp"
-  },
-  {
-    "id": 1212,
-    "name": "Jingran",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_74_UI.webp"
-  },
-  {
-    "id": 1312,
-    "name": "Suoming",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_76_UI.webp"
-  },
-  {
-    "id": 1512,
-    "name": "Lily",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_77_UI.webp"
-  },
-  {
-    "id": 1513,
-    "name": "Lucielle",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_79_UI.webp"
-  },
-  {
-    "id": 1213,
-    "name": "Anna",
-    "imageUrl": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_78_UI.webp"
-  }
+{"id":1309,"name":"Rover: Electro","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_4_UI.webp","traits":{"attribute":"Electro","rarity":5,"weapon":"Sword","role":["Concerto Efficiency"],"damage":["Resonance Skill"],"mechanic":["Electro Flare"],"released":1}},
+{"id":1501,"name":"Rover: Spectro","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_4_UI.webp","traits":{"attribute":"Spectro","rarity":5,"weapon":"Sword","role":["Concerto Efficiency"],"released":1}},
+{"id":1406,"name":"Rover: Aero","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_4_UI.webp","traits":{"attribute":"Aero","rarity":5,"weapon":"Sword","role":["Support and Healer"],"damage":["Resonance Skill"],"mechanic":["Aero Erosion"],"released":2}},
+{"id":1604,"name":"Rover: Havoc","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_5_UI.webp","traits":{"attribute":"Havoc","rarity":5,"weapon":"Sword","role":["Main Damage Dealer"],"released":2}},
+{"id":1202,"name":"Chixia","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_2_UI.webp","traits":{"attribute":"Fusion","rarity":4,"weapon":"Pistols","role":["Main Damage Dealer"],"released":3}},
+{"id":1402,"name":"Yangyang","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_1_UI.webp","traits":{"attribute":"Aero","rarity":4,"weapon":"Sword","role":["Concerto Efficiency"],"released":4}},
+{"id":1103,"name":"Baizhi","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_6_UI.webp","traits":{"attribute":"Glacio","rarity":4,"weapon":"Rectifier","role":["Support and Healer"],"released":5}},
+{"id":1403,"name":"Aalto","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_12_UI.webp","traits":{"attribute":"Aero","rarity":4,"weapon":"Pistols","role":["Concerto Efficiency"],"released":6}},
+{"id":1601,"name":"Taoqi","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_9_UI.webp","traits":{"attribute":"Havoc","rarity":4,"weapon":"Broadblade","role":["Support and Healer"],"damage":["Resonance Liberation"],"released":7}},
+{"id":1203,"name":"Encore","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_8_UI.webp","traits":{"attribute":"Fusion","rarity":5,"weapon":"Rectifier","role":["Main Damage Dealer"],"damage":["Basic Attack"],"released":8}},
+{"id":1204,"name":"Mortefi","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_13_UI.webp","traits":{"attribute":"Fusion","rarity":4,"weapon":"Pistols","role":["Concerto Efficiency"],"damage":["Resonance Liberation"],"released":9}},
+{"id":1503,"name":"Verina","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_3_UI.webp","traits":{"attribute":"Spectro","rarity":5,"weapon":"Rectifier","role":["Support and Healer"],"released":10}},
+{"id":1405,"name":"Jianxin","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_23_UI.webp","traits":{"attribute":"Aero","rarity":5,"weapon":"Gauntlets","role":["Support and Healer"],"damage":["Heavy Attack"],"released":11}},
+{"id":1102,"name":"Sanhua","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_7_UI.webp","traits":{"attribute":"Glacio","rarity":4,"weapon":"Sword","role":["Concerto Efficiency"],"released":12}},
+{"id":1602,"name":"Danjin","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_10_UI.webp","traits":{"attribute":"Havoc","rarity":4,"weapon":"Sword","role":["Concerto Efficiency"],"released":14}},
+{"id":1104,"name":"Lingyang","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_14_UI.webp","traits":{"attribute":"Glacio","rarity":5,"weapon":"Gauntlets","role":["Main Damage Dealer"],"released":15}},
+{"id":1301,"name":"Calcharo","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_18_UI.webp","traits":{"attribute":"Electro","rarity":5,"weapon":"Broadblade","role":["Main Damage Dealer"],"damage":["Resonance Liberation"],"released":16}},
+{"id":1303,"name":"Yuanwu","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_15_UI.webp","traits":{"attribute":"Electro","rarity":4,"weapon":"Gauntlets","role":["Concerto Efficiency"],"released":17}},
+{"id":1404,"name":"Jiyan","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_11_UI.webp","traits":{"attribute":"Aero","rarity":5,"weapon":"Broadblade","role":["Main Damage Dealer"],"damage":["Heavy Attack"],"released":18}},
+{"id":1302,"name":"Yinlin","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_17_UI.webp","traits":{"attribute":"Electro","rarity":5,"weapon":"Rectifier","role":["Concerto Efficiency"],"damage":["Resonance Skill"],"released":19}},
+{"id":1304,"name":"Jinhsi","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_24_UI.webp","traits":{"attribute":"Spectro","rarity":5,"weapon":"Broadblade","role":["Main Damage Dealer"],"damage":["Resonance Skill"],"mechanic":["Unison"],"released":20}},
+{"id":1205,"name":"Changli","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_26_UI.webp","traits":{"attribute":"Fusion","rarity":5,"weapon":"Sword","role":["Main Damage Dealer"],"damage":["Resonance Skill"],"released":21}},
+{"id":1105,"name":"Zhezhi","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_27_UI.webp","traits":{"attribute":"Glacio","rarity":5,"weapon":"Rectifier","role":["Concerto Efficiency"],"damage":["Basic Attack"],"released":22}},
+{"id":1305,"name":"Xiangli Yao","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_25_UI.webp","traits":{"attribute":"Electro","rarity":5,"weapon":"Gauntlets","role":["Main Damage Dealer"],"damage":["Resonance Liberation"],"released":23}},
+{"id":1505,"name":"Shorekeeper","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_28_UI.webp","traits":{"attribute":"Spectro","rarity":5,"weapon":"Rectifier","role":["Support and Healer"],"released":24}},
+{"id":1106,"name":"Youhu","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_31_UI.webp","traits":{"attribute":"Glacio","rarity":4,"weapon":"Gauntlets","role":["Support and Healer"],"damage":["Resonance Skill"],"released":25}},
+{"id":1603,"name":"Camellya","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_29_UI.webp","traits":{"attribute":"Havoc","rarity":5,"weapon":"Sword","role":["Main Damage Dealer","Concerto Efficiency"],"damage":["Basic Attack"],"released":26}},
+{"id":1504,"name":"Lumi","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_30_UI.webp","traits":{"attribute":"Electro","rarity":4,"weapon":"Broadblade","role":["Main Damage Dealer"],"damage":["Basic Attack"],"released":27}},
+{"id":1107,"name":"Carlotta","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_32_UI.webp","traits":{"attribute":"Glacio","rarity":5,"weapon":"Pistols","role":["Main Damage Dealer"],"damage":["Resonance Skill"],"released":28}},
+{"id":1606,"name":"Roccia","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_33_UI.webp","traits":{"attribute":"Havoc","rarity":5,"weapon":"Gauntlets","role":["Concerto Efficiency"],"damage":["Heavy Attack"],"released":29}},
+{"id":1506,"name":"Phoebe","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_45_UI.webp","traits":{"attribute":"Spectro","rarity":5,"weapon":"Rectifier","role":["Main Damage Dealer","Concerto Efficiency"],"mechanic":["Spectro Frazzle"],"released":30}},
+{"id":1206,"name":"Brant","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_44_UI.webp","traits":{"attribute":"Fusion","rarity":5,"weapon":"Sword","role":["Support and Healer"],"damage":["Basic Attack"],"released":31}},
+{"id":1607,"name":"Cantarella","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_34_UI.webp","traits":{"attribute":"Havoc","rarity":5,"weapon":"Rectifier","role":["Support and Healer","Concerto Efficiency"],"damage":["Basic Attack"],"released":32}},
+{"id":1507,"name":"Zani","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_38_UI.webp","traits":{"attribute":"Spectro","rarity":5,"weapon":"Gauntlets","role":["Main Damage Dealer"],"damage":["Heavy Attack"],"mechanic":["Spectro Frazzle"],"released":33}},
+{"id":1407,"name":"Ciaccona","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_37_UI.webp","traits":{"attribute":"Aero","rarity":5,"weapon":"Pistols","role":["Concerto Efficiency"],"mechanic":["Aero Erosion"],"released":34}},
+{"id":1409,"name":"Cartethyia","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_40_UI.webp","traits":{"attribute":"Aero","rarity":5,"weapon":"Sword","role":["Main Damage Dealer"],"mechanic":["Aero Erosion"],"released":35}},
+{"id":1207,"name":"Lupa","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_46_UI.webp","traits":{"attribute":"Fusion","rarity":5,"weapon":"Broadblade","role":["Concerto Efficiency"],"damage":["Resonance Liberation"],"released":36}},
+{"id":1608,"name":"Phrolova","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_41_UI.webp","traits":{"attribute":"Havoc","rarity":5,"weapon":"Rectifier","role":["Main Damage Dealer"],"damage":["Resonance Skill"],"released":37}},
+{"id":1306,"name":"Augusta","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_51_UI.webp","traits":{"attribute":"Electro","rarity":5,"weapon":"Broadblade","role":["Main Damage Dealer"],"damage":["Heavy Attack"],"released":38}},
+{"id":1410,"name":"Iuno","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_48_UI.webp","traits":{"attribute":"Aero","rarity":5,"weapon":"Gauntlets","role":["Support and Healer","Concerto Efficiency"],"damage":["Resonance Liberation"],"released":39}},
+{"id":1208,"name":"Galbrena","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_55_UI.webp","traits":{"attribute":"Fusion","rarity":5,"weapon":"Pistols","role":["Main Damage Dealer"],"damage":["Heavy Attack"],"released":40}},
+{"id":1411,"name":"Qiuyuan","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_56_UI.webp","traits":{"attribute":"Aero","rarity":5,"weapon":"Sword","role":["Concerto Efficiency"],"damage":["Heavy Attack"],"released":41}},
+{"id":1508,"name":"Chisa","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_57_UI.webp","traits":{"attribute":"Havoc","rarity":5,"weapon":"Broadblade","role":["Support and Healer"],"damage":["Resonance Liberation"],"mechanic":["Havoc Bane"],"released":42}},
+{"id":1307,"name":"Buling","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_58_UI.webp","traits":{"attribute":"Electro","rarity":4,"weapon":"Rectifier","role":["Support and Healer"],"mechanic":["Electro Flare"],"released":43}},
+{"id":1509,"name":"Lynae","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_60_UI.webp","traits":{"attribute":"Spectro","rarity":5,"weapon":"Pistols","role":["Concerto Efficiency"],"damage":["Basic Attack"],"mechanic":["Tune Rupture","Tune Strain"],"released":44}},
+{"id":1209,"name":"Mornye","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_61_UI.webp","traits":{"attribute":"Fusion","rarity":5,"weapon":"Broadblade","role":["Support and Healer"],"mechanic":["Tune Rupture","Tune Strain"],"released":45}},
+{"id":1210,"name":"Aemeath","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_53_UI.webp","traits":{"attribute":"Fusion","rarity":5,"weapon":"Sword","role":["Main Damage Dealer"],"damage":["Resonance Liberation"],"mechanic":["Tune Rupture","Fusion Burst"],"released":46}},
+{"id":1510,"name":"Luuk Herssen","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_54_UI.webp","traits":{"attribute":"Spectro","rarity":5,"weapon":"Gauntlets","role":["Main Damage Dealer"],"damage":["Basic Attack"],"mechanic":["Tune Strain"],"released":47}},
+{"id":1412,"name":"Sigrika","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_65_UI.webp","traits":{"attribute":"Aero","rarity":5,"weapon":"Gauntlets","role":["Main Damage Dealer"],"damage":["Echo Skill"],"released":48}},
+{"id":1108,"name":"Hiyuki","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_67_UI.webp","traits":{"attribute":"Glacio","rarity":5,"weapon":"Sword","role":["Main Damage Dealer"],"damage":["Resonance Liberation"],"mechanic":["Glacio Chafe"],"released":50}},
+{"id":1211,"name":"Denia","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_64_UI.webp","traits":{"attribute":"Fusion","rarity":5,"weapon":"Rectifier","role":["Concerto Efficiency"],"damage":["Resonance Liberation"],"mechanic":["Fusion Burst","Tune Strain"],"released":51}},
+{"id":1308,"name":"Rebecca","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_69_UI.webp","traits":{"attribute":"Electro","rarity":5,"weapon":"Pistols","role":["Concerto Efficiency"],"damage":["Basic Attack"],"mechanic":["Hack"],"released":52}},
+{"id":1511,"name":"Lucy","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_68_UI.webp","traits":{"attribute":"Spectro","rarity":5,"weapon":"Pistols","role":["Main Damage Dealer"],"damage":["Heavy Attack"],"mechanic":["Hack"],"released":53}},
+{"id":1109,"name":"Lucilla","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_66_UI.webp","traits":{"attribute":"Glacio","rarity":5,"weapon":"Rectifier","role":["Concerto Efficiency"],"damage":["Basic Attack","Echo Skill"],"mechanic":["Glacio Chafe"],"released":54}},
+{"id":1610,"name":"Yangyang: Xuanling","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_70_UI.webp","traits":{"attribute":"Havoc","rarity":5,"weapon":"Sword","role":["Main Damage Dealer"],"damage":["Heavy Attack"],"mechanic":["Havoc Bane"],"released":55}},
+{"id":1110,"name":"Suisui","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_71_UI.webp","traits":{"attribute":"Glacio","rarity":5,"weapon":"Rectifier","role":["Support and Healer"],"mechanic":["Glacio Chafe"],"released":56}},
+{"id":1413,"name":"Qingxiao","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_73_UI.webp","traits":{"attribute":"Aero","rarity":5,"weapon":"Sword","role":["Main Damage Dealer"],"mechanic":["Tune Strain"],"released":57}},
+{"id":1212,"name":"Jingran","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_74_UI.webp","traits":{"attribute":"Fusion","rarity":5,"weapon":"Broadblade","role":["Main Damage Dealer"],"damage":["Heavy Attack"],"released":58}},
+{"id":1311,"name":"Hsin","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_75_UI.webp","traits":{"attribute":"Electro","rarity":5,"weapon":"Rectifier","role":["Main Damage Dealer"],"damage":["Resonance Skill"],"mechanic":["Unison","Electro Flare"],"released":59}},
+{"id":1312,"name":"Suoming","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_76_UI.webp","traits":{"attribute":"Electro","rarity":5,"weapon":"Sword","role":["Concerto Efficiency"],"damage":["Basic Attack"],"mechanic":["Unison"],"released":60}},
+{"id":1512,"name":"Lily","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_77_UI.webp","traits":{"attribute":"Spectro","rarity":5,"weapon":"Pistols","role":["Support and Healer"],"released":61}},
+{"id":1213,"name":"Anna","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_78_UI.webp","traits":{"attribute":"Fusion","rarity":5,"weapon":"Rectifier","role":["Concerto Efficiency"],"damage":["Basic Attack"],"mechanic":["Tune Concord","Tune Rupture"],"released":62}},
+{"id":1513,"name":"Lucielle","imageUrl":"https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_79_UI.webp","traits":{"attribute":"Spectro","rarity":5,"weapon":"Pistols","role":["Support and Healer"],"mechanic":["Tune Rupture","Tune Concord"],"released":63}}
 ]

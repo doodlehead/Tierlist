@@ -1,16 +1,17 @@
 import type { CharacterDragItem } from "../../utils/common";
 
-export type TraySort = "default" | "favorites" | "alphabetical";
-
 const collator = new Intl.Collator(undefined, { numeric: true });
 
 // Sorting only changes how the tray is shown. The board keeps its own order, so
 // Default always brings it back and sorting never counts as an unsaved change.
 export function sortTray(
   items: CharacterDragItem[],
-  sort: TraySort,
+  sort: string,
   favorites?: Map<number, number>,
+  // How a gacha game's own sort compares its characters.
+  compare?: (a: CharacterDragItem, b: CharacterDragItem) => number,
 ) {
+  if (compare) return [...items].sort(compare);
   if (sort === "alphabetical")
     return [...items].sort((a, b) => collator.compare(a.name, b.name));
   if (sort === "favorites" && favorites) {

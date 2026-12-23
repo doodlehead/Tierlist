@@ -35,9 +35,13 @@ commands from the repository root.
   repeats. Keep both formats stable and every old link readable.
 - Gacha games have no provider. `src/utils/gacha.ts` lists the games, and
   `src/rosters/` holds their characters. `pnpm rosters` refreshes them from the
-  sources in `scripts/rosters.ts`, and a daily workflow opens a pull request with
-  any changes. Never change or reuse a game or character ID, since saves and
+  sources in `scripts/rosterSources.ts`, and a daily workflow opens a pull request
+  with any changes. Never change or reuse a game or character ID, since saves and
   shared links hold them.
+- Each roster also holds traits, such as an element or a class.
+  `src/utils/gachaFilters.ts` says how each game sorts and filters by them, in
+  that game's own words and order, and `src/utils/rosterFilters.ts` applies it.
+  Traits stay out of saves, so the tray reads them from the roster.
 - Game requests go through `/api/igdb`. `server/igdb.ts` holds the handler,
   used by `api/igdb.ts` on Vercel and by `vite.config.ts` in development. It
   needs `IGDB_CLIENT_ID` and `IGDB_CLIENT_SECRET`, for example in `.env.local`.

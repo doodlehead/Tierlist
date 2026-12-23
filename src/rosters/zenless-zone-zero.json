@@ -1,327 +1,67 @@
 [
-  {
-    "id": 1011,
-    "name": "Anby",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle01.png"
-  },
-  {
-    "id": 1021,
-    "name": "Nekomata",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle11.png"
-  },
-  {
-    "id": 1031,
-    "name": "Nicole",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle12.png"
-  },
-  {
-    "id": 1041,
-    "name": "Soldier 11",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle05.png"
-  },
-  {
-    "id": 1051,
-    "name": "Yidhari",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle52.png"
-  },
-  {
-    "id": 1061,
-    "name": "Corin",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle09.png"
-  },
-  {
-    "id": 1071,
-    "name": "Caesar",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle25.png"
-  },
-  {
-    "id": 1081,
-    "name": "Billy",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle10.png"
-  },
-  {
-    "id": 1091,
-    "name": "Miyabi",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle13.png"
-  },
-  {
-    "id": 1101,
-    "name": "Koleda",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle14.png"
-  },
-  {
-    "id": 1111,
-    "name": "Anton",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle15.png"
-  },
-  {
-    "id": 1121,
-    "name": "Ben",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle16.png"
-  },
-  {
-    "id": 1131,
-    "name": "Soukaku",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle17.png"
-  },
-  {
-    "id": 1141,
-    "name": "Lycaon",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle18.png"
-  },
-  {
-    "id": 1151,
-    "name": "Lucy",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle27.png"
-  },
-  {
-    "id": 1161,
-    "name": "Lighter",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle26.png"
-  },
-  {
-    "id": 1171,
-    "name": "Burnice",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle32.png"
-  },
-  {
-    "id": 1181,
-    "name": "Grace",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle20.png"
-  },
-  {
-    "id": 1191,
-    "name": "Ellen",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle21.png"
-  },
-  {
-    "id": 1201,
-    "name": "Harumasa",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle35.png"
-  },
-  {
-    "id": 1211,
-    "name": "Rina",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle22.png"
-  },
-  {
-    "id": 1221,
-    "name": "Yanagi",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle31.png"
-  },
-  {
-    "id": 1241,
-    "name": "Zhu Yuan",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle23.png"
-  },
-  {
-    "id": 1251,
-    "name": "Qingyi",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle29.png"
-  },
-  {
-    "id": 1261,
-    "name": "Jane",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle24.png"
-  },
-  {
-    "id": 1271,
-    "name": "Seth",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle30.png"
-  },
-  {
-    "id": 1281,
-    "name": "Piper",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle28.png"
-  },
-  {
-    "id": 1291,
-    "name": "Hugo",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle42.png"
-  },
-  {
-    "id": 1301,
-    "name": "Orphie & Magus",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle49.png"
-  },
-  {
-    "id": 1311,
-    "name": "Astra Yao",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle36.png"
-  },
-  {
-    "id": 1321,
-    "name": "Evelyn",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle37.png"
-  },
-  {
-    "id": 1331,
-    "name": "Vivian",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle41.png"
-  },
-  {
-    "id": 1341,
-    "name": "Zhao",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle56.png"
-  },
-  {
-    "id": 1351,
-    "name": "Pulchra",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle38.png"
-  },
-  {
-    "id": 1361,
-    "name": "Trigger",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle39.png"
-  },
-  {
-    "id": 1371,
-    "name": "Yixuan",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle44.png"
-  },
-  {
-    "id": 1381,
-    "name": "Soldier 0 - Anby",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle40.png"
-  },
-  {
-    "id": 1391,
-    "name": "Ju Fufu",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle43.png"
-  },
-  {
-    "id": 1401,
-    "name": "Alice",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle46.png"
-  },
-  {
-    "id": 1411,
-    "name": "Yuzuha",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle47.png"
-  },
-  {
-    "id": 1421,
-    "name": "Pan Yinhu",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle45.png"
-  },
-  {
-    "id": 1431,
-    "name": "Ye Shunguang",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle55.png"
-  },
-  {
-    "id": 1441,
-    "name": "Manato",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle51.png"
-  },
-  {
-    "id": 1451,
-    "name": "Lucia",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle50.png"
-  },
-  {
-    "id": 1461,
-    "name": "Seed",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle48.png"
-  },
-  {
-    "id": 1471,
-    "name": "Banyue",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle53.png"
-  },
-  {
-    "id": 1481,
-    "name": "Dialyn",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle54.png"
-  },
-  {
-    "id": 1491,
-    "name": "Sunna",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle58.png"
-  },
-  {
-    "id": 1501,
-    "name": "Aria",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle57.png"
-  },
-  {
-    "id": 1511,
-    "name": "Nangong Yu",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle59.png"
-  },
-  {
-    "id": 1521,
-    "name": "Cissia",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle60.png"
-  },
-  {
-    "id": 1531,
-    "name": "Starlight - Billy",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle62.png"
-  },
-  {
-    "id": 1541,
-    "name": "Promeia",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle61.png"
-  },
-  {
-    "id": 1551,
-    "name": "Pyrois",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle63.png"
-  },
-  {
-    "id": 1561,
-    "name": "Velina",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle64.png"
-  },
-  {
-    "id": 1571,
-    "name": "Norma",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle65.png"
-  },
-  {
-    "id": 1581,
-    "name": "Remielle",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle67.png"
-  },
-  {
-    "id": 1591,
-    "name": "Sigrid",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle66.png"
-  },
-  {
-    "id": 1601,
-    "name": "Sunbringer",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle1601.png"
-  },
-  {
-    "id": 1611,
-    "name": "Claret",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle1611.png"
-  },
-  {
-    "id": 1621,
-    "name": "Roxy",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle68.png"
-  },
-  {
-    "id": 1631,
-    "name": "Severian",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle1631.png"
-  },
-  {
-    "id": 1641,
-    "name": "Phoenix",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle1641.png"
-  },
-  {
-    "id": 1651,
-    "name": "Kafka",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle1651.png"
-  },
-  {
-    "id": 1661,
-    "name": "Robin",
-    "imageUrl": "https://enka.network/ui/zzz/IconRoleCircle1661.png"
-  }
+{"id":1011,"name":"Anby","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle01.png","traits":{"specialty":"Stun","attribute":"Electric","rank":"A","attack":["Slash"],"faction":"Cunning Hares","released":1720051200}},
+{"id":1021,"name":"Nekomata","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle11.png","traits":{"specialty":"Attack","attribute":"Physical","rank":"S","attack":["Slash"],"faction":"Cunning Hares","banner":["Standard"],"released":1720051200}},
+{"id":1031,"name":"Nicole","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle12.png","traits":{"specialty":"Support","attribute":"Ether","rank":"A","attack":["Strike"],"faction":"Cunning Hares","released":1720051200}},
+{"id":1041,"name":"Soldier 11","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle05.png","traits":{"specialty":"Attack","attribute":"Fire","rank":"S","attack":["Slash"],"faction":"New Eridu Defense Force","banner":["Standard"],"released":1720051200}},
+{"id":1061,"name":"Corin","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle09.png","traits":{"specialty":"Attack","attribute":"Physical","rank":"A","attack":["Slash"],"faction":"Victoria Housekeeping Co.","released":1720051200}},
+{"id":1081,"name":"Billy","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle10.png","traits":{"specialty":"Attack","attribute":"Physical","rank":"A","attack":["Pierce"],"faction":"Cunning Hares","released":1720051200}},
+{"id":1101,"name":"Koleda","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle14.png","traits":{"specialty":"Stun","attribute":"Fire","rank":"S","attack":["Strike"],"faction":"Belobog Heavy Industries","banner":["Standard"],"released":1720051200}},
+{"id":1111,"name":"Anton","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle15.png","traits":{"specialty":"Attack","attribute":"Electric","rank":"A","attack":["Pierce"],"faction":"Belobog Heavy Industries","released":1720051200}},
+{"id":1121,"name":"Ben","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle16.png","traits":{"specialty":"Defense","attribute":"Fire","rank":"A","attack":["Strike"],"faction":"Belobog Heavy Industries","released":1720051200}},
+{"id":1131,"name":"Soukaku","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle17.png","traits":{"specialty":"Support","attribute":"Ice","rank":"A","attack":["Slash"],"faction":"Hollow Special Operations Section 6","released":1720051200}},
+{"id":1141,"name":"Lycaon","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle18.png","traits":{"specialty":"Stun","attribute":"Ice","rank":"S","attack":["Strike"],"faction":"Victoria Housekeeping Co.","banner":["Standard"],"released":1720051200}},
+{"id":1151,"name":"Lucy","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle27.png","traits":{"specialty":"Support","attribute":"Fire","rank":"A","attack":["Strike"],"faction":"Sons of Calydon","released":1720051200}},
+{"id":1181,"name":"Grace","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle20.png","traits":{"specialty":"Anomaly","attribute":"Electric","rank":"S","attack":["Pierce"],"faction":"Belobog Heavy Industries","banner":["Standard"],"released":1720051200}},
+{"id":1191,"name":"Ellen","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle21.png","traits":{"specialty":"Attack","attribute":"Ice","rank":"S","attack":["Slash"],"faction":"Victoria Housekeeping Co.","banner":["Limited"],"released":1720051200}},
+{"id":1211,"name":"Rina","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle22.png","traits":{"specialty":"Support","attribute":"Electric","rank":"S","attack":["Strike"],"faction":"Victoria Housekeeping Co.","banner":["Standard"],"released":1720051200}},
+{"id":1281,"name":"Piper","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle28.png","traits":{"specialty":"Anomaly","attribute":"Physical","rank":"A","attack":["Slash"],"faction":"Sons of Calydon","released":1720051200}},
+{"id":1241,"name":"Zhu Yuan","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle23.png","traits":{"specialty":"Attack","attribute":"Ether","rank":"S","attack":["Pierce"],"faction":"New Eridu Public Security","banner":["Limited"],"released":1721779200}},
+{"id":1251,"name":"Qingyi","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle29.png","traits":{"specialty":"Stun","attribute":"Electric","rank":"S","attack":["Strike"],"faction":"New Eridu Public Security","banner":["Limited"],"released":1723593600}},
+{"id":1261,"name":"Jane","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle24.png","traits":{"specialty":"Anomaly","attribute":"Physical","rank":"S","attack":["Slash"],"faction":"New Eridu Public Security","banner":["Limited"],"released":1725408000}},
+{"id":1271,"name":"Seth","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle30.png","traits":{"specialty":"Defense","attribute":"Electric","rank":"A","attack":["Slash"],"faction":"New Eridu Public Security","released":1725408000}},
+{"id":1071,"name":"Caesar","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle25.png","traits":{"specialty":"Defense","attribute":"Physical","rank":"S","attack":["Slash","Strike"],"faction":"Sons of Calydon","banner":["Limited"],"released":1727222400}},
+{"id":1171,"name":"Burnice","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle32.png","traits":{"specialty":"Anomaly","attribute":"Fire","rank":"S","attack":["Pierce"],"faction":"Sons of Calydon","banner":["Limited"],"released":1729036800}},
+{"id":1221,"name":"Yanagi","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle31.png","traits":{"specialty":"Anomaly","attribute":"Electric","rank":"S","attack":["Slash"],"faction":"Hollow Special Operations Section 6","banner":["Limited"],"released":1730851200}},
+{"id":1161,"name":"Lighter","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle26.png","traits":{"specialty":"Stun","attribute":"Fire","rank":"S","attack":["Strike"],"faction":"Sons of Calydon","banner":["Limited"],"released":1732665600}},
+{"id":1091,"name":"Miyabi","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle13.png","traits":{"specialty":"Anomaly","attribute":"Ice","rank":"S","attack":["Slash"],"faction":"Hollow Special Operations Section 6","banner":["Limited"],"released":1734480000}},
+{"id":1201,"name":"Harumasa","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle35.png","traits":{"specialty":"Attack","attribute":"Electric","rank":"S","attack":["Pierce","Slash"],"faction":"Hollow Special Operations Section 6","banner":["Limited"],"released":1734480000}},
+{"id":1311,"name":"Astra Yao","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle36.png","traits":{"specialty":"Support","attribute":"Ether","rank":"S","attack":["Strike"],"faction":"Stars of Lyra","banner":["Limited"],"released":1737504000}},
+{"id":1321,"name":"Evelyn","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle37.png","traits":{"specialty":"Attack","attribute":"Fire","rank":"S","attack":["Slash"],"faction":"Stars of Lyra","banner":["Limited"],"released":1739318400}},
+{"id":1351,"name":"Pulchra","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle38.png","traits":{"specialty":"Stun","attribute":"Physical","rank":"A","attack":["Slash"],"faction":"Sons of Calydon","released":1741737600}},
+{"id":1381,"name":"Soldier 0 - Anby","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle40.png","traits":{"specialty":"Attack","attribute":"Electric","rank":"S","attack":["Slash"],"faction":"New Eridu Defense Force","banner":["Limited"],"released":1741737600}},
+{"id":1361,"name":"Trigger","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle39.png","traits":{"specialty":"Stun","attribute":"Electric","rank":"S","attack":["Pierce"],"faction":"New Eridu Defense Force","banner":["Limited"],"released":1743552000}},
+{"id":1331,"name":"Vivian","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle41.png","traits":{"specialty":"Anomaly","attribute":"Ether","rank":"S","attack":["Slash"],"faction":"Mockingbird","banner":["Limited"],"released":1745366400}},
+{"id":1291,"name":"Hugo","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle42.png","traits":{"specialty":"Attack","attribute":"Ice","rank":"S","attack":["Slash"],"faction":"Mockingbird","banner":["Limited"],"released":1747180800}},
+{"id":1371,"name":"Yixuan","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle44.png","traits":{"specialty":"Rupture","attribute":"Ether","rank":"S","attack":["Strike"],"faction":"Yunkui Summit","banner":["Limited"],"released":1749168000}},
+{"id":1421,"name":"Pan Yinhu","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle45.png","traits":{"specialty":"Defense","attribute":"Physical","rank":"A","attack":["Strike"],"faction":"Yunkui Summit","released":1749168000}},
+{"id":1391,"name":"Ju Fufu","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle43.png","traits":{"specialty":"Stun","attribute":"Fire","rank":"S","attack":["Strike"],"faction":"Yunkui Summit","banner":["Limited"],"released":1750809600}},
+{"id":1411,"name":"Yuzuha","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle47.png","traits":{"specialty":"Support","attribute":"Physical","rank":"S","attack":["Strike"],"faction":"Spook Shack","banner":["Limited"],"released":1752624000}},
+{"id":1401,"name":"Alice","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle46.png","traits":{"specialty":"Anomaly","attribute":"Physical","rank":"S","attack":["Slash"],"faction":"Spook Shack","banner":["Limited"],"released":1754438400}},
+{"id":1461,"name":"Seed","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle48.png","traits":{"specialty":"Attack","attribute":"Electric","rank":"S","attack":["Slash","Strike"],"faction":"New Eridu Defense Force","banner":["Limited"],"released":1756951200}},
+{"id":1301,"name":"Orphie & Magus","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle49.png","traits":{"specialty":"Attack","attribute":"Fire","rank":"S","attack":["Pierce","Slash"],"faction":"New Eridu Defense Force","banner":["Limited"],"released":1758672000}},
+{"id":1441,"name":"Manato","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle51.png","traits":{"specialty":"Rupture","attribute":"Fire","rank":"A","attack":["Slash"],"faction":"Spook Shack","released":1760486400}},
+{"id":1451,"name":"Lucia","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle50.png","traits":{"specialty":"Support","attribute":"Ether","rank":"S","attack":["Strike"],"faction":"Spook Shack","banner":["Limited"],"released":1760486400}},
+{"id":1051,"name":"Yidhari","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle52.png","traits":{"specialty":"Rupture","attribute":"Ice","rank":"S","attack":["Strike"],"faction":"Spook Shack","banner":["Limited"],"released":1762300800}},
+{"id":1481,"name":"Dialyn","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle54.png","traits":{"specialty":"Stun","attribute":"Physical","rank":"S","attack":["Slash"],"faction":"Krampus Compliance Authority","banner":["Limited"],"released":1764115200}},
+{"id":1471,"name":"Banyue","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle53.png","traits":{"specialty":"Rupture","attribute":"Fire","rank":"S","attack":["Strike"],"faction":"Krampus Compliance Authority","banner":["Limited"],"released":1765929600}},
+{"id":1341,"name":"Zhao","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle56.png","traits":{"specialty":"Defense","attribute":"Ice","rank":"S","attack":["Slash"],"faction":"Krampus Compliance Authority","banner":["Limited"],"released":1767052800}},
+{"id":1431,"name":"Ye Shunguang","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle55.png","traits":{"specialty":"Attack","attribute":"Physical","rank":"S","attack":["Slash"],"faction":"Yunkui Summit","banner":["Limited"],"released":1767052800}},
+{"id":1491,"name":"Sunna","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle58.png","traits":{"specialty":"Support","attribute":"Physical","rank":"S","attack":["Strike"],"faction":"Angels of Delusion","banner":["Limited"],"released":1770336000}},
+{"id":1501,"name":"Aria","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle57.png","traits":{"specialty":"Anomaly","attribute":"Ether","rank":"S","attack":["Strike"],"faction":"Angels of Delusion","banner":["Limited"],"released":1772582400}},
+{"id":1511,"name":"Nangong Yu","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle59.png","traits":{"specialty":"Stun","attribute":"Ether","rank":"S","attack":["Strike"],"faction":"Angels of Delusion","banner":["Limited"],"released":1774310400}},
+{"id":1521,"name":"Cissia","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle60.png","traits":{"specialty":"Attack","attribute":"Electric","rank":"S","attack":["Slash"],"faction":"New Eridu Public Security","banner":["Limited"],"released":1776211200}},
+{"id":1541,"name":"Promeia","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle61.png","traits":{"specialty":"Anomaly","attribute":"Ice","rank":"S","attack":["Slash"],"faction":"Krampus Compliance Authority","banner":["Limited"],"released":1778025600}},
+{"id":1531,"name":"Starlight - Billy","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle62.png","traits":{"specialty":"Rupture","attribute":"Physical","rank":"S","attack":["Slash"],"faction":"Cunning Hares","banner":["Limited"],"released":1779840000}},
+{"id":1551,"name":"Pyrois","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle63.png","traits":{"specialty":"Attack","attribute":"Ether","rank":"S","attack":["Slash"],"faction":"Phaethon","released":1781654400}},
+{"id":1561,"name":"Velina","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle64.png","traits":{"specialty":"Anomaly","attribute":"Wind","rank":"S","attack":["Slash"],"faction":"Roscaelifer","banner":["Limited"],"released":1781654400}},
+{"id":1571,"name":"Norma","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle65.png","traits":{"specialty":"Stun","attribute":"Fire","rank":"S","attack":["Strike"],"faction":"Roscaelifer","banner":["Limited"],"released":1783468800}},
+{"id":1581,"name":"Remielle","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle67.png","traits":{"specialty":"Anomaly","attribute":"Lumiflux","rank":"S","attack":["Slash"],"faction":"Covenant of Dayat","banner":["Limited"],"released":1785283200}},
+{"id":1591,"name":"Sigrid","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle66.png","traits":{"specialty":"Attack","attribute":"Ice","rank":"S","attack":["Pierce"],"faction":"Roscaelifer","banner":["Limited"],"released":1787097600}},
+{"id":1611,"name":"Claret","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle1611.png","traits":{"specialty":"Armorer","attribute":"Electric","rank":"S","attack":["Slash","Strike"],"faction":"Roscaelifer","banner":["Limited"],"released":1788912000}},
+{"id":1621,"name":"Roxy","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle68.png","traits":{"specialty":"Stun","attribute":"Wind","rank":"S","attack":["Strike"],"faction":"Roscaelifer","banner":["Limited"],"released":1790726400}},
+{"id":1641,"name":"Phoenix","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle1641.png","traits":{"specialty":"Anomaly","attribute":"Fire","rank":"S","attack":["Slash"],"faction":"Krampus Compliance Authority","banner":["Limited"],"released":1792540800}},
+{"id":1631,"name":"Severian","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle1631.png","traits":{"specialty":"Attack","attribute":"Wind","rank":"S","faction":"New Eridu Public Security","banner":["Limited"],"released":1794355200}},
+{"id":1601,"name":"Sunbringer","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle1601.png","traits":{"specialty":"Armorer","attribute":"Fire","rank":"S","attack":["Slash"],"faction":"Roscaelifer","banner":["Limited"],"released":1796169600}},
+{"id":1661,"name":"Robin","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle1661.png","traits":{"specialty":"Defense","attribute":"Ether","rank":"S","attack":["Strike","Pierce"],"faction":"Unknown Realm","banner":["Limited"],"released":1796169600}},
+{"id":1651,"name":"Kafka","imageUrl":"https://enka.network/ui/zzz/IconRoleCircle1651.png","traits":{"specialty":"Anomaly","attribute":"Electric","rank":"S"}}
 ]

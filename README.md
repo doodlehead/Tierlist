@@ -18,7 +18,7 @@
 ## Features
 
 - **Rank characters:** Search for a TV show, anime, manga, or game to load its cast and portraits.
-- **Rank gacha rosters:** Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, Wuthering Waves, Fate/Grand Order, Arknights, Blue Archive, and Nikke.
+- **Rank gacha rosters:** Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, Wuthering Waves, Fate/Grand Order, Arknights, Blue Archive, and Nikke. Sort and filter each one by what its players care about, such as elements, roles, Noble Phantasms, or operator branches.
 - **Rank anime titles:** Start from the highest rated, most popular, or a specific season.
 - **Customize tiers:** Add, rename, recolour, reorder, or delete them.
 - **Save:** Keep rankings in your browser, then preview, resume, or delete them from **Saved lists**.
@@ -61,7 +61,7 @@ The unranked tray sits above your tiers. Tap a portrait for Quick Assign, or hol
 
 - React, TypeScript, Vite, and [Material UI](https://mui.com/), hosted on Vercel
 - TV data from [TVMaze](https://www.tvmaze.com/api), anime and manga from [Tenrai](https://api.tenrai.org/documentation), games from [IGDB](https://www.igdb.com/)
-- Gacha rosters from the community databases listed in [`scripts/rosters.ts`](scripts/rosters.ts)
+- Gacha rosters from the community databases listed in [`scripts/rosterSources.ts`](scripts/rosterSources.ts)
 - UI designed using Impeccable
 
 ## History

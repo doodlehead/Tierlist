@@ -44,7 +44,7 @@ jobs:
           git push --force origin "$BRANCH"
           if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[]')" ]; then
             gh pr create --head "$BRANCH" --title "chore: refresh gacha rosters" \
-              --body "New or changed characters from the sources in \`scripts/rosters.ts\`. Check for unreleased characters before merging."
+              --body "New or changed characters from the sources in \`scripts/rosterSources.ts\`. Check for unreleased characters before merging."
           fi
       - name: Report games that could not be refreshed
         if: steps.refresh.outcome == 'failure'

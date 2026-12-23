@@ -6,6 +6,7 @@ import {
   type ResultItem,
 } from "./common";
 import { getGachaGame, searchGachaGames } from "./gacha";
+import type { Traits } from "./rosterFilters";
 import {
   gameInitials,
   getGame,
@@ -31,6 +32,8 @@ const tenraiKind = {
 export interface CastMember extends CharacterDragItem {
   // Only anime and manga casts have this.
   favorites?: number;
+  // Only gacha characters have these.
+  traits?: Traits;
 }
 
 const joinDetails = (...parts: (string | number | null | undefined)[]) =>
