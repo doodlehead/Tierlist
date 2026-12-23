@@ -17,7 +17,8 @@ import ArrowBack from "@mui/icons-material/ArrowBack";
 import AnimeCollections from "../components/AnimeCollections/AnimeCollections";
 import BoardCrash from "../components/BoardCrash";
 import ErrorBoundary from "../components/ErrorBoundary";
-import PickerHeader from "../components/PickerHeader";
+import CategoryPicker from "../components/CustomLists/CategoryPicker";
+import PickerHeader, { type PickerMode } from "../components/PickerHeader";
 import QueryError from "../components/QueryError";
 import SavedLists from "../components/SavedLists/SavedLists";
 import SavedListsButton, {
@@ -59,6 +60,12 @@ const preloadBoard = () => void loadBoard().catch(() => {});
 
 const collapsedSuggestions = 6;
 
+// The part of the picker that a board came from.
+const modes: Partial<Record<OpenBoard["from"], PickerMode>> = {
+  collections: "anime",
+  categories: "anything",
+};
+
 // Going forward to a resumed save must not bring back an older version of it.
 function reread(board: OpenBoard): OpenBoard {
   const { ranking } = board;
@@ -85,7 +92,9 @@ export default function ListMaker({ start, headerActions }: Props) {
   const [link, setLink] = useState(() =>
     opened ? undefined : parseTitlePath(location.pathname),
   );
-  const [animeMode, setAnimeMode] = useState(opened?.from === "collections");
+  const [mode, setMode] = useState<PickerMode>(
+    (opened && modes[opened.from]) ?? "characters",
+  );
 
   // Character search
   const [type, setType] = useState(link?.type ?? SearchType.TVshow);
@@ -342,14 +351,23 @@ export default function ListMaker({ start, headerActions }: Props) {
           <ViewTransition enter="picker-in" exit="picker-out" default="none">
             <div className="picker">
               <PickerHeader
-                animeMode={animeMode}
+                mode={mode}
                 onChangeMode={(next) => {
-                  if (next) setSelected(undefined);
-                  setAnimeMode(next);
+                  if (next !== "characters") setSelected(undefined);
+                  setMode(next);
                 }}
                 onAnimeIntent={() => prefetchCollections(queryClient)}
               />
-              {animeMode && (
+              {mode === "anything" && (
+                <CategoryPicker
+                  onIntent={preloadBoard}
+                  onStart={(next, button, pick) => {
+                    origin.current = { button, scroll: window.scrollY };
+                    setOpened({ from: "categories", pick, ranking: next });
+                  }}
+                />
+              )}
+              {mode === "anime" && (
                 <AnimeCollections
                   onStart={(next, button, pick) => {
                     origin.current = { button, scroll: window.scrollY };
@@ -357,7 +375,7 @@ export default function ListMaker({ start, headerActions }: Props) {
                   }}
                 />
               )}
-              <div hidden={animeMode}>
+              <div hidden={mode !== "characters"}>
                 <p className="intro">
                   Choose a title, then drag your favorite characters into tiers.
                 </p>

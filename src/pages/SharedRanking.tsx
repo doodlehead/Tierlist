@@ -3,6 +3,7 @@ import { Alert, Button, LinearProgress } from "@mui/material";
 import QueryError from "../components/QueryError";
 import { tierTextColor } from "../components/Tierlist/constants";
 import board from "../components/Tierlist/Tierlist.module.css";
+import TileFace from "../components/Tierlist/TileFace";
 import type { Ranking } from "../saves/storage";
 import type { ShareLink } from "../share/shareLink";
 import { useSharedRanking } from "../share/useSharedRanking";
@@ -27,14 +28,14 @@ export default function SharedRanking({ link, onStart }: Props) {
 
   const home = (
     <Button href="/" variant="outlined">
-      Choose another title
+      {link.custom ? "Rank something else" : "Choose another title"}
     </Button>
   );
 
   if (!ranking)
     return (
       <main className={`pageRoot ${styles.page}`}>
-        {!link.shared ? (
+        {!link.shared && !link.custom ? (
           <Alert severity="error">
             This link is incomplete or damaged. Ask for it to be sent again.
           </Alert>
@@ -46,11 +47,11 @@ export default function SharedRanking({ link, onStart }: Props) {
         ) : (
           <LinearProgress aria-label="Loading ranking" />
         )}
-        {(!link.shared || failed) && <p>{home}</p>}
+        {((!link.shared && !link.custom) || failed) && <p>{home}</p>}
       </main>
     );
 
-  const noun = ranking.anime ? "titles" : "characters";
+  const noun = link.custom ? "items" : ranking.anime ? "titles" : "characters";
   const notes = [
     unranked && `${unranked} not ranked`,
     missing && `${missing} no longer available`,
@@ -58,7 +59,11 @@ export default function SharedRanking({ link, onStart }: Props) {
 
   return (
     <main className={`pageRoot ${styles.page}`}>
-      <div className={board.board} data-anime={ranking.anime}>
+      <div
+        className={board.board}
+        data-anime={ranking.anime}
+        data-custom={!!link.custom}
+      >
         <div className={styles.heading}>
           <div>
             <h1>{title}</h1>
@@ -90,8 +95,7 @@ export default function SharedRanking({ link, onStart }: Props) {
                 <ul className={board.list} aria-label={`${noun} in ${name}`}>
                   {items.map((item) => (
                     <li key={item.id} className={board.tile} title={item.name}>
-                      <span className={board.name}>{item.name}</span>
-                      <img src={item.imageUrl} alt="" className={board.image} />
+                      <TileFace item={item} alt="" />
                     </li>
                   ))}
                 </ul>

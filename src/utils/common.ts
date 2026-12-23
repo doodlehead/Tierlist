@@ -26,6 +26,8 @@ export type { CharacterDragItem } from "./characterSchema";
 export interface SnackbarMessage {
   text: string;
   severity: "error" | "warning" | "info" | "success";
+  // Such as Undo.
+  action?: { label: string; onClick: () => void };
 }
 
 export const MISSING_IMAGE_PLACEHOLDER =

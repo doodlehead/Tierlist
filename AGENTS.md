@@ -1,7 +1,7 @@
 # Tierlist
 
 This React and TypeScript app uses Vite and Material UI to rank characters
-from TV shows, anime, manga, and games.
+from TV shows, anime, manga, and games, or a list for any category.
 
 ## Getting started
 
@@ -19,6 +19,9 @@ commands from the repository root.
   the UI to `boardReducer.ts`. PNG export lives in `export.ts`.
 - Anime title rankings live in `src/components/AnimeCollections/`, and the saved
   lists panel lives in `src/components/SavedLists/`.
+- Lists for any category start in `src/components/CustomLists/`.
+  `src/utils/customLists.ts` holds their data, and `src/utils/wikipedia.ts` finds
+  their pictures.
 - Local saves live in `src/saves/`. `storage.ts` reads and writes them, and
   `migrations.ts` upgrades older formats. Keep older saves readable.
 - Keep provider-specific API calls in `src/utils/tvMaze.ts`,
@@ -32,6 +35,10 @@ commands from the repository root.
 - Game requests go through `/api/igdb`. `server/igdb.ts` holds the handler,
   used by `api/igdb.ts` on Vercel and by `vite.config.ts` in development. It
   needs `IGDB_CLIENT_ID` and `IGDB_CLIENT_SECRET`, for example in `.env.local`.
+- Custom lists come from `/api/items`. `server/items.ts` holds the handler, used
+  like the one for games. It needs `CLOUDFLARE_ACCOUNT_ID` and
+  `CLOUDFLARE_AUTH_TOKEN`, with `AI_GATEWAY_API_KEY` as the backup. Its free
+  limits are small, so mock it in tests and repeated checks.
 - Read `PRODUCT.md` and `DESIGN.md` before changing the UI.
 - Follow nearby component and styling patterns. Reuse Material UI components
   and the shared colors and tile sizes in `src/App.css`.

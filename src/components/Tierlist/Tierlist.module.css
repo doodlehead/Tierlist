@@ -138,7 +138,7 @@
   .board:not(.print) .trayHeader small {
     display: none;
   }
-  .board:not(.print) .trayHeader :is(p, .trayTools) {
+  .board:not(.print) .trayHeader :is(p, .trayTools, .addItem) {
     grid-column: 1 / -1;
   }
   .board:not(.print) .tray button.expandTray {
@@ -161,7 +161,17 @@
     display: none;
   }
 }
+.trayHeader {
+  container-type: inline-size;
+}
+/* One line tall, so the scroll hint wraps out of sight when it doesn't fit. */
 .tray h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.22em;
+  height: 1.5em;
+  overflow: hidden;
   font-size: 21px;
   margin: 0;
   letter-spacing: -0.03em;
@@ -187,7 +197,38 @@
   gap: 8px;
   margin-top: 10px;
 }
-.trayTools > * {
+.trayHint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.trayHint button {
+  flex: none;
+  min-height: 40px;
+  margin-block: -6px;
+}
+/* A narrow tray has room for the hint or the button's label, but not both. */
+@container (max-width: 250px) {
+  .trayHint button {
+    min-width: 40px;
+    padding-inline: 0;
+  }
+  .trayHint button :global(.MuiButton-startIcon) {
+    margin: 0;
+  }
+  .trayHint button > span:not(:global(.MuiButton-startIcon)) {
+    display: none;
+  }
+}
+.addItem [role="alert"] {
+  margin-top: 6px;
+  color: var(--ink);
+}
+.trayTools > button {
+  flex: none;
+}
+.trayTools > :not(button) {
   flex: 1 1 116px;
   min-width: 0;
   height: 40px;
@@ -201,9 +242,21 @@
 }
 @media (max-width: 850px), (pointer: coarse) {
   /* Phones zoom in on fields with smaller text. */
-  .trayTools > * {
+  .trayTools > :not(button) {
     height: 44px;
     font-size: 16px;
+  }
+  .trayHint button {
+    min-height: 44px;
+  }
+  /* Side by side in a small tray, that larger text would be cut off. */
+  @container (max-width: 290px) {
+    .trayTools > :not(button) {
+      padding-inline: 6px 0;
+    }
+    .trayTools > select {
+      flex-basis: 126px;
+    }
   }
 }
 .trayTools > ::placeholder {
@@ -276,6 +329,38 @@
   overflow: hidden;
   overflow-wrap: anywhere;
   padding: 0 2px;
+}
+/* Without a picture, the name takes over the tile. The tile keeps its size, so
+   the text shrinks to fit instead. The edge shows it against a dark tray. */
+.tile:not(:has(.image)) {
+  box-shadow: inset 0 0 0 1px #ffffff2b;
+}
+.board .tile:not(:has(.image)) .name {
+  max-width: 100%;
+  padding: 0 4px;
+  -webkit-line-clamp: 7;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  font-size: max(11px, calc(0.165 * var(--image-tile-size)));
+  line-height: 1.15;
+}
+.board .tile:not(:has(.image)) .name[data-length="medium"] {
+  font-size: max(10.5px, calc(0.15 * var(--image-tile-size)));
+}
+.board .tile:not(:has(.image)) .name[data-length="long"] {
+  font-size: max(10px, calc(0.135 * var(--image-tile-size)));
+}
+/* Moves a long word to its own line before breaking it. */
+.longWord {
+  display: inline-block;
+  max-width: 100%;
+}
+.image[data-logo] {
+  box-sizing: border-box;
+  padding: 6%;
+  background: #fffefa;
+  object-fit: contain;
+  object-position: center;
 }
 .image {
   width: 100%;
@@ -425,7 +510,7 @@
 }
 
 .tray h2 small {
-  float: right;
+  margin-left: auto;
   line-height: 32px;
   font-size: 13px;
   font-weight: 600;
@@ -471,6 +556,14 @@
     .tray[data-expanded="true"]
     .unrankedList {
     max-height: none;
+  }
+}
+
+/* Names need more room than portraits do on a phone. */
+@media (max-width: 650px),
+  (max-width: 950px) and (max-height: 500px) and (pointer: coarse) {
+  .board[data-custom="true"]:not(.print) {
+    --image-tile-size: 60px;
   }
 }
 

@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import styles from "./Tierlist.module.css";
 import { CharacterDragItem } from "../../utils/common";
+import TileFace from "./TileFace";
 
 export interface QuickAssignTarget {
   char: CharacterDragItem;
@@ -47,8 +48,7 @@ const CharacterTile = ({ char, hidden, onQuickAssign }: CharacterTileProps) => {
       }}
       onClick={openMenu}
     >
-      <span className={styles.name}>{char.name}</span>
-      <img alt={char.name} src={char.imageUrl} className={styles.image} />
+      <TileFace item={char} />
     </button>
   );
 };

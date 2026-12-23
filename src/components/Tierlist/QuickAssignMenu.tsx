@@ -1,5 +1,15 @@
-import { Box, ListSubheader, Menu, MenuItem, Typography } from "@mui/material";
+import {
+  Box,
+  Divider,
+  ListSubheader,
+  Menu,
+  MenuItem,
+  Typography,
+} from "@mui/material";
 import Check from "@mui/icons-material/Check";
+import DeleteOutline from "@mui/icons-material/DeleteOutlineOutlined";
+import Edit from "@mui/icons-material/EditOutlined";
+import HideImage from "@mui/icons-material/HideImageOutlined";
 import { findCharacterTier, type BoardTier } from "./boardReducer";
 import type { QuickAssignTarget } from "./CharacterTile";
 
@@ -8,9 +18,28 @@ interface Props {
   tiers: BoardTier[];
   onAssign: (id: number | null) => void;
   onClose: () => void;
+  // Custom lists can change their items.
+  onEdit?: (action: ItemMenuAction) => void;
 }
 
-const QuickAssignMenu = ({ target, tiers, onAssign, onClose }: Props) => {
+export type ItemMenuAction = "rename" | "removePicture" | "remove";
+
+const itemStyle = {
+  gap: 1.5,
+  px: 1.25,
+  minHeight: 38,
+  borderRadius: 1,
+  fontWeight: 600,
+  "&:hover, &.Mui-focusVisible": { bgcolor: "action.selected" },
+};
+
+const QuickAssignMenu = ({
+  target,
+  tiers,
+  onAssign,
+  onClose,
+  onEdit,
+}: Props) => {
   const { char, position } = target;
   const current = findCharacterTier(tiers, char.id)?.id ?? null;
   const options = [
@@ -80,14 +109,7 @@ const QuickAssignMenu = ({ target, tiers, onAssign, onClose }: Props) => {
           role="menuitemradio"
           aria-checked={current === id}
           onClick={() => (current === id ? onClose() : onAssign(id))}
-          sx={{
-            gap: 1.5,
-            px: 1.25,
-            minHeight: 38,
-            borderRadius: 1,
-            fontWeight: 600,
-            "&:hover, &.Mui-focusVisible": { bgcolor: "action.selected" },
-          }}
+          sx={itemStyle}
         >
           <Box
             component="span"
@@ -112,6 +134,27 @@ const QuickAssignMenu = ({ target, tiers, onAssign, onClose }: Props) => {
           {current === id && <Check fontSize="small" />}
         </MenuItem>
       ))}
+      {onEdit && [
+        <Divider key="divider" sx={{ my: 0.75 }} />,
+        <MenuItem key="rename" sx={itemStyle} onClick={() => onEdit("rename")}>
+          <Edit sx={{ fontSize: 18, color: "text.secondary" }} />
+          Rename
+        </MenuItem>,
+        char.imageUrl && (
+          <MenuItem
+            key="picture"
+            sx={itemStyle}
+            onClick={() => onEdit("removePicture")}
+          >
+            <HideImage sx={{ fontSize: 18, color: "text.secondary" }} />
+            Remove picture
+          </MenuItem>
+        ),
+        <MenuItem key="remove" sx={itemStyle} onClick={() => onEdit("remove")}>
+          <DeleteOutline sx={{ fontSize: 18, color: "text.secondary" }} />
+          Remove from list
+        </MenuItem>,
+      ]}
     </Menu>
   );
 };

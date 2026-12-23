@@ -33,7 +33,21 @@ type BoardAction =
       tierId: number | null;
       items: CharacterDragItem[];
     }
-  | { type: "assign"; characterId: number; tierId: number | null };
+  | { type: "assign"; characterId: number; tierId: number | null }
+  | ItemEdit;
+
+// Only custom lists can change the items themselves.
+export type ItemEdit =
+  | { type: "addItem"; item: CharacterDragItem }
+  // Puts a removed item back where it was.
+  | {
+      type: "restoreItem";
+      item: CharacterDragItem;
+      tierId: number | null;
+      index: number;
+    }
+  | { type: "removeItem"; id: number }
+  | { type: "changeItem"; id: number; changes: Partial<CharacterDragItem> };
 
 // Anime title boards swap the last tier for this one.
 const unseenTier = "Haven’t seen";
@@ -63,26 +77,51 @@ export function findCharacterTier(tiers: BoardTier[], characterId: number) {
   );
 }
 
-const sameItems = (a: CharacterDragItem[], b: CharacterDragItem[]) =>
-  a.length === b.length && a.every((item, index) => item.id === b[index].id);
+const sameItems = (
+  a: CharacterDragItem[],
+  b: CharacterDragItem[],
+  editable: boolean,
+) =>
+  a.length === b.length &&
+  a.every((item, index) => {
+    const other = b[index];
+    return (
+      item.id === other.id &&
+      (!editable ||
+        (item.name === other.name && item.imageUrl === other.imageUrl))
+    );
+  });
 
 // Sortable replaces lists on every press to flag the chosen item, so object
-// identity can't tell whether the ranking itself changed.
-export function sameRanking(a: Board, b: Board) {
+// identity can't tell whether the ranking itself changed. Names and pictures only
+// count on custom lists. Elsewhere, the provider can change them.
+export function sameRanking(a: Board, b: Board, editable: boolean) {
   if (a === b) return true;
   return (
-    sameItems(a.unranked, b.unranked) &&
+    sameItems(a.unranked, b.unranked, editable) &&
     a.tiers.length === b.tiers.length &&
     a.tiers.every((tier, index) => {
       const other = b.tiers[index];
       return (
         tier.name === other.name &&
         tier.color === other.color &&
-        sameItems(tier.items, other.items)
+        sameItems(tier.items, other.items, editable)
       );
     })
   );
 }
+
+// Applies a change to the ranked and unranked items alike.
+const mapLists = (
+  { tiers, unranked }: Board,
+  change: (
+    items: CharacterDragItem[],
+    tierId: number | null,
+  ) => CharacterDragItem[],
+): Board => ({
+  tiers: tiers.map((tier) => ({ ...tier, items: change(tier.items, tier.id) })),
+  unranked: change(unranked, null),
+});
 
 export function boardReducer(board: Board, action: BoardAction): Board {
   const { tiers, unranked } = board;
@@ -130,6 +169,31 @@ export function boardReducer(board: Board, action: BoardAction): Board {
         unranked: [...unranked, ...removed.items],
       };
     }
+    case "addItem":
+      // At the front, where it stays in view.
+      return { ...board, unranked: [action.item, ...unranked] };
+    case "restoreItem": {
+      const { item, index } = action;
+      // Its tier may be gone by now.
+      const home = tiers.some(({ id }) => id === action.tierId)
+        ? action.tierId
+        : null;
+      return mapLists(board, (items, tierId) =>
+        tierId === home
+          ? [...items.slice(0, index), item, ...items.slice(index)]
+          : items,
+      );
+    }
+    case "removeItem":
+      return mapLists(board, (items) =>
+        items.filter(({ id }) => id !== action.id),
+      );
+    case "changeItem":
+      return mapLists(board, (items) =>
+        items.map((item) =>
+          item.id === action.id ? { ...item, ...action.changes } : item,
+        ),
+      );
     case "sortTiers":
       return { ...board, tiers: action.tiers };
     case "sortCharacters":

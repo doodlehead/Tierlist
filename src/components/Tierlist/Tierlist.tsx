@@ -1,4 +1,5 @@
 import {
+  useContext,
   useEffect,
   useLayoutEffect,
   useReducer,
@@ -10,6 +11,7 @@ import { ReactSortable } from "react-sortablejs";
 import {
   boardReducer,
   createBoard,
+  findCharacterTier,
   sameRanking,
   type Board,
 } from "./boardReducer";
@@ -17,7 +19,17 @@ import BoardToolbar, { type BoardControls } from "./BoardToolbar";
 import type { QuickAssignTarget } from "./CharacterTile";
 import { clearDraft, loadDraft, saveDraft } from "../../saves/drafts";
 import type { Ranking } from "../../saves/storage";
-import QuickAssignMenu from "./QuickAssignMenu";
+import type { CharacterDragItem } from "../../utils/common";
+import MessageContext from "../../contexts/MessageContext";
+import {
+  listKinds,
+  maxItems,
+  parseCustomId,
+  sameName,
+} from "../../utils/customLists";
+import { findPictures } from "../../utils/wikipedia";
+import ItemEditor from "./ItemEditor";
+import QuickAssignMenu, { type ItemMenuAction } from "./QuickAssignMenu";
 import Tier from "./Tier";
 import TierEditor, { type EditorTarget } from "./TierEditor";
 import TrayResizeHandle from "./TrayResizeHandle";
@@ -61,6 +73,8 @@ const Tierlist = ({
   onFirstSave,
 }: TierlistProps) => {
   const { title, mediaId, info, initial, anime } = ranking;
+  const custom = !!parseCustomId(mediaId);
+  const showMessage = useContext(MessageContext);
   const tierlistEl = useRef<HTMLDivElement>(null);
   // The reducer owns rankings. Open menus and dialogs are local UI state.
   // Unsaved work from an earlier visit wins over what was asked for.
@@ -69,7 +83,9 @@ const Tierlist = ({
       ? createBoard(initial, anime)
       : initial;
     const draft = loadDraft(mediaId);
-    return draft && !sameRanking(draft, board) ? { board, draft } : { board };
+    return draft && !sameRanking(draft, board, custom)
+      ? { board, draft }
+      : { board };
   });
   const [board, dispatch] = useReducer(
     boardReducer,
@@ -83,7 +99,7 @@ const Tierlist = ({
   }, []);
 
   const [baseline, setBaseline] = useState(start.board);
-  const dirty = !sameRanking(board, baseline);
+  const dirty = !sameRanking(board, baseline, custom);
   useEffect(() => {
     if (dirty) saveDraft(mediaId, board);
     else clearDraft(mediaId);
@@ -98,6 +114,11 @@ const Tierlist = ({
 
   const [target, setTarget] = useState<QuickAssignTarget | null>(null);
   const [editor, setEditor] = useState<EditorTarget | null>(null);
+  const [renaming, setRenaming] = useState<CharacterDragItem | null>(null);
+  const items = [
+    ...board.tiers.flatMap((tier) => tier.items),
+    ...board.unranked,
+  ];
 
   // Read out once a character lands somewhere from the menu.
   const [placement, setPlacement] = useState("");
@@ -122,6 +143,77 @@ const Tierlist = ({
       .characterId;
   };
 
+  const focusTile = (id?: number | string) =>
+    requestAnimationFrame(() => {
+      tierlistEl.current
+        ?.querySelector<HTMLElement>(`[data-character-id="${id}"]`)
+        ?.focus();
+    });
+
+  const addItem = (name: string) => {
+    if (items.some((item) => sameName(item.name, name)))
+      return "That’s already on this board.";
+    if (items.length >= maxItems)
+      return `A list can hold up to ${maxItems} items.`;
+    const id = Date.now();
+    dispatch({ type: "addItem", item: { id, name } });
+    setPlacement(`${name} added`);
+    // A list of ideas stays as text. A short one may just be getting started.
+    if (items.length > 5 && !items.some(({ imageUrl }) => imageUrl)) return;
+    findPictures([name], listKinds(items)).then(
+      (pictures) => {
+        const picture = pictures.get(name);
+        if (picture) dispatch({ type: "changeItem", id, changes: picture });
+      },
+      // It keeps showing its name.
+      () => {},
+    );
+  };
+
+  // Undo only works while this board is open.
+  const undoOffered = useRef(false);
+  useEffect(
+    () => () => {
+      if (undoOffered.current) showMessage({ text: "", severity: "success" });
+    },
+    [showMessage],
+  );
+
+  const editItem = (action: ItemMenuAction) => {
+    if (!target) return;
+    const { char } = target;
+    setTarget(null);
+    if (action === "rename") return setRenaming(char);
+    if (action === "removePicture") {
+      const changes = { imageUrl: undefined, article: undefined };
+      dispatch({ type: "changeItem", id: char.id, changes });
+      return focusTile(char.id);
+    }
+    const tier = findCharacterTier(board.tiers, char.id);
+    const row = tier?.items ?? board.unranked;
+    const index = row.findIndex(({ id }) => id === char.id);
+    dispatch({ type: "removeItem", id: char.id });
+    focusTile((row[index + 1] ?? row[index - 1])?.id);
+    undoOffered.current = true;
+    showMessage({
+      text: `Removed “${char.name}”`,
+      severity: "success",
+      action: {
+        label: "Undo",
+        onClick: () => {
+          undoOffered.current = false;
+          dispatch({
+            type: "restoreItem",
+            item: row[index],
+            tierId: tier?.id ?? null,
+            index,
+          });
+          focusTile(char.id);
+        },
+      },
+    });
+  };
+
   const assignCharacter = (tierId: number | null) => {
     if (!target) return;
     const { char } = target;
@@ -134,13 +226,7 @@ const Tierlist = ({
     );
     // Ranking from the tray moves on to the next character. Otherwise focus
     // follows this one. Its tile remounts, so look for it after the render.
-    requestAnimationFrame(() => {
-      tierlistEl.current
-        ?.querySelector<HTMLElement>(
-          `[data-character-id="${nextId ?? char.id}"]`,
-        )
-        ?.focus();
-    });
+    focusTile(nextId ?? char.id);
   };
 
   return (
@@ -148,7 +234,12 @@ const Tierlist = ({
       <p role="status" className="srOnly">
         {placement}
       </p>
-      <div ref={tierlistEl} className={styles.board} data-anime={anime}>
+      <div
+        ref={tierlistEl}
+        className={styles.board}
+        data-anime={anime}
+        data-custom={custom}
+      >
         <div className={styles.heading}>
           <h1 tabIndex={-1} ref={heading}>
             {title}
@@ -199,6 +290,19 @@ const Tierlist = ({
             tiers={board.tiers}
             onAssign={assignCharacter}
             onClose={() => setTarget(null)}
+            onEdit={custom ? editItem : undefined}
+          />
+        )}
+        {renaming && (
+          <ItemEditor
+            item={renaming}
+            items={items}
+            onRename={(name) => {
+              const { id } = renaming;
+              dispatch({ type: "changeItem", id, changes: { name } });
+              setRenaming(null);
+            }}
+            onClose={() => setRenaming(null)}
           />
         )}
         <div className={styles.workspace}>
@@ -207,15 +311,13 @@ const Tierlist = ({
             items={board.unranked}
             anime={anime}
             mediaId={mediaId}
-            total={
-              board.tiers.reduce((sum, { items }) => sum + items.length, 0) +
-              board.unranked.length
-            }
+            total={items.length}
             pick={pick}
             onChange={(items) =>
               dispatch({ type: "sortCharacters", tierId: null, items })
             }
             onQuickAssign={setTarget}
+            onAddItem={custom ? addItem : undefined}
           />
           <ReactSortable
             className={styles.rows}

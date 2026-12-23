@@ -33,9 +33,9 @@ export function seasonPreviewQuery(target: AnimeSeason) {
 }
 
 // Resolves once the front covers can paint. A broken cover doesn't hold up the rest.
-export function loadFrontCovers(items: { imageUrl: string }[]) {
+export function loadFrontCovers(items: { imageUrl?: string }[]) {
   return Promise.all(
-    items.slice(0, FRONT_COVERS).map(({ imageUrl }) => {
+    items.slice(0, FRONT_COVERS).map(({ imageUrl = "" }) => {
       const image = new Image();
       image.src = imageUrl;
       return image.decode().catch(() => {});

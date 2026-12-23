@@ -251,7 +251,8 @@ h1 {
 }
 .lookup form button {
   height: 100%;
-  width: 126px;
+  min-width: 126px;
+  white-space: nowrap;
   font-size: 16px;
   border-radius: 7px;
 }
@@ -387,7 +388,7 @@ h1 {
     font-size: 16px;
   }
   .lookup form button {
-    width: 80px;
+    min-width: 80px;
     font-size: 14px;
   }
   .galleryTitle {
