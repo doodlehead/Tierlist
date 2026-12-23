@@ -1,0 +1,437 @@
+.preview {
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+.preview :global(.MuiDialog-paper) {
+  display: grid;
+  grid-template:
+    "panel title find close" 72px
+    "panel titles titles titles" minmax(0, 1fr)
+    "panel footer footer footer" auto /
+    340px 1fr minmax(120px, 216px) 58px;
+  width: min(1080px, 100% - 24px);
+  max-width: none;
+  height: 720px;
+  max-height: calc(100dvh - 24px);
+  margin: 12px;
+  overflow: hidden;
+  background: var(--sheet);
+}
+
+.title {
+  grid-area: title;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px 0 24px;
+}
+.title h2 {
+  margin: 0;
+  font:
+    700 31px / 1.1 Fraunces,
+    Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+.title span {
+  padding: 4px 11px;
+  border-radius: 99px;
+  background: var(--mint);
+  color: var(--on-mint);
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.find {
+  grid-area: find;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+.find:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.find svg {
+  flex: none;
+  color: var(--hint);
+}
+.find input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+}
+.find input::placeholder {
+  color: var(--hint);
+  opacity: 1;
+  font-weight: 500;
+}
+.find input::-webkit-search-cancel-button {
+  filter: grayscale(1);
+}
+.preview .close {
+  grid-area: close;
+  place-self: center;
+  width: 44px;
+  height: 44px;
+  color: inherit;
+}
+
+/* The panel takes its color from a blurred copy of the cover. The teal over it
+   keeps the text readable on any artwork. */
+.panel {
+  grid-area: panel;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 44px 32px 0;
+  overflow: hidden;
+  background: #103d3c;
+  color: #f6f6ec;
+}
+.wash,
+.wash::after {
+  position: absolute;
+  inset: 0;
+}
+.wash img {
+  position: absolute;
+  inset: -15%;
+  width: 130%;
+  height: 130%;
+  object-fit: cover;
+  filter: blur(38px) saturate(1.5);
+}
+.wash::after {
+  content: "";
+  background: linear-gradient(#0a2f2e66, #0a2f2e9e 45%, #0a2f2ee0 66%);
+}
+.cover {
+  position: relative;
+  /* Shrinks on short windows so the details stay in view. */
+  width: min(100%, (100dvh - 300px) * 5 / 7);
+  aspect-ratio: 5/7;
+  margin-inline: auto;
+  border-radius: 14px;
+  box-shadow: 0 18px 34px -6px #03161699;
+}
+.cover div {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: center / cover;
+}
+.cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cover img[hidden] {
+  display: none;
+}
+.info {
+  position: relative;
+  margin-top: 28px;
+}
+.info h3 {
+  display: flex;
+  align-items: last baseline;
+  gap: 12px;
+  margin: 0 0 10px;
+  font:
+    700 27px / 1.1 Fraunces,
+    Georgia,
+    serif;
+  letter-spacing: -0.03em;
+}
+.info h3[data-long="true"] {
+  font-size: 20px;
+  line-height: 1.18;
+}
+.info h3 b {
+  flex: none;
+  font-size: 56px;
+  line-height: 0.7;
+  letter-spacing: -0.05em;
+  font-variant-numeric: lining-nums;
+  color: var(--mint);
+}
+.info h3 span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.info p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #e1ebe4;
+}
+.score {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 20px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.score svg {
+  color: var(--mint);
+}
+
+.titles {
+  grid-area: titles;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.titles .progress {
+  position: absolute;
+  z-index: 1;
+  inset: 0 24px auto;
+  height: 3px;
+  border-radius: 2px;
+}
+.titles :global(.MuiAlert-root) {
+  flex: none;
+  align-items: center;
+  margin: 2px 24px 8px;
+}
+.titles :global(.MuiAlert-action) {
+  padding-top: 0;
+}
+.status:not(:empty) {
+  padding: 60px 24px 0;
+  text-align: center;
+  font-weight: 600;
+  color: var(--hint);
+}
+.wall {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 11px;
+  align-content: start;
+  padding: 8px 24px 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.wall button {
+  position: relative;
+  aspect-ratio: 5/7;
+  border-radius: 9px;
+  background: var(--tab);
+  box-shadow: 0 3px 6px #12373224;
+}
+.wall img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.wall button::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 3px solid var(--focus);
+  border-radius: 13px;
+  opacity: 0;
+}
+.wall button[aria-pressed="true"]::after {
+  opacity: 1;
+}
+/* Focus picks a title too, so the ring only needs to darken. */
+.wall button:focus-visible {
+  outline: 0;
+}
+.wall button:focus-visible::after {
+  border-color: var(--ink);
+}
+.footer {
+  grid-area: footer;
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 1080px) {
+  .preview :global(.MuiDialog-paper) {
+    grid-template:
+      "panel title close" 64px
+      "panel find find" 52px
+      "panel titles titles" minmax(0, 1fr)
+      "panel footer footer" auto /
+      300px minmax(0, 1fr) 58px;
+  }
+  .find {
+    margin: 0 24px;
+  }
+  .wall {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* Phones put the panel above the covers. Held sideways, it stays beside them. */
+@media (max-width: 800px), (max-height: 500px) {
+  .preview :global(.MuiDialog-paper) {
+    height: 760px;
+    grid-template:
+      "title close" 62px
+      "panel panel" 190px
+      "find find" 60px
+      "titles titles" minmax(0, 1fr)
+      "footer footer" auto /
+      minmax(0, 1fr) 50px;
+  }
+  .title {
+    gap: 10px;
+    min-width: 0;
+    padding: 0 0 0 16px;
+  }
+  .title h2 {
+    font-size: 22px;
+    line-height: 1.05;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .title span {
+    flex: none;
+  }
+  .find {
+    margin: 0 14px;
+  }
+  .panel {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    padding: 14px 16px;
+  }
+  .wash::after {
+    background: #0a2f2eb8;
+  }
+  .cover {
+    width: auto;
+    height: 162px;
+  }
+  .info {
+    margin: 0;
+  }
+  .info h3 {
+    gap: 9px;
+    margin-bottom: 7px;
+    font-size: 21px;
+  }
+  .info h3[data-long="true"] {
+    font-size: 16px;
+  }
+  .info h3 b {
+    font-size: 42px;
+  }
+  .info p {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .score {
+    margin-top: 6px;
+    font-size: 17px;
+  }
+  .titles .progress {
+    inset-inline: 14px;
+  }
+  .titles :global(.MuiAlert-root) {
+    margin-inline: 14px;
+  }
+  .wall {
+    gap: 9px;
+    padding: 8px 14px 16px;
+  }
+  .footer {
+    padding: 10px 14px;
+  }
+  .footer button {
+    flex: 1;
+  }
+}
+@media (max-height: 500px) {
+  .preview :global(.MuiDialog-paper) {
+    grid-template:
+      "panel title close" 50px
+      "panel titles titles" minmax(0, 1fr)
+      "panel find footer" auto /
+      minmax(240px, 38%) minmax(0, 1fr) auto;
+  }
+  .panel {
+    grid-template-columns: 90px minmax(0, 1fr);
+  }
+  .cover {
+    width: 100%;
+    height: auto;
+  }
+  .title h2 {
+    font-size: 21px;
+  }
+  .find {
+    margin-right: 0;
+  }
+  .preview .close {
+    justify-self: end;
+    margin-right: 8px;
+  }
+  .footer {
+    border: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .title h2 {
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cover div + div,
+  .wash img + img {
+    animation: arrive 260ms ease-out;
+  }
+  .wall button::after {
+    transform: scale(0.95);
+    transition:
+      opacity 140ms,
+      transform 220ms var(--ease);
+  }
+  .wall button[aria-pressed="true"]::after {
+    transform: none;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}

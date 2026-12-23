@@ -40,6 +40,7 @@ test("a chart can be ranked, saved and resumed", async ({ page }) => {
 test("a full season loads every page", async ({ page }) => {
   await button(page, "By season").click();
   await expect(button(page, "Fall")).toHaveAttribute("aria-pressed", "true");
+  await page.getByLabel("Include continuing shows").check();
   await page.getByLabel("Number of titles").selectOption("All");
   await button(page, "Start ranking").click();
   await expect(page.locator("#unranked").getByRole("img")).toHaveCount(120);
@@ -55,7 +56,7 @@ test("a short season limits sizes and premieres save separately", async ({
 }) => {
   await button(page, "By season").click();
   await button(page, "Winter").click();
-  await page.getByLabel("Include continuing shows").uncheck();
+  await expect(page.getByLabel("Include continuing shows")).not.toBeChecked();
   await button(page, "Previous year").click();
   const sizes = page.getByLabel("Number of titles");
   await expect(sizes.getByRole("option", { name: "Top 50" })).toBeDisabled();
@@ -71,17 +72,25 @@ test("a short season limits sizes and premieres save separately", async ({
   ).not.toBeNull();
 });
 
-test("a collection preview can be filtered, listed and chosen", async ({
+test("a collection preview can be browsed, filtered and chosen", async ({
   page,
 }) => {
   await button(page, "Show preview for Most popular").click();
-  const dialog = page.getByRole("dialog", { name: /^Most popular anime/ });
-  const titles = dialog.getByRole("region", { name: "Anime titles" });
-  await expect(titles.getByRole("figure")).toHaveCount(25);
+  const dialog = page.getByRole("dialog", {
+    name: "Most popular anime Top 25",
+  });
+  const titles = dialog.getByRole("group", { name: "Anime titles" });
+  const details = dialog.getByRole("region", { name: "Title details" });
+  await expect(titles.getByRole("button")).toHaveCount(25);
+  await titles.getByRole("button", { name: "Popular 3", exact: true }).hover();
+  await expect(details.getByRole("heading")).toHaveText("3 Popular 3");
+  await titles.getByRole("button", { name: "Popular 3", exact: true }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(details.getByRole("heading")).toHaveText("4 Popular 4");
   await dialog.getByLabel("Find a title").fill("popular 12");
-  await expect(titles.getByRole("figure")).toHaveText(["Popular 12"]);
-  await dialog.getByRole("button", { name: "List view" }).click();
-  await expect(titles.getByRole("listitem")).toContainText("TV · 12 episodes");
+  await expect(titles.getByRole("button")).toHaveCount(1);
+  await expect(details.getByRole("heading")).toHaveText("12 Popular 12");
+  await expect(details).toContainText("TV · 12 episodes");
   await dialog.getByRole("button", { name: "Choose Most popular" }).click();
   await expect(dialog).toHaveCount(0);
   await expect(button(page, "Most popular")).toHaveAttribute(

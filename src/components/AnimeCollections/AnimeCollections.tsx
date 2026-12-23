@@ -112,7 +112,9 @@ export default function AnimeCollections({
       )}
       {preview && previewResult && (
         <CollectionPreview
-          title={`${preview.label} anime · Top ${chartSize}`}
+          title={`${preview.label} anime`}
+          count={`Top ${chartSize}`}
+          ranked
           items={previewResult.data?.slice(0, chartSize) ?? []}
           loading={previewResult.isFetching}
           onRetry={
