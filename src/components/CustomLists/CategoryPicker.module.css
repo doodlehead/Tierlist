@@ -5,17 +5,6 @@
   font-size: 14px;
   color: var(--hint);
 }
-.making {
-  margin-top: 18px;
-  text-align: center;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-.making > :first-child {
-  height: 4px;
-  margin-bottom: 10px;
-  border-radius: 2px;
-}
 .failure {
   margin-top: 18px;
   overflow-wrap: anywhere;
@@ -45,16 +34,10 @@
   font-weight: 700;
   line-height: 1.25;
   text-wrap: balance;
-  transition:
-    border-color 180ms ease-out,
-    opacity 200ms ease-out;
+  transition: border-color 180ms ease-out;
 }
-.ideas button:is(:hover, :focus-visible, [aria-busy="true"]) {
+.ideas button:is(:hover, :focus-visible) {
   border-color: var(--focus);
-}
-.ideas:has([aria-busy="true"]) button:not([aria-busy="true"]) {
-  opacity: 0.5;
-  transition-delay: 150ms;
 }
 .fan {
   container-type: inline-size;
@@ -106,7 +89,7 @@
 .fan > span:last-child {
   padding-left: 11cqw;
 }
-.ideas button:is(:hover, :focus-visible, [aria-busy="true"]) .fan {
+.ideas button:is(:hover, :focus-visible) .fan {
   > :first-child {
     transform: translateX(-4%) rotate(-11deg);
   }
