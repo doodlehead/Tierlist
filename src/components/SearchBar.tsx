@@ -58,32 +58,35 @@ export default function SearchBar({
           </button>
         ))}
       </div>
-      <form
-        role="search"
-        onSubmit={(event) => {
-          event.preventDefault();
-          const problem = searchProblem(searchType, value);
-          if (problem) return setInvalid(problem);
-          onSearch(value.trim());
-        }}
-      >
-        <Search />
-        <input
-          aria-label="Search titles"
-          placeholder={`Search for ${categories[searchType]}`}
-          value={value}
-          maxLength={searchType === SearchType.Game ? 120 : undefined}
-          aria-invalid={!!invalid}
-          aria-describedby={invalid ? "search-error" : undefined}
-          onChange={(event) => {
-            setValue(event.target.value);
-            setInvalid("");
+      {/* Every gacha game is already on show below. */}
+      {searchType !== SearchType.Gacha && (
+        <form
+          role="search"
+          onSubmit={(event) => {
+            event.preventDefault();
+            const problem = searchProblem(searchType, value);
+            if (problem) return setInvalid(problem);
+            onSearch(value.trim());
           }}
-        />
-        <Button type="submit" variant="contained">
-          Search
-        </Button>
-      </form>
+        >
+          <Search />
+          <input
+            aria-label="Search titles"
+            placeholder={`Search for ${categories[searchType]}`}
+            value={value}
+            maxLength={searchType === SearchType.Game ? 120 : undefined}
+            aria-invalid={!!invalid}
+            aria-describedby={invalid ? "search-error" : undefined}
+            onChange={(event) => {
+              setValue(event.target.value);
+              setInvalid("");
+            }}
+          />
+          <Button type="submit" variant="contained">
+            Search
+          </Button>
+        </form>
+      )}
       {invalid && (
         <p id="search-error" role="alert">
           {invalid}

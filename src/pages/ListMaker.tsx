@@ -11,7 +11,7 @@ import {
   useState,
   ViewTransition,
 } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { skipToken, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, Button, LinearProgress } from "@mui/material";
 import ArrowBack from "@mui/icons-material/ArrowBack";
 import AnimeCollections from "../components/AnimeCollections/AnimeCollections";
@@ -44,7 +44,7 @@ import { suggestions } from "../utils/suggestedSearches";
 import { castQuery, titleInfoQuery } from "../utils/castQuery";
 import { searchMedia } from "../utils/media";
 import { searchProblem } from "../utils/searchTerm";
-import { titleMediaId } from "../utils/mediaIds";
+import { parseTitleMediaId, titleMediaId } from "../utils/mediaIds";
 import { parseTitlePath } from "../utils/paths";
 import {
   clearEntry,
@@ -99,8 +99,20 @@ export default function ListMaker({ start, headerActions }: Props) {
   );
 
   // Character search
-  const [type, setType] = useState(link?.type ?? SearchType.TVshow);
+  const [type, setType] = useState(
+    () =>
+      link?.type ??
+      // Leaving a reopened gacha board returns to the other games.
+      (opened?.from === "search" &&
+      parseTitleMediaId(opened.ranking.mediaId)?.type === SearchType.Gacha
+        ? SearchType.Gacha
+        : SearchType.TVshow),
+  );
   const [term, setTerm] = useState("");
+  // The gacha games are few enough to pick from. A search made for another type
+  // waits until someone goes back to it.
+  const isMenu = type === SearchType.Gacha;
+  const searched = isMenu ? "" : term;
   const [expanded, setExpanded] = useState(false);
   const [selected, setSelected] = useState<ResultItem>();
 
@@ -138,7 +150,10 @@ export default function ListMaker({ start, headerActions }: Props) {
 
   const search = useQuery({
     queryKey: ["search", type, term],
-    queryFn: ({ signal }) => searchMedia(type, term, signal),
+    queryFn:
+      type === SearchType.Gacha
+        ? skipToken
+        : ({ signal }) => searchMedia(type, term, signal),
     enabled: !!term && !selected,
   });
   const linked = useQuery({
@@ -162,7 +177,7 @@ export default function ListMaker({ start, headerActions }: Props) {
     if (!chosen || !cast.data?.length) return undefined;
     const { id, label: title, imageUrl } = chosen;
     return {
-      from: term ? "results" : "search",
+      from: searched ? "results" : "search",
       pick: String(id),
       ranking: {
         mediaId: titleMediaId(type, id),
@@ -172,7 +187,7 @@ export default function ListMaker({ start, headerActions }: Props) {
         initial: cast.data,
       },
     };
-  }, [chosen, cast.data, type, term]);
+  }, [chosen, cast.data, type, searched]);
 
   // Collections and saves open right away. A selected title opens with its cast.
   // Deferring the switch lets React animate it. The picker stays on screen until
@@ -184,6 +199,8 @@ export default function ListMaker({ start, headerActions }: Props) {
       ? nextBoard
       : deferredBoard;
   const boardOpen = !!board;
+  const backTo = (from: OpenBoard["from"] = "search") =>
+    `Back to ${isMenu && (from === "search" || from === "results") ? categories[type] : from}`;
   const openingCast = cast.isFetching || (!!castBoard && !board);
 
   // Runs inside the transition, so each side is captured where it will rest.
@@ -227,10 +244,9 @@ export default function ListMaker({ start, headerActions }: Props) {
       castMessage.current?.scrollIntoView({ block: "nearest" });
   }, [castUnavailable]);
 
-  const titles = term ? (search.data ?? []) : suggestions[type];
-  // Every gacha game is on show, so none of them should be hidden.
-  const complete = type === SearchType.Gacha;
-  const canExpand = !term && !complete && titles.length > collapsedSuggestions;
+  const titles = searched ? (search.data ?? []) : suggestions[type];
+  const canExpand =
+    !searched && !isMenu && titles.length > collapsedSuggestions;
 
   const openSaved = () => {
     refreshSaves();
@@ -425,11 +441,11 @@ export default function ListMaker({ start, headerActions }: Props) {
                 </div>
                 <div className="galleryTitle">
                   <h2>
-                    {term
+                    {searched
                       ? `Results for “${term}”`
-                      : `${complete ? "All" : "Suggested"} ${categories[type]}`}
+                      : `${isMenu ? "All" : "Suggested"} ${categories[type]}`}
                   </h2>
-                  {term && (
+                  {searched && (
                     <Button
                       onClick={() => {
                         setTerm("");
@@ -440,7 +456,7 @@ export default function ListMaker({ start, headerActions }: Props) {
                     </Button>
                   )}
                 </div>
-                {term && search.data?.length === 0 && (
+                {searched && search.data?.length === 0 && (
                   <p role="status">
                     No matches. Try another spelling or media type.
                   </p>
@@ -451,7 +467,7 @@ export default function ListMaker({ start, headerActions }: Props) {
                       ? titles.slice(0, collapsedSuggestions)
                       : titles
                   }
-                  illustrated={!term && type === SearchType.TVshow}
+                  illustrated={!searched && type === SearchType.TVshow}
                   openingId={openingCast ? selected?.id : undefined}
                   onSelect={(item, button) => {
                     origin.current = { button, scroll: window.scrollY };
@@ -477,7 +493,7 @@ export default function ListMaker({ start, headerActions }: Props) {
         {link && !board && (
           <div className="boardView">
             <Button startIcon={<ArrowBack />} onClick={leave}>
-              Back to search
+              {backTo()}
             </Button>
             {linked.isFetching || cast.isFetching ? (
               <LinearProgress aria-label="Loading title" />
@@ -499,7 +515,7 @@ export default function ListMaker({ start, headerActions }: Props) {
             <div className="boardView">
               <div className="boardBar">
                 <Button startIcon={<ArrowBack />} onClick={goBack}>
-                  {`Back to ${board.from}`}
+                  {backTo(board.from)}
                 </Button>
                 <GameStage
                   key={board.ranking.mediaId}

@@ -5,7 +5,7 @@ import {
   type CharacterDragItem,
   type ResultItem,
 } from "./common";
-import { getGachaGame, searchGachaGames } from "./gacha";
+import { getGachaGame } from "./gacha";
 import type { Traits } from "./rosterFilters";
 import {
   gameInitials,
@@ -40,7 +40,8 @@ const joinDetails = (...parts: (string | number | null | undefined)[]) =>
   parts.filter(Boolean).join(" · ") || undefined;
 
 export async function searchMedia(
-  type: SearchType,
+  // Every gacha game is on show, so there is nothing to search.
+  type: Exclude<SearchType, SearchType.Gacha>,
   term: string,
   signal: AbortSignal,
 ): Promise<ResultItem[]> {
@@ -66,8 +67,6 @@ export async function searchMedia(
       detail: joinDetails(date && new Date(date * 1000).getUTCFullYear()),
     }));
   }
-
-  if (type === SearchType.Gacha) return searchGachaGames(term);
 
   const results = await searchTenrai(tenraiKind[type], term, signal);
   return results.map((item) => ({

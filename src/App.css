@@ -260,6 +260,10 @@ h1 {
   gap: 5px;
   padding-left: 13px;
 }
+.formats:only-child {
+  /* The tabs rest on this line when there is no search field under them. */
+  border-bottom: 2px solid var(--ink);
+}
 .formats button {
   background: var(--tab);
   border-radius: 13px 13px 0 0;

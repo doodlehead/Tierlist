@@ -16,7 +16,7 @@ Turn an opinion about a cast into a shareable tier list. Success means someone c
 
 ## Positioning
 
-The starting point is a title search. Selecting a TV show, anime, or manga loads its available cast directly into the ranking board. Protect that shortcut when adding new ways to build a list.
+The starting point is a title search. Selecting a TV show, anime, or manga loads its available cast directly into the ranking board. Protect that shortcut when adding new ways to build a list. Gacha games skip the search, since there are few enough to pick from directly.
 
 ## Operating Context
 
