@@ -22,6 +22,17 @@
   flex-wrap: wrap;
   gap: 8px;
 }
+.confirmed {
+  animation: draw-check 240ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@keyframes draw-check {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
 .saveStatus {
   display: flex;
   align-items: center;
@@ -349,6 +360,19 @@
   }
   .actions :global(.MuiButton-startIcon) {
     display: none;
+  }
+  /* With no icon to change, the check briefly stands in for the word. */
+  .actions .saveDone.saveDone {
+    color: transparent;
+  }
+  .actions .saveDone :global(.MuiButton-startIcon) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    color: var(--ink);
   }
 }
 @media (560px <= width <= 950px) and (max-height: 500px) and (pointer: coarse) {

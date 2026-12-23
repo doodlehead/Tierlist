@@ -13,8 +13,8 @@ import styles from "./SavedLists.module.css";
 
 interface PanelProps {
   saves: SavedList[];
-  // Open over a board instead of the picker.
-  overBoard: boolean;
+  // Open over the first screen, where closing it leaves titles to pick from.
+  onPicker: boolean;
   onResume: (ranking: Ranking) => void;
   onChange: () => void;
   onClose: () => void;
@@ -22,7 +22,7 @@ interface PanelProps {
 
 function SavedPanel({
   saves,
-  overBoard,
+  onPicker,
   onResume,
   onChange,
   onClose,
@@ -102,7 +102,7 @@ function SavedPanel({
             Pick a title, rank a few favorites, then choose Save. Your list will
             be here when you come back.
           </p>
-          {!overBoard && (
+          {onPicker && (
             <Button variant="outlined" onClick={onClose}>
               Pick a title
             </Button>

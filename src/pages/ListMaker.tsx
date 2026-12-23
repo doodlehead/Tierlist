@@ -20,12 +20,16 @@ import ErrorBoundary from "../components/ErrorBoundary";
 import PickerHeader from "../components/PickerHeader";
 import QueryError from "../components/QueryError";
 import SavedLists from "../components/SavedLists/SavedLists";
+import SavedListsButton, {
+  type NewList,
+} from "../components/SavedLists/SavedListsButton";
 import SearchBar from "../components/SearchBar";
 import SearchResults from "../components/SearchResults";
 import SourceCredit from "../components/SourceCredit";
 import { useSavedLists } from "../components/SavedLists/useSavedLists";
+import type { BoardControls } from "../components/Tierlist/BoardToolbar";
 import { clearDraft } from "../saves/drafts";
-import { loadBoard as loadSave } from "../saves/storage";
+import { loadBoard as loadSave, type Ranking } from "../saves/storage";
 import {
   categories,
   MISSING_IMAGE_PLACEHOLDER,
@@ -70,9 +74,10 @@ function reread(board: OpenBoard): OpenBoard {
 interface Props {
   // A board to open right away, from someone's shared ranking.
   start?: OpenBoard;
+  headerActions: HTMLElement | null;
 }
 
-export default function ListMaker({ start }: Props) {
+export default function ListMaker({ start, headerActions }: Props) {
   const queryClient = useQueryClient();
   // A reload brings unsaved work and saves straight back.
   const [opened, setOpened] = useState(() => start ?? reopenBoard());
@@ -93,6 +98,13 @@ export default function ListMaker({ start }: Props) {
   const [crashed, setCrashed] = useState(false);
   const [saves, refreshSaves] = useSavedLists();
   const [savedOpen, setSavedOpen] = useState(false);
+  const [newList, setNewList] = useState<NewList>();
+  // Forget it once it has landed, so nothing can play it again.
+  useEffect(() => {
+    if (!newList) return;
+    const timer = setTimeout(() => setNewList(undefined), 1000);
+    return () => clearTimeout(timer);
+  }, [newList]);
 
   // Leaving a board returns to the button that opened it and its place on the page.
   const savedButton = useRef<HTMLButtonElement>(null);
@@ -174,6 +186,8 @@ export default function ListMaker({ start }: Props) {
     if (board) {
       pushEntry(board);
       lastBoard.current = board;
+      // The board needs to know whether its title already has a save.
+      refreshSaves();
       window.scrollTo(0, 0);
       return;
     }
@@ -184,7 +198,7 @@ export default function ListMaker({ start }: Props) {
       savedButton.current?.focus({ preventScroll: true });
       setSavedOpen(true);
     } else button?.focus();
-  }, [boardOpen, board]);
+  }, [boardOpen, board, refreshSaves]);
 
   const boardTitle = board?.ranking.title;
   useEffect(() => {
@@ -220,6 +234,9 @@ export default function ListMaker({ start }: Props) {
   // Going back takes a moment. A second click must not leave the site.
   const leaving = useRef(false);
   const [askToLeave, setAskToLeave] = useState(false);
+  // The saved list to open once someone agrees to leave the current board.
+  const nextList = useRef<Ranking>(undefined);
+  const boardControls = useRef<BoardControls>(null);
   const leave = () => {
     setAskToLeave(false);
     if (leaving.current) return;
@@ -233,7 +250,39 @@ export default function ListMaker({ start }: Props) {
     clearEntry();
     close();
   };
-  const goBack = () => (dirty && !crashed ? setAskToLeave(true) : leave());
+  const goBack = () => {
+    nextList.current = undefined;
+    if (dirty && !crashed) setAskToLeave(true);
+    else leave();
+  };
+
+  const openList = (ranking: Ranking) => {
+    setSavedOpen(false);
+    setAskToLeave(false);
+    // An address that never became a board turns into the picker behind this.
+    if (!nextBoard && link) {
+      clearEntry();
+      setLink(undefined);
+    }
+    if (nextBoard && !crashed) clearDraft(nextBoard.ranking.mediaId);
+    origin.current = {
+      button: savedButton.current,
+      // From a board, keep the place it was opened from.
+      scroll: nextBoard ? origin.current.scroll : window.scrollY,
+      reopenSaved: true,
+    };
+    setOpened({ from: "saved lists", ranking });
+  };
+  const resumeList = (ranking: Ranking) => {
+    if (ranking.mediaId === nextBoard?.ranking.mediaId) {
+      setSavedOpen(false);
+      boardControls.current?.resume();
+    } else if (nextBoard && dirty && !crashed) {
+      // The panel stays open, so Cancel returns to the list.
+      nextList.current = ranking;
+      setAskToLeave(true);
+    } else openList(ranking);
+  };
 
   // The browser's Back button and the one on the board both end up here.
   const onHistoryMove = useEffectEvent((event: PopStateEvent) => {
@@ -258,10 +307,12 @@ export default function ListMaker({ start }: Props) {
     if (savedOpen) {
       // Back closes the panel first, as it would on its own page.
       setSavedOpen(false);
+      setAskToLeave(false);
       return history.forward();
     }
     if (dirty && !agreed && !crashed) {
       // Stay on the board's entry while the question is open.
+      nextList.current = undefined;
       setAskToLeave(true);
       return history.forward();
     }
@@ -279,20 +330,24 @@ export default function ListMaker({ start }: Props) {
 
   return (
     <main className="pageRoot">
+      <SavedListsButton
+        container={headerActions}
+        ref={savedButton}
+        count={saves.length}
+        added={newList}
+        onClick={openSaved}
+      />
       <Suspense fallback={<LinearProgress />}>
         <Activity mode={board || link ? "hidden" : "visible"}>
           <ViewTransition enter="picker-in" exit="picker-out" default="none">
             <div className="picker">
               <PickerHeader
                 animeMode={animeMode}
-                savedCount={saves.length}
-                savedButtonRef={savedButton}
                 onChangeMode={(next) => {
                   if (next) setSelected(undefined);
                   setAnimeMode(next);
                 }}
                 onAnimeIntent={() => prefetchCollections(queryClient)}
-                onOpenSaved={openSaved}
               />
               {animeMode && (
                 <AnimeCollections
@@ -445,12 +500,24 @@ export default function ListMaker({ start }: Props) {
                       };
                   }}
                   askToLeave={askToLeave}
-                  onLeave={leave}
+                  onLeave={() => {
+                    if (nextList.current) openList(nextList.current);
+                    else leave();
+                  }}
                   onStay={() => setAskToLeave(false)}
                   saved={saves.some(
                     ({ mediaId }) => mediaId === board.ranking.mediaId,
                   )}
-                  onViewSaved={openSaved}
+                  controls={boardControls}
+                  onFirstSave={(button, tiers) => {
+                    const { x, y, width, height } =
+                      button.getBoundingClientRect();
+                    setNewList({
+                      id: (newList?.id ?? 0) + 1,
+                      tiers,
+                      from: { x: x + width / 2, y: y + height / 2 },
+                    });
+                  }}
                 />
               </ErrorBoundary>
             </div>
@@ -460,21 +527,10 @@ export default function ListMaker({ start }: Props) {
       <SavedLists
         open={savedOpen}
         saves={saves}
-        overBoard={!!nextBoard}
+        onPicker={!nextBoard && !link}
         onChange={refreshSaves}
         onClose={() => setSavedOpen(false)}
-        onResume={(next) => {
-          setSavedOpen(false);
-          // Already open, and saved.
-          if (next.mediaId === nextBoard?.ranking.mediaId) return;
-          origin.current = {
-            button: savedButton.current,
-            // From a board, keep the place it was opened from.
-            scroll: nextBoard ? origin.current.scroll : window.scrollY,
-            reopenSaved: true,
-          };
-          setOpened({ from: "saved lists", ranking: next });
-        }}
+        onResume={resumeList}
       />
     </main>
   );

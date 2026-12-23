@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type Ref } from "react";
 import {
   Button,
   IconButton,
@@ -12,7 +12,12 @@ import DarkModeOutlined from "@mui/icons-material/DarkModeOutlined";
 import LightModeOutlined from "@mui/icons-material/LightModeOutlined";
 import HelpOutline from "@mui/icons-material/HelpOutlined";
 
-const Header = () => {
+interface Props {
+  // Where the current page puts its own buttons.
+  actionsRef: Ref<HTMLDivElement>;
+}
+
+const Header = ({ actionsRef }: Props) => {
   const { mode, systemMode, setMode } = useColorScheme();
   const dark = (mode === "system" ? systemMode : mode) === "dark";
   const [open, setOpen] = useState(false);
@@ -27,9 +32,14 @@ const Header = () => {
         />
       </svg>
       Tierlist Maker
-      <Button endIcon={<HelpOutline />} onClick={() => setOpen(true)}>
-        How it works
+      <Button
+        className="helpButton"
+        endIcon={<HelpOutline />}
+        onClick={() => setOpen(true)}
+      >
+        <span>How it works</span>
       </Button>
+      <div ref={actionsRef} className="mastheadActions" />
       <IconButton
         aria-label="Dark mode"
         aria-pressed={dark}
@@ -62,11 +72,10 @@ const Header = () => {
           </p>
           <p>
             <strong>Save and share.</strong> Save keeps one ranking per title or
-            collection size in this browser. Resume or delete them from Saved,
-            next to Anime titles on the first screen. Share makes a link that
-            shows your ranking as it is now. Download image creates a JPEG, and
-            the options button beside it changes the file type, quality and
-            size.
+            collection size in this browser. Resume or delete them from Saved
+            lists, at the top of every page. Share makes a link that shows your
+            ranking as it is now. Download image creates a JPEG, and the options
+            button beside it changes the file type, quality and size.
           </p>
         </DialogContent>
         <DialogActions>

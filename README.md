@@ -20,7 +20,7 @@
 - **Rank characters:** Search for a TV show, anime, manga, or game to load its cast and portraits.
 - **Rank anime titles:** Start from the highest rated, most popular, or a specific season.
 - **Customize tiers:** Add, rename, recolour, reorder, or delete them.
-- **Save:** Keep rankings in your browser, then preview, resume, or delete them from **Saved**.
+- **Save:** Keep rankings in your browser, then preview, resume, or delete them from **Saved lists**.
 - **Share a link:** Friends see your ranking and can make their own from the same cast. No account or server storage, because the link holds the ranking.
 - **Download:** Get an image in light or dark mode, or pick the file type, quality and size ([*Game of Thrones* example](images/README/GameOfThronesTierlistExample.png)).
 
