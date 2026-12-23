@@ -46,7 +46,7 @@ const switchObjects: Partial<Record<number, SwitchObject>> = {
     name: "FGO",
     off: "Begin the summon",
     on: "Summoned",
-    Drawing: drawings.Summon,
+    Drawing: drawings.Quartz,
   },
   6: {
     key: "arknights",

@@ -1,4 +1,4 @@
-import type { KeyboardEvent } from "react";
+import type { CSSProperties, KeyboardEvent } from "react";
 import { ButtonBase } from "@mui/material";
 import KeyboardArrowDown from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUp from "@mui/icons-material/KeyboardArrowUp";
@@ -40,6 +40,7 @@ const TierLabel = ({
     <ButtonBase
       data-ui="tier-label"
       data-short={name.length <= 3}
+      style={{ "--letters": name.length } as CSSProperties}
       aria-label={`Rename tier ${name}`}
       {...reorderProps}
       disableRipple
