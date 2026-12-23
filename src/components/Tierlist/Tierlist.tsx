@@ -148,7 +148,7 @@ const Tierlist = ({
       ...tiles.slice(index + 1),
       ...tiles.slice(0, index).reverse(),
     ];
-    // Ranking the last match clears the filter, which brings back the rest.
+    // Ranking the last match clears a name filter, which brings back the rest.
     return (nearby.find((tile) => !tile.hidden) ?? nearby[0])?.dataset
       .characterId;
   };
@@ -277,7 +277,11 @@ const Tierlist = ({
     );
     // Ranking from the tray moves on to the next character. Otherwise focus
     // follows this one. Its tile remounts, so look for it after the render.
-    focusTile(nextId ?? char.id);
+    // Other filters stay on, and can leave nobody else to move on to.
+    requestAnimationFrame(() => {
+      const next = findTile(nextId ?? char.id);
+      (next?.hidden ? findTile(char.id) : next)?.focus();
+    });
   };
 
   return (

@@ -1,0 +1,312 @@
+.filters {
+  container-type: inline-size;
+}
+.quick,
+.applied {
+  display: flex;
+  flex-wrap: wrap;
+}
+.quick {
+  flex-wrap: nowrap;
+  gap: 10px;
+  max-width: 361px;
+  margin-top: 8px;
+}
+.quick + .quick {
+  margin-top: 4px;
+}
+/* Each option gets up to 36px, and shares the row evenly with less. */
+.quick > div {
+  flex: 0 1 calc(var(--columns) * 39px);
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 36px));
+  gap: 3px;
+  min-width: 0;
+}
+.quick > [data-words="true"] {
+  flex: 1 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+}
+.quick button {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--sheet) 55%, transparent);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 750;
+  white-space: nowrap;
+  transition: background-color 120ms ease-out;
+}
+.quick [data-words="true"] button {
+  flex: 1 0 auto;
+  padding: 0 4px;
+  font-size: 13px;
+}
+/* The tray can be too narrow for that. */
+@container (max-width: 265px) {
+  .quick {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .quick > div {
+    grid-template-columns: repeat(auto-fill, minmax(30px, 1fr));
+    flex: 1 0 100%;
+  }
+  .quick > [data-words="true"] {
+    flex-shrink: 1;
+  }
+}
+.quick .mark + span {
+  display: none;
+}
+.quick button:hover {
+  background: var(--tab-hover);
+}
+.quick button[aria-pressed="true"],
+.options button[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--mint);
+  color: var(--on-mint);
+}
+.quick button[data-none="true"]:not([aria-pressed="true"]) {
+  background: none;
+  color: var(--hint);
+}
+.quick button[data-none="true"]:not([aria-pressed="true"]) .mark {
+  opacity: 0.5;
+}
+
+/* The games draw these in white. Here they take the color of the text. */
+.mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  overflow: hidden;
+}
+.mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.mark:not([data-colored]) img {
+  filter: brightness(0);
+  opacity: 0.82;
+}
+:global(:root.dark) .mark:not([data-colored]) img,
+.mark[data-ground]:not([data-colored]) img {
+  filter: brightness(0) invert(1);
+  opacity: 0.95;
+}
+:global(:root.dark)
+  [aria-pressed="true"]
+  .mark:not([data-colored], [data-ground])
+  img {
+  filter: brightness(0);
+  opacity: 0.82;
+}
+.mark[data-ground] {
+  padding: 3px;
+  border-radius: 7px;
+}
+/* Leaves enough mint around it to show that it is on. */
+.quick [aria-pressed="true"] .mark[data-ground] {
+  width: 20px;
+  height: 20px;
+  padding: 1px;
+  border-radius: 5px;
+}
+
+.applied {
+  gap: 6px;
+  margin-top: 8px;
+}
+.applied button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  padding: 0 6px 0 10px;
+  border-radius: 8px;
+  background: var(--mint);
+  color: var(--on-mint);
+  font-size: 13px;
+  font-weight: 700;
+}
+.applied .clear {
+  padding-inline: 6px;
+  background: none;
+  color: var(--ink);
+}
+.applied .clear:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.applied svg {
+  font-size: 15px;
+}
+
+.panel :global(.MuiPaper-root) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--sheet);
+}
+/* The tray has to stay clear to see, since it shows each choice. */
+.panel :global(.MuiBackdrop-root) {
+  background: transparent;
+}
+.beside :global(.MuiPaper-root) {
+  width: 440px;
+  max-height: min(680px, 100dvh - 32px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 22px 50px -10px #0721216b;
+}
+.sheet :global(.MuiPaper-root) {
+  max-height: 58dvh;
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -14px 34px #07212147;
+}
+.side :global(.MuiPaper-root) {
+  width: min(420px, 56%);
+  box-shadow: 0 0 34px #07212159;
+}
+
+.header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 8px 0 18px;
+}
+.header h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.header button {
+  width: 44px;
+  height: 44px;
+  color: inherit;
+}
+.groups {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 18px 18px;
+}
+.group + .group {
+  margin-top: 18px;
+}
+.group h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 750;
+  color: var(--hint);
+}
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.options button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 650;
+  transition: background-color 120ms ease-out;
+}
+.options button:hover:not([aria-pressed="true"]) {
+  background: var(--tab);
+}
+.options button:has(.mark) {
+  padding-left: 6px;
+}
+.options .mark {
+  width: 24px;
+  height: 24px;
+}
+.options small {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--hint);
+}
+.options button[aria-pressed="true"] small {
+  color: inherit;
+}
+.options button[data-none="true"]:not([aria-pressed="true"]) {
+  color: var(--hint);
+  border-style: dashed;
+}
+.options button[data-none="true"] .mark {
+  opacity: 0.6;
+}
+.group select {
+  width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+.group select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.footer button[aria-disabled="true"] {
+  opacity: 0.45;
+}
+.footer {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 14px;
+  background: var(--tray);
+}
+.sheet .footer {
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+
+@media (max-width: 850px), (pointer: coarse) {
+  .quick button {
+    height: 44px;
+  }
+  .quick {
+    max-width: 433px;
+  }
+  .quick > div {
+    flex-basis: calc(var(--columns) * 47px);
+    grid-template-columns: repeat(var(--columns), minmax(0, 44px));
+  }
+  .applied button {
+    min-height: 36px;
+  }
+  .options button,
+  .group select {
+    min-height: 44px;
+  }
+  .group select {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quick button,
+  .options button {
+    transition: none;
+  }
+}

@@ -54,3 +54,21 @@ are 60px wide on phones, so that names stay readable. A wrong picture is worse t
 ideas stay as text. Logos fit whole on a light ground. Photos fill the tile.
 FORM: seed: none (pinned) "Straight to the board", "The name, set large",
 "Include share links", "Build it".
+
+## Gacha roster filters extension
+Operate. Players narrow a roster the way their game does, rank that slice, then
+switch to the next one. Frequency is high, so the slice they change most (the
+element, the class, the burst) stays on show in the tray. Everything else waits
+one step away. Untouched: other media types, saves, share links and exports.
+THESIS: The tray speaks each game's own language, in the order that game uses.
+OWN-WORLD: Existing tray, sheet and mint selection. The games' own symbols take
+the theme's ink, so they read as part of the album in light and dark.
+STORY: Tap Pyro, see 20 of 125, rank them. The last one says so and offers
+everyone back. Filters never change the board's order or count as a change.
+FIRST VIEWPORT: Count, hint with a Filters button beside it, find and sort, one
+row of symbols, then portraits. The full panel opens beside the tray on desktop
+and from the bottom on phones, so the tray updates in view.
+FORM: seed: none (pinned) "custom character sorting and filtering mechanics based
+on what a player of that game would use and desire and the game's actual
+mechanics".
+FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"

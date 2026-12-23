@@ -6,3 +6,4 @@ pnpm-lock.yaml
 docs/history/index.html
 .vercel
 *.md
+src/rosters

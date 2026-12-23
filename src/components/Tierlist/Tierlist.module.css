@@ -183,6 +183,9 @@
   background: var(--mint);
   color: var(--on-mint);
 }
+.tray h2 b {
+  font-weight: inherit;
+}
 .tray p {
   font-size: 14px;
   color: var(--hint);

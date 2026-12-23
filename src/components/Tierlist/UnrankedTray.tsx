@@ -5,16 +5,26 @@ import Button from "@mui/material/Button";
 import Add from "@mui/icons-material/Add";
 import ExpandLess from "@mui/icons-material/ExpandLess";
 import ExpandMore from "@mui/icons-material/ExpandMore";
+import FilterList from "@mui/icons-material/FilterList";
 import PickedTransition from "../PickedTransition";
 import { castQuery } from "../../utils/castQuery";
+import { gachaGames } from "../../utils/gacha";
 import { SearchType, type CharacterDragItem } from "../../utils/common";
 import type { CastMember } from "../../utils/media";
 import { parseTitleMediaId } from "../../utils/mediaIds";
+import {
+  availableGroups,
+  compareTraits,
+  matchesTraits,
+  type Selection,
+} from "../../utils/rosterFilters";
 import AddItem from "./AddItem";
 import CharacterTile, { type QuickAssignTarget } from "./CharacterTile";
 import { characterDragOptions } from "./constants";
 import styles from "./Tierlist.module.css";
-import { keepOrder, matchesFilter, sortTray, type TraySort } from "./trayOrder";
+import filterStyles from "./RosterFilters.module.css";
+import { AppliedFilters, FilterPanel, QuickFilters } from "./RosterFilters";
+import { keepOrder, matchesFilter, sortTray } from "./trayOrder";
 
 // Smaller casts fit on screen, so finding someone needs no tools.
 const largeCast = 12;
@@ -47,6 +57,34 @@ function useFavorites(mediaId: string) {
 const countFavorites = (cast: CastMember[]) =>
   new Map(cast.map(({ id, favorites }) => [id, favorites ?? 0]));
 
+const indexRoster = (cast: CastMember[]) =>
+  new Map(cast.map(({ id, traits }, index) => [id, { index, traits }]));
+
+const noRoster: ReturnType<typeof indexRoster> = new Map();
+
+// Like favorites, traits stay out of saves, so they come from the cast.
+function useRoster(mediaId: string) {
+  const { type, id } = parseTitleMediaId(mediaId) ?? {};
+  const controls =
+    type === SearchType.Gacha
+      ? gachaGames.find((game) => game.id === id)?.controls
+      : undefined;
+  const { data: roster = noRoster } = useQuery({
+    ...castQuery(SearchType.Gacha, id ?? 0),
+    enabled: !!controls,
+    select: indexRoster,
+  });
+  const groups = useMemo(
+    () =>
+      availableGroups(
+        controls?.groups ?? [],
+        [...roster.values()].map(({ traits }) => traits ?? {}),
+      ),
+    [controls, roster],
+  );
+  return { roster, groups, sorts: controls?.sorts ?? [] };
+}
+
 const UnrankedTray = ({
   items,
   anime,
@@ -62,19 +100,42 @@ const UnrankedTray = ({
   const [expanded, setExpanded] = useState(false);
   const [adding, setAdding] = useState(false);
   const addButton = useRef<HTMLButtonElement>(null);
+  const filterButton = useRef<HTMLButtonElement>(null);
   const [filter, setFilter] = useState("");
-  const [sort, setSort] = useState<TraySort>("default");
+  const [sort, setSort] = useState("default");
+  const [selection, setSelection] = useState<Selection>({});
+  // The tray, while the filter panel is open beside it.
+  const [filtering, setFiltering] = useState<HTMLElement | null>(null);
 
   const { favorites, hasFavorites } = useFavorites(mediaId);
-  const shown = useMemo(
-    () => sortTray(items, sort, favorites),
-    [items, sort, favorites],
-  );
+  const { roster, groups, sorts } = useRoster(mediaId);
+  const shown = useMemo(() => {
+    const chosen = sorts.find(({ label }) => label === sort);
+    return sortTray(
+      items,
+      sort,
+      favorites,
+      chosen && compareTraits(chosen, groups, roster),
+    );
+  }, [items, sort, favorites, sorts, groups, roster]);
   const query = filter.trim();
-  const noMatch =
-    !!query &&
-    items.length > 0 &&
-    !items.some(({ name }) => matchesFilter(name, query));
+  const filters = Object.values(selection).flatMap((chosen) => chosen ?? []);
+  const narrowed = !!query || filters.length > 0;
+  const matchesName = ({ name }: CharacterDragItem) =>
+    !query || matchesFilter(name, query);
+  const matches = (item: CharacterDragItem) =>
+    matchesName(item) &&
+    matchesTraits(roster.get(item.id)?.traits, groups, selection);
+  const matching = narrowed ? items.filter(matches).length : items.length;
+  const noMatch = items.length > 0 && !matching;
+  const filterProps = {
+    groups,
+    selection,
+    characters: items
+      .filter(matchesName)
+      .map(({ id }) => roster.get(id)?.traits),
+    onChange: setSelection,
+  };
 
   // Ranking the last match finishes the search, so show everyone else again.
   const [previousCount, setPreviousCount] = useState(items.length);
@@ -92,7 +153,7 @@ const UnrankedTray = ({
     const observer = new ResizeObserver(measure);
     observer.observe(pool);
     return () => observer.disconnect();
-  }, [items.length, query]);
+  }, [items.length, matching]);
 
   const toggle = () => {
     const section = tray.current;
@@ -108,7 +169,7 @@ const UnrankedTray = ({
   const nouns = custom ? "items" : anime ? "anime" : "characters";
   const expandLabel = `Show all unranked ${nouns}`;
   const hint = items.length
-    ? custom
+    ? custom || groups.length
       ? "Drag or select to rank."
       : `Drag or select a ${anime ? "cover" : "portrait"} to rank it.`
     : empty
@@ -120,7 +181,11 @@ const UnrankedTray = ({
       <section ref={tray} className={styles.tray} data-expanded={expanded}>
         <div className={styles.trayHeader}>
           <h2>
-            Unranked <span aria-live="polite">{items.length}</span>
+            Unranked{" "}
+            <span aria-live="polite">
+              {filters.length > 0 && <b data-tier-control="">{matching} of </b>}
+              {items.length}
+            </span>
             {overflow && <small data-tier-control="">Scroll for more</small>}
           </h2>
           {(overflow || expanded) && (
@@ -139,6 +204,21 @@ const UnrankedTray = ({
           )}
           <p className={styles.trayHint} data-tier-control="">
             {hint}
+            {groups.length > 0 && (
+              <Button
+                ref={filterButton}
+                size="small"
+                startIcon={<FilterList />}
+                aria-label={
+                  filters.length ? `Filters, ${filters.length} on` : "Filters"
+                }
+                title="Filters"
+                aria-haspopup="dialog"
+                onClick={() => setFiltering(tray.current)}
+              >
+                <span>Filters</span>
+              </Button>
+            )}
             {custom && !empty && (
               <Button
                 ref={addButton}
@@ -191,7 +271,7 @@ const UnrankedTray = ({
                 <select
                   aria-label={`Sort ${nouns}`}
                   value={sort}
-                  onChange={(event) => setSort(event.target.value as TraySort)}
+                  onChange={(event) => setSort(event.target.value)}
                 >
                   <option value="default">Default order</option>
                   {hasFavorites && (
@@ -199,20 +279,55 @@ const UnrankedTray = ({
                       Most favorited
                     </option>
                   )}
+                  {sorts.map(({ label }) => (
+                    <option key={label}>{label}</option>
+                  ))}
                   <option value="alphabetical">Alphabetical</option>
                 </select>
               )}
             </div>
           )}
         </div>
+        {/* Outside the header, which stays on screen in an expanded tray. */}
+        {groups.length > 0 && (
+          <div className={filterStyles.filters}>
+            <QuickFilters {...filterProps} />
+            <AppliedFilters
+              {...filterProps}
+              // The message below offers it when no one matches.
+              clearable={!noMatch}
+              onChange={(next) => {
+                setSelection(next);
+                // The button that was pressed is gone.
+                filterButton.current?.focus();
+              }}
+            />
+          </div>
+        )}
+        {filtering && (
+          <FilterPanel
+            {...filterProps}
+            tray={filtering}
+            onClose={() => setFiltering(null)}
+          />
+        )}
         {/* Stays mounted, so screen readers notice when the message appears. */}
         <div role="status" className={styles.noMatch} data-tier-control="">
           {noMatch && (
             <>
-              {anime || custom ? "Nothing" : "No one"} unranked matches “{query}
-              ”.
-              <Button size="small" onClick={() => setFilter("")}>
-                Clear
+              {anime || custom ? "Nothing" : "No one"} unranked matches{" "}
+              {query && `“${query}”`}
+              {query && filters.length > 0 && " with "}
+              {filters.length > 0 && "these filters"}.
+              <Button
+                size="small"
+                onClick={() => {
+                  setFilter("");
+                  setSelection({});
+                  filterButton.current?.focus();
+                }}
+              >
+                {filters.length > 0 ? "Clear all" : "Clear"}
               </Button>
             </>
           )}
@@ -233,7 +348,7 @@ const UnrankedTray = ({
               char={char}
               key={char.id}
               // Hidden tiles stay in the list, so exports and drags keep them.
-              hidden={!!query && !matchesFilter(char.name, query)}
+              hidden={narrowed && !matches(char)}
               onQuickAssign={onQuickAssign}
             />
           ))}
