@@ -19,6 +19,7 @@
 
 - **Rank characters:** Search for a TV show, anime, manga, or game to load its cast and portraits.
 - **Rank gacha rosters:** Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, Wuthering Waves, Fate/Grand Order, Arknights, Blue Archive, and Nikke. Sort and filter each one by what its players care about, such as elements, roles, Noble Phantasms, or operator branches.
+- **Custom style:** Turn a gacha board into a menu screen from its game, with its own backdrop, cards, and transitions. Downloads match.
 - **Rank anime titles:** Start from the highest rated, most popular, or a specific season.
 - **Customize tiers:** Add, rename, recolour, reorder, or delete them.
 - **Save:** Keep rankings in your browser, then preview, resume, or delete them from **Saved lists**.

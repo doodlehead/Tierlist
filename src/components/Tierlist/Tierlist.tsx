@@ -36,6 +36,10 @@ import Tier from "./Tier";
 import TierEditor, { type EditorTarget } from "./TierEditor";
 import TrayResizeHandle from "./TrayResizeHandle";
 import UnrankedTray from "./UnrankedTray";
+import { CardContext, useRoster } from "./useRoster";
+import { useCardDetails } from "./useCardDetails";
+import { useGameStyle } from "../../gameStyles/useGameStyle";
+import Flourishes from "../../gameStyles/Flourishes";
 import styles from "./Tierlist.module.css";
 
 interface TierlistProps {
@@ -76,6 +80,9 @@ const Tierlist = ({
 }: TierlistProps) => {
   const { title, mediaId, info, initial, anime } = ranking;
   const custom = !!parseCustomId(mediaId);
+  const roster = useRoster(mediaId);
+  const gameStyle = useGameStyle(mediaId);
+  const cardDetails = useCardDetails(roster, gameStyle);
   const showMessage = useContext(MessageContext);
   const tierlistEl = useRef<HTMLDivElement>(null);
   // The reducer owns rankings. Open menus and dialogs are local UI state.
@@ -285,17 +292,18 @@ const Tierlist = ({
   };
 
   return (
-    <div>
+    <CardContext value={cardDetails}>
       <p role="status" className="srOnly">
         {placement}
       </p>
       <div
         ref={tierlistEl}
+        data-ui="board"
         className={styles.board}
         data-anime={anime}
         data-custom={custom}
       >
-        <div className={styles.heading}>
+        <div data-ui="heading" className={styles.heading}>
           <h1 tabIndex={-1} ref={heading}>
             {title}
           </h1>
@@ -376,6 +384,7 @@ const Tierlist = ({
             items={board.unranked}
             anime={anime}
             mediaId={mediaId}
+            roster={roster}
             total={items.length}
             pick={pick}
             onChange={(items) =>
@@ -420,7 +429,15 @@ const Tierlist = ({
           </ReactSortable>
         </div>
       </div>
-    </div>
+      {gameStyle && (
+        <Flourishes
+          style={gameStyle}
+          board={tierlistEl}
+          tiers={board.tiers}
+          details={cardDetails}
+        />
+      )}
+    </CardContext>
   );
 };
 

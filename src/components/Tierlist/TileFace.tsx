@@ -49,13 +49,18 @@ export default function TileFace({ item, alt = item.name }: Props) {
   const pictured = !!imageUrl && imageUrl !== broken;
   return (
     <>
-      <span className={styles.name} data-length={nameLength(name)}>
+      <span
+        data-ui="tile-name"
+        className={styles.name}
+        data-length={nameLength(name)}
+      >
         {pictured ? name : breakLongWords(name)}
       </span>
       {pictured && (
         <img
           alt={alt}
           src={imageUrl}
+          data-ui="tile-image"
           className={styles.image}
           data-logo={isLogo(imageUrl) || undefined}
           onError={() => {

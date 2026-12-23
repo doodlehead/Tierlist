@@ -1,0 +1,482 @@
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("/fonts/games/alegreya-sans-700.woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/games/instrument-serif-400-italic.woff2");
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+}
+/* Chaldea's white and azure, with gilt cards laid on it. Gold is only for card
+   edges, and orange means chosen. */
+:root[data-game="fgo"] {
+  --g-text: "Alegreya Sans", "DM Sans", sans-serif;
+  --g-display: "Instrument Serif", Georgia, serif;
+  --g-page: #f7f9fc;
+  --g-ink: 22 34 74;
+  --g-hint: #4b5874;
+  --g-line: #a9b8cf;
+  --g-sheet: #fff;
+  --g-primary: 22 34 74;
+  --g-primary-hover: #fff;
+  --g-on-primary: #16224a;
+  --g-focus: #b04a0c;
+  --g-track: #d56f2f;
+  --g-tray: #1b2840f2;
+  --g-tab: #16224a;
+  --g-tab-hover: #2b3f7d;
+  --g-on-tab: #fff;
+  --g-accent: #d56f2f;
+  --g-on-accent: #1a0c02;
+  --p-ink: 255 255 255;
+  --p-hint: #a9e4f0;
+  --p-line: #4b6596;
+  --p-sheet: #1f3054;
+  --p-primary: 255 255 255;
+  --p-focus: #ffc069;
+  --tile-caption-height: 34px;
+  --fg-tray: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M11.5 1.5H36.5L46.5 11.5V36.5L36.5 46.5H11.5L1.5 36.5V11.5Z' fill='%23fff' fill-opacity='.9' stroke='%23b3a289' stroke-width='1.5'/%3E%3Cpath d='M12.5 4.5H35.5L43.5 12.5V35.5L35.5 43.5H12.5L4.5 35.5V12.5Z' fill='none' stroke='%239fc6e4' stroke-opacity='.8'/%3E%3C/svg%3E");
+}
+:root[data-game="fgo"].dark {
+  --g-page: #161c44;
+  --g-ink: 255 255 255;
+  --g-hint: #b5e6f1;
+  --g-line: #4e69a4;
+  --g-sheet: #1f3054;
+  --g-primary: 255 255 255;
+  --g-focus: #ffc069;
+  --g-tab: #f5f5f5;
+  --g-tab-hover: #fff;
+  --g-on-tab: #16224a;
+  --fg-tray: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M11.5 1.5H36.5L46.5 11.5V36.5L36.5 46.5H11.5L1.5 36.5V11.5Z' fill='%23141f42' fill-opacity='.88' stroke='%23b99f63' stroke-width='1.5'/%3E%3Cpath d='M12.5 4.5H35.5L43.5 12.5V35.5L35.5 43.5H12.5L4.5 35.5V12.5Z' fill='none' stroke='%2366afce' stroke-opacity='.55'/%3E%3C/svg%3E");
+}
+:root[data-game="fgo"] :is(.gameBackdrop, [data-print]) {
+  background: linear-gradient(#dce9f6, #fbfafa 40%, #e6f1f9);
+}
+:root[data-game="fgo"].dark :is(.gameBackdrop, [data-print]) {
+  background: linear-gradient(#1d5f9f, #202656 38%, #171c46 72%, #14699c);
+}
+
+/* Header and title */
+:root[data-game="fgo"] .masthead {
+  border: 0;
+  font-size: 21px;
+}
+:root[data-game="fgo"] .masthead > svg {
+  scale: 0.8;
+  rotate: 45deg;
+  border: 2px solid #c9a227;
+  border-radius: 0;
+  background: #102e56;
+  color: #fff;
+  outline: 1px solid #6e4e12;
+}
+:root[data-game="fgo"] .masthead .savedButton {
+  border-radius: 2px;
+}
+:root[data-game="fgo"] [data-ui="heading"] h1 {
+  font-size: calc(var(--title-size, 2.9rem) * 1.14);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+/* The bright line under the game's header, with a glint at its center. */
+:root[data-game="fgo"] [data-ui="heading"]::after {
+  content: "";
+  flex: 0 0 100%;
+  height: 15px;
+  margin: 0 0 10px;
+  background:
+    radial-gradient(50% 50%, #fff, #8fe3ffb3 30%, transparent) 50% / 190px 15px
+      no-repeat,
+    linear-gradient(90deg, transparent, #66afce 12% 88%, transparent) 50% / 100%
+      2px no-repeat;
+}
+/* The pointed back tag */
+:root[data-game="fgo"] .boardBar > .MuiButton-root {
+  isolation: isolate;
+  padding-left: 24px;
+  background: none;
+  color: #0a0c17;
+}
+:root[data-game="fgo"] .boardBar > .MuiButton-root::before,
+:root[data-game="fgo"] .boardBar > .MuiButton-root::after {
+  content: "";
+  position: absolute;
+  inset: 2px 0;
+  z-index: -1;
+  background: #a3998a;
+  clip-path: polygon(17px 0, 100% 0, 100% 100%, 17px 100%, 0 50%);
+}
+:root[data-game="fgo"] .boardBar > .MuiButton-root::after {
+  inset: 3.5px 1.5px 3.5px 2px;
+  background: linear-gradient(#fff, #e6e4e6);
+}
+
+/* A white pill in a silver bezel for the main action, blue tiles for the rest. */
+:root[data-game="fgo"]
+  .MuiButton-root:is(.MuiButton-contained, .MuiButton-outlined) {
+  border: 1px solid #c9ecfb;
+  border-radius: 2px;
+  background: linear-gradient(#1680ba, #0d5f96 52%, #0a5488);
+  color: #fff;
+  font-size: 15.5px;
+  letter-spacing: 0;
+  box-shadow: 0 0 0 1px #0a4471;
+  transition: filter 160ms;
+}
+:root[data-game="fgo"] .MuiButton-root.MuiButton-contained {
+  border: 3px solid;
+  border-color: #dfe3ea #aab2bf #8f98a8 #c6ccd6;
+  border-radius: 99px;
+  background: linear-gradient(#fff, #e9edf3);
+  color: #0a0c17;
+  box-shadow: 0 0 13px #3fc4f5a6;
+}
+:root[data-game="fgo"]
+  .MuiButton-root:is(.MuiButton-contained, .MuiButton-outlined):hover {
+  filter: brightness(1.12);
+}
+:root[data-game="fgo"] .MuiButton-root.MuiButtonGroup-firstButton {
+  border-right-width: 1px;
+  border-radius: 99px 0 0 99px;
+}
+:root[data-game="fgo"] .MuiButton-root.MuiButtonGroup-lastButton {
+  border-left-width: 1px;
+  border-radius: 0 99px 99px 0;
+}
+
+/* Tiers are party trays. Each label is the back of a gilt card. */
+:root[data-game="fgo"] [data-ui="tier"] {
+  border-color: transparent;
+  border-radius: 0;
+  background: none;
+  border-image: var(--fg-tray) 16 fill / 16px;
+}
+:root[data-game="fgo"] [data-ui="tier-label"] {
+  margin: 7px 0 7px 9px;
+  flex-basis: calc(var(--image-tile-size) - 9px);
+  color: #fff;
+  font-family: var(--g-display);
+  font-style: italic;
+  font-weight: 400;
+  text-shadow:
+    0 0 6px #0a0c17cc,
+    0 1px 2px #0a0c17;
+}
+:root[data-game="fgo"] [data-ui="tier-label"][data-short="true"] {
+  font-size: calc(var(--image-tile-size) * 0.6);
+}
+:root[data-game="fgo"] [data-ui="tier-label"]::before {
+  background:
+    radial-gradient(
+      60% 45% at 50% 50%,
+      oklch(from var(--tier) 0.68 c h / 0.85),
+      transparent
+    ),
+    linear-gradient(
+      oklch(from var(--tier) 0.3 calc(c * 0.7) h),
+      oklch(from var(--tier) 0.44 calc(c * 0.8) h)
+    );
+}
+:root[data-game="fgo"] [data-ui="tier-label"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 16px solid transparent;
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' fill='none'%3E%3Cpath d='M1.5 1.5H58.5V58.5H1.5Z' stroke='%236e4e12' stroke-width='3'/%3E%3Cpath d='M2 2H58V58H2Z' stroke='%23e8c864' stroke-width='1.6'/%3E%3Cpath d='M5.5 5.5H54.5V54.5H5.5ZM5.5 16A10.5 10.5 0 0 0 16 5.5M44 5.5A10.5 10.5 0 0 0 54.5 16M54.5 44A10.5 10.5 0 0 0 44 54.5M16 54.5A10.5 10.5 0 0 0 5.5 44M5.5 5.5 12 12M54.5 5.5 48 12M54.5 54.5 48 48M5.5 54.5 12 48' stroke='%23e8c864' stroke-opacity='.8'/%3E%3C/svg%3E")
+    20 / 16px;
+}
+:root[data-game="fgo"] [data-ui="tier"] > div {
+  padding: 11px 10px;
+}
+
+/* Servant cards, framed in the metal of their rarity. */
+:root[data-game="fgo"] [data-ui="tile"] {
+  --metal: linear-gradient(135deg, #a5705a, #5a3527 45%, #9c6b56);
+  --stars: 1;
+  isolation: isolate;
+  border-radius: 0;
+  background: none;
+  color: #fff;
+}
+:root[data-game="fgo"] [data-ui="tile"][data-rarity="0"] {
+  --metal: linear-gradient(135deg, #55555e, #17171b 45%, #4c4c55);
+  --stars: 0;
+}
+:root[data-game="fgo"] [data-ui="tile"][data-rarity="2"] {
+  --stars: 2;
+}
+:root[data-game="fgo"] [data-ui="tile"][data-rarity="3"] {
+  --metal: linear-gradient(135deg, #e8ebf0, #7e8591 45%, #d3d8df);
+  --stars: 3;
+}
+:root[data-game="fgo"]
+  [data-ui="tile"]:is([data-rarity="4"], [data-rarity="5"]) {
+  --metal: linear-gradient(135deg, #f6e28d, #b18a1e 45%, #efd673);
+  --stars: 4;
+}
+:root[data-game="fgo"] [data-ui="tile"][data-rarity="5"] {
+  --stars: 5;
+}
+:root[data-game="fgo"] [data-ui="tile"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--metal);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    8px 100%,
+    0 calc(100% - 8px)
+  );
+  filter: drop-shadow(0 2px 3px #0a0c1766);
+}
+:root[data-game="fgo"] [data-ui="tile-image"] {
+  width: calc(100% - 4px);
+  height: calc(var(--image-tile-size) - 4px);
+  margin: 4px 2px 0;
+  border-radius: 0;
+  background: linear-gradient(#1c4a86, #0d2347);
+}
+:root[data-game="fgo"] [data-ui="tile-name"] {
+  width: calc(100% - 4px);
+  height: calc(var(--tile-caption-height) - 6px);
+  min-height: 0;
+  margin: 2px 2px 4px;
+  background: linear-gradient(#17407a, #0c2348);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 6px),
+    calc(100% - 6px) 100%,
+    6px 100%,
+    0 calc(100% - 6px)
+  );
+}
+/* Stars run in from the right, over the picture's foot. */
+:root[data-game="fgo"] [data-ui="tile"]::after {
+  --star: calc(var(--image-tile-size) * 0.15);
+  content: "";
+  position: absolute;
+  right: 3px;
+  top: calc(var(--image-tile-size) - var(--star) - 3px);
+  width: calc(var(--star) * var(--stars));
+  height: var(--star);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m10 1.5 2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7Z' fill='%23ffe14d' stroke='%23583a00' stroke-width='1.8' stroke-linejoin='round' paint-order='stroke'/%3E%3C/svg%3E")
+    0 0 / var(--star) var(--star) repeat-x;
+}
+/* The class emblem hangs over the frame. */
+:root[data-game="fgo"] [data-ui="badges"] {
+  --emblem: calc(var(--image-tile-size) * 0.3);
+  top: -3px;
+  left: -3px;
+  width: var(--emblem);
+  height: var(--emblem);
+  place-items: center;
+}
+:root[data-game="fgo"] [data-ui="badges"] img {
+  width: var(--emblem);
+  height: var(--emblem);
+  filter: drop-shadow(0 1px 1.5px #0a0c17);
+}
+:root[data-game="fgo"]
+  [data-ui="tile"]:is(:hover, :focus-visible, .sortable-chosen) {
+  outline: 2.5px solid #ff9a4a;
+  outline-offset: 1px;
+}
+
+/* The tray is one of the dark formation screens. */
+:root[data-game="fgo"] [data-ui="tray"] {
+  border: 1px solid #66afce;
+  border-radius: 0;
+  background: linear-gradient(#1f5f97, #1f2c5a 26%, #1a2449 78%, #1a628f);
+  box-shadow: inset 0 0 0 3px #0e1a3a80;
+}
+:root[data-game="fgo"] [data-ui="tray"] h2 {
+  font-size: 1.7rem;
+  font-style: italic;
+  font-weight: 400;
+}
+:root[data-game="fgo"] [data-ui="tray"] h2 span {
+  border-radius: 2px;
+  font-family: var(--g-text);
+  font-style: normal;
+}
+:root[data-game="fgo"] [data-ui="tray-tools"] > :not(button) {
+  border-color: #6f95c8;
+  border-radius: 2px;
+  background: #101c40;
+}
+:root[data-game="fgo"]
+  :is([data-ui="toggles"], [data-ui="options"], [data-ui="chips"])
+  button {
+  border-radius: 2px;
+}
+:root[data-game="fgo"] [data-ui="toggles"] button {
+  background: #0e1a3a99;
+}
+:root[data-game="fgo"] [data-ui="toggles"] button:hover {
+  background: #295c9e;
+}
+:root[data-game="fgo"]
+  :is([data-ui="toggles"], [data-ui="options"])
+  button[aria-pressed="true"] {
+  background: linear-gradient(#f0914f, #d56f2f);
+  color: #1a0c02;
+}
+
+/* Dialogs */
+:root[data-game="fgo"] :is(.MuiDialog-paper, .MuiPopover-paper) {
+  border: 1px solid #a9d8ee;
+  border-radius: 2px;
+  background: linear-gradient(#24386a, #1b2840);
+  color: #fff;
+  box-shadow:
+    inset 0 0 0 3px #101a36,
+    inset 0 0 0 4px #5b7fb5,
+    0 20px 60px #060a1ca6;
+}
+:root[data-game="fgo"] .MuiDrawer-paper {
+  background: linear-gradient(#24386a, #1b2840);
+  color: #fff;
+}
+:root[data-game="fgo"] .MuiDialogTitle-root {
+  color: #f7ea72;
+  font-size: 1.9rem;
+  font-style: italic;
+  font-weight: 400;
+  text-align: center;
+}
+
+/* Switching: the summon. */
+[data-cover="fgo"] {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(#1d7fc0, #0b1233 60%);
+  animation: fg-fade 220ms ease-out;
+  transition: opacity 460ms ease-out;
+}
+[data-cover="fgo"][data-open="true"] {
+  opacity: 0;
+}
+[data-cover="fgo"] :is(i, b) {
+  grid-area: 1 / 1;
+}
+[data-cover="fgo"] i {
+  width: 74vmin;
+  aspect-ratio: 1;
+  border: 3px solid #c8fbff;
+  border-radius: 50%;
+  box-shadow:
+    0 0 34px #4fd6ff,
+    inset 0 0 34px #4fd6ff;
+  animation: fg-ring 780ms cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+[data-cover="fgo"] i:nth-child(2) {
+  animation-delay: 70ms;
+  --turn: 68deg;
+}
+[data-cover="fgo"] i:nth-child(3) {
+  animation-delay: 140ms;
+  --turn: -68deg;
+}
+[data-cover="fgo"] b {
+  width: 100vw;
+  height: 100vh;
+  background: #fff;
+  animation: fg-fade 260ms ease-in 640ms both;
+}
+@keyframes fg-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fg-ring {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) rotateX(var(--turn, 0deg)) scale(0.1);
+  }
+  45% {
+    opacity: 1;
+    transform: perspective(900px) rotateX(var(--turn, 0deg)) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) rotateX(0deg) scale(0.12);
+  }
+}
+
+/* A Servant answering. */
+.fg-summon {
+  --light: #8feaff;
+  --face: linear-gradient(135deg, #d5dae2, #858c99);
+  inset: 0;
+  perspective: 500px;
+}
+.fg-summon:is([data-rarity="4"], [data-rarity="5"]) {
+  --face: linear-gradient(135deg, #f8e798, #b48c1f);
+}
+.fg-summon[data-rarity="5"] {
+  --light: #ffdf6b;
+}
+.fg-summon i {
+  position: absolute;
+  inset: 50% -40% auto;
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  border: 2px solid var(--light);
+  border-radius: 50%;
+  box-shadow: 0 0 14px var(--light);
+  animation: fg-leave 760ms ease-out 180ms both;
+}
+.fg-summon i:nth-child(2) {
+  animation-delay: 270ms;
+}
+.fg-summon i:nth-child(3) {
+  animation-delay: 360ms;
+}
+.fg-summon div {
+  position: absolute;
+  inset: 0;
+  background: var(--face);
+  animation: fg-turn 640ms cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+.fg-summon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #4a3208;
+  stroke-width: 1.5;
+}
+@keyframes fg-leave {
+  from {
+    opacity: 1;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+@keyframes fg-turn {
+  0% {
+    transform: rotateY(-90deg) scale(1.3);
+  }
+  70% {
+    opacity: 1;
+    transform: rotateY(360deg) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateY(450deg) scale(1);
+  }
+}

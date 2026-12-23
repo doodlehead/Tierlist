@@ -40,6 +40,7 @@ function Mark({ option }: { option: FilterOption }) {
   if (!icon || broken) return null;
   return (
     <span
+      data-ui="mark"
       className={styles.mark}
       data-colored={colored}
       data-ground={ground && ""}
@@ -77,7 +78,12 @@ export function QuickFilters({
 }: FilterProps) {
   const rows = useQuickRows();
   return rows.map((row) => (
-    <div key={row} className={styles.quick} data-tier-control="">
+    <div
+      key={row}
+      data-ui="toggles"
+      className={styles.quick}
+      data-tier-control=""
+    >
       {groups
         .filter(({ quick }) => quick === row)
         .map(({ key, label, options }) => {
@@ -140,7 +146,7 @@ export function AppliedFilters({
     );
   if (!applied.length) return null;
   return (
-    <div className={styles.applied} data-tier-control="">
+    <div data-ui="chips" className={styles.applied} data-tier-control="">
       {applied.map(({ key, option }) => (
         <button
           key={`${key} ${option.value}`}
@@ -211,7 +217,12 @@ function Group({
           ))}
         </select>
       ) : (
-        <div role="group" aria-labelledby={id} className={styles.options}>
+        <div
+          role="group"
+          aria-labelledby={id}
+          data-ui="options"
+          className={styles.options}
+        >
           {options.map((option) => (
             <button
               key={option.value}
@@ -270,7 +281,7 @@ export function FilterPanel({
           <Group key={group.key} group={group} {...props} />
         ))}
       </div>
-      <footer className={styles.footer}>
+      <footer data-ui="filter-footer" className={styles.footer}>
         {/* Disabling it on click would drop keyboard focus. */}
         <Button aria-disabled={!active} onClick={() => onChange({})}>
           Clear all

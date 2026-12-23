@@ -1,7 +1,8 @@
-import { useRef } from "react";
+import { useContext, useRef } from "react";
 import styles from "./Tierlist.module.css";
 import { CharacterDragItem } from "../../utils/common";
 import TileFace from "./TileFace";
+import { CardContext } from "./useRoster";
 
 export interface QuickAssignTarget {
   char: CharacterDragItem;
@@ -16,6 +17,7 @@ interface CharacterTileProps {
 
 const CharacterTile = ({ char, hidden, onQuickAssign }: CharacterTileProps) => {
   const touchStart = useRef(false);
+  const card = useContext(CardContext)?.(char.id);
 
   const openMenu = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
@@ -32,6 +34,8 @@ const CharacterTile = ({ char, hidden, onQuickAssign }: CharacterTileProps) => {
   return (
     <button
       type="button"
+      data-ui="tile"
+      data-rarity={card?.rarity}
       className={styles.tile}
       hidden={hidden}
       data-character-id={char.id}
@@ -49,6 +53,27 @@ const CharacterTile = ({ char, hidden, onQuickAssign }: CharacterTileProps) => {
       onClick={openMenu}
     >
       <TileFace item={char} />
+      {card && card.badges.length > 0 && (
+        <span data-ui="badges">
+          {card.badges.map(({ name, icon, short, ground }) =>
+            icon ? (
+              <img
+                key={name}
+                src={icon}
+                alt=""
+                data-badge={name}
+                draggable={false}
+                style={{ background: ground }}
+                onError={(event) => event.currentTarget.remove()}
+              />
+            ) : (
+              <b key={name} aria-hidden="true">
+                {short}
+              </b>
+            ),
+          )}
+        </span>
+      )}
     </button>
   );
 };

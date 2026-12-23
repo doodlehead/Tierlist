@@ -137,7 +137,7 @@ const BoardToolbar = ({
 
   return (
     <>
-      <div className={styles.toolbar} data-tier-control="">
+      <div data-ui="toolbar" className={styles.toolbar} data-tier-control="">
         <div className={styles.actions}>
           <ButtonGroup
             variant="contained"
@@ -208,7 +208,7 @@ const BoardToolbar = ({
         </Alert>
       )}
       {offered && save.status === "saved" && (
-        <div className={styles.saveOffer} data-tier-control="">
+        <div data-ui="notice" className={styles.saveOffer} data-tier-control="">
           <p>
             <strong>You have a saved ranking</strong>
             <span>

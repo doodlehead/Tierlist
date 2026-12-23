@@ -8,12 +8,10 @@ import ExpandMore from "@mui/icons-material/ExpandMore";
 import FilterList from "@mui/icons-material/FilterList";
 import PickedTransition from "../PickedTransition";
 import { castQuery } from "../../utils/castQuery";
-import { gachaGames } from "../../utils/gacha";
 import { SearchType, type CharacterDragItem } from "../../utils/common";
 import type { CastMember } from "../../utils/media";
 import { parseTitleMediaId } from "../../utils/mediaIds";
 import {
-  availableGroups,
   compareTraits,
   matchesTraits,
   type Selection,
@@ -21,6 +19,7 @@ import {
 import AddItem from "./AddItem";
 import CharacterTile, { type QuickAssignTarget } from "./CharacterTile";
 import { characterDragOptions } from "./constants";
+import type { GachaRoster } from "./useRoster";
 import styles from "./Tierlist.module.css";
 import filterStyles from "./RosterFilters.module.css";
 import { AppliedFilters, FilterPanel, QuickFilters } from "./RosterFilters";
@@ -33,6 +32,7 @@ interface Props {
   items: CharacterDragItem[];
   anime: boolean;
   mediaId: string;
+  roster: GachaRoster;
   // Everyone on the board, ranked or not.
   total: number;
   pick?: string;
@@ -57,38 +57,11 @@ function useFavorites(mediaId: string) {
 const countFavorites = (cast: CastMember[]) =>
   new Map(cast.map(({ id, favorites }) => [id, favorites ?? 0]));
 
-const indexRoster = (cast: CastMember[]) =>
-  new Map(cast.map(({ id, traits }, index) => [id, { index, traits }]));
-
-const noRoster: ReturnType<typeof indexRoster> = new Map();
-
-// Like favorites, traits stay out of saves, so they come from the cast.
-function useRoster(mediaId: string) {
-  const { type, id } = parseTitleMediaId(mediaId) ?? {};
-  const controls =
-    type === SearchType.Gacha
-      ? gachaGames.find((game) => game.id === id)?.controls
-      : undefined;
-  const { data: roster = noRoster } = useQuery({
-    ...castQuery(SearchType.Gacha, id ?? 0),
-    enabled: !!controls,
-    select: indexRoster,
-  });
-  const groups = useMemo(
-    () =>
-      availableGroups(
-        controls?.groups ?? [],
-        [...roster.values()].map(({ traits }) => traits ?? {}),
-      ),
-    [controls, roster],
-  );
-  return { roster, groups, sorts: controls?.sorts ?? [] };
-}
-
 const UnrankedTray = ({
   items,
   anime,
   mediaId,
+  roster: { roster, groups, sorts },
   total,
   pick,
   onChange,
@@ -108,7 +81,6 @@ const UnrankedTray = ({
   const [filtering, setFiltering] = useState<HTMLElement | null>(null);
 
   const { favorites, hasFavorites } = useFavorites(mediaId);
-  const { roster, groups, sorts } = useRoster(mediaId);
   const shown = useMemo(() => {
     const chosen = sorts.find(({ label }) => label === sort);
     return sortTray(
@@ -178,8 +150,13 @@ const UnrankedTray = ({
 
   return (
     <PickedTransition name={pick}>
-      <section ref={tray} className={styles.tray} data-expanded={expanded}>
-        <div className={styles.trayHeader}>
+      <section
+        ref={tray}
+        data-ui="tray"
+        className={styles.tray}
+        data-expanded={expanded}
+      >
+        <div data-ui="tray-header" className={styles.trayHeader}>
           <h2>
             Unranked{" "}
             <span aria-live="polite">
@@ -258,7 +235,11 @@ const UnrankedTray = ({
             />
           )}
           {total > largeCast && (
-            <div className={styles.trayTools} data-tier-control="">
+            <div
+              data-ui="tray-tools"
+              className={styles.trayTools}
+              data-tier-control=""
+            >
               <input
                 type="search"
                 aria-label={`Find ${custom ? "an item" : anime ? "an anime" : "a character"}`}

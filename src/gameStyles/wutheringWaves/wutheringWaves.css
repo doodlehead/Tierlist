@@ -1,0 +1,442 @@
+@font-face {
+  font-family: Alata;
+  src: url("/fonts/games/alata-400.woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+/* Quiet and cold. Hairlines, diamonds and pale gold over a night sky, or over
+   morning mist by day. */
+:root[data-game="wuwa"] {
+  --g-text: Alata, "DM Sans", sans-serif;
+  --g-display: Alata, "DM Sans", sans-serif;
+  --g-page: #d3dbe7;
+  --g-ink: 22 27 40;
+  --g-hint: #465067;
+  --g-line: #8f9bb1;
+  --g-sheet: #f3f5f9;
+  --g-primary: 22 27 40;
+  --g-primary-hover: #fff;
+  --g-on-primary: #14171f;
+  --g-focus: #6b5613;
+  --g-track: #a48a35;
+  --g-tray: #f3f5f9d9;
+  --g-tab: #161b28;
+  --g-tab-hover: #323a50;
+  --g-on-tab: #f4eecb;
+  --g-accent: #161b28;
+  --g-on-accent: #f4eecb;
+  --g-symbol: brightness(0) opacity(0.8);
+  --g-symbol-on: brightness(0) invert(1);
+  --gold: #80691c;
+  --veil: linear-gradient(90deg, #f7f9fcf2, #f7f9fc99 70%, #f7f9fc4d);
+  --node: #f7f9fc;
+}
+:root[data-game="wuwa"].dark {
+  --g-page: #161e2f;
+  --g-ink: 240 243 250;
+  --g-hint: #b3bdd1;
+  --g-line: #4c5a79;
+  --g-sheet: #161e33;
+  --g-primary: 240 243 250;
+  --g-focus: #f3e6a4;
+  --g-tray: #0a0f1dcc;
+  --g-tab: #f0f0ee;
+  --g-tab-hover: #fff;
+  --g-on-tab: #14171f;
+  --g-accent: #f0e3a2;
+  --g-on-accent: #14171f;
+  --g-symbol: brightness(0) invert(1);
+  --g-symbol-on: brightness(0);
+  --gold: #ecdca0;
+  --veil: linear-gradient(90deg, #0b101cf2, #111827d9 70%, #151d2ecc);
+  --node: #0c1222;
+}
+:root[data-game="wuwa"] :is(.gameBackdrop, [data-print]) {
+  background: linear-gradient(#b9c7db, #dfe5ee 55%, #f1efe6);
+}
+:root[data-game="wuwa"].dark :is(.gameBackdrop, [data-print]) {
+  background: linear-gradient(
+    #111826,
+    #252f49 46%,
+    #505e79 80%,
+    #aab4c4 92%,
+    #c9d1d9
+  );
+}
+:root[data-game="wuwa"].dark [data-print] {
+  background: linear-gradient(#141b2b, #252f49 60%, #505e79);
+}
+
+/* Header and title */
+:root[data-game="wuwa"] .masthead {
+  border: 0;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+:root[data-game="wuwa"] .masthead > svg {
+  scale: 0.8;
+  rotate: 45deg;
+  border: 1px solid var(--gold);
+  border-radius: 0;
+  background: none;
+  color: var(--gold);
+}
+:root[data-game="wuwa"] .masthead .savedButton {
+  border-radius: 1px;
+}
+:root[data-game="wuwa"] [data-ui="heading"] h1 {
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+:root[data-game="wuwa"] [data-ui="heading"]::after {
+  content: "";
+  flex: 0 0 100%;
+  height: 9px;
+  margin: 2px 0 12px;
+  background:
+    linear-gradient(90deg, var(--gold), transparent) 0 50% / 100% 1px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) 0 50% / 56px 3px no-repeat;
+}
+
+/* Plain white plates. The main one narrows to a point at each end. */
+:root[data-game="wuwa"]
+  .MuiButton-root:is(.MuiButton-contained, .MuiButton-outlined) {
+  border: 1px solid #fff;
+  border-radius: 1px;
+  background: linear-gradient(100deg, #fbfbfa, #e9e9e6);
+  color: #14171f;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  box-shadow: 0 2px 8px #0a102033;
+  transition:
+    box-shadow 200ms,
+    background-color 200ms;
+}
+:root[data-game="wuwa"] .MuiButton-root.MuiButton-contained:is(*, :hover) {
+  --left: 13px;
+  --right: 13px;
+  isolation: isolate;
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+}
+:root[data-game="wuwa"] .MuiButton-root.MuiButton-contained::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: linear-gradient(100deg, #f8edb9, #e6d183);
+  clip-path: polygon(
+    var(--left) 0,
+    calc(100% - var(--right)) 0,
+    100% 50%,
+    calc(100% - var(--right)) 100%,
+    var(--left) 100%,
+    0 50%
+  );
+  transition: filter 200ms;
+}
+:root[data-game="wuwa"] .MuiButton-root.MuiButton-contained:hover::before {
+  filter: brightness(1.12);
+}
+:root[data-game="wuwa"]
+  .MuiButton-root.MuiButton-contained.MuiButtonGroup-firstButton {
+  --right: 0px;
+}
+:root[data-game="wuwa"]
+  .MuiButton-root.MuiButton-contained.MuiButtonGroup-lastButton {
+  --left: 0px;
+}
+:root[data-game="wuwa"]
+  .MuiButton-root:is(.MuiButton-contained, .MuiButton-outlined):hover {
+  box-shadow:
+    0 0 0 3px rgb(from var(--gold) r g b / 0.4),
+    0 2px 8px #0a102033;
+}
+:root[data-game="wuwa"] .MuiButton-root.MuiButtonGroup-lastButton {
+  border-left-color: #14171f55;
+}
+
+/* Tiers are nodes on one line, as in the forte circuit. */
+:root[data-game="wuwa"] [data-ui="tier"] {
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  background: var(--veil);
+  box-shadow:
+    inset 0 1px rgb(from var(--g-line) r g b / 0.7),
+    inset 0 -1px rgb(from var(--g-line) r g b / 0.7);
+}
+:root[data-game="wuwa"] [data-ui="tier-label"] {
+  color: oklch(from var(--tier) min(l, 0.45) c h);
+  font-weight: 400;
+}
+:root[data-game="wuwa"].dark [data-ui="tier-label"] {
+  color: oklch(from var(--tier) max(l, 0.86) calc(c * 0.8) h);
+}
+:root[data-game="wuwa"] [data-ui="tier-label"][data-short="true"] {
+  font-size: calc(var(--image-tile-size) * 0.34);
+}
+:root[data-game="wuwa"] [data-ui="tier-label"]::after {
+  content: "";
+  position: absolute;
+  inset: -5px auto -5px calc(50% - 0.5px);
+  z-index: -2;
+  width: 1px;
+  background: var(--g-line);
+}
+:root[data-game="wuwa"] [data-ui="tier-label"][data-short="true"]::before {
+  inset: 50% auto auto 50%;
+  width: calc(var(--image-tile-size) * 0.5);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  rotate: 45deg;
+  border: 1.5px solid oklch(from var(--tier) min(l, 0.66) c h);
+  background: radial-gradient(
+    rgb(from var(--tier) r g b / 0.55),
+    rgb(from var(--tier) r g b / 0.12)
+  );
+  background-color: var(--node);
+  box-shadow:
+    0 0 0 4px var(--node),
+    0 0 0 5px rgb(from var(--tier) r g b / 0.5),
+    0 0 22px rgb(from var(--tier) r g b / 0.5);
+}
+:root[data-game="wuwa"].dark [data-ui="tier-label"][data-short="true"]::before {
+  border: 1px solid var(--tier);
+}
+:root[data-game="wuwa"] [data-ui="tier-label"][data-short="false"]::before {
+  inset: 30% 4px;
+  background: var(--node);
+}
+/* The gold bar beside whatever is selected in the game's menus. */
+:root[data-game="wuwa"] [data-ui="tier"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: var(--gold);
+  scale: 1 0;
+  transition: scale 260ms var(--ease);
+}
+:root[data-game="wuwa"] [data-ui="tier"]:is(:hover, :focus-within)::before {
+  scale: 1;
+}
+
+/* Exchange cards: a dark well, light rising from the foot, a white base. */
+:root[data-game="wuwa"] [data-ui="tile"] {
+  --light: #5f93c9;
+  border-radius: 0;
+  background: linear-gradient(#fdfdfc, #ecece9);
+  color: #171a22;
+  box-shadow: 0 2px 9px #060a1652;
+}
+:root[data-game="wuwa"] [data-ui="tile"][data-rarity="4"] {
+  --light: #a273e2;
+}
+:root[data-game="wuwa"] [data-ui="tile"][data-rarity="5"] {
+  --light: #d9b13f;
+}
+:root[data-game="wuwa"] [data-ui="tile-image"] {
+  border-bottom: 2px solid oklch(from var(--light) calc(l + 0.12) c h);
+  background: linear-gradient(#10141f 22%, var(--light) 118%);
+}
+:root[data-game="wuwa"] [data-ui="tile-name"] {
+  /* This font's tails reach below the line. */
+  padding-bottom: 2px;
+  letter-spacing: 0.005em;
+}
+:root[data-game="wuwa"]
+  [data-ui="tile"]:is(:hover, :focus-visible, .sortable-chosen) {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* The tray */
+:root[data-game="wuwa"] [data-ui="tray"] {
+  border: 1px solid var(--g-line);
+  border-radius: 0;
+  background:
+    linear-gradient(90deg, var(--gold), transparent 70%) 0 0 / 100% 2px
+      no-repeat,
+    var(--g-tray);
+}
+:root[data-game="wuwa"] [data-ui="tray"] h2 {
+  font-weight: 400;
+}
+:root[data-game="wuwa"] [data-ui="tray"] h2 span {
+  border-radius: 1px;
+}
+:root[data-game="wuwa"] [data-ui="tray-tools"] > :not(button) {
+  border-width: 0 0 1px;
+  border-radius: 0;
+  background: rgb(var(--p-ink) / 0.07);
+}
+:root[data-game="wuwa"]
+  :is([data-ui="toggles"], [data-ui="options"], [data-ui="chips"])
+  button {
+  border-radius: 1px;
+}
+:root[data-game="wuwa"] [data-ui="toggles"] button {
+  background: rgb(var(--p-ink) / 0.07);
+}
+:root[data-game="wuwa"] [data-ui="toggles"] button:hover {
+  background: rgb(var(--p-ink) / 0.17);
+}
+:root[data-game="wuwa"]
+  :is([data-ui="toggles"], [data-ui="options"])
+  button[aria-pressed="true"] {
+  background: var(--g-accent);
+  color: var(--g-on-accent);
+}
+
+/* Dialogs */
+:root[data-game="wuwa"] :is(.MuiDialog-paper, .MuiPopover-paper) {
+  border: 1px solid var(--g-line);
+  border-radius: 0;
+  background: var(--g-sheet);
+  color: rgb(var(--g-ink));
+}
+:root[data-game="wuwa"] .MuiDialog-paper {
+  background:
+    linear-gradient(90deg, transparent, var(--gold), transparent) 0 0 / 100% 2px
+      no-repeat,
+    linear-gradient(90deg, transparent, var(--gold), transparent) 0 100% / 100%
+      2px no-repeat,
+    linear-gradient(
+        rgb(from var(--gold) r g b / 0.2),
+        rgb(from var(--gold) r g b / 0)
+      )
+      0 0 / 100% 72px no-repeat,
+    var(--g-sheet);
+  box-shadow: 0 24px 70px #04070fa6;
+}
+:root[data-game="wuwa"] .MuiDialogTitle-root {
+  color: var(--gold);
+  font-weight: 400;
+  text-align: center;
+}
+
+/* Switching */
+.ww-half {
+  position: absolute;
+  inset: 0 0 50%;
+  background: linear-gradient(#060a16, #13204a);
+  animation: ww-shut 420ms cubic-bezier(0.4, 0, 0.1, 1) backwards;
+  transition: translate 540ms cubic-bezier(0.6, 0, 0.1, 1);
+  --away: 0 -101%;
+}
+.ww-half + .ww-half {
+  inset: 50% 0 0;
+  background: linear-gradient(#13204a, #3f568c);
+  --away: 0 101%;
+}
+[data-open="true"] .ww-half {
+  translate: var(--away);
+}
+.ww-note {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, transparent, #f3e6a4, transparent) 50% /
+    100% 1px no-repeat;
+  animation: ww-fade 300ms 240ms backwards;
+  transition: opacity 160ms;
+}
+.ww-note b {
+  width: 1.5px;
+  background: linear-gradient(transparent, #fff6cf, transparent);
+  animation: ww-sound 560ms ease-out both;
+}
+[data-open="true"] .ww-note {
+  opacity: 0;
+}
+@keyframes ww-shut {
+  from {
+    translate: var(--away);
+  }
+}
+@keyframes ww-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ww-sound {
+  0% {
+    transform: scaleY(0);
+  }
+  35% {
+    transform: scaleY(1);
+  }
+  60% {
+    transform: scaleY(0.4);
+  }
+  75% {
+    transform: scaleY(0.7);
+  }
+  100% {
+    transform: scaleY(0.05);
+  }
+}
+
+/* A character resonating. */
+.ww-ring {
+  --light: 120 180 240;
+  inset: 0;
+}
+.ww-ring[data-rarity="4"] {
+  --light: 186 140 246;
+}
+.ww-ring[data-rarity="5"] {
+  --light: 246 220 130;
+}
+.ww-ring > * {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+.ww-ring i {
+  aspect-ratio: 1;
+  height: max-content;
+  border: 2px solid rgb(var(--light));
+  border-radius: 50%;
+  animation: ww-ripple 820ms cubic-bezier(0.1, 0.7, 0.3, 1) both;
+}
+.ww-ring i:nth-child(2) {
+  animation-delay: 90ms;
+}
+.ww-ring i:nth-child(3) {
+  animation-delay: 180ms;
+}
+.ww-ring svg {
+  inset: -30%;
+  fill: #fffbe6;
+  filter: drop-shadow(0 0 8px rgb(var(--light)));
+  animation: ww-spark 760ms ease-out both;
+}
+@keyframes ww-ripple {
+  from {
+    opacity: 1;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.7);
+  }
+}
+@keyframes ww-spark {
+  0% {
+    opacity: 0;
+    transform: scale(0.1, 0.1);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.1, 1.5);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.8, 0.02);
+  }
+}

@@ -72,3 +72,31 @@ FORM: seed: none (pinned) "custom character sorting and filtering mechanics base
 on what a player of that game would use and desire and the game's actual
 mechanics".
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
+
+## Custom style extension
+Operate, with two authored moments. Every gacha board has a Custom style switch
+beside Back. One choice covers every game and stays in the browser. Untouched
+while it is off: the normal page, other media types, saves, links and images.
+THESIS: Turn it on and the page becomes a menu screen from the game you rank.
+OWN-WORLD: Each game keeps its own ground, lettering, panels, buttons, rows,
+cards and dialogs, in light and dark. Everything is drawn from scratch in CSS,
+SVG and canvas. Only the element and class symbols come from the rosters.
+- Genshin Impact: a sky with drifting motes, cream pills, wish card labels.
+- Honkai: Star Rail: a star chart, ticket rows with brass dials.
+- Zenless Zone Zero: a wall of old TVs, black machine rows, slanted lime keys.
+- Wuthering Waves: a night sea of sound waves, diamonds on one resonance line.
+- Fate/Grand Order: a summoning circle, gilt trays and metal-framed cards.
+- Arknights: a concrete corridor, slabs with a rook, cards cut on the diagonal.
+- Blue Archive: glass triangles and halos, leaning keys, a highlighter.
+- Nikke: a steel floor or lift shaft, level plates with hazard stripes.
+STORY: Flip the switch, the game's own transition closes and opens on the new
+look, then rank as before. Someone landing in the top tier gets a short flourish.
+Download gives the same look on a still ground.
+FIRST VIEWPORT: The board's usual layout, so nothing has to be learned again. Only
+the surfaces change. The backdrop stays behind and never competes with portraits.
+FORM: seed: none (pinned) "take inspiration from the corresponding game’s UI,
+design language, art design, feel", then "Step into the game's menu" and "Match
+the game style".
+FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
+BUILD PATH: code-led, although the project default is comps. The looks are drawn
+in code from the games' own screens, and no image generation was set up.
