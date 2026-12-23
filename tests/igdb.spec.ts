@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
-import type { IncomingMessage, ServerResponse } from "node:http";
 import { createIgdbHandler } from "../server/igdb";
+import { callHandler } from "./handler";
 
 // Runs the serverless handler in Node with a fake upstream. No browser needed.
 const realFetch = globalThis.fetch;
@@ -26,34 +26,11 @@ function mockUpstream(reply: (body: string, call: number) => Response) {
   return { queries, tokens: () => tokens };
 }
 
-async function call(
+const call = (
   handler: ReturnType<typeof createIgdbHandler>,
   query: string,
-  method = "GET",
-) {
-  const result = {
-    status: 200,
-    body: "",
-    headers: {} as Record<string, unknown>,
-  };
-  const res = {
-    setHeader: (name: string, value: unknown) => {
-      result.headers[name] = value;
-    },
-    writeHead(status: number) {
-      result.status = status;
-      return this;
-    },
-    end: (body = "") => {
-      result.body = body;
-    },
-  };
-  await handler(
-    { method, url: "/api/igdb" + query } as IncomingMessage,
-    res as unknown as ServerResponse,
-  );
-  return result;
-}
+  method?: string,
+) => callHandler(handler, "/api/igdb" + query, method);
 
 test("invalid requests never reach IGDB", async () => {
   const upstream = mockUpstream(() => Response.json([]));

@@ -92,10 +92,10 @@ pnpm test -g "touch controls"                        # a subset
 <summary>What the tests cover</summary>
 
 - Playwright runs the production build in Chromium to check dragging, touch, keyboard focus, saves, and image downloads.
-- They also cover search errors, anime collections, export options, and every save version. The [IGDB handler](server/igdb.ts) is tested in Node.
+- They also cover search errors, anime collections, custom lists, shared links, export options, and every save version. The [IGDB](server/igdb.ts) and [item list](server/items.ts) handlers are tested in Node.
 - [Fixtures](tests/fixtures.ts) mock the providers, so live APIs aren't tested.
 - Tests are grouped by feature in [`tests/`](tests). CI runs them on pushes and pull requests.
-- The storage keys and saved format in [the save tests](tests/saves.spec.ts) must keep matching what people already have in their browsers.
+- The storage keys and saved format in [the save tests](tests/saves.spec.ts) must keep matching what people already have in their browsers. The same goes for the links in [the share tests](tests/share.spec.ts).
 - Failed runs keep traces in `test-results/`, or in the `playwright-failures` CI artifact for seven days. Open one with `pnpm exec playwright show-trace path/to/trace.zip`.
 
 </details>

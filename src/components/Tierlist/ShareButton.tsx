@@ -27,7 +27,7 @@ export default function ShareButton({ title, mediaId, board }: Props) {
   const [manual, setManual] = useState<string>();
 
   const share = async () => {
-    const url = shareUrl(mediaId, board);
+    const url = shareUrl(mediaId, title, board);
     const touch = matchMedia("(pointer: coarse)").matches;
     if (touch && "share" in navigator) {
       try {

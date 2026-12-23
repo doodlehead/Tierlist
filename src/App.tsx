@@ -9,7 +9,15 @@ import MessageContext from "./contexts/MessageContext";
 import type { Ranking } from "./saves/storage";
 import { readShareLink } from "./share/shareLink";
 import { boardPath } from "./utils/paths";
-import { Alert, CssBaseline, LinearProgress, Snackbar } from "@mui/material";
+import {
+  Alert,
+  Button,
+  CssBaseline,
+  IconButton,
+  LinearProgress,
+  Snackbar,
+} from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
 import type { SnackbarMessage } from "./utils/common";
 
 const SharedRanking = lazy(() => import("./pages/SharedRanking"));
@@ -63,7 +71,11 @@ const App = () => {
                     onStart={(ranking) =>
                       openFromShared(
                         ranking,
-                        ranking.anime ? "collections" : "search",
+                        ranking.anime
+                          ? "collections"
+                          : shareLink.custom
+                            ? "categories"
+                            : "search",
                       )
                     }
                   />
@@ -76,7 +88,7 @@ const App = () => {
         </div>
         <Snackbar
           key={message.text}
-          autoHideDuration={4500}
+          autoHideDuration={message.action ? 8000 : 4500}
           onClose={handleCloseMessage}
           open={Boolean(message.text)}
         >
@@ -85,6 +97,36 @@ const App = () => {
             variant="filled"
             onClose={handleCloseMessage}
             severity={message.severity}
+            sx={{
+              alignItems: "center",
+              "& .MuiAlert-action": { alignItems: "center", pt: 0 },
+            }}
+            action={
+              message.action && (
+                <>
+                  <Button
+                    color="inherit"
+                    // Easy to tap, without making the message taller.
+                    sx={{ minHeight: 44, minWidth: 0, my: "-4px", px: 1.25 }}
+                    onClick={() => {
+                      message.action?.onClick();
+                      handleCloseMessage();
+                    }}
+                  >
+                    {message.action.label}
+                  </Button>
+                  <IconButton
+                    aria-label="Close"
+                    title="Close"
+                    color="inherit"
+                    size="small"
+                    onClick={handleCloseMessage}
+                  >
+                    <CloseIcon fontSize="small" />
+                  </IconButton>
+                </>
+              )
+            }
           >
             {message.text}
           </Alert>

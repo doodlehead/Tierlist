@@ -41,3 +41,16 @@ beside plain choices for file type, quality, image size and what to include.
 The exact dimensions and file size update with each choice. Quality gives way
 to a note for PNG. Choices last until the page reloads. On phones the dialog
 fills the screen with the preview first and Download always in reach.
+
+## Rank anything extension
+Operate. "Anything" is the third ranking mode, and Characters stays the default.
+Typing a category or choosing one of six ideas opens the board with every item
+unranked. There is no review step, because the board itself can add, rename and
+remove items. One line says that AI makes the lists. Every failure offers an
+empty list, so nobody gets stuck.
+A tile without a picture becomes a card that shows its name. It keeps the size of
+a picture tile, and the text shrinks or hyphenates to fit. Tiles on these boards
+are 60px wide on phones, so that names stay readable. A wrong picture is worse than none, so ambiguous names and lists of
+ideas stay as text. Logos fit whole on a light ground. Photos fill the tile.
+FORM: seed: none (pinned) "Straight to the board", "The name, set large",
+"Include share links", "Build it".

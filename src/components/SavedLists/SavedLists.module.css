@@ -64,6 +64,12 @@
   overflow: hidden;
   background: var(--tab);
 }
+.cover svg {
+  display: block;
+  height: 100%;
+  margin: auto;
+  color: var(--hint);
+}
 .cover img {
   display: block;
   width: 100%;
@@ -147,6 +153,19 @@
   background: var(--tab);
   font-size: 9px;
   overflow: hidden;
+}
+.preview dd > span {
+  max-width: 140px;
+  padding: 0 8px;
+  border-radius: 5px;
+  background: var(--on-mint);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 36px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .note {
   margin: 14px 0 0;

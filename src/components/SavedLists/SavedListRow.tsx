@@ -2,6 +2,7 @@ import { useId, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Button, Collapse, IconButton, Skeleton } from "@mui/material";
 import DeleteOutline from "@mui/icons-material/DeleteOutlineOutlined";
+import FormatListBulleted from "@mui/icons-material/FormatListBulleted";
 import ExpandMore from "@mui/icons-material/ExpandMore";
 import { titleInfoQuery } from "../../utils/castQuery";
 import type { Board } from "../Tierlist/boardReducer";
@@ -13,7 +14,9 @@ import { useResumeSave } from "../../saves/useResumeSave";
 import styles from "./SavedLists.module.css";
 
 const topPick = ({ tiers, unranked }: Board) =>
-  tiers.find((tier) => tier.items.length)?.items[0] ?? unranked[0];
+  [...tiers.flatMap(({ items }) => items), ...unranked].find(
+    ({ imageUrl }) => imageUrl,
+  );
 
 function BoardPreview({ board }: { board: Board }) {
   const tiers = board.tiers.filter((tier) => tier.items.length);
@@ -32,15 +35,21 @@ function BoardPreview({ board }: { board: Board }) {
             {name}
           </dt>
           <dd>
-            {items.map((item) => (
-              <img
-                key={item.id}
-                src={item.imageUrl}
-                alt={item.name}
-                title={item.name}
-                loading="lazy"
-              />
-            ))}
+            {items.map((item) =>
+              item.imageUrl ? (
+                <img
+                  key={item.id}
+                  src={item.imageUrl}
+                  alt={item.name}
+                  title={item.name}
+                  loading="lazy"
+                />
+              ) : (
+                <span key={item.id} title={item.name}>
+                  {item.name}
+                </span>
+              ),
+            )}
           </dd>
         </div>
       ))}
@@ -73,7 +82,7 @@ export default function SavedListRow({
     ? { title: list.title, imageUrl: list.imageUrl }
     : found.data;
   const title = info?.title ?? `Untitled ${kind} list`;
-  // Collections have no cover of their own. Their top pick stands in.
+  // Collections and custom lists have no cover of their own. Their top pick stands in.
   const cover = info?.imageUrl ?? (board && topPick(board))?.imageUrl;
 
   const resume = () => {
@@ -85,6 +94,7 @@ export default function SavedListRow({
     <li>
       <div className={styles.row}>
         <span className={styles.cover}>
+          {!cover && <FormatListBulleted />}
           {cover && (
             <img
               src={cover}

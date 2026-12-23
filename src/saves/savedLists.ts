@@ -1,4 +1,5 @@
 import { parseCollectionId } from "../utils/animeBoards";
+import { parseCustomId } from "../utils/customLists";
 import { SearchType } from "../utils/common";
 import { parseTitleMediaId } from "../utils/mediaIds";
 import { suggestions } from "../utils/suggestedSearches";
@@ -47,6 +48,8 @@ function parseMediaId(mediaId: string): SaveSource | undefined {
   const collection = parseCollectionId(mediaId);
   if (collection)
     return { kind: "Anime titles", anime: true, title: collection.title };
+  const custom = parseCustomId(mediaId);
+  if (custom) return { kind: "Custom", anime: false, title: custom.title };
 }
 
 function readSavedList(mediaId: string, raw: string): SavedList | undefined {

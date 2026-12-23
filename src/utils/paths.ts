@@ -9,6 +9,10 @@ const segments: Record<SearchType, string> = {
   [SearchType.Game]: "game",
 };
 
+// A custom list only exists in someone's browser, so its shared address carries
+// everything in the link.
+export const customListPath = "/list";
+
 // Collections change over time, so only shared ones have an address.
 export function boardPath(mediaId: string) {
   const title = parseTitleMediaId(mediaId);

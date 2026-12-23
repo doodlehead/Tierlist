@@ -58,7 +58,8 @@ const Header = ({ actionsRef }: Props) => {
           <p>
             <strong>Pick a title.</strong> Search for a TV show, anime, manga or
             game to rank its characters. Or choose Anime titles to rank a
-            collection of shows and movies.
+            collection of shows and movies, or Anything to get a list for any
+            category you type.
           </p>
           <p>
             <strong>Rank your picks.</strong> Drag a portrait or cover into a
@@ -66,16 +67,22 @@ const Header = ({ actionsRef }: Props) => {
             touchscreens, hold briefly to drag.
           </p>
           <p>
+            <strong>Edit your items.</strong> On an Anything list, use Add item
+            for whatever is missing. Select a tile to rename it, or to remove it
+            or its picture.
+          </p>
+          <p>
             <strong>Edit tiers.</strong> Select a label to rename it. Drag the
             label or use the up and down arrow keys to reorder. Open tier
             settings for colors and more.
           </p>
           <p>
-            <strong>Save and share.</strong> Save keeps one ranking per title or
-            collection size in this browser. Resume or delete them from Saved
-            lists, at the top of every page. Share makes a link that shows your
-            ranking as it is now. Download image creates a JPEG, and the options
-            button beside it changes the file type, quality and size.
+            <strong>Save and share.</strong> Save keeps one ranking per title,
+            collection size or category in this browser. Resume or delete them
+            from Saved lists, at the top of every page. Share makes a link that
+            shows your ranking as it is now. Download image creates a JPEG, and
+            the options button beside it changes the file type, quality and
+            size.
           </p>
         </DialogContent>
         <DialogActions>

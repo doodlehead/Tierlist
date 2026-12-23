@@ -5,7 +5,8 @@
       "source": "/:kind(tv|anime|manga|game)/:id(\\d+)",
       "destination": "/index.html"
     },
-    { "source": "/collection/:id", "destination": "/index.html" }
+    { "source": "/collection/:id", "destination": "/index.html" },
+    { "source": "/list", "destination": "/index.html" }
   ],
   "headers": [
     {
