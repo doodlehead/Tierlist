@@ -7,6 +7,8 @@ import PickedTransition from "../PickedTransition";
 import styles from "./ListProgress.module.css";
 
 const slowAfter = 5000;
+// A list made before opens sooner than this, and needs no room.
+const settleAfter = 120;
 
 interface Props extends Progress {
   category: string;
@@ -75,29 +77,52 @@ export default function ListProgress({
     return () => clearTimeout(timer);
   }, [count, finished]);
 
-  // Follows the newest row, first down the window and then inside the page.
+  const cancel = useRef<HTMLButtonElement>(null);
+  const focusCancel = useRef(takeFocus);
+  useLayoutEffect(() => {
+    if (focusCancel.current) cancel.current?.focus({ preventScroll: true });
+  }, []);
+
+  // Fills the window from wherever the page starts, so the window can stay still.
   const section = useRef<HTMLElement>(null);
   const page = useRef<HTMLDivElement>(null);
-  const height = useRef(0);
-  const [scrolled, setScrolled] = useState(false);
   useLayoutEffect(() => {
-    if (!page.current) return;
-    const { scrollHeight, clientHeight } = page.current;
-    if (scrollHeight === height.current) return;
-    height.current = scrollHeight;
-    const behavior = scrollBehavior();
-    section.current?.scrollIntoView({ block: "nearest", behavior });
-    if (scrollHeight > clientHeight) {
-      setScrolled(true);
-      page.current.scrollTo({ top: scrollHeight, behavior });
-    }
+    const { top = 0 } = page.current?.getBoundingClientRect() ?? {};
+    page.current?.style.setProperty("--top", `${Math.max(top, 74)}px`);
+    // Only moves when the page starts above the window or barely fits.
+    const timer = setTimeout(
+      () =>
+        section.current?.scrollIntoView({
+          block: "nearest",
+          behavior: scrollBehavior(),
+        }),
+      settleAfter,
+    );
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Follows the newest row inside the page, unless someone scrolls back up.
+  const follow = useRef({ on: true, top: 0, height: 0 });
+  useLayoutEffect(() => {
+    const { scrollHeight = 0 } = page.current ?? {};
+    if (scrollHeight === follow.current.height) return;
+    follow.current.height = scrollHeight;
+    if (follow.current.on)
+      page.current?.scrollTo({ top: scrollHeight, behavior: scrollBehavior() });
   }, [count]);
 
   return (
     <section ref={section} className={styles.album}>
       <div className="galleryTitle">
-        <h2>{capitalize(category)}</h2>
-        <Button autoFocus={takeFocus} onClick={onCancel}>
+        <h2>
+          {capitalize(category)}
+          {count > 0 && (
+            <span className={styles.count} aria-hidden="true">
+              {count}
+            </span>
+          )}
+        </h2>
+        <Button ref={cancel} onClick={onCancel}>
           Cancel
         </Button>
       </div>
@@ -112,8 +137,24 @@ export default function ListProgress({
         <div
           ref={page}
           className={styles.page}
-          data-scrolled={scrolled}
           aria-hidden="true"
+          // Browsers put scrolling areas in the tab order, even hidden ones.
+          tabIndex={-1}
+          onWheel={({ currentTarget, deltaY }) => {
+            if (deltaY >= 0 || !follow.current.on) return;
+            follow.current.on = false;
+            // Stops a move in progress, which would ignore the wheel.
+            const { scrollTop } = currentTarget;
+            currentTarget.scrollTo({ top: scrollTop, behavior: "instant" });
+          }}
+          onScroll={({ currentTarget }) => {
+            const { scrollTop, scrollHeight, clientHeight } = currentTarget;
+            if (scrollTop < follow.current.top) follow.current.on = false;
+            // Back at the newest row.
+            else if (scrollHeight - clientHeight - scrollTop < 8)
+              follow.current.on = true;
+            follow.current.top = scrollTop;
+          }}
         >
           {names.map((name, index) => (
             <Frame
