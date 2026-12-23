@@ -6,7 +6,17 @@ export default function SourceCredit() {
       <a href="https://myanimelist.net/">MyAnimeList</a> (via{" "}
       <a href="https://tenrai.org/">Tenrai</a>),{" "}
       <a href="https://www.igdb.com/">IGDB</a> and{" "}
-      <a href="https://en.wikipedia.org/">Wikipedia</a>
+      <a href="https://en.wikipedia.org/">Wikipedia</a>. Gacha characters from{" "}
+      <a href="https://gi.yatta.moe/">Yatta</a>,{" "}
+      <a href="https://enka.network/">Enka.Network</a>,{" "}
+      <a href="https://encore.moe/">Encore.moe</a>,{" "}
+      <a href="https://atlasacademy.io/">Atlas Academy</a>,{" "}
+      <a href="https://github.com/ArknightsAssets">ArknightsAssets</a>,{" "}
+      <a href="https://github.com/yuanyan3060/ArknightsGameResource">
+        ArknightsGameResource
+      </a>
+      , <a href="https://schaledb.com/">SchaleDB</a> and{" "}
+      <a href="https://github.com/leegunwoooo/nikke-api">nikke-api</a>
     </p>
   );
 }

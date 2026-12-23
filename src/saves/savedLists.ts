@@ -30,6 +30,7 @@ const kinds: Record<SearchType, string> = {
   [SearchType.Anime]: "Anime",
   [SearchType.Manga]: "Manga",
   [SearchType.Game]: "Game",
+  [SearchType.Gacha]: "Gacha game",
 };
 
 // Local storage also holds preferences, so only recognise ranking keys.

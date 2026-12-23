@@ -1,0 +1,53 @@
+name: Gacha rosters
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: rosters
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: chore/gacha-rosters
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.30.1
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      # A game that fails keeps its old list, so the others can still go ahead.
+      - id: refresh
+        continue-on-error: true
+        run: pnpm rosters
+      - name: Open or update the pull request
+        run: |
+          if [ -z "$(git status --porcelain src/rosters)" ]; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add src/rosters
+          git commit -m "chore: refresh gacha rosters"
+          git push --force origin "$BRANCH"
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[]')" ]; then
+            gh pr create --head "$BRANCH" --title "chore: refresh gacha rosters" \
+              --body "New or changed characters from the sources in \`scripts/rosters.ts\`. Check for unreleased characters before merging."
+          fi
+      - name: Report games that could not be refreshed
+        if: steps.refresh.outcome == 'failure'
+        run: |
+          echo "::error::Some rosters were not refreshed. See the refresh step."
+          exit 1

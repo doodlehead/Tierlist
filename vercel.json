@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
-      "source": "/:kind(tv|anime|manga|game)/:id(\\d+)",
+      "source": "/:kind(tv|anime|manga|game|gacha)/:id(\\d+)",
       "destination": "/index.html"
     },
     { "source": "/collection/:id", "destination": "/index.html" },

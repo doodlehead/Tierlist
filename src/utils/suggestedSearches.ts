@@ -1,9 +1,11 @@
+import { gachaGames } from "./gacha";
 import { igdbImage } from "./igdb";
 import { SearchType, type ResultItem } from "./common";
 
 // Provider IDs let a cover open the cast directly without a search per suggestion.
 // The first six TV titles use the illustrated covers in SearchResults.
 export const suggestions: Record<SearchType, ResultItem[]> = {
+  [SearchType.Gacha]: gachaGames,
   [SearchType.Game]: [
     { id: 19560, label: "God of War", imageUrl: igdbImage("cobkt6") },
     {

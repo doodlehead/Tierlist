@@ -4,6 +4,7 @@ import Search from "@mui/icons-material/Search";
 import Tv from "@mui/icons-material/Tv";
 import Play from "@mui/icons-material/PlayArrowOutlined";
 import Gamepad from "@mui/icons-material/SportsEsportsOutlined";
+import Gacha from "@mui/icons-material/AutoAwesomeOutlined";
 import Book from "@mui/icons-material/MenuBookOutlined";
 import { categories, SearchType } from "../utils/common";
 import { searchProblem } from "../utils/searchTerm";
@@ -13,6 +14,15 @@ const media = {
   [SearchType.Anime]: { label: "Anime", icon: <Play /> },
   [SearchType.Game]: { label: "Games", icon: <Gamepad /> },
   [SearchType.Manga]: { label: "Manga", icon: <Book /> },
+  [SearchType.Gacha]: {
+    // Phones only have room for the first word.
+    label: (
+      <span>
+        Gacha<span className="wideOnly"> games</span>
+      </span>
+    ),
+    icon: <Gacha />,
+  },
 };
 
 interface Props {
@@ -37,6 +47,7 @@ export default function SearchBar({
             key={type}
             type="button"
             aria-pressed={type === searchType}
+            aria-label={type === SearchType.Gacha ? "Gacha games" : undefined}
             onClick={() => {
               setInvalid("");
               onChangeSearchType(type);

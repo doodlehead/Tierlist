@@ -1,0 +1,2102 @@
+[
+  {
+    "id": 3,
+    "name": "Kal'tsit",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_003_kalts.png"
+  },
+  {
+    "id": 10,
+    "name": "Ch'en",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_010_chen.png"
+  },
+  {
+    "id": 17,
+    "name": "Blaze",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_017_huang.png"
+  },
+  {
+    "id": 103,
+    "name": "Exusiai",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_103_angel.png"
+  },
+  {
+    "id": 112,
+    "name": "Siege",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_112_siege.png"
+  },
+  {
+    "id": 113,
+    "name": "W",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_113_cqbw.png"
+  },
+  {
+    "id": 134,
+    "name": "Ifrit",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_134_ifrit.png"
+  },
+  {
+    "id": 136,
+    "name": "Hoshiguma",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_136_hsguma.png"
+  },
+  {
+    "id": 147,
+    "name": "Shining",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_147_shining.png"
+  },
+  {
+    "id": 172,
+    "name": "SilverAsh",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_172_svrash.png"
+  },
+  {
+    "id": 179,
+    "name": "Nightingale",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_179_cgbird.png"
+  },
+  {
+    "id": 180,
+    "name": "Eyjafjalla",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_180_amgoat.png"
+  },
+  {
+    "id": 188,
+    "name": "Hellagur",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_188_helage.png"
+  },
+  {
+    "id": 197,
+    "name": "Rosa",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_197_poca.png"
+  },
+  {
+    "id": 202,
+    "name": "Saria",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_202_demkni.png"
+  },
+  {
+    "id": 206,
+    "name": "Gnosis",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_206_gnosis.png"
+  },
+  {
+    "id": 213,
+    "name": "Mostima",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_213_mostma.png"
+  },
+  {
+    "id": 222,
+    "name": "Bagpipe",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_222_bpipe.png"
+  },
+  {
+    "id": 225,
+    "name": "Aak",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_225_haak.png"
+  },
+  {
+    "id": 245,
+    "name": "Virtuosa",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_245_cello.png"
+  },
+  {
+    "id": 248,
+    "name": "Magallan",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_248_mgllan.png"
+  },
+  {
+    "id": 249,
+    "name": "Muelsyse",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_249_mlyss.png"
+  },
+  {
+    "id": 250,
+    "name": "Phantom",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_250_phatom.png"
+  },
+  {
+    "id": 263,
+    "name": "Skadi",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_263_skadi.png"
+  },
+  {
+    "id": 264,
+    "name": "Mountain",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_264_f12yin.png"
+  },
+  {
+    "id": 291,
+    "name": "Angelina",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_291_aglina.png"
+  },
+  {
+    "id": 293,
+    "name": "Thorns",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_293_thorns.png"
+  },
+  {
+    "id": 300,
+    "name": "Fiammetta",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_300_phenxi.png"
+  },
+  {
+    "id": 311,
+    "name": "Mudrock",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_311_mudrok.png"
+  },
+  {
+    "id": 322,
+    "name": "Lee",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_322_lmlee.png"
+  },
+  {
+    "id": 332,
+    "name": "Archetto",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_332_archet.png"
+  },
+  {
+    "id": 340,
+    "name": "Schwarz",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_340_shwaz.png"
+  },
+  {
+    "id": 350,
+    "name": "Surtr",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_350_surtr.png"
+  },
+  {
+    "id": 358,
+    "name": "Suzuran",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_358_lisa.png"
+  },
+  {
+    "id": 362,
+    "name": "Saga",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_362_saga.png"
+  },
+  {
+    "id": 377,
+    "name": "Goldenglow",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_377_gdglow.png"
+  },
+  {
+    "id": 391,
+    "name": "Rosmontis",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_391_rosmon.png"
+  },
+  {
+    "id": 400,
+    "name": "Weedy",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_400_weedy.png"
+  },
+  {
+    "id": 416,
+    "name": "Eunectes",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_416_zumama.png"
+  },
+  {
+    "id": 420,
+    "name": "Flametail",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_420_flamtl.png"
+  },
+  {
+    "id": 423,
+    "name": "Blemishine",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_423_blemsh.png"
+  },
+  {
+    "id": 426,
+    "name": "Carnelian",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_426_billro.png"
+  },
+  {
+    "id": 427,
+    "name": "Vigil",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_427_vigil.png"
+  },
+  {
+    "id": 430,
+    "name": "Fartooth",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_430_fartth.png"
+  },
+  {
+    "id": 437,
+    "name": "Mizuki",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_437_mizuki.png"
+  },
+  {
+    "id": 450,
+    "name": "Necrass",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_450_necras.png"
+  },
+  {
+    "id": 456,
+    "name": "Ash",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_456_ash.png"
+  },
+  {
+    "id": 472,
+    "name": "Passenger",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_472_pasngr.png"
+  },
+  {
+    "id": 474,
+    "name": "Gladiia",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_474_glady.png"
+  },
+  {
+    "id": 479,
+    "name": "Saileach",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_479_sleach.png"
+  },
+  {
+    "id": 485,
+    "name": "Pallas",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_485_pallas.png"
+  },
+  {
+    "id": 1012,
+    "name": "Skadi the Corrupting Heart",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1012_skadi2.png"
+  },
+  {
+    "id": 1013,
+    "name": "Ch'en the Holungday",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1013_chen2.png"
+  },
+  {
+    "id": 1014,
+    "name": "Nearl the Radiant Knight",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1014_nearl2.png"
+  },
+  {
+    "id": 1016,
+    "name": "Eyjafjalla the Hvít Aska",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1016_agoat2.png"
+  },
+  {
+    "id": 1019,
+    "name": "Vina Victoria",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1019_siege2.png"
+  },
+  {
+    "id": 1020,
+    "name": "Reed the Flame Shadow",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1020_reed2.png"
+  },
+  {
+    "id": 1023,
+    "name": "Specter the Unchained",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1023_ghost2.png"
+  },
+  {
+    "id": 1026,
+    "name": "Gavial the Invincible",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1026_gvial2.png"
+  },
+  {
+    "id": 1028,
+    "name": "Texas the Omertosa",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1028_texas2.png"
+  },
+  {
+    "id": 1029,
+    "name": "Kirin R Yato",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1029_yato2.png"
+  },
+  {
+    "id": 1031,
+    "name": "Silence the Paradigmatic",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1031_slent2.png"
+  },
+  {
+    "id": 1032,
+    "name": "Executor the Ex Foedere",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1032_excu2.png"
+  },
+  {
+    "id": 1033,
+    "name": "Swire the Elegant Wit",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1033_swire2.png"
+  },
+  {
+    "id": 1034,
+    "name": "Jessica the Liberated",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1034_jesca2.png"
+  },
+  {
+    "id": 1035,
+    "name": "Wiš'adel",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1035_wisdel.png"
+  },
+  {
+    "id": 1038,
+    "name": "Lappland the Decadenza",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1038_whitw2.png"
+  },
+  {
+    "id": 1039,
+    "name": "Thorns the Lodestar",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1039_thorn2.png"
+  },
+  {
+    "id": 1040,
+    "name": "Blaze the Igniting Spark",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1040_blaze2.png"
+  },
+  {
+    "id": 1041,
+    "name": "Exusiai the New Covenant",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1041_angel2.png"
+  },
+  {
+    "id": 1042,
+    "name": "Tragodia",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1042_phatm2.png"
+  },
+  {
+    "id": 1043,
+    "name": "Leizi the Thunderbringer",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1043_leizi2.png"
+  },
+  {
+    "id": 1044,
+    "name": "Hoshiguma the Breacher",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1044_hsgma2.png"
+  },
+  {
+    "id": 1045,
+    "name": "SilverAsh the Reignfrost",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1045_svash2.png"
+  },
+  {
+    "id": 1046,
+    "name": "Pramanix the Prerita",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1046_sbell2.png"
+  },
+  {
+    "id": 1047,
+    "name": "Astgenne the Lightchaser",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1047_halo2.png"
+  },
+  {
+    "id": 1048,
+    "name": "Violet Mizutsune Orchid",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1048_orchd2.png"
+  },
+  {
+    "id": 1050,
+    "name": "Ch'en the Dawnstreak",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1050_chen3.png"
+  },
+  {
+    "id": 1051,
+    "name": "Zima the Raging Tide",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1051_headb2.png"
+  },
+  {
+    "id": 1052,
+    "name": "Kal'tsit Esperanta",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1052_kalts2.png"
+  },
+  {
+    "id": 1502,
+    "name": "Crownslayer",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1502_crosly.png"
+  },
+  {
+    "id": 2012,
+    "name": "Typhon",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_2012_typhon.png"
+  },
+  {
+    "id": 2013,
+    "name": "Ceobe",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_2013_cerber.png"
+  },
+  {
+    "id": 2014,
+    "name": "Nian",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_2014_nian.png"
+  },
+  {
+    "id": 2015,
+    "name": "Dusk",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_2015_dusk.png"
+  },
+  {
+    "id": 2023,
+    "name": "Ling",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_2023_ling.png"
+  },
+  {
+    "id": 2024,
+    "name": "Chongyue",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_2024_chyue.png"
+  },
+  {
+    "id": 2025,
+    "name": "Shu",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_2025_shu.png"
+  },
+  {
+    "id": 2026,
+    "name": "Yu",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_2026_yu.png"
+  },
+  {
+    "id": 2027,
+    "name": "Wang",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_2027_wang.png"
+  },
+  {
+    "id": 4009,
+    "name": "Irene",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4009_irene.png"
+  },
+  {
+    "id": 4010,
+    "name": "Entelechia",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4010_etlchi.png"
+  },
+  {
+    "id": 4011,
+    "name": "Lessing",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4011_lessng.png"
+  },
+  {
+    "id": 4026,
+    "name": "Vulpisfoglia",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4026_vulpis.png"
+  },
+  {
+    "id": 4027,
+    "name": "Ho'olheyak",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4027_heyak.png"
+  },
+  {
+    "id": 4037,
+    "name": "Bellone",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4037_demetr.png"
+  },
+  {
+    "id": 4039,
+    "name": "Horn",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4039_horn.png"
+  },
+  {
+    "id": 4042,
+    "name": "Lumen",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4042_lumen.png"
+  },
+  {
+    "id": 4046,
+    "name": "Ebenholz",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4046_ebnhlz.png"
+  },
+  {
+    "id": 4048,
+    "name": "Dorothy",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4048_doroth.png"
+  },
+  {
+    "id": 4055,
+    "name": "Pozëmka",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4055_bgsnow.png"
+  },
+  {
+    "id": 4056,
+    "name": "Titi",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4056_titi.png"
+  },
+  {
+    "id": 4058,
+    "name": "Pepe",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4058_pepe.png"
+  },
+  {
+    "id": 4064,
+    "name": "Młynar",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4064_mlynar.png"
+  },
+  {
+    "id": 4065,
+    "name": "Penance",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4065_judge.png"
+  },
+  {
+    "id": 4072,
+    "name": "Stainless",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4072_ironmn.png"
+  },
+  {
+    "id": 4080,
+    "name": "Lin",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4080_lin.png"
+  },
+  {
+    "id": 4082,
+    "name": "Qiubai",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4082_qiubai.png"
+  },
+  {
+    "id": 4087,
+    "name": "Ines",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4087_ines.png"
+  },
+  {
+    "id": 4088,
+    "name": "Hoederer",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4088_hodrer.png"
+  },
+  {
+    "id": 4098,
+    "name": "Viviana",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4098_vvana.png"
+  },
+  {
+    "id": 4116,
+    "name": "Degenbrecher",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4116_blkkgt.png"
+  },
+  {
+    "id": 4117,
+    "name": "Ray",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4117_ray.png"
+  },
+  {
+    "id": 4121,
+    "name": "Zuo Le",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4121_zuole.png"
+  },
+  {
+    "id": 4123,
+    "name": "Ela",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4123_ela.png"
+  },
+  {
+    "id": 4132,
+    "name": "Ascalon",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4132_ascln.png"
+  },
+  {
+    "id": 4133,
+    "name": "Logos",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4133_logos.png"
+  },
+  {
+    "id": 4134,
+    "name": "Civilight Eterna",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4134_cetsyr.png"
+  },
+  {
+    "id": 4138,
+    "name": "Narantuya",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4138_narant.png"
+  },
+  {
+    "id": 4141,
+    "name": "Marcille",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4141_marcil.png"
+  },
+  {
+    "id": 4145,
+    "name": "Ulpianus",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4145_ulpia.png"
+  },
+  {
+    "id": 4146,
+    "name": "Nymph",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4146_nymph.png"
+  },
+  {
+    "id": 4179,
+    "name": "Mon3tr",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4179_monstr.png"
+  },
+  {
+    "id": 4182,
+    "name": "Sakiko Togawa",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4182_oblvns.png"
+  },
+  {
+    "id": 4193,
+    "name": "Lemuen",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4193_lemuen.png"
+  },
+  {
+    "id": 4194,
+    "name": "Sankta Miksaparato",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4194_rmixer.png"
+  },
+  {
+    "id": 4195,
+    "name": "Raidian",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4195_radian.png"
+  },
+  {
+    "id": 4202,
+    "name": "Haruka",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4202_haruka.png"
+  },
+  {
+    "id": 4204,
+    "name": "Mantra",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4204_mantra.png"
+  },
+  {
+    "id": 4212,
+    "name": "Nasti",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4212_nasti.png"
+  },
+  {
+    "id": 4226,
+    "name": "Viy",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4226_veen.png"
+  },
+  {
+    "id": 4228,
+    "name": "Closure",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4228_closur.png"
+  },
+  {
+    "id": 4229,
+    "name": "Aphrissa",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4229_aphris.png"
+  },
+  {
+    "id": 2,
+    "name": "Amiya",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_002_amiya.png"
+  },
+  {
+    "id": 101,
+    "name": "Sora",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_101_sora.png"
+  },
+  {
+    "id": 102,
+    "name": "Texas",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_102_texas.png"
+  },
+  {
+    "id": 106,
+    "name": "Franka",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_106_franka.png"
+  },
+  {
+    "id": 107,
+    "name": "Liskarm",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_107_liskam.png"
+  },
+  {
+    "id": 108,
+    "name": "Silence",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_108_silent.png"
+  },
+  {
+    "id": 115,
+    "name": "Zima",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_115_headbr.png"
+  },
+  {
+    "id": 128,
+    "name": "Ptilopsis",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_128_plosis.png"
+  },
+  {
+    "id": 129,
+    "name": "Blue Poison",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_129_bluep.png"
+  },
+  {
+    "id": 131,
+    "name": "Flamebringer",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_131_flameb.png"
+  },
+  {
+    "id": 135,
+    "name": "Astgenne",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_135_halo.png"
+  },
+  {
+    "id": 140,
+    "name": "Lappland",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_140_whitew.png"
+  },
+  {
+    "id": 143,
+    "name": "Specter",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_143_ghost.png"
+  },
+  {
+    "id": 144,
+    "name": "Projekt Red",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_144_red.png"
+  },
+  {
+    "id": 145,
+    "name": "Provence",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_145_prove.png"
+  },
+  {
+    "id": 148,
+    "name": "Nearl",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_148_nearl.png"
+  },
+  {
+    "id": 154,
+    "name": "Morgan",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_154_morgan.png"
+  },
+  {
+    "id": 155,
+    "name": "Indra",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_155_tiger.png"
+  },
+  {
+    "id": 157,
+    "name": "Dagda",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_157_dagda.png"
+  },
+  {
+    "id": 158,
+    "name": "Firewatch",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_158_milu.png"
+  },
+  {
+    "id": 163,
+    "name": "Vulcan",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_163_hpsts.png"
+  },
+  {
+    "id": 164,
+    "name": "Nightmare",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_164_nightm.png"
+  },
+  {
+    "id": 166,
+    "name": "Skyfire",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_166_skfire.png"
+  },
+  {
+    "id": 171,
+    "name": "Warfarin",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_171_bldsk.png"
+  },
+  {
+    "id": 173,
+    "name": "Cliffheart",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_173_slchan.png"
+  },
+  {
+    "id": 174,
+    "name": "Pramanix",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_174_slbell.png"
+  },
+  {
+    "id": 194,
+    "name": "Leto",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_194_leto.png"
+  },
+  {
+    "id": 195,
+    "name": "Istina",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_195_glassb.png"
+  },
+  {
+    "id": 201,
+    "name": "Croissant",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_201_moeshd.png"
+  },
+  {
+    "id": 204,
+    "name": "Platinum",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_204_platnm.png"
+  },
+  {
+    "id": 214,
+    "name": "Kafka",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_214_kafka.png"
+  },
+  {
+    "id": 215,
+    "name": "Manticore",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_215_mantic.png"
+  },
+  {
+    "id": 218,
+    "name": "Andreana",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_218_cuttle.png"
+  },
+  {
+    "id": 219,
+    "name": "Meteorite",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_219_meteo.png"
+  },
+  {
+    "id": 220,
+    "name": "Grani",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_220_grani.png"
+  },
+  {
+    "id": 226,
+    "name": "Hung",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_226_hmau.png"
+  },
+  {
+    "id": 230,
+    "name": "Savage",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_230_savage.png"
+  },
+  {
+    "id": 241,
+    "name": "FEater",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_241_panda.png"
+  },
+  {
+    "id": 242,
+    "name": "Mayer",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_242_otter.png"
+  },
+  {
+    "id": 243,
+    "name": "Waai Fu",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_243_waaifu.png"
+  },
+  {
+    "id": 252,
+    "name": "Bibeak",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_252_bibeak.png"
+  },
+  {
+    "id": 254,
+    "name": "Shamare",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_254_vodfox.png"
+  },
+  {
+    "id": 261,
+    "name": "Reed",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_261_sddrag.png"
+  },
+  {
+    "id": 265,
+    "name": "Whislash",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_265_sophia.png"
+  },
+  {
+    "id": 274,
+    "name": "Astesia",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_274_astesi.png"
+  },
+  {
+    "id": 275,
+    "name": "Breeze",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_275_breeze.png"
+  },
+  {
+    "id": 279,
+    "name": "Executor",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_279_excu.png"
+  },
+  {
+    "id": 294,
+    "name": "Ayerscarpe",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_294_ayer.png"
+  },
+  {
+    "id": 297,
+    "name": "Harmonie",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_297_hamoni.png"
+  },
+  {
+    "id": 304,
+    "name": "Heavyrain",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_304_zebra.png"
+  },
+  {
+    "id": 306,
+    "name": "Leizi",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_306_leizi.png"
+  },
+  {
+    "id": 308,
+    "name": "Swire",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_308_swire.png"
+  },
+  {
+    "id": 325,
+    "name": "Bison",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_325_bison.png"
+  },
+  {
+    "id": 326,
+    "name": "Glaucus",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_326_glacus.png"
+  },
+  {
+    "id": 333,
+    "name": "Sideroca",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_333_sidero.png"
+  },
+  {
+    "id": 336,
+    "name": "Scene",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_336_folivo.png"
+  },
+  {
+    "id": 338,
+    "name": "Iris",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_338_iris.png"
+  },
+  {
+    "id": 341,
+    "name": "Santalla",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_341_sntlla.png"
+  },
+  {
+    "id": 343,
+    "name": "Tsukinogi",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_343_tknogi.png"
+  },
+  {
+    "id": 344,
+    "name": "Beeswax",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_344_beewax.png"
+  },
+  {
+    "id": 345,
+    "name": "Folinic",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_345_folnic.png"
+  },
+  {
+    "id": 346,
+    "name": "Aosta",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_346_aosta.png"
+  },
+  {
+    "id": 348,
+    "name": "Ceylon",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_348_ceylon.png"
+  },
+  {
+    "id": 349,
+    "name": "Chiave",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_349_chiave.png"
+  },
+  {
+    "id": 356,
+    "name": "Broca",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_356_broca.png"
+  },
+  {
+    "id": 363,
+    "name": "Toddifons",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_363_toddi.png"
+  },
+  {
+    "id": 365,
+    "name": "April",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_365_aprl.png"
+  },
+  {
+    "id": 367,
+    "name": "GreyThroat",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_367_swllow.png"
+  },
+  {
+    "id": 369,
+    "name": "Bena",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_369_bena.png"
+  },
+  {
+    "id": 373,
+    "name": "Leonhardt",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_373_lionhd.png"
+  },
+  {
+    "id": 378,
+    "name": "Asbestos",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_378_asbest.png"
+  },
+  {
+    "id": 379,
+    "name": "Sesa",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_379_sesa.png"
+  },
+  {
+    "id": 383,
+    "name": "Snowsant",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_383_snsant.png"
+  },
+  {
+    "id": 388,
+    "name": "Mint",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_388_mint.png"
+  },
+  {
+    "id": 394,
+    "name": "Hadiya",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_394_hadiya.png"
+  },
+  {
+    "id": 401,
+    "name": "Elysium",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_401_elysm.png"
+  },
+  {
+    "id": 402,
+    "name": "Tuye",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_402_tuye.png"
+  },
+  {
+    "id": 405,
+    "name": "Absinthe",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_405_absin.png"
+  },
+  {
+    "id": 411,
+    "name": "Tomimi",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_411_tomimi.png"
+  },
+  {
+    "id": 415,
+    "name": "Flint",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_415_flint.png"
+  },
+  {
+    "id": 421,
+    "name": "La Pluma",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_421_crow.png"
+  },
+  {
+    "id": 422,
+    "name": "Aurora",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_422_aurora.png"
+  },
+  {
+    "id": 431,
+    "name": "Ashlock",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_431_ashlok.png"
+  },
+  {
+    "id": 433,
+    "name": "Windflit",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_433_windft.png"
+  },
+  {
+    "id": 436,
+    "name": "Whisperain",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_436_whispr.png"
+  },
+  {
+    "id": 446,
+    "name": "Aroma",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_446_aroma.png"
+  },
+  {
+    "id": 449,
+    "name": "Honeyberry",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_449_glider.png"
+  },
+  {
+    "id": 451,
+    "name": "Robin",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_451_robin.png"
+  },
+  {
+    "id": 455,
+    "name": "Mr. Nothing",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_455_nothin.png"
+  },
+  {
+    "id": 457,
+    "name": "Blitz",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_457_blitz.png"
+  },
+  {
+    "id": 458,
+    "name": "Frost",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_458_rfrost.png"
+  },
+  {
+    "id": 459,
+    "name": "Tachanka",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_459_tachak.png"
+  },
+  {
+    "id": 464,
+    "name": "Cement",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_464_cement.png"
+  },
+  {
+    "id": 466,
+    "name": "Qanipalaat",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_466_qanik.png"
+  },
+  {
+    "id": 473,
+    "name": "Mulberry",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_473_mberry.png"
+  },
+  {
+    "id": 475,
+    "name": "Akafuyu",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_475_akafyu.png"
+  },
+  {
+    "id": 476,
+    "name": "Blacknight",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_476_blkngt.png"
+  },
+  {
+    "id": 478,
+    "name": "Kirara",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_478_kirara.png"
+  },
+  {
+    "id": 486,
+    "name": "Tequila",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_486_takila.png"
+  },
+  {
+    "id": 487,
+    "name": "Bobbing",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_487_bobb.png"
+  },
+  {
+    "id": 488,
+    "name": "Poncirus",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_488_buildr.png"
+  },
+  {
+    "id": 489,
+    "name": "Corroserum",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_489_serum.png"
+  },
+  {
+    "id": 492,
+    "name": "Quercus",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_492_quercu.png"
+  },
+  {
+    "id": 493,
+    "name": "Firewhistle",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_493_firwhl.png"
+  },
+  {
+    "id": 494,
+    "name": "Vendela",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_494_vendla.png"
+  },
+  {
+    "id": 496,
+    "name": "Wild Mane",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_496_wildmn.png"
+  },
+  {
+    "id": 497,
+    "name": "Cantabile",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_497_ctable.png"
+  },
+  {
+    "id": 498,
+    "name": "Insider",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_498_inside.png"
+  },
+  {
+    "id": 499,
+    "name": "Diamante",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_499_kaitou.png"
+  },
+  {
+    "id": 1011,
+    "name": "Lava the Purgatory",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1011_lava2.png"
+  },
+  {
+    "id": 1021,
+    "name": "Kroos the Keen Glint",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1021_kroos2.png"
+  },
+  {
+    "id": 1022,
+    "name": "Perfumer the Distilled",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1022_flwr2.png"
+  },
+  {
+    "id": 1024,
+    "name": "Hibiscus the Purifier",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1024_hbisc2.png"
+  },
+  {
+    "id": 1027,
+    "name": "Greyy the Lightningbearer",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1027_greyy2.png"
+  },
+  {
+    "id": 1030,
+    "name": "Rathalos S Noir Corne",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1030_noirc2.png"
+  },
+  {
+    "id": 1036,
+    "name": "Fang the Fire-Sharpened",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1036_fang2.png"
+  },
+  {
+    "id": 1049,
+    "name": "Zinogre S Catapult",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_1049_catap2.png"
+  },
+  {
+    "id": 4006,
+    "name": "Melanite",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4006_melnte.png"
+  },
+  {
+    "id": 4013,
+    "name": "Kjera",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4013_kjera.png"
+  },
+  {
+    "id": 4014,
+    "name": "Lunacub",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4014_lunacu.png"
+  },
+  {
+    "id": 4015,
+    "name": "Spuria",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4015_spuria.png"
+  },
+  {
+    "id": 4016,
+    "name": "Kazemaru",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4016_kazema.png"
+  },
+  {
+    "id": 4017,
+    "name": "Puzzle",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4017_puzzle.png"
+  },
+  {
+    "id": 4019,
+    "name": "Nine-Colored Deer",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4019_ncdeer.png"
+  },
+  {
+    "id": 4023,
+    "name": "Kestrel",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4023_rfalcn.png"
+  },
+  {
+    "id": 4025,
+    "name": "Shalem",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4025_aprot2.png"
+  },
+  {
+    "id": 4031,
+    "name": "Ripresa",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4031_liesel.png"
+  },
+  {
+    "id": 4032,
+    "name": "Proviso",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4032_provs.png"
+  },
+  {
+    "id": 4036,
+    "name": "Enforcer",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4036_forcer.png"
+  },
+  {
+    "id": 4040,
+    "name": "Rockrock",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4040_rockr.png"
+  },
+  {
+    "id": 4043,
+    "name": "Erato",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4043_erato.png"
+  },
+  {
+    "id": 4045,
+    "name": "Heidi",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4045_heidi.png"
+  },
+  {
+    "id": 4047,
+    "name": "Czerny",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4047_pianst.png"
+  },
+  {
+    "id": 4052,
+    "name": "Surfer",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4052_surfer.png"
+  },
+  {
+    "id": 4054,
+    "name": "Minimalist",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4054_malist.png"
+  },
+  {
+    "id": 4066,
+    "name": "Highmore",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4066_highmo.png"
+  },
+  {
+    "id": 4071,
+    "name": "Paprika",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4071_peper.png"
+  },
+  {
+    "id": 4078,
+    "name": "Jieyun",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4078_bdhkgt.png"
+  },
+  {
+    "id": 4079,
+    "name": "Lucilla",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4079_haini.png"
+  },
+  {
+    "id": 4081,
+    "name": "Warmy",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4081_warmy.png"
+  },
+  {
+    "id": 4083,
+    "name": "Wind Chimes",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4083_chimes.png"
+  },
+  {
+    "id": 4102,
+    "name": "Valarqvin",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4102_threye.png"
+  },
+  {
+    "id": 4104,
+    "name": "Coldshot",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4104_coldst.png"
+  },
+  {
+    "id": 4105,
+    "name": "Almond",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4105_almond.png"
+  },
+  {
+    "id": 4106,
+    "name": "Bryophyta",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4106_bryota.png"
+  },
+  {
+    "id": 4109,
+    "name": "Bassline",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4109_baslin.png"
+  },
+  {
+    "id": 4110,
+    "name": "Delphine",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4110_delphn.png"
+  },
+  {
+    "id": 4114,
+    "name": "Harold",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4114_harold.png"
+  },
+  {
+    "id": 4119,
+    "name": "Wanqing",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4119_wanqin.png"
+  },
+  {
+    "id": 4122,
+    "name": "Grain Buds",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4122_grabds.png"
+  },
+  {
+    "id": 4124,
+    "name": "Iana",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4124_iana.png"
+  },
+  {
+    "id": 4125,
+    "name": "Doc",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4125_rdoc.png"
+  },
+  {
+    "id": 4126,
+    "name": "Fuze",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4126_fuze.png"
+  },
+  {
+    "id": 4131,
+    "name": "Odda",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4131_odda.png"
+  },
+  {
+    "id": 4137,
+    "name": "Underflow",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4137_udflow.png"
+  },
+  {
+    "id": 4139,
+    "name": "Papyrus",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4139_papyrs.png"
+  },
+  {
+    "id": 4140,
+    "name": "Sand Reckoner",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4140_lasher.png"
+  },
+  {
+    "id": 4142,
+    "name": "Laios",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4142_laios.png"
+  },
+  {
+    "id": 4143,
+    "name": "Senshi",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4143_sensi.png"
+  },
+  {
+    "id": 4144,
+    "name": "Chilchuck",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4144_chilc.png"
+  },
+  {
+    "id": 4147,
+    "name": "Mitm",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4147_mitm.png"
+  },
+  {
+    "id": 4148,
+    "name": "Philae",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4148_philae.png"
+  },
+  {
+    "id": 4151,
+    "name": "Tin Man",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4151_tinman.png"
+  },
+  {
+    "id": 4155,
+    "name": "Figurino",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4155_talr.png"
+  },
+  {
+    "id": 4162,
+    "name": "Catherine",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4162_cathy.png"
+  },
+  {
+    "id": 4163,
+    "name": "Rose Salt",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4163_rosesa.png"
+  },
+  {
+    "id": 4164,
+    "name": "Tecno",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4164_tecno.png"
+  },
+  {
+    "id": 4166,
+    "name": "Varkáris",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4166_varkis.png"
+  },
+  {
+    "id": 4171,
+    "name": "Wulfenite",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4171_wulfen.png"
+  },
+  {
+    "id": 4172,
+    "name": "Xingzhu",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4172_xingzh.png"
+  },
+  {
+    "id": 4173,
+    "name": "Nowell",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4173_nowell.png"
+  },
+  {
+    "id": 4177,
+    "name": "Brigid",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4177_brigid.png"
+  },
+  {
+    "id": 4178,
+    "name": "Alanna",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4178_alanna.png"
+  },
+  {
+    "id": 4183,
+    "name": "Mutsumi Wakaba",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4183_mortis.png"
+  },
+  {
+    "id": 4184,
+    "name": "Uika Misumi",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4184_dolris.png"
+  },
+  {
+    "id": 4185,
+    "name": "Nyamu Yūtenji",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4185_amoris.png"
+  },
+  {
+    "id": 4186,
+    "name": "Umiri Yahata",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4186_tmoris.png"
+  },
+  {
+    "id": 4187,
+    "name": "Gracebearer",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4187_graceb.png"
+  },
+  {
+    "id": 4191,
+    "name": "Tippi",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4191_tippi.png"
+  },
+  {
+    "id": 4196,
+    "name": "Record Keeper",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4196_reckpr.png"
+  },
+  {
+    "id": 4198,
+    "name": "Miss.Christine",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4198_christ.png"
+  },
+  {
+    "id": 4199,
+    "name": "Matsukiri",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4199_makiri.png"
+  },
+  {
+    "id": 4203,
+    "name": "Kichisei",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4203_kichi.png"
+  },
+  {
+    "id": 4207,
+    "name": "Vetochki",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4207_branch.png"
+  },
+  {
+    "id": 4211,
+    "name": "Snow Hunter",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4211_snhunt.png"
+  },
+  {
+    "id": 4213,
+    "name": "Skybox",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4213_skybx.png"
+  },
+  {
+    "id": 4214,
+    "name": "Cairn",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4214_cairn.png"
+  },
+  {
+    "id": 4221,
+    "name": "Ju",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4221_ju.png"
+  },
+  {
+    "id": 4222,
+    "name": "Taraxacum",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4222_taraxa.png"
+  },
+  {
+    "id": 4223,
+    "name": "Botani",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4223_botany.png"
+  },
+  {
+    "id": 4224,
+    "name": "Ukusik",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4224_turdus.png"
+  },
+  {
+    "id": 4225,
+    "name": "Crackborne",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4225_tanya.png"
+  },
+  {
+    "id": 4234,
+    "name": "Pedro",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4234_pedro.png"
+  },
+  {
+    "id": 109,
+    "name": "Gitano",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_109_fmout.png"
+  },
+  {
+    "id": 110,
+    "name": "Deepcolor",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_110_deepcl.png"
+  },
+  {
+    "id": 117,
+    "name": "Myrrh",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_117_myrrh.png"
+  },
+  {
+    "id": 118,
+    "name": "Shirayuki",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_118_yuki.png"
+  },
+  {
+    "id": 126,
+    "name": "Meteor",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_126_shotst.png"
+  },
+  {
+    "id": 127,
+    "name": "Estelle",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_127_estell.png"
+  },
+  {
+    "id": 130,
+    "name": "Dobermann",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_130_doberm.png"
+  },
+  {
+    "id": 133,
+    "name": "May",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_133_mm.png"
+  },
+  {
+    "id": 137,
+    "name": "Beehunter",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_137_brownb.png"
+  },
+  {
+    "id": 141,
+    "name": "Haze",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_141_nights.png"
+  },
+  {
+    "id": 149,
+    "name": "Scavenger",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_149_scave.png"
+  },
+  {
+    "id": 150,
+    "name": "Cuora",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_150_snakek.png"
+  },
+  {
+    "id": 151,
+    "name": "Myrtle",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_151_myrtle.png"
+  },
+  {
+    "id": 159,
+    "name": "Conviction",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_159_peacok.png"
+  },
+  {
+    "id": 181,
+    "name": "Perfumer",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_181_flower.png"
+  },
+  {
+    "id": 183,
+    "name": "Earthspirit",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_183_skgoat.png"
+  },
+  {
+    "id": 185,
+    "name": "Mousse",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_185_frncat.png"
+  },
+  {
+    "id": 187,
+    "name": "Gavial",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_187_ccheal.png"
+  },
+  {
+    "id": 190,
+    "name": "Vermeil",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_190_clour.png"
+  },
+  {
+    "id": 193,
+    "name": "Frostleaf",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_193_frostl.png"
+  },
+  {
+    "id": 196,
+    "name": "Gummy",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_196_sunbr.png"
+  },
+  {
+    "id": 198,
+    "name": "Courier",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_198_blackd.png"
+  },
+  {
+    "id": 199,
+    "name": "Matterhorn",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_199_yak.png"
+  },
+  {
+    "id": 235,
+    "name": "Jessica",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_235_jesica.png"
+  },
+  {
+    "id": 236,
+    "name": "Rope",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_236_rope.png"
+  },
+  {
+    "id": 237,
+    "name": "Gravel",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_237_gravel.png"
+  },
+  {
+    "id": 253,
+    "name": "Greyy",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_253_greyy.png"
+  },
+  {
+    "id": 258,
+    "name": "Podenco",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_258_podego.png"
+  },
+  {
+    "id": 260,
+    "name": "Dur-nar",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_260_durnar.png"
+  },
+  {
+    "id": 271,
+    "name": "Arene",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_271_spikes.png"
+  },
+  {
+    "id": 272,
+    "name": "Jaye",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_272_strong.png"
+  },
+  {
+    "id": 277,
+    "name": "Shaw",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_277_sqrrel.png"
+  },
+  {
+    "id": 289,
+    "name": "Matoimaru",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_289_gyuki.png"
+  },
+  {
+    "id": 290,
+    "name": "Vigna",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_290_vigna.png"
+  },
+  {
+    "id": 298,
+    "name": "Sussurro",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_298_susuro.png"
+  },
+  {
+    "id": 301,
+    "name": "Cutter",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_301_cutter.png"
+  },
+  {
+    "id": 302,
+    "name": "Ambriel",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_302_glaze.png"
+  },
+  {
+    "id": 328,
+    "name": "Click",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_328_cammou.png"
+  },
+  {
+    "id": 337,
+    "name": "Utage",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_337_utage.png"
+  },
+  {
+    "id": 347,
+    "name": "Jackie",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_347_jaksel.png"
+  },
+  {
+    "id": 355,
+    "name": "Ethan",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_355_ethan.png"
+  },
+  {
+    "id": 366,
+    "name": "Aciddrop",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_366_acdrop.png"
+  },
+  {
+    "id": 381,
+    "name": "Bubble",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_381_bubble.png"
+  },
+  {
+    "id": 385,
+    "name": "Purestream",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_385_finlpp.png"
+  },
+  {
+    "id": 440,
+    "name": "Pinecone",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_440_pinecn.png"
+  },
+  {
+    "id": 445,
+    "name": "Windscoot",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_445_wscoot.png"
+  },
+  {
+    "id": 452,
+    "name": "Beanstalk",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_452_bstalk.png"
+  },
+  {
+    "id": 469,
+    "name": "Indigo",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_469_indigo.png"
+  },
+  {
+    "id": 484,
+    "name": "Roberta",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_484_robrta.png"
+  },
+  {
+    "id": 491,
+    "name": "Humus",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_491_humus.png"
+  },
+  {
+    "id": 4004,
+    "name": "Pudding",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4004_pudd.png"
+  },
+  {
+    "id": 4041,
+    "name": "Chestnut",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4041_chnut.png"
+  },
+  {
+    "id": 4051,
+    "name": "Akkord",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4051_akkord.png"
+  },
+  {
+    "id": 4062,
+    "name": "Totter",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4062_totter.png"
+  },
+  {
+    "id": 4063,
+    "name": "Quartz",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4063_quartz.png"
+  },
+  {
+    "id": 4067,
+    "name": "Luo Xiaohei",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4067_lolxh.png"
+  },
+  {
+    "id": 4100,
+    "name": "Caper",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4100_caper.png"
+  },
+  {
+    "id": 4107,
+    "name": "Verdant",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4107_vrdant.png"
+  },
+  {
+    "id": 4130,
+    "name": "Lutonada",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4130_luton.png"
+  },
+  {
+    "id": 4165,
+    "name": "Contrail",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4165_ctrail.png"
+  },
+  {
+    "id": 4208,
+    "name": "Snegurochka",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4208_wintim.png"
+  },
+  {
+    "id": 120,
+    "name": "Hibiscus",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_120_hibisc.png"
+  },
+  {
+    "id": 121,
+    "name": "Lava",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_121_lava.png"
+  },
+  {
+    "id": 122,
+    "name": "Beagle",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_122_beagle.png"
+  },
+  {
+    "id": 123,
+    "name": "Fang",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_123_fang.png"
+  },
+  {
+    "id": 124,
+    "name": "Kroos",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_124_kroos.png"
+  },
+  {
+    "id": 192,
+    "name": "Plume",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_192_falco.png"
+  },
+  {
+    "id": 208,
+    "name": "Melantha",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_208_melan.png"
+  },
+  {
+    "id": 209,
+    "name": "Cardigan",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_209_ardign.png"
+  },
+  {
+    "id": 210,
+    "name": "Steward",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_210_stward.png"
+  },
+  {
+    "id": 211,
+    "name": "Adnachiel",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_211_adnach.png"
+  },
+  {
+    "id": 212,
+    "name": "Ansel",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_212_ansel.png"
+  },
+  {
+    "id": 240,
+    "name": "Vanilla",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_240_wyvern.png"
+  },
+  {
+    "id": 278,
+    "name": "Orchid",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_278_orchid.png"
+  },
+  {
+    "id": 281,
+    "name": "Popukar",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_281_popka.png"
+  },
+  {
+    "id": 282,
+    "name": "Catapult",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_282_catap.png"
+  },
+  {
+    "id": 283,
+    "name": "Midnight",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_283_midn.png"
+  },
+  {
+    "id": 284,
+    "name": "Spot",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_284_spot.png"
+  },
+  {
+    "id": 9,
+    "name": "12F",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_009_12fce.png"
+  },
+  {
+    "id": 500,
+    "name": "Noir Corne",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_500_noirc.png"
+  },
+  {
+    "id": 501,
+    "name": "Durin",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_501_durin.png"
+  },
+  {
+    "id": 502,
+    "name": "Yato",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_502_nblade.png"
+  },
+  {
+    "id": 503,
+    "name": "Rangers",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_503_rang.png"
+  },
+  {
+    "id": 285,
+    "name": "Lancet-2",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_285_medic2.png"
+  },
+  {
+    "id": 286,
+    "name": "Castle-3",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_286_cast3.png"
+  },
+  {
+    "id": 376,
+    "name": "THRM-EX",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_376_therex.png"
+  },
+  {
+    "id": 4000,
+    "name": "'Justice Knight'",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4000_jnight.png"
+  },
+  {
+    "id": 4077,
+    "name": "Terra Research Commission",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4077_palico.png"
+  },
+  {
+    "id": 4091,
+    "name": "U-Official",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4091_ulika.png"
+  },
+  {
+    "id": 4093,
+    "name": "Friston-3",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4093_frston.png"
+  },
+  {
+    "id": 4136,
+    "name": "PhonoR-0",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4136_phonor.png"
+  },
+  {
+    "id": 4188,
+    "name": "CONFESS-47",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4188_confes.png"
+  },
+  {
+    "id": 4215,
+    "name": "Rhodes Island Recon",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4215_buddy.png"
+  },
+  {
+    "id": 4227,
+    "name": "GALLUS²",
+    "imageUrl": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/avatar/char_4227_gallus.png"
+  }
+]

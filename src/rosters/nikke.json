@@ -1,0 +1,1047 @@
+[
+  {
+    "id": 10,
+    "name": "Rapi",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ds-16/yt-22/67e341816e80e0c1e13903e5de58875b.webp"
+  },
+  {
+    "id": 11,
+    "name": "Neon",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/du-27/oq-27/4bcf958cbdaf70c1073fc04d7861ca57.webp"
+  },
+  {
+    "id": 12,
+    "name": "Anis",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ja-55/aa-01/a889989b035b19ba06a3943ca69764b5.webp"
+  },
+  {
+    "id": 14,
+    "name": "Neon: Blue Ocean",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/cp-87/ve-33/21a5a27c4312098966dc1c45fe8ef01b.webp"
+  },
+  {
+    "id": 15,
+    "name": "Anis: Sparkling Summer",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/qy-91/lb-38/aafd750fc87ae293aeb10569f02bf736.webp"
+  },
+  {
+    "id": 16,
+    "name": "Rapi: Red Hood",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/hx-27/qi-65/6a0b188c8e3f94adf851f3df06381b32.webp"
+  },
+  {
+    "id": 17,
+    "name": "Anis: Star",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/wg-31/gf-70/52af6fd068474dc40652c72edd3315ae.webp"
+  },
+  {
+    "id": 18,
+    "name": "Neon: Vision Eye",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/bm-59/lm-97/dffb1c487e35ca654f5fcc43a3463cfd.webp"
+  },
+  {
+    "id": 19,
+    "name": "Marian: Queen",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/pv-63/bj-03/a447f201daaa56f38a438779cc967c77.webp"
+  },
+  {
+    "id": 20,
+    "name": "Delta",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/oh-11/cy-52/e698e3f6f975e4d7d81882a0c26b68af.webp"
+  },
+  {
+    "id": 22,
+    "name": "Signal",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/tp-50/yc-84/46501ce3573bb3b4bf48a18aed75141c.webp"
+  },
+  {
+    "id": 23,
+    "name": "Delta: Ninja Thief",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/hy-54/nz-89/cf0193c108c0ca257fa5ce1b76710f4d.webp"
+  },
+  {
+    "id": 30,
+    "name": "Poli",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/yw-06/ba-36/3e14896a08a2156c0f31e9aebfcb9a2a.webp"
+  },
+  {
+    "id": 32,
+    "name": "Miranda",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/sl-38/we-68/096df3a3777319b2052b72140d90fc36.webp"
+  },
+  {
+    "id": 33,
+    "name": "Quiry",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/xr-66/bl-95/f6b8125300f3eceaec15efc6f38a5c5f.webp"
+  },
+  {
+    "id": 34,
+    "name": "Quiry: Blind Rudolph",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/xt-77/ri-01/e68c8f00a77fb693f679a5be425010f4.webp"
+  },
+  {
+    "id": 40,
+    "name": "D",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/jl-01/zc-20/a98f3786f038faeb2eeff2461c2c1d9e.webp"
+  },
+  {
+    "id": 41,
+    "name": "K",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/or-29/ej-47/2eaf7db2da652f1a27eeb44e476b01aa.webp"
+  },
+  {
+    "id": 43,
+    "name": "D: Killer Wife",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ig-61/fq-26/5020d38f1d8d7cfb995a0fa861a47b8c.webp"
+  },
+  {
+    "id": 60,
+    "name": "Belorta",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/jt-08/qt-56/71486e06b7eed896e61c261b23dc2a43.webp"
+  },
+  {
+    "id": 61,
+    "name": "Mica",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/yc-12/gq-61/795903dcf94a765f7fb2191b64e922c9.webp"
+  },
+  {
+    "id": 62,
+    "name": "Mica: Snow Buddy",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/di-40/lx-88/fc5e0de41ed07356349d8ed6232d2db5.webp"
+  },
+  {
+    "id": 63,
+    "name": "Belorta: Pumpkin Witch",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/dk-51/bu-93/d05e46471cc8ba52a2514a137d89a054.webp"
+  },
+  {
+    "id": 70,
+    "name": "Brid",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ui-03/ov-40/3765d35123965f85bcd984487e0edd03.webp"
+  },
+  {
+    "id": 71,
+    "name": "Soline",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ir-07/es-45/fdabd2c14d00a7da6f8f623f087718df.webp"
+  },
+  {
+    "id": 72,
+    "name": "Diesel",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/nx-35/jz-72/d65894d220255968fb4be0b5af9e6d11.webp"
+  },
+  {
+    "id": 73,
+    "name": "Brid: Silent Track",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/cg-39/zw-77/e4cf2c53b6e10b0e86b8f9e7ee00de8a.webp"
+  },
+  {
+    "id": 74,
+    "name": "Soline: Frost Ticket",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/tf-74/lg-51/9b576faee99b9e6b55358195d939e616.webp"
+  },
+  {
+    "id": 75,
+    "name": "Diesel: Winter Sweets",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ho-78/bd-56/3d8aaa77890c3f9c489c0065a54cf580.webp"
+  },
+  {
+    "id": 80,
+    "name": "Centi",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/te-90/ta-70/d57caffda19eb1f86222c8c38856c1c6.webp"
+  },
+  {
+    "id": 82,
+    "name": "Liter",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ym-30/oe-03/ef1a8ecd993ca9fdd6b1d3967d07d5ab.webp"
+  },
+  {
+    "id": 90,
+    "name": "Emma",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/dt-85/rc-54/ca3628f9bd5323c29df2e762e7cfd8dd.webp"
+  },
+  {
+    "id": 91,
+    "name": "Vesti",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/iz-14/wj-81/67ef63eef0c98905868f86e2bd76f65c.webp"
+  },
+  {
+    "id": 92,
+    "name": "Eunhwa",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/jb-25/mg-86/0aec8646f99d350a3b807b99f5675a4e.webp"
+  },
+  {
+    "id": 93,
+    "name": "Emma: Tactical Upgrade",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/oh-53/rn-14/d6ec0bb1f4becae143497bbaff00fe67.webp"
+  },
+  {
+    "id": 94,
+    "name": "Vesti: Tactical Upgrade",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/cq-57/hk-19/d9e647e72e107a7102dc2dadf4b6e044.webp"
+  },
+  {
+    "id": 95,
+    "name": "Eunhwa: Tactical Upgrade",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/hw-85/mr-46/99003d19b0312bba18d0b01d303d194f.webp"
+  },
+  {
+    "id": 100,
+    "name": "Laplace",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/zx-36/mr-03/8570e243df69efb6b024768b3f7dc68d.webp"
+  },
+  {
+    "id": 101,
+    "name": "Drake",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/zz-47/co-08/657d665637cb69e6685e151d2f52665d.webp"
+  },
+  {
+    "id": 102,
+    "name": "Maxwell",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ff-75/ny-81/9f0972d1fdc850e7c54481045add9a3a.webp"
+  },
+  {
+    "id": 103,
+    "name": "Laplace: Ultimate Hero",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/to-79/dv-86/50f94e79098fc61db5aa5641e4d21dd9.webp"
+  },
+  {
+    "id": 104,
+    "name": "Drake: Great Villain",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/yu-08/jc-14/6d06debd40c1c73e7b490077afc1469c.webp"
+  },
+  {
+    "id": 105,
+    "name": "Maxwell: Ordinary Mechanic",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/nd-12/yz-19/f04fd6b97d2a39dd1a77a09f43260e0e.webp"
+  },
+  {
+    "id": 110,
+    "name": "Crow",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/km-31/qw-33/97013a641820f9e33eb426edbd22035b.webp"
+  },
+  {
+    "id": 111,
+    "name": "Jackal",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/yv-35/gt-38/db98dfc4421259794aebf0648d17f2ec.webp"
+  },
+  {
+    "id": 112,
+    "name": "Viper",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/pu-70/ma-65/03ee7d40334c3ce266a58075992ca37c.webp"
+  },
+  {
+    "id": 113,
+    "name": "E.H.",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ed-74/bx-70/f18cd57798332ec61be2d4a32f73bba0.webp"
+  },
+  {
+    "id": 120,
+    "name": "N102",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/vb-26/oy-17/68dd4d7968584e7319985498c12a84d9.webp"
+  },
+  {
+    "id": 121,
+    "name": "Anne: Miracle Fairy",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ah-54/uf-44/5f7ae70cf5a589db981ba3f82535e3c5.webp"
+  },
+  {
+    "id": 130,
+    "name": "Mary",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/fq-21/na-01/e175938771ac6b757fb1becfaa17e7bb.webp"
+  },
+  {
+    "id": 131,
+    "name": "Pepper",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/kw-49/sh-28/11229815d040f110c82807eab0f3bf65.webp"
+  },
+  {
+    "id": 132,
+    "name": "Mary: Bay Goddess",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/zf-53/ie-33/922164e43aa66d593eb6f4e27d03fd62.webp"
+  },
+  {
+    "id": 140,
+    "name": "Sugar",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/em-09/lc-84/8df8e8c8c6a136bacc49c1d65a5b59f6.webp"
+  },
+  {
+    "id": 141,
+    "name": "Milk",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/js-37/wm-58/e36d7259a95e2e09b7f71b0263b6b3cb.webp"
+  },
+  {
+    "id": 142,
+    "name": "Frima",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ar-72/bt-85/713c5e1f55b98c0882b0058f92501a5f.webp"
+  },
+  {
+    "id": 143,
+    "name": "Milk: Blooming Bunny",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/pa-76/rq-90/e4d447cdfab84aa03bb671c67db609e4.webp"
+  },
+  {
+    "id": 150,
+    "name": "Julia",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/fy-28/er-37/7000e771a4418218373833e8ebb594c2.webp"
+  },
+  {
+    "id": 160,
+    "name": "Yuni",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/qn-23/ct-21/c93daf37219a5d9cd0a4e983407bf1f4.webp"
+  },
+  {
+    "id": 161,
+    "name": "Mihara",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ew-27/sq-26/6b8536d8e0334609ade525a069143b79.webp"
+  },
+  {
+    "id": 162,
+    "name": "Mihara: Bonding Chain",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/kc-55/xx-53/0f2752909663009ffa5e82c5863053fc.webp"
+  },
+  {
+    "id": 170,
+    "name": "Privaty",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/pj-11/av-05/5727ddaeae336667d91e1b548bed984e.webp"
+  },
+  {
+    "id": 171,
+    "name": "Yulha",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/gi-46/mf-78/46d234a1e76f5d937a09bee9199997f5.webp"
+  },
+  {
+    "id": 172,
+    "name": "Admi",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ur-50/cc-83/71c53d4af89feaffa7011daae5c9c76b.webp"
+  },
+  {
+    "id": 180,
+    "name": "Guillotine",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/zy-06/fa-35/3a09cfd338a2dae4b9151a6a935659a9.webp"
+  },
+  {
+    "id": 181,
+    "name": "Maiden",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/fe-34/kh-62/350e4ad933b7b758f001230606f0fc88.webp"
+  },
+  {
+    "id": 182,
+    "name": "Guillotine: Winter Slayer",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/fg-45/ae-67/7285abef0700b831c936f5c7d9f6d361.webp"
+  },
+  {
+    "id": 183,
+    "name": "Maiden: Ice Rose",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/km-73/fl-94/cab8cea6f21268397b0a6b69e86ea350.webp"
+  },
+  {
+    "id": 190,
+    "name": "Ludmilla",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/kn-01/dc-19/af682749dc90bebea213d17707a1c383.webp"
+  },
+  {
+    "id": 191,
+    "name": "Alice",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/pt-29/ij-46/962293c26e61c938785ef1cdf75165cf.webp"
+  },
+  {
+    "id": 192,
+    "name": "Tove",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ec-33/yg-51/9844bd23912e56863a9bdaaaab5b6047.webp"
+  },
+  {
+    "id": 193,
+    "name": "Neve",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/vb-68/dn-78/a1ce13bca62216fabb7c90bfe306cfdd.webp"
+  },
+  {
+    "id": 194,
+    "name": "Ludmilla: Winter Owner",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ah-96/ox-52/11e567882102c775bd351972118467ff.webp"
+  },
+  {
+    "id": 195,
+    "name": "Alice: Wonderland Bunny",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/oq-01/eu-57/bd2122645c383fc0ffb840c1d3875619.webp"
+  },
+  {
+    "id": 200,
+    "name": "Rupee",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/gr-51/eu-14/36e3fea4735cc1d125a7556aba991832.webp"
+  },
+  {
+    "id": 201,
+    "name": "Yan",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/lx-79/kb-41/13f61aa0b8f84d1ae378913947f22cc5.webp"
+  },
+  {
+    "id": 202,
+    "name": "Dolla",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/lz-90/zy-46/4099a0fe948e59b3a0462c006ad78fdf.webp"
+  },
+  {
+    "id": 203,
+    "name": "Rupee: Winter Shopper",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/rf-19/ff-73/50a4b43e06bbcb739a73f7028c4b53fd.webp"
+  },
+  {
+    "id": 210,
+    "name": "Exia",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/rg-46/cw-97/4f4d5f94b50763ee14ad3308b4a81dbd.webp"
+  },
+  {
+    "id": 212,
+    "name": "Novel",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/kv-78/ya-30/53042cf95e57024509eddcf4d48f412b.webp"
+  },
+  {
+    "id": 220,
+    "name": "Snow White",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/bv-41/ay-81/94a873b7bb8d725729dd19ed2c78e0c3.webp"
+  },
+  {
+    "id": 221,
+    "name": "Rapunzel",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/hb-69/gf-09/16bab1e1c404b462e912ee4b83fd258d.webp"
+  },
+  {
+    "id": 222,
+    "name": "Scarlet",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/vk-73/wc-14/f2893c4a2cea98400821874523de5dcf.webp"
+  },
+  {
+    "id": 223,
+    "name": "Nayuta",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/aq-02/hm-87/eaa4d6abe7cbe2f9eb42947f9142f299.webp"
+  },
+  {
+    "id": 224,
+    "name": "Snow White: Innocent Days",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/oz-06/mt-15/9f2f4fb7ee8254836ccde51677fb0a0c.webp"
+  },
+  {
+    "id": 225,
+    "name": "Scarlet: Black Shadow",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/fy-41/cq-20/18788bf1096282ce5f3d8f2d7d8851c7.webp"
+  },
+  {
+    "id": 226,
+    "name": "Rapunzel: Pure Grace",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/le-69/hx-47/5b2c391ac334e9ebcae454d3dab9256e.webp"
+  },
+  {
+    "id": 230,
+    "name": "Harran",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ro-53/un-34/a99b6140b06facc05f70c355dbdd49e4.webp"
+  },
+  {
+    "id": 231,
+    "name": "Isabel",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/rq-64/kk-39/0ee20b8c0278f9fa30d249437c17f554.webp"
+  },
+  {
+    "id": 232,
+    "name": "Noah",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ww-92/pr-66/8d25baf8288574c75a9f807d69a67756.webp"
+  },
+  {
+    "id": 233,
+    "name": "Dorothy",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/lf-96/fo-71/8bbc7ab3edd9b45c64e97f570c04f62d.webp"
+  },
+  {
+    "id": 234,
+    "name": "Dorothy: Serendipity",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ql-25/kv-98/77625e5de4c3008ec3db11b9d3d509e3.webp"
+  },
+  {
+    "id": 240,
+    "name": "Rumani",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/cd-48/sp-18/497c03beea8140362d51b26450fdd2e8.webp"
+  },
+  {
+    "id": 241,
+    "name": "Epinel",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/qm-52/im-23/042fde51182ae51d56e54aacb98ee965.webp"
+  },
+  {
+    "id": 242,
+    "name": "Folkwang",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/vs-80/nt-50/a84141b22b7f22626d7be0cc0c081690.webp"
+  },
+  {
+    "id": 260,
+    "name": "Modernia",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/lo-31/ot-85/3446827ab13559809f688640e7b5a378.webp"
+  },
+  {
+    "id": 261,
+    "name": "Nihilister",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/cn-66/ad-59/ef64beec2ddf594dd9b935f2db2efeef.webp"
+  },
+  {
+    "id": 262,
+    "name": "Liberalio",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/qw-70/qa-64/0f87bd202582cc8fc6d7388fc6de4cd4.webp"
+  },
+  {
+    "id": 270,
+    "name": "Blanc",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/wd-26/sy-16/7872356d4de999b2de89ba83f84ce1cf.webp"
+  },
+  {
+    "id": 271,
+    "name": "Noir",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/bj-54/yf-43/c575a7c99dfaa1a61db090d9b87f70bf.webp"
+  },
+  {
+    "id": 272,
+    "name": "Rouge",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/bl-65/oc-48/c62799d0ba47a9a58813fcab22948321.webp"
+  },
+  {
+    "id": 280,
+    "name": "Rosanna",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/xp-45/gk-22/929b0170cedda4265a4dbcae9f48db5a.webp"
+  },
+  {
+    "id": 281,
+    "name": "Moran",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ly-49/wh-27/4e099b3818543f9c79440a3c76a2b223.webp"
+  },
+  {
+    "id": 282,
+    "name": "Sakura (Tetra)",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/re-77/bo-54/c725d0c614734d4dc9b101ba696f79ae.webp"
+  },
+  {
+    "id": 283,
+    "name": "Rosanna: Chic Ocean",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/rg-88/rl-59/9b4b1ac7372dfec62d0bd60011ecebfa.webp"
+  },
+  {
+    "id": 284,
+    "name": "Sakura: Bloom in Summer",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/wm-17/cv-33/55bac4d18b1174d1465952b85ece47ee.webp"
+  },
+  {
+    "id": 290,
+    "name": "Mana",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ie-40/em-06/ade297df0d2af14286e096f129b08db0.webp"
+  },
+  {
+    "id": 291,
+    "name": "Ether",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/wn-44/uj-11/26638ab9c8ff131f62c2e1ae1bffc0d5.webp"
+  },
+  {
+    "id": 300,
+    "name": "Soldier EG",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/nl-66/qu-78/440091c5ffb11d31b3519e2a643431ad.webp"
+  },
+  {
+    "id": 301,
+    "name": "Soldier FA",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/sr-94/wb-06/2222991899ba88a337469c22ad54c3f9.webp"
+  },
+  {
+    "id": 302,
+    "name": "Product 08",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ha-98/ly-11/e7ca5f4ce81a8128ac2a81873c28c0a8.webp"
+  },
+  {
+    "id": 303,
+    "name": "Product 12",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/xz-34/rf-38/ed5c23ce017d6071a3b3814d333bae37.webp"
+  },
+  {
+    "id": 304,
+    "name": "iDoll Flower",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/mi-38/hc-43/8e09c33ceef34fee83133206137b67f9.webp"
+  },
+  {
+    "id": 305,
+    "name": "iDoll Ocean",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ro-66/mj-70/c9940bc83a7e4247036309f88c31d1fa.webp"
+  },
+  {
+    "id": 306,
+    "name": "Soldier OW",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/fx-70/cg-75/2b8ee0780f7ce18a1e4a51ccc9d27c3f.webp"
+  },
+  {
+    "id": 307,
+    "name": "Product 23",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ld-98/nq-49/1531b4fdf30a8ebe7108af86ef543d28.webp"
+  },
+  {
+    "id": 308,
+    "name": "iDoll Sun",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/lf-10/sx-76/4f0aa7d55fa2bd6a88fd10eed25f106f.webp"
+  },
+  {
+    "id": 310,
+    "name": "Ade",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ox-85/eg-84/3a606c8edda3ff7e519c2b5c647ccc0e.webp"
+  },
+  {
+    "id": 311,
+    "name": "Cocoa",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/dg-89/ud-89/0535d5dc13aef2cfcff14a5525398792.webp"
+  },
+  {
+    "id": 312,
+    "name": "Soda",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/im-18/zk-17/aaadc4d50ec59a6f1d84d410a9b7fd80.webp"
+  },
+  {
+    "id": 313,
+    "name": "Privaty: Unkind Maid",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/wv-22/ph-22/ddcf4c573c63d5cd750b3599068ab604.webp"
+  },
+  {
+    "id": 314,
+    "name": "Soda: Twinkling Bunny",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/cb-50/ar-95/b569e2b452e046be79f642764a4fc009.webp"
+  },
+  {
+    "id": 315,
+    "name": "Ade: Agent Bunny",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/cd-61/qo-01/45892e7be638237db3f25e297f4a646d.webp"
+  },
+  {
+    "id": 316,
+    "name": "Velvet",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/hj-89/vv-28/09010453f6d5975ad812f265491851d5.webp"
+  },
+  {
+    "id": 321,
+    "name": "Marciana",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/nv-84/yi-20/f4f463f5907ee37ebe18613da88a39d4.webp"
+  },
+  {
+    "id": 322,
+    "name": "Marciana: Marine Study",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/tb-13/dp-47/1d831aa94896c99ebb671562f5ee99dd.webp"
+  },
+  {
+    "id": 330,
+    "name": "Crown",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/yi-68/gn-98/ef70f7c236a986f12cbaf9ae4ffd44b6.webp"
+  },
+  {
+    "id": 331,
+    "name": "Chime",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/mr-72/wk-04/6857cb52fda8540c7c7d1911e6234f4d.webp"
+  },
+  {
+    "id": 350,
+    "name": "Mast",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ht-51/cr-66/9ee6ed09cc197f55a11a49f2329cf487.webp"
+  },
+  {
+    "id": 351,
+    "name": "Anchor",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ys-86/ob-40/cca09adeeaf5d0ca05c297b0b8cff164.webp"
+  },
+  {
+    "id": 352,
+    "name": "Helm",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/nb-90/dy-45/dedbb554eb7eaf6c3e251cc77d146f5b.webp"
+  },
+  {
+    "id": 353,
+    "name": "Helm: Aquamarine",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/sh-19/jf-72/325254bb4dcd42604d22f11ea9429e61.webp"
+  },
+  {
+    "id": 354,
+    "name": "Mast: Romantic Maid",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/gq-23/zc-77/fda1b87ec4fdb9e34135e9be99293216.webp"
+  },
+  {
+    "id": 355,
+    "name": "Anchor: Innocent Maid",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/xp-58/ej-05/b134044273e168242de939b80f6cded3.webp"
+  },
+  {
+    "id": 361,
+    "name": "Kilo",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/xo-74/md-24/90eb0ad60a95276b844f4d2876d97907.webp"
+  },
+  {
+    "id": 380,
+    "name": "Nero",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ej-60/sk-86/e960fb1ee3a28546edea49ed965708a5.webp"
+  },
+  {
+    "id": 381,
+    "name": "Biscuit",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ss-64/ih-91/304dc723137113cfac711b929ad9f8b1.webp"
+  },
+  {
+    "id": 382,
+    "name": "Leona",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/xy-92/tr-65/fb475580a80d1c9dc933c02b4ef15383.webp"
+  },
+  {
+    "id": 390,
+    "name": "Zwei",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/df-48/wp-17/e1f0ea2ea43964c33ff1d341d6f4ae59.webp"
+  },
+  {
+    "id": 391,
+    "name": "Ein",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ue-83/bw-44/0f8cbab3f3d69f17fb9a7cb144dd1772.webp"
+  },
+  {
+    "id": 392,
+    "name": "Rei (Tetra)",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/in-87/rt-49/050a53feb8286a773f3a3ed6124f5138.webp"
+  },
+  {
+    "id": 400,
+    "name": "Guilty",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/lc-06/se-65/b5d07aadd368be41b0d8625185bcee2b.webp"
+  },
+  {
+    "id": 401,
+    "name": "Sin",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/zl-10/ib-70/69cc0bceafd9e89aff5045df25be4a26.webp"
+  },
+  {
+    "id": 402,
+    "name": "Quency",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/er-38/ni-97/3ff22bbbde66a159b152f3f465ed557d.webp"
+  },
+  {
+    "id": 403,
+    "name": "Quency: Escape Queen",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ta-42/df-03/74c0560f78d53e935bbe4c5e28b03f95.webp"
+  },
+  {
+    "id": 404,
+    "name": "Guilty: Mighty Bunny",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/jz-77/op-76/0fd22335606f43322bf899987cabf469.webp"
+  },
+  {
+    "id": 405,
+    "name": "Sin: Swift Bunny",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/yi-81/em-81/de31517a921a517b941b65bf6b8094d2.webp"
+  },
+  {
+    "id": 411,
+    "name": "Flora",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ka-05/gd-54/8e930ecb943c25feb20ee1598350edf4.webp"
+  },
+  {
+    "id": 412,
+    "name": "Trina",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/pg-33/rn-28/4197d6ea767356525e3b75331dc5c21e.webp"
+  },
+  {
+    "id": 430,
+    "name": "Noise",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/fc-83/sn-63/95f0d5b71fc3c60eaf4d4928ca42d47e.webp"
+  },
+  {
+    "id": 431,
+    "name": "Volume",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ki-12/xu-90/add2fb308eb66b428b1207b78eb59765.webp"
+  },
+  {
+    "id": 432,
+    "name": "Aria",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/yr-16/nr-95/0be9690ed3bc510d8721b885e09f66b4.webp"
+  },
+  {
+    "id": 441,
+    "name": "Avistar",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ux-07/bz-21/f8b4f30c7d06db91d119c0b33f69f04c.webp"
+  },
+  {
+    "id": 450,
+    "name": "Naga",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/fk-90/ke-00/aef6a2982f1b2da1ed28503a17b4c641.webp"
+  },
+  {
+    "id": 451,
+    "name": "Tia",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/tt-94/ab-05/0bfb9c588835f7803e7cbd35f44805f4.webp"
+  },
+  {
+    "id": 470,
+    "name": "Red Hood",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ao-80/gi-67/2c49234120cb1a3f5ed0634f9f7a5049.webp"
+  },
+  {
+    "id": 471,
+    "name": "Snow White: Heavy Arms",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ox-84/rs-41/f279c65cb20780116d55aa06f4c73bab.webp"
+  },
+  {
+    "id": 472,
+    "name": "Scarlet: Goddeath",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ud-13/hp-46/2668d4ae685fe7ec154f20f2301120d3.webp"
+  },
+  {
+    "id": 473,
+    "name": "Rapunzel: Sanctuary",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/zj-41/mw-73/352fc04b8a69cec22aea5f10fbe5a404.webp"
+  },
+  {
+    "id": 500,
+    "name": "Elegg",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/gd-14/ee-30/4a8d5494a928091db8c7a631653a168e.webp"
+  },
+  {
+    "id": 501,
+    "name": "Trony",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/gf-25/ub-35/145d515109db1fc5f58a588d08ce13e1.webp"
+  },
+  {
+    "id": 502,
+    "name": "Elegg: Boom and Shock",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ll-53/fl-09/eaefe6a58f1c70621573cee22989302f.webp"
+  },
+  {
+    "id": 511,
+    "name": "Cinderella",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/vy-37/nq-87/17602f0ce49d38a4a53823023b072d6c.webp"
+  },
+  {
+    "id": 513,
+    "name": "Little Mermaid",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/bg-76/iu-20/660754578e376a64468a4f5f775a5add.webp"
+  },
+  {
+    "id": 514,
+    "name": "Grave",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/pp-80/yr-25/e1c012a6cb0024dce39a43446824b7cf.webp"
+  },
+  {
+    "id": 515,
+    "name": "Cinderella: Crystal Wave",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/uv-09/dy-52/a6c0d496f4d6d3acef7477095ff3fed4.webp"
+  },
+  {
+    "id": 520,
+    "name": "Bready",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/bh-04/gl-44/daf7038890811d43758645134a83241d.webp"
+  },
+  {
+    "id": 521,
+    "name": "Crust",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/gn-32/ls-71/3d82aab03543347d0a1a5130f93bf5b7.webp"
+  },
+  {
+    "id": 522,
+    "name": "Bready: Santa Stollen",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/uw-36/bp-76/46b19e9bc22fb53e74e6530638653e89.webp"
+  },
+  {
+    "id": 530,
+    "name": "Sky",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ct-23/tx-50/279988bb2e3732aba12626a9e8f24767.webp"
+  },
+  {
+    "id": 532,
+    "name": "Sora",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/wi-55/ve-29/b524321235dcceaccb01178d0134a855.webp"
+  },
+  {
+    "id": 550,
+    "name": "Bay",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/me-06/we-64/adf2fa380321b19ad5d72b59a751c4e9.webp"
+  },
+  {
+    "id": 551,
+    "name": "Clay",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/an-10/mb-69/498bc80d5fbb7d010d497d71da0888d3.webp"
+  },
+  {
+    "id": 570,
+    "name": "Ark Ranger Black",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/vp-88/yl-78/33c21ecadf384c0742f6755ac336e88a.webp"
+  },
+  {
+    "id": 580,
+    "name": "Phantom",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ge-83/wn-62/d3128ae36f1e533946978c228c8f920b.webp"
+  },
+  {
+    "id": 581,
+    "name": "Arcana",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/lk-12/bu-89/da08dddb35b09202e069b1dab0d825ec.webp"
+  },
+  {
+    "id": 582,
+    "name": "Label",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/cj-47/hb-17/1386ae63cf48e82ad99314f5e50f955b.webp"
+  },
+  {
+    "id": 583,
+    "name": "Arcana: Fortune Mate",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/qs-51/wy-22/2e432a8f27bd25a294183785b1bad827.webp"
+  },
+  {
+    "id": 590,
+    "name": "Mori",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/hq-03/jz-68/a92174629552ce4e3ec1199aa4e152c6.webp"
+  },
+  {
+    "id": 600,
+    "name": "Mint",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/mx-29/wh-41/ef8630b5faf7042b1cf34801ce162292.webp"
+  },
+  {
+    "id": 601,
+    "name": "Prika",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/sd-57/bo-68/9276a7be7f3a1914b6fce1752a3ee3d5.webp"
+  },
+  {
+    "id": 620,
+    "name": "Snow Crane",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/yy-43/hv-31/7c9eddbb194ffc280b29c50a240e837c.webp"
+  },
+  {
+    "id": 800,
+    "name": "Makima",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ri-83/jr-92/d833edf0b3f4b28a9b3cef51806fbab6.webp"
+  },
+  {
+    "id": 801,
+    "name": "Power",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/fr-87/zo-97/7df4f5cb49aa6e549aae558e926f6123.webp"
+  },
+  {
+    "id": 802,
+    "name": "Himeno",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/kx-16/ky-71/9087bc88b06f80ebb418330c8d16627b.webp"
+  },
+  {
+    "id": 810,
+    "name": "2B",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/qe-71/nw-23/f6c63b0ef750afc7b8ab946c56e9ed3c.webp"
+  },
+  {
+    "id": 811,
+    "name": "A2",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/hd-07/td-50/63aabaa7a12abfd2cfe09757fbe028fb.webp"
+  },
+  {
+    "id": 812,
+    "name": "Pascal",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/vm-11/ja-55/15d6d81bae12faf9ab117064296e8e2a.webp"
+  },
+  {
+    "id": 820,
+    "name": "Rem",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/at-66/ly-07/0553cb35e2ea249f9b8c19e721752b38.webp"
+  },
+  {
+    "id": 821,
+    "name": "Emilia",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/fz-94/rf-34/f87b895ec91df7aadddd73936f17ad25.webp"
+  },
+  {
+    "id": 822,
+    "name": "Ram",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ui-98/hc-39/17fc64b714b47a8074980e976594e773.webp"
+  },
+  {
+    "id": 830,
+    "name": "Asuka",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/li-61/ka-90/fd2b6166c3e448f90c4d555f77f5f93b.webp"
+  },
+  {
+    "id": 831,
+    "name": "Rei (Abnormal)",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/qo-89/ph-18/40eebe20f957d113512aba8d778f39b0.webp"
+  },
+  {
+    "id": 832,
+    "name": "Mari",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ex-93/ar-91/c8a3d41dcf9a1ebaee8fd013181253b6.webp"
+  },
+  {
+    "id": 833,
+    "name": "Misato",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/kd-22/qo-96/0df9ead46b0d8eb2f60fa3afcda8461a.webp"
+  },
+  {
+    "id": 834,
+    "name": "Rei (Tentative Name)",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/bc-57/vv-24/0cb1772b01fbc9f624cba7a14c82ef77.webp"
+  },
+  {
+    "id": 835,
+    "name": "Asuka: WILLE",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/pl-61/ls-29/6826233ef47df509c3af49bc414f0d08.webp"
+  },
+  {
+    "id": 836,
+    "name": "Sakura (Abnormal)",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ur-89/qz-56/960b9f87a34c6593c9759704cf1f3988.webp"
+  },
+  {
+    "id": 840,
+    "name": "Ada",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/mu-80/dp-43/bcb358201edbd4c77c7960a3c72ff9c8.webp"
+  },
+  {
+    "id": 841,
+    "name": "Jill",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/bd-84/tm-48/c83210170631c36481cad19cc8b27a14.webp"
+  },
+  {
+    "id": 842,
+    "name": "Claire",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/gj-13/yt-75/bb291ae8345ca912cf893d36e4698e85.webp"
+  },
+  {
+    "id": 850,
+    "name": "EVE",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/lq-68/br-27/d44555db404c15e07f079625d130e8d6.webp"
+  },
+  {
+    "id": 851,
+    "name": "Raven",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/zz-72/ro-32/0fead0c2bb542a8a48a95fecec8c9698.webp"
+  },
+  {
+    "id": 852,
+    "name": "Lily",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/qy-08/wv-59/be1cc9e0ca0c800c1a07223ecb192882.webp"
+  },
+  {
+    "id": 860,
+    "name": "Chisato",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/wf-63/zt-11/666ccdf5e2ad7d292e099715d123f5e3.webp"
+  },
+  {
+    "id": 861,
+    "name": "Takina",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/bl-91/fa-38/f5b3b1e8598d4160f7da6b7784abf7d5.webp"
+  },
+  {
+    "id": 862,
+    "name": "Kurumi",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/pu-95/ux-43/fe6107da9b9b679efec8a6f9a4a69835.webp"
+  },
+  {
+    "id": 870,
+    "name": "Queen (Makoto)",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/gu-58/xv-94/b84adc04beb824a3f168b1ac946dd2b5.webp"
+  },
+  {
+    "id": 871,
+    "name": "Yukiko",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/ma-86/jf-68/6582f3f0d598ea5d17c49294f8afa78c.webp"
+  },
+  {
+    "id": 872,
+    "name": "Aigis",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/aj-90/zc-73/13da2c6a20061d835568332663e7953a.webp"
+  }
+]
