@@ -10,6 +10,7 @@ import Check from "@mui/icons-material/Check";
 import DeleteOutline from "@mui/icons-material/DeleteOutlineOutlined";
 import Edit from "@mui/icons-material/EditOutlined";
 import HideImage from "@mui/icons-material/HideImageOutlined";
+import ImageSearch from "@mui/icons-material/ImageSearchOutlined";
 import { findCharacterTier, type BoardTier } from "./boardReducer";
 import type { QuickAssignTarget } from "./CharacterTile";
 
@@ -22,7 +23,8 @@ interface Props {
   onEdit?: (action: ItemMenuAction) => void;
 }
 
-export type ItemMenuAction = "rename" | "removePicture" | "remove";
+export type ItemMenuAction =
+  "choosePicture" | "rename" | "removePicture" | "remove";
 
 const itemStyle = {
   gap: 1.5,
@@ -136,6 +138,14 @@ const QuickAssignMenu = ({
       ))}
       {onEdit && [
         <Divider key="divider" sx={{ my: 0.75 }} />,
+        <MenuItem
+          key="choose"
+          sx={itemStyle}
+          onClick={() => onEdit("choosePicture")}
+        >
+          <ImageSearch sx={{ fontSize: 18, color: "text.secondary" }} />
+          {char.imageUrl ? "Change picture" : "Choose picture"}
+        </MenuItem>,
         <MenuItem key="rename" sx={itemStyle} onClick={() => onEdit("rename")}>
           <Edit sx={{ fontSize: 18, color: "text.secondary" }} />
           Rename
