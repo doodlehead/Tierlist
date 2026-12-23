@@ -15,7 +15,7 @@ export function currentSeason(): AnimeSeason {
   return {
     year: now.getFullYear(),
     season: seasons[Math.floor(now.getMonth() / 3)],
-    continuing: true,
+    continuing: false,
   };
 }
 

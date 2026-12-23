@@ -40,6 +40,7 @@ test("a chart can be ranked, saved and resumed", async ({ page }) => {
 test("a full season loads every page", async ({ page }) => {
   await button(page, "By season").click();
   await expect(button(page, "Fall")).toHaveAttribute("aria-pressed", "true");
+  await page.getByLabel("Include continuing shows").check();
   await page.getByLabel("Number of titles").selectOption("All");
   await button(page, "Start ranking").click();
   await expect(page.locator("#unranked").getByRole("img")).toHaveCount(120);
@@ -55,7 +56,7 @@ test("a short season limits sizes and premieres save separately", async ({
 }) => {
   await button(page, "By season").click();
   await button(page, "Winter").click();
-  await page.getByLabel("Include continuing shows").uncheck();
+  await expect(page.getByLabel("Include continuing shows")).not.toBeChecked();
   await button(page, "Previous year").click();
   const sizes = page.getByLabel("Number of titles");
   await expect(sizes.getByRole("option", { name: "Top 50" })).toBeDisabled();
