@@ -3,5 +3,6 @@ test-results
 playwright-report
 pnpm-lock.yaml
 .impeccable
+docs/history/index.html
 .vercel
 *.md

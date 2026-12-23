@@ -29,6 +29,8 @@
     "lint": "oxlint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "history": "node docs/history/build.ts",
+    "history:shot": "vite build && node docs/history/shoot.ts",
     "check": "pnpm lint && pnpm format:check && tsc -b && tsc -p tests"
   },
   "devDependencies": {
