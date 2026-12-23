@@ -318,6 +318,14 @@
 .tile:focus-visible {
   outline: 3px solid var(--focus);
 }
+/* The tile that the picture picker is changing. */
+.tile[data-picturing] {
+  position: relative;
+  z-index: 1;
+  outline: 4px solid var(--mint);
+  outline-offset: -1px;
+  box-shadow: 0 10px 22px #0721215c;
+}
 .name {
   margin: auto;
   display: -webkit-box;

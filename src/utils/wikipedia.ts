@@ -37,32 +37,30 @@ export interface Picture {
   imageUrl: string;
 }
 
+const api = "https://en.wikipedia.org/w/api.php";
+const pictureParams = {
+  action: "query",
+  format: "json",
+  formatversion: 2,
+  origin: "*",
+  prop: "pageimages|pageprops",
+  piprop: "thumbnail",
+  pithumbsize: 250,
+  pilimit: batchSize,
+  // Logos and album covers are rarely under a free licence.
+  pilicense: "any",
+  ppprop: "disambiguation",
+  maxage: day,
+  smaxage: day,
+};
+
 async function fetchBatch(titles: string[], signal?: AbortSignal) {
-  const { data } = await axios.get<unknown>(
-    "https://en.wikipedia.org/w/api.php",
-    {
-      params: {
-        action: "query",
-        format: "json",
-        formatversion: 2,
-        origin: "*",
-        redirects: 1,
-        prop: "pageimages|pageprops",
-        piprop: "thumbnail",
-        pithumbsize: 250,
-        pilimit: batchSize,
-        // Logos and album covers are rarely under a free licence.
-        pilicense: "any",
-        ppprop: "disambiguation",
-        maxage: day,
-        smaxage: day,
-        titles: titles.join("|"),
-      },
-      signal,
-      // A list is still useful without pictures, so don't hold it up.
-      timeout: 2500,
-    },
-  );
+  const { data } = await axios.get<unknown>(api, {
+    params: { ...pictureParams, redirects: 1, titles: titles.join("|") },
+    signal,
+    // A list is still useful without pictures, so don't hold it up.
+    timeout: 2500,
+  });
   const { normalized, redirects, pages } = response.parse(data).query ?? {};
   const follow = (title: string) => {
     const name = normalized?.find(({ from }) => from === title)?.to ?? title;
@@ -108,6 +106,78 @@ export async function findArticleImages(
       return [article, typeof image === "string" ? image : undefined];
     }),
   );
+}
+
+export interface PictureChoice extends Picture {
+  // What the article is about, in a few words. Some articles have none.
+  about: string;
+}
+
+const searchResponse = z.object({
+  // Wikipedia can refuse a request without an error status.
+  error: z.optional(z.never()),
+  // Missing when nothing matches.
+  query: z.optional(
+    z.object({
+      pages: z.array(
+        z.object({
+          title: z.string(),
+          index: z.number(),
+          description: z.optional(z.string()),
+          thumbnail: z.optional(z.object({ source: z.string() })),
+          pageprops: z.optional(z.object({ disambiguation: z.any() })),
+        }),
+      ),
+    }),
+  ),
+});
+
+// Finds articles with a picture, the best match first.
+async function searchArticles(text: string, signal?: AbortSignal) {
+  const { data } = await axios.get<unknown>(api, {
+    params: {
+      ...pictureParams,
+      prop: `${pictureParams.prop}|description`,
+      generator: "search",
+      gsrsearch: text,
+      gsrlimit: 20,
+    },
+    signal,
+    timeout: 8000,
+  });
+  const pages = searchResponse.parse(data).query?.pages ?? [];
+  return pages
+    .sort((a, b) => a.index - b.index)
+    .flatMap(({ title, description, thumbnail, pageprops }): PictureChoice[] =>
+      thumbnail && !pageprops
+        ? [
+            {
+              article: title,
+              about: description ?? "",
+              imageUrl: thumbnail.source.split("?")[0],
+            },
+          ]
+        : [],
+    );
+}
+
+const maxChoices = 12;
+
+// Offers pictures for someone to choose from. A list's title helps to find what
+// an item means there, and the text alone finds its other meanings.
+export async function searchPictures(
+  text: string,
+  listTitle?: string,
+  signal?: AbortSignal,
+) {
+  const [inList, alone] = await Promise.all([
+    listTitle ? searchArticles(`${text} ${listTitle}`, signal) : [],
+    searchArticles(text, signal),
+  ]);
+  const choices = new Map<string, PictureChoice>();
+  for (const choice of [...inList.slice(0, 8), ...alone, ...inList.slice(8)])
+    if (!choices.has(choice.imageUrl)) choices.set(choice.imageUrl, choice);
+  return [...choices.values()].slice(0, maxChoices);
 }
 
 // Wikipedia keeps logos as vector drawings. Cropping one can cut off its name.

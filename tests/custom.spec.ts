@@ -195,6 +195,7 @@ test("items can be renamed and lose their picture", async ({ page }) => {
   await expect(tile(page, "Rocky")).toBeFocused();
   await tile(page, "Rocky").click();
   await expect(page.getByRole("menuitem")).toHaveText([
+    "Choose picture",
     "Rename",
     "Remove from list",
   ]);

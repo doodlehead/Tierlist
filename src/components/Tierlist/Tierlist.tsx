@@ -1,4 +1,5 @@
 import {
+  useCallback,
   useContext,
   useEffect,
   useLayoutEffect,
@@ -27,8 +28,9 @@ import {
   parseCustomId,
   sameName,
 } from "../../utils/customLists";
-import { findPictures } from "../../utils/wikipedia";
+import { findPictures, type PictureChoice } from "../../utils/wikipedia";
 import ItemEditor from "./ItemEditor";
+import PicturePicker from "./PicturePicker";
 import QuickAssignMenu, { type ItemMenuAction } from "./QuickAssignMenu";
 import Tier from "./Tier";
 import TierEditor, { type EditorTarget } from "./TierEditor";
@@ -115,6 +117,14 @@ const Tierlist = ({
   const [target, setTarget] = useState<QuickAssignTarget | null>(null);
   const [editor, setEditor] = useState<EditorTarget | null>(null);
   const [renaming, setRenaming] = useState<CharacterDragItem | null>(null);
+  const [picturing, setPicturing] = useState<{
+    // As it was when the picker opened, for Undo.
+    item: CharacterDragItem;
+    tile: HTMLElement;
+    choice?: PictureChoice;
+  } | null>(null);
+  // Items whose picture someone chose. A slow lookup must not replace it.
+  const chosen = useRef(new Set<number>());
   const items = [
     ...board.tiers.flatMap((tier) => tier.items),
     ...board.unranked,
@@ -143,12 +153,12 @@ const Tierlist = ({
       .characterId;
   };
 
-  const focusTile = (id?: number | string) =>
-    requestAnimationFrame(() => {
-      tierlistEl.current
-        ?.querySelector<HTMLElement>(`[data-character-id="${id}"]`)
-        ?.focus();
-    });
+  const findTile = (id?: number | string) =>
+    tierlistEl.current?.querySelector<HTMLElement>(
+      `[data-character-id="${id}"]`,
+    );
+  const focusTile = (id?: number | string, options?: FocusOptions) =>
+    requestAnimationFrame(() => findTile(id)?.focus(options));
 
   const addItem = (name: string) => {
     if (items.some((item) => sameName(item.name, name)))
@@ -163,7 +173,8 @@ const Tierlist = ({
     findPictures([name], listKinds(items)).then(
       (pictures) => {
         const picture = pictures.get(name);
-        if (picture) dispatch({ type: "changeItem", id, changes: picture });
+        if (picture && !chosen.current.has(id))
+          dispatch({ type: "changeItem", id, changes: picture });
       },
       // It keeps showing its name.
       () => {},
@@ -172,18 +183,38 @@ const Tierlist = ({
 
   // Undo only works while this board is open.
   const undoOffered = useRef(false);
-  useEffect(
-    () => () => {
-      if (undoOffered.current) showMessage({ text: "", severity: "success" });
-    },
-    [showMessage],
-  );
+  const withdrawUndo = useCallback(() => {
+    if (undoOffered.current) showMessage({ text: "", severity: "success" });
+    undoOffered.current = false;
+  }, [showMessage]);
+  useEffect(() => withdrawUndo, [withdrawUndo]);
+  const offerUndo = (text: string, undo: () => void) => {
+    undoOffered.current = true;
+    showMessage({
+      text,
+      severity: "success",
+      action: {
+        label: "Undo",
+        onClick: () => {
+          undoOffered.current = false;
+          undo();
+        },
+      },
+    });
+  };
 
   const editItem = (action: ItemMenuAction) => {
     if (!target) return;
     const { char } = target;
     setTarget(null);
     if (action === "rename") return setRenaming(char);
+    if (action === "choosePicture") {
+      const tile = findTile(char.id);
+      // The message would cover the picker on a phone.
+      withdrawUndo();
+      if (tile) setPicturing({ item: char, tile });
+      return;
+    }
     if (action === "removePicture") {
       const changes = { imageUrl: undefined, article: undefined };
       dispatch({ type: "changeItem", id: char.id, changes });
@@ -194,24 +225,44 @@ const Tierlist = ({
     const index = row.findIndex(({ id }) => id === char.id);
     dispatch({ type: "removeItem", id: char.id });
     focusTile((row[index + 1] ?? row[index - 1])?.id);
-    undoOffered.current = true;
-    showMessage({
-      text: `Removed “${char.name}”`,
-      severity: "success",
-      action: {
-        label: "Undo",
-        onClick: () => {
-          undoOffered.current = false;
-          dispatch({
-            type: "restoreItem",
-            item: row[index],
-            tierId: tier?.id ?? null,
-            index,
-          });
-          focusTile(char.id);
-        },
-      },
+    offerUndo(`Removed “${char.name}”`, () => {
+      dispatch({
+        type: "restoreItem",
+        item: row[index],
+        tierId: tier?.id ?? null,
+        index,
+      });
+      focusTile(char.id);
     });
+  };
+
+  const choosePicture = (choice: PictureChoice) => {
+    if (!picturing) return;
+    const { id } = picturing.item;
+    const { article, imageUrl } = choice;
+    chosen.current.add(id);
+    dispatch({ type: "changeItem", id, changes: { article, imageUrl } });
+    setPicturing({ ...picturing, choice });
+  };
+
+  const closePicker = () => {
+    if (!picturing) return;
+    const { item, choice } = picturing;
+    const { id, name, article, imageUrl } = item;
+    setPicturing(null);
+    // The picker scrolls the board back by itself.
+    focusTile(id, { preventScroll: true });
+    if (!choice || choice.imageUrl === imageUrl) return;
+    offerUndo(
+      imageUrl
+        ? `Changed the picture for “${name}”`
+        : `Added a picture to “${name}”`,
+      () => {
+        const changes = { article, imageUrl };
+        dispatch({ type: "changeItem", id, changes });
+        focusTile(id);
+      },
+    );
   };
 
   const assignCharacter = (tierId: number | null) => {
@@ -303,6 +354,16 @@ const Tierlist = ({
               setRenaming(null);
             }}
             onClose={() => setRenaming(null)}
+          />
+        )}
+        {picturing && (
+          <PicturePicker
+            item={picturing.item}
+            tile={picturing.tile}
+            choice={picturing.choice}
+            listTitle={title}
+            onChoose={choosePicture}
+            onClose={closePicker}
           />
         )}
         <div className={styles.workspace}>
