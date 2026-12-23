@@ -74,7 +74,6 @@ button:focus-visible,
 .lookup form,
 .formats,
 .formats button,
-.formats .MuiSelect-select,
 .galleryTitle,
 .galleryTitle h2 {
   display: flex;
@@ -98,18 +97,48 @@ button:focus-visible,
   color: var(--on-mint);
   transform: rotate(-6deg);
 }
-.masthead .MuiButton-root {
+.masthead .helpButton {
   margin-left: auto;
+}
+.masthead .MuiButton-root {
+  min-height: 44px;
   font-size: 15px;
+}
+/* A list flies up here from the board when it is saved. */
+.masthead:has([data-arriving]) {
+  position: relative;
+  z-index: 2;
 }
 .masthead .MuiIconButton-root {
   width: 42px;
   height: 42px;
+  /* Lines the icon up with the end of the rule below. */
+  margin-right: -9px;
   color: var(--ink);
-  background: var(--tab);
 }
 .masthead .MuiIconButton-root:hover {
+  background: var(--tab);
+}
+/* The only filled button up here, so it stands out from help and dark mode. */
+.masthead .savedButton {
+  padding: 0 14px;
+  border-radius: 13px;
+  background: var(--tab);
+  color: var(--ink);
+}
+.masthead .savedButton:hover {
   background: var(--tab-hover);
+}
+.savedCount {
+  min-width: 22px;
+  margin-left: 8px;
+  padding: 0 6px;
+  border-radius: 7px;
+  background: var(--mint);
+  color: var(--on-mint);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 22px;
 }
 .pageRoot {
   width: min(1120px, 92%);
@@ -143,61 +172,6 @@ h1 {
   border-radius: 13px;
   background: var(--tab);
 }
-.pickerModes {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 8px;
-}
-.pickerModes .switcher {
-  grid-column: 2;
-}
-.savedButton {
-  justify-self: start;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 44px;
-  padding: 0 10px;
-  border-radius: 10px;
-  color: var(--hint);
-  font-size: 15px;
-  font-weight: 700;
-}
-.savedButton:hover {
-  color: var(--ink);
-  background: var(--tab);
-}
-.savedButton svg {
-  font-size: 20px;
-}
-.savedButton span {
-  min-width: 22px;
-  padding: 1px 6px;
-  border-radius: 7px;
-  background: var(--tab);
-  color: var(--ink);
-  font-size: 13px;
-  text-align: center;
-}
-.savedButton:hover span {
-  background: var(--tab-hover);
-}
-@media (max-width: 650px) {
-  .pickerModes {
-    display: flex;
-    justify-content: center;
-    gap: 2px;
-  }
-  .savedButton {
-    padding: 0 6px;
-  }
-}
-@media (max-width: 380px) {
-  .savedButton svg {
-    display: none;
-  }
-}
 .switcher button {
   font-weight: 750;
   padding: 0 clamp(12px, 3vw, 24px);
@@ -208,9 +182,6 @@ h1 {
   .switcher button {
     padding: 0 8px;
     font-size: 15px;
-  }
-  .savedButton {
-    padding: 0 4px;
   }
 }
 .switcher button:where(:enabled):hover {
@@ -231,7 +202,8 @@ h1 {
     font-size: clamp(24px, 7.5vw, 34px);
   }
 }
-@media (min-width: 851px) and (max-height: 780px) {
+/* Keeps the cover titles in view on short laptop screens. */
+@media (min-width: 851px) and (max-height: 840px) {
   .pickerHeader {
     margin: 12px 0;
     gap: 10px;
@@ -287,8 +259,7 @@ h1 {
   gap: 5px;
   padding-left: 13px;
 }
-.formats button,
-.formats .MuiInput-root {
+.formats button {
   background: var(--tab);
   border-radius: 13px 13px 0 0;
   height: 46px;
@@ -301,20 +272,9 @@ h1 {
 .formats button:hover {
   background: var(--tab-hover);
 }
-.formats .MuiInput-root {
+.formats button[aria-pressed="true"] {
   background: var(--mint);
   color: var(--on-mint);
-  padding-right: 10px;
-}
-.formats .MuiSelect-icon {
-  color: var(--on-mint);
-}
-.formats .MuiSelect-select {
-  gap: 8px;
-  height: 100%;
-}
-.formats .MuiInput-root:focus-within {
-  outline: 3px solid var(--ink);
 }
 .formats svg {
   font-size: 22px;
@@ -379,11 +339,22 @@ h1 {
     width: 30px;
   }
   .masthead .MuiButton-root {
+    min-width: 0;
+    padding: 0 4px;
     font-size: 13px;
-    padding: 0;
   }
-  .masthead button span {
+  .masthead .MuiButton-endIcon {
     margin: 0 0 0 4px;
+  }
+  .masthead .savedButton {
+    padding: 0 10px;
+  }
+  .savedButton .MuiButton-startIcon,
+  .savedLabel span {
+    display: none;
+  }
+  .savedCount {
+    margin-left: 5px;
   }
   h1 {
     margin-top: 42px;
@@ -398,15 +369,11 @@ h1 {
     padding-left: 5px;
     gap: 3px;
   }
-  .formats button,
-  .formats .MuiInput-root {
+  .formats button {
     padding: 0 9px;
     font-size: 14px;
     gap: 4px;
     height: 44px;
-  }
-  .formats .MuiSelect-select {
-    gap: 4px;
   }
   .formats svg {
     font-size: 18px;
@@ -455,13 +422,25 @@ h1 {
 .sourceCredit a:hover {
   text-decoration-color: currentColor;
 }
+/* Phones keep the question mark and drop its words, to leave room for Saved. */
+@media (max-width: 480px) {
+  .helpButton > span:first-child {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .masthead .helpButton {
+    width: 36px;
+  }
+  .masthead .MuiButton-endIcon {
+    margin: 0;
+  }
+}
 @media (max-width: 430px) {
-  .formats svg:not(.MuiSelect-icon) {
+  .formats svg {
     display: none;
   }
-  .formats button,
-  .formats .MuiInput-root {
-    padding-inline: 6px;
+  .formats button {
+    padding-inline: 12px;
   }
 }
 @media (max-width: 365px) {
@@ -470,9 +449,20 @@ h1 {
     gap: 5px;
     white-space: nowrap;
   }
-  .masthead .MuiButton-endIcon,
-  .lookup form > svg {
+  .formats button {
+    padding-inline: 9px;
+  }
+  .lookup form > svg,
+  .savedLabel {
     display: none;
+  }
+  .masthead .savedButton {
+    min-width: 42px;
+    padding: 0 8px;
+  }
+  .savedButton .MuiButton-startIcon {
+    display: inherit;
+    margin: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {

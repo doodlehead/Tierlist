@@ -1,6 +1,14 @@
-import { useContext, useState, type RefObject } from "react";
+import {
+  useContext,
+  useEffect,
+  useImperativeHandle,
+  useState,
+  type Ref,
+  type RefObject,
+} from "react";
 import { Alert, Button, ButtonGroup } from "@mui/material";
 import Add from "@mui/icons-material/Add";
+import Check from "@mui/icons-material/Check";
 import Save from "@mui/icons-material/Save";
 import SaveAlt from "@mui/icons-material/SaveAlt";
 import Tune from "@mui/icons-material/Tune";
@@ -15,7 +23,13 @@ import ShareButton from "./ShareButton";
 import { useBoardSave } from "./useBoardSave";
 import styles from "./Tierlist.module.css";
 
+export interface BoardControls {
+  // Opens this title's save, if the board isn't already showing it.
+  resume: () => void;
+}
+
 interface Props {
+  controls: Ref<BoardControls>;
   entry: "fresh" | "resumed" | "prompt";
   draftRestored: boolean;
   dirty: boolean;
@@ -33,10 +47,12 @@ interface Props {
   onLeave: () => void;
   onStay: () => void;
   saved: boolean;
-  onViewSaved: () => void;
+  // Save was pressed for a title that had no save yet.
+  onFirstSave: (button: HTMLElement) => void;
 }
 
 const BoardToolbar = ({
+  controls,
   entry,
   draftRestored,
   dirty,
@@ -53,13 +69,14 @@ const BoardToolbar = ({
   onLeave,
   onStay,
   saved,
-  onViewSaved,
+  onFirstSave,
 }: Props) => {
   const showMessage = useContext(MessageContext);
   const saving = useBoardSave({
     entry,
     draftRestored,
     mediaId,
+    saved,
     info,
     board,
     onSynced,
@@ -68,6 +85,13 @@ const BoardToolbar = ({
   const { save, unopened, restored, offered } = saving;
   const opened = saving.opened && saved;
   const [asking, setAsking] = useState<"replace" | "resume" | "discard">();
+  // Counts presses, so saving again redraws the check.
+  const [confirmed, setConfirmed] = useState(0);
+  useEffect(() => {
+    if (!confirmed) return;
+    const timer = setTimeout(() => setConfirmed(0), 1600);
+    return () => clearTimeout(timer);
+  }, [confirmed]);
   const [exporting, setExporting] = useState(false);
   const [optionsOpen, setOptionsOpen] = useState(false);
 
@@ -91,6 +115,12 @@ const BoardToolbar = ({
     saving.resume();
     onSettled();
   };
+  const askToResume = () => (dirty ? setAsking("resume") : resume());
+  useImperativeHandle(controls, () => ({
+    resume: () => {
+      if (unopened) askToResume();
+    },
+  }));
 
   const age =
     save.status === "saved" && save.savedAt ? timeAgo(save.savedAt) : undefined;
@@ -129,9 +159,21 @@ const BoardToolbar = ({
           </ButtonGroup>
           <ShareButton title={title} mediaId={mediaId} board={board} />
           <Button
-            onClick={() => (unopened ? setAsking("replace") : saving.write())}
+            onClick={(event) => {
+              if (unopened) return setAsking("replace");
+              if (!saving.write()) return;
+              setConfirmed(confirmed + 1);
+              if (!saved) onFirstSave(event.currentTarget);
+            }}
             variant="outlined"
-            startIcon={<Save />}
+            className={confirmed && !dirty ? styles.saveDone : undefined}
+            startIcon={
+              confirmed && !dirty ? (
+                <Check key={confirmed} className={styles.confirmed} />
+              ) : (
+                <Save />
+              )
+            }
           >
             Save
           </Button>
@@ -145,11 +187,6 @@ const BoardToolbar = ({
           {dirty && (opened || restored) && (
             <Button onClick={() => setAsking("discard")}>Discard</Button>
           )}
-          {!dirty && saving.opened && (
-            <Button aria-haspopup="dialog" onClick={onViewSaved}>
-              View saved lists
-            </Button>
-          )}
         </div>
       </div>
       {!canSave && (
@@ -161,7 +198,7 @@ const BoardToolbar = ({
           {storageUnavailable}
         </Alert>
       )}
-      {save.status === "unreadable" && (
+      {unopened && save.status === "unreadable" && (
         <Alert
           severity="warning"
           className={styles.fullRow}
@@ -179,10 +216,7 @@ const BoardToolbar = ({
               {progress(save.board)}
             </span>
           </p>
-          <Button
-            variant="contained"
-            onClick={() => (dirty ? setAsking("resume") : resume())}
-          >
+          <Button variant="contained" onClick={askToResume}>
             Resume
           </Button>
           <Button
@@ -210,7 +244,7 @@ const BoardToolbar = ({
         action="Replace"
         onConfirm={() => {
           setAsking(undefined);
-          saving.write();
+          if (saving.write()) setConfirmed(confirmed + 1);
         }}
         onClose={() => setAsking(undefined)}
       >

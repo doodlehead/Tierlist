@@ -20,8 +20,8 @@ test("a suggested title opens directly and Back returns to it", async ({
 
 test("search validates input and reports no matches", async ({ page }) => {
   const field = page.getByLabel("Search titles");
-  await search(page, "  ab ");
-  await expect(page.getByRole("alert")).toContainText("at least three");
+  await search(page, "  a ");
+  await expect(page.getByRole("alert")).toContainText("at least two");
   await expect(field).toHaveAttribute("aria-invalid", "true");
   await search(page, "Nothing here");
   await expect(page.getByRole("alert")).toHaveCount(0);

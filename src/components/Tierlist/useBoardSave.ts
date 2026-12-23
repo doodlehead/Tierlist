@@ -13,6 +13,8 @@ interface Options {
   // The board opened with unsaved work from an earlier visit.
   draftRestored: boolean;
   mediaId: string;
+  // The save is still there. The saved lists panel can delete it.
+  saved: boolean;
   info?: SaveInfo;
   board: Board;
   // The board now matches this save, whether it was just written or opened.
@@ -25,6 +27,7 @@ export function useBoardSave({
   entry,
   draftRestored,
   mediaId,
+  saved,
   info,
   board,
   onSynced,
@@ -41,7 +44,9 @@ export function useBoardSave({
 
   // A save this board would replace without showing it first.
   const unopened =
-    !opened && (save.status === "saved" || save.status === "unreadable");
+    !opened &&
+    saved &&
+    (save.status === "saved" || save.status === "unreadable");
 
   const sync = (next: Board, savedAt?: string) => {
     setSave({ status: "saved", board: next, savedAt });

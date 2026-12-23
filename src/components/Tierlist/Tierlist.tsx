@@ -4,6 +4,7 @@ import {
   useReducer,
   useRef,
   useState,
+  type Ref,
 } from "react";
 import { ReactSortable } from "react-sortablejs";
 import {
@@ -12,7 +13,7 @@ import {
   sameRanking,
   type Board,
 } from "./boardReducer";
-import BoardToolbar from "./BoardToolbar";
+import BoardToolbar, { type BoardControls } from "./BoardToolbar";
 import type { QuickAssignTarget } from "./CharacterTile";
 import { clearDraft, loadDraft, saveDraft } from "../../saves/drafts";
 import type { Ranking } from "../../saves/storage";
@@ -36,7 +37,8 @@ interface TierlistProps {
   onStay: () => void;
   // The save is still there. The saved lists panel can delete it.
   saved: boolean;
-  onViewSaved: () => void;
+  controls: Ref<BoardControls>;
+  onFirstSave: (button: HTMLElement, tiers: Board["tiers"]) => void;
 }
 
 // How the toolbar should treat a save that already exists for this title.
@@ -55,7 +57,8 @@ const Tierlist = ({
   onLeave,
   onStay,
   saved,
-  onViewSaved,
+  controls,
+  onFirstSave,
 }: TierlistProps) => {
   const { title, mediaId, info, initial, anime } = ranking;
   const tierlistEl = useRef<HTMLDivElement>(null);
@@ -175,7 +178,8 @@ const Tierlist = ({
             onLeave={onLeave}
             onStay={onStay}
             saved={saved}
-            onViewSaved={onViewSaved}
+            controls={controls}
+            onFirstSave={(button) => onFirstSave(button, board.tiers)}
           />
         </div>
         {editor && (

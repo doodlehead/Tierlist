@@ -4,6 +4,7 @@ import ListMaker from "./pages/ListMaker";
 import type { OpenBoard } from "./pages/boardHistory";
 import ErrorBoundary, { CrashAlert } from "./components/ErrorBoundary";
 import Header from "./components/Header";
+import SavedListsMenu from "./components/SavedLists/SavedListsMenu";
 import MessageContext from "./contexts/MessageContext";
 import type { Ranking } from "./saves/storage";
 import { readShareLink } from "./share/shareLink";
@@ -21,12 +22,13 @@ const App = () => {
 
   const [shareLink, setShareLink] = useState(() => readShareLink(location));
   const [start, setStart] = useState<OpenBoard>();
+  const [headerActions, setHeaderActions] = useState<HTMLElement | null>(null);
 
   // The board takes over the shared page's address, so Back returns to wherever
   // the link was opened.
-  const startOwn = (ranking: Ranking) => {
+  const openFromShared = (ranking: Ranking, from: OpenBoard["from"]) => {
     history.replaceState(history.state, "", boardPath(ranking.mediaId));
-    setStart({ from: ranking.anime ? "collections" : "search", ranking });
+    setStart({ from, ranking });
     setShareLink(undefined);
   };
 
@@ -38,7 +40,7 @@ const App = () => {
     <div id="app">
       <CssBaseline />
       <MessageContext.Provider value={setMessage}>
-        <Header />
+        <Header actionsRef={setHeaderActions} />
         <div id="appContent">
           <ErrorBoundary
             fallback={
@@ -50,11 +52,25 @@ const App = () => {
             }
           >
             {shareLink ? (
-              <Suspense fallback={<LinearProgress />}>
-                <SharedRanking link={shareLink} onStart={startOwn} />
-              </Suspense>
+              <>
+                <SavedListsMenu
+                  container={headerActions}
+                  onResume={(ranking) => openFromShared(ranking, "saved lists")}
+                />
+                <Suspense fallback={<LinearProgress />}>
+                  <SharedRanking
+                    link={shareLink}
+                    onStart={(ranking) =>
+                      openFromShared(
+                        ranking,
+                        ranking.anime ? "collections" : "search",
+                      )
+                    }
+                  />
+                </Suspense>
+              </>
             ) : (
-              <ListMaker start={start} />
+              <ListMaker start={start} headerActions={headerActions} />
             )}
           </ErrorBoundary>
         </div>

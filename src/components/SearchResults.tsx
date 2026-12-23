@@ -25,9 +25,17 @@ const artwork = new Map([
     </span>,
   ],
   [
-    305,
-    <span className={styles.mirror}>
-      BLACK<strong>MIRROR</strong>
+    82,
+    <span className={styles.thrones}>
+      <svg viewBox="0 0 100 140" aria-hidden="true">
+        <circle cx="50" cy="92" r="35" fill="#f6b84e" />
+        {/* Blades fan out behind the throne's seat, arms and step. */}
+        <path d="M47.5 118.8L25.9 99.4 21.8 90.6 31 93.8 52.5 113.2ZM46.8 118L27.2 86.6 25.6 77 33.6 82.6 53.2 114ZM46.4 117L35.1 77.6 36.2 67.9 42.3 75.6 53.6 115ZM46.2 116L46.2 70 50 61 53.8 70 53.8 116ZM46.4 115L57.7 75.6 63.8 67.9 64.9 77.6 53.6 117ZM46.8 114L66.4 82.6 74.4 77 72.8 86.6 53.2 118ZM47.5 113.2L69 93.8 78.2 90.6 74.1 99.4 52.5 118.8Z" />
+        <path d="M34 98H66V116H73V106H82V132H92V140H8V132H18V106H27V116H34Z" />
+      </svg>
+      GAME OF
+      <br />
+      THRONES
     </span>,
   ],
   [

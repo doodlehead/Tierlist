@@ -48,10 +48,10 @@ export const suggestions: Record<SearchType, ResultItem[]> = {
         "https://static.tvmaze.com/uploads/images/medium_portrait/501/1253519.jpg",
     },
     {
-      id: 305,
-      label: "Black Mirror",
+      id: 82,
+      label: "Game of Thrones",
       imageUrl:
-        "https://static.tvmaze.com/uploads/images/medium_portrait/564/1411764.jpg",
+        "https://static.tvmaze.com/uploads/images/medium_portrait/498/1245274.jpg",
     },
     {
       id: 54198,
@@ -64,12 +64,6 @@ export const suggestions: Record<SearchType, ResultItem[]> = {
       label: "The White Lotus",
       imageUrl:
         "https://static.tvmaze.com/uploads/images/medium_portrait/557/1393876.jpg",
-    },
-    {
-      id: 82,
-      label: "Game of Thrones",
-      imageUrl:
-        "https://static.tvmaze.com/uploads/images/medium_portrait/498/1245274.jpg",
     },
     {
       id: 216,

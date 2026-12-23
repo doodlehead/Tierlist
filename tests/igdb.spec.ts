@@ -60,7 +60,7 @@ test("invalid requests never reach IGDB", async () => {
   const handler = createIgdbHandler("id", "secret");
   for (const query of [
     "",
-    "?q=ab",
+    "?q=a",
     "?q=" + "a".repeat(121),
     "?q=" + encodeURIComponent('orbit"; where id = 1;'),
     "?q=" + encodeURIComponent("orbit\\"),

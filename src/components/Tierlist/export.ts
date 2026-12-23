@@ -19,7 +19,7 @@ export const defaultExport: ExportSettings = {
   format: "jpeg",
   quality: 0.85,
   width: 1.5 * layoutWidth,
-  unranked: true,
+  unranked: false,
   emptyTiers: true,
 };
 

@@ -32,7 +32,7 @@ function parseQuery(params: URLSearchParams) {
   const term = params.get("q")?.trim();
   if (
     term &&
-    term.length >= 3 &&
+    term.length >= 2 &&
     term.length <= 120 &&
     !/["\\\p{Cc}]/u.test(term)
   ) {

@@ -91,7 +91,8 @@
 .stranger b {
   border-block: 2px solid;
   display: inline-block;
-  padding: 4px 0;
+  /* Makes up for the tight tracking, so the rules reach the last letter. */
+  padding: 4px 0.04em 4px 0;
 }
 .severance {
   background: #9acac8;
@@ -136,24 +137,21 @@
   background: #145434;
   color: white;
 }
-.mirror {
-  background: radial-gradient(
-    ellipse at center,
-    #fdd9a3 0 15%,
-    #ef714b 15.5% 21%,
-    #502e58 21.5% 27%,
-    #181423 27.5%
-  );
-  color: #fdd9a3;
+.thrones {
+  isolation: isolate;
+  background: #a92a2e;
+  color: #fde6bd;
   font:
-    700 14cqw Oswald,
-    sans-serif;
-  padding-top: 12%;
-  letter-spacing: 0.08em;
+    700 14.6cqw/1.02 Georgia,
+    serif;
+  padding-top: 18%;
+  letter-spacing: -0.02em;
 }
-.mirror strong {
-  display: block;
-  margin-top: 72%;
+.thrones svg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  fill: #1d1315;
 }
 .bear {
   background: radial-gradient(circle at 50% 68%, #fbca41 0 26%, #193b7a 26.6%);
