@@ -18,7 +18,6 @@ import {
 import { gachaGameId, useGameStyle } from "./useGameStyle";
 import ThemeSwitch from "./themeSwitch/ThemeSwitch";
 import "./stage.css";
-import "./base.css";
 
 const prefersStillness = () =>
   matchMedia("(prefers-reduced-motion: reduce)").matches;

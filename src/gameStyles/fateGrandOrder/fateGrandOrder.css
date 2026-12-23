@@ -5,230 +5,411 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Instrument Serif";
-  src: url("/fonts/games/instrument-serif-400-italic.woff2");
-  font-style: italic;
+  font-family: "Marcellus";
+  src: url("/fonts/games/marcellus-400.woff2");
   font-weight: 400 900;
   font-display: swap;
 }
-/* Chaldea's white and azure, with gilt cards laid on it. Gold is only for card
-   edges, and orange means chosen. */
+@font-face {
+  font-family: "Marcellus";
+  src: url("/fonts/games/marcellus-400-ext.woff2");
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+0300-036F, U+1E00-1EFF, U+20A0-20C4;
+}
+/* The Terminal's white lattice, with the party screen's trays laid on it. Gilt
+   is only for edges, and orange means chosen. */
 :root[data-game="fgo"] {
   --g-text: "Alegreya Sans", "DM Sans", sans-serif;
-  --g-display: "Instrument Serif", Georgia, serif;
-  --g-page: #f7f9fc;
-  --g-ink: 22 34 74;
-  --g-hint: #4b5874;
-  --g-line: #a9b8cf;
+  --g-display: "Marcellus", Georgia, serif;
+  --g-page: #f8f9fb;
+  --g-ink: 22 38 84;
+  --g-hint: #4d5b7c;
+  --g-line: #b3c4dc;
   --g-sheet: #fff;
-  --g-primary: 22 34 74;
+  --g-primary: 22 38 84;
   --g-primary-hover: #fff;
-  --g-on-primary: #16224a;
-  --g-focus: #b04a0c;
-  --g-tray: #1b2840f2;
-  --g-tab: #16224a;
-  --g-tab-hover: #2b3f7d;
+  --g-on-primary: #fff;
+  --g-focus: #b8480c;
+  --g-tray: #1c3a78;
+  --g-tab: #1d3768;
+  --g-tab-hover: #2b4a86;
   --g-on-tab: #fff;
-  --g-accent: #d56f2f;
+  --g-accent: #e9793a;
   --g-on-accent: #1a0c02;
   --p-ink: 255 255 255;
-  --p-hint: #a9e4f0;
-  --p-line: #4b6596;
-  --p-sheet: #1f3054;
+  --p-hint: #b9d9ef;
+  --p-line: #6b8dcc;
+  --p-sheet: #132c62;
   --p-primary: 255 255 255;
-  --p-focus: #ffc069;
+  --p-focus: #ffb45c;
   --tile-caption-height: 34px;
-  --fg-tray: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M11.5 1.5H36.5L46.5 11.5V36.5L36.5 46.5H11.5L1.5 36.5V11.5Z' fill='%23fff' fill-opacity='.9' stroke='%23b3a289' stroke-width='1.5'/%3E%3Cpath d='M12.5 4.5H35.5L43.5 12.5V35.5L35.5 43.5H12.5L4.5 35.5V12.5Z' fill='none' stroke='%239fc6e4' stroke-opacity='.8'/%3E%3C/svg%3E");
+  --fg-gilt: #b89b5e;
+  --fg-plate: #fff;
+  --fg-key: #fff;
+  --fg-chip: #122a5e;
+  --fg-bar: linear-gradient(#1a55a5, #246ab5 60%, #3a90d8);
+  --fg-edge: #c9efff;
+  /* Space above and below the cards in a tray. */
+  --fg-room: 12px;
+  --fg-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' width='60' height='60'%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%23e6d6a6'/%3E%3Cstop offset='1' stop-color='%23a88a48'/%3E%3C/linearGradient%3E%3Cpath d='M10 .8H50L59.2 10V50L50 59.2H10L.8 50V10Z' fill='%23fff' stroke='%234b4a52' stroke-width='1.2'/%3E%3Cpath d='M10.6 2.5H49.4L57.5 10.6V49.4L49.4 57.5H10.6L2.5 49.4V10.6Z' fill='none' stroke='url(%23g)' stroke-width='2.2'/%3E%3Cpath d='M12 6.5H48L53.5 12V48L48 53.5H12L6.5 48V12Z' fill='%23f3f6fa' stroke='%234b4a52' stroke-opacity='.45'/%3E%3C/svg%3E");
+  --fg-panel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' width='60' height='60'%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%23e6d6a6'/%3E%3Cstop offset='1' stop-color='%23a88a48'/%3E%3C/linearGradient%3E%3Cpath d='M10 .8H50L59.2 10V50L50 59.2H10L.8 50V10Z' fill='%23fff' stroke='%234b4a52' stroke-width='1.2'/%3E%3Cpath d='M10.6 2.5H49.4L57.5 10.6V49.4L49.4 57.5H10.6L2.5 49.4V10.6Z' fill='none' stroke='url(%23g)' stroke-width='2.2'/%3E%3Cpath d='M12 6.5H48L53.5 12V48L48 53.5H12L6.5 48V12Z' fill='%231c3a78' stroke='%234b4a52' stroke-opacity='.45'/%3E%3C/svg%3E");
+  --fg-slot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 118' width='84' height='118' preserveAspectRatio='none'%3E%3ClinearGradient id='s' x2='0' y2='1'%3E%3Cstop stop-color='%23b9bfc9'/%3E%3Cstop offset='1' stop-color='%239aa1ae'/%3E%3C/linearGradient%3E%3Cpath d='M1 6C11 6 14 1 25 1H59C70 1 73 6 83 6V109L75 117H9L1 109Z' fill='url(%23s)' stroke='%237b8391' stroke-width='1.3'/%3E%3Cpath d='M4.5 9.5C14 9.5 16 4.5 26 4.5H58C68 4.5 70 9.5 79.5 9.5V107.5L73.5 113.5H10.5L4.5 107.5Z' fill='none' stroke='%23fff' stroke-opacity='.5'/%3E%3Cg fill='none' stroke='%23000' stroke-opacity='.12' stroke-width='2' stroke-linecap='round'%3E%3Cpath id='h' d='M42 107C42 92 31 88 24 92 17 96 19 105 26 104 31 103 30 97 26 98M42 97C41 82 28 76 18 80 10 84 9 94 13 99M42 83C40 74 33 70 27 71'/%3E%3Cuse href='%23h' transform='matrix(-1 0 0 1 84 0)'/%3E%3C/g%3E%3Cpath d='M42 43 49 54 42 65 35 54ZM42 48.5 45.5 54 42 59.5 38.5 54Z' fill='%23fff' fill-opacity='.5' fill-rule='evenodd'/%3E%3C/svg%3E");
+  --fg-lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 88' width='88' height='88'%3E%3Cpath d='M0 0 88 88M88 0 0 88' stroke='%23dcdce1'/%3E%3Cpath d='M39 39 49 49M49 39 39 49M-5-5 5 5M83 83 93 93M83 5 93-5M-5 93 5 83M-5 5 5-5M83-5 93 5M-5 83 5 93M83 93 93 83' stroke='%23b9bac4' stroke-width='1.5'/%3E%3C/svg%3E");
 }
 :root[data-game="fgo"].dark {
-  --g-page: #161c44;
+  --g-page: #0d1632;
   --g-ink: 255 255 255;
-  --g-hint: #b5e6f1;
-  --g-line: #4e69a4;
-  --g-sheet: #1f3054;
+  --g-hint: #b4cbe6;
+  --g-line: #46619c;
+  --g-sheet: #182850;
   --g-primary: 255 255 255;
-  --g-focus: #ffc069;
-  --g-tab: #f5f5f5;
-  --g-tab-hover: #fff;
-  --g-on-tab: #16224a;
-  --fg-tray: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M11.5 1.5H36.5L46.5 11.5V36.5L36.5 46.5H11.5L1.5 36.5V11.5Z' fill='%23141f42' fill-opacity='.88' stroke='%23b99f63' stroke-width='1.5'/%3E%3Cpath d='M12.5 4.5H35.5L43.5 12.5V35.5L35.5 43.5H12.5L4.5 35.5V12.5Z' fill='none' stroke='%2366afce' stroke-opacity='.55'/%3E%3C/svg%3E");
+  --g-on-primary: #16264f;
+  --g-focus: #ffb45c;
+  --g-tray: #142450;
+  --g-tab: #26437c;
+  --g-tab-hover: #345698;
+  --p-line: #4a66a4;
+  --p-sheet: #0f1c3f;
+  --fg-gilt: #a48d58;
+  --fg-plate: #f3f6fa;
+  --fg-key: #1a2c59;
+  --fg-chip: #0e1a3c;
+  --fg-bar: linear-gradient(#152650, #1d3f7e);
+  --fg-edge: #6fc3ee;
+  --fg-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' width='60' height='60'%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%23d9c58c'/%3E%3Cstop offset='1' stop-color='%238f743a'/%3E%3C/linearGradient%3E%3Cpath d='M10 .8H50L59.2 10V50L50 59.2H10L.8 50V10Z' fill='%232c4276' stroke='%230a1230' stroke-width='1.2'/%3E%3Cpath d='M10.6 2.5H49.4L57.5 10.6V49.4L49.4 57.5H10.6L2.5 49.4V10.6Z' fill='none' stroke='url(%23g)' stroke-width='2.2'/%3E%3Cpath d='M12 6.5H48L53.5 12V48L48 53.5H12L6.5 48V12Z' fill='%231a2a56' stroke='%230a1230' stroke-opacity='.45'/%3E%3C/svg%3E");
+  --fg-panel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' width='60' height='60'%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%23d9c58c'/%3E%3Cstop offset='1' stop-color='%238f743a'/%3E%3C/linearGradient%3E%3Cpath d='M10 .8H50L59.2 10V50L50 59.2H10L.8 50V10Z' fill='%232c4276' stroke='%230a1230' stroke-width='1.2'/%3E%3Cpath d='M10.6 2.5H49.4L57.5 10.6V49.4L49.4 57.5H10.6L2.5 49.4V10.6Z' fill='none' stroke='url(%23g)' stroke-width='2.2'/%3E%3Cpath d='M12 6.5H48L53.5 12V48L48 53.5H12L6.5 48V12Z' fill='%23142450' stroke='%230a1230' stroke-opacity='.45'/%3E%3C/svg%3E");
+  --fg-slot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 118' width='84' height='118' preserveAspectRatio='none'%3E%3ClinearGradient id='s' x2='0' y2='1'%3E%3Cstop stop-color='%2346557d'/%3E%3Cstop offset='1' stop-color='%2334426a'/%3E%3C/linearGradient%3E%3Cpath d='M1 6C11 6 14 1 25 1H59C70 1 73 6 83 6V109L75 117H9L1 109Z' fill='url(%23s)' stroke='%235b6c98' stroke-width='1.3'/%3E%3Cpath d='M4.5 9.5C14 9.5 16 4.5 26 4.5H58C68 4.5 70 9.5 79.5 9.5V107.5L73.5 113.5H10.5L4.5 107.5Z' fill='none' stroke='%23fff' stroke-opacity='.2'/%3E%3Cg fill='none' stroke='%23000' stroke-opacity='.18' stroke-width='2' stroke-linecap='round'%3E%3Cpath id='h' d='M42 107C42 92 31 88 24 92 17 96 19 105 26 104 31 103 30 97 26 98M42 97C41 82 28 76 18 80 10 84 9 94 13 99M42 83C40 74 33 70 27 71'/%3E%3Cuse href='%23h' transform='matrix(-1 0 0 1 84 0)'/%3E%3C/g%3E%3Cpath d='M42 43 49 54 42 65 35 54ZM42 48.5 45.5 54 42 59.5 38.5 54Z' fill='%23fff' fill-opacity='.2' fill-rule='evenodd'/%3E%3C/svg%3E");
+  --fg-lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 88' width='88' height='88'%3E%3Cpath d='M0 0 88 88M88 0 0 88' stroke='%231a2444'/%3E%3Cpath d='M39 39 49 49M49 39 39 49M-5-5 5 5M83 83 93 93M83 5 93-5M-5 93 5 83M-5 5 5-5M83-5 93 5M-5 83 5 93M83 93 93 83' stroke='%232b375c' stroke-width='1.5'/%3E%3C/svg%3E");
 }
-:root[data-game="fgo"] :is(.gameBackdrop, [data-print]) {
-  background: linear-gradient(#dce9f6, #fbfafa 40%, #e6f1f9);
+@media (max-width: 650px),
+  (max-width: 950px) and (max-height: 500px) and (pointer: coarse) {
+  :root[data-game="fgo"] {
+    --fg-room: 9px;
+  }
 }
-:root[data-game="fgo"].dark :is(.gameBackdrop, [data-print]) {
-  background: linear-gradient(#1d5f9f, #202656 38%, #171c46 72%, #14699c);
+/* The lattice fades out behind the title, so nothing crosses the lettering. */
+:root[data-game="fgo"] .gameBackdrop {
+  z-index: -3;
+  background:
+    linear-gradient(var(--g-page) 200px, transparent 300px),
+    var(--fg-lattice) 50% 0;
+  background-color: var(--g-page);
+}
+:root[data-game="fgo"] [data-print] {
+  background:
+    linear-gradient(var(--g-page) 70px, transparent 170px),
+    var(--fg-lattice) 50% 0;
+  background-color: var(--g-page);
 }
 
-/* Header and title */
+/* The game's slim menu bar, with a bright edge and a glint at its center. */
+:root[data-game="fgo"] body {
+  overflow-x: clip;
+}
 :root[data-game="fgo"] .masthead {
+  --ink: #fff;
+  --focus: #fff;
+  position: relative;
   border: 0;
-  font-size: 21px;
+  color: #fff;
+  font-family: var(--g-display);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+:root[data-game="fgo"] .masthead::before,
+:root[data-game="fgo"] .masthead::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0 calc(50% - 50vw);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' width='1200' height='100' preserveAspectRatio='none'%3E%3Cpath d='M-196 0 -16 0 -91 53Z' fill='%23fff' fill-opacity='0.10'/%3E%3Cpath d='M-156 100 26 100 -91 53Z' fill='%23013' fill-opacity='0.10'/%3E%3Cpath d='M-91 53 -16 0 81 64Z' fill='%23fff' fill-opacity='0.04'/%3E%3Cpath d='M-91 53 26 100 81 64Z' fill='%23fff' fill-opacity='0.12'/%3E%3Cpath d='M-16 0 228 0 81 64Z' fill='%23fff' fill-opacity='0.11'/%3E%3Cpath d='M26 100 208 100 81 64Z' fill='%23fff' fill-opacity='0.08'/%3E%3Cpath d='M81 64 228 0 284 62Z' fill='%23fff' fill-opacity='0.09'/%3E%3Cpath d='M81 64 208 100 284 62Z' fill='%23fff' fill-opacity='0.07'/%3E%3Cpath d='M228 0 420 0 284 62Z' fill='%23fff' fill-opacity='0.06'/%3E%3Cpath d='M208 100 413 100 284 62Z' fill='%23013' fill-opacity='0.08'/%3E%3Cpath d='M284 62 420 0 461 50Z' fill='%23fff' fill-opacity='0.06'/%3E%3Cpath d='M284 62 413 100 461 50Z' fill='%23013' fill-opacity='0.09'/%3E%3Cpath d='M420 0 636 0 461 50Z' fill='%23fff' fill-opacity='0.09'/%3E%3Cpath d='M413 100 574 100 461 50Z' fill='%23fff' fill-opacity='0.10'/%3E%3Cpath d='M461 50 636 0 740 60Z' fill='%23013' fill-opacity='0.05'/%3E%3Cpath d='M461 50 574 100 740 60Z' fill='%23fff' fill-opacity='0.10'/%3E%3Cpath d='M636 0 802 0 740 60Z' fill='%23fff' fill-opacity='0.05'/%3E%3Cpath d='M574 100 835 100 740 60Z' fill='%23fff' fill-opacity='0.03'/%3E%3Cpath d='M740 60 802 0 893 52Z' fill='%23fff' fill-opacity='0.11'/%3E%3Cpath d='M740 60 835 100 893 52Z' fill='%23013' fill-opacity='0.10'/%3E%3Cpath d='M802 0 1004 0 893 52Z' fill='%23013' fill-opacity='0.07'/%3E%3Cpath d='M835 100 1044 100 893 52Z' fill='%23013' fill-opacity='0.10'/%3E%3Cpath d='M893 52 1004 0 1109 53Z' fill='%23013' fill-opacity='0.07'/%3E%3Cpath d='M893 52 1044 100 1109 53Z' fill='%23013' fill-opacity='0.08'/%3E%3Cpath d='M1004 0 1184 0 1109 53Z' fill='%23fff' fill-opacity='0.10'/%3E%3Cpath d='M1044 100 1226 100 1109 53Z' fill='%23013' fill-opacity='0.10'/%3E%3Cpath d='M1109 53 1184 0 1281 64Z' fill='%23fff' fill-opacity='0.04'/%3E%3Cpath d='M1109 53 1226 100 1281 64Z' fill='%23fff' fill-opacity='0.12'/%3E%3Cpath d='M1184 0 1428 0 1281 64Z' fill='%23fff' fill-opacity='0.11'/%3E%3Cpath d='M1226 100 1408 100 1281 64Z' fill='%23fff' fill-opacity='0.08'/%3E%3Cpath d='M1281 64 1428 0 1484 62Z' fill='%23fff' fill-opacity='0.09'/%3E%3Cpath d='M1281 64 1408 100 1484 62Z' fill='%23fff' fill-opacity='0.07'/%3E%3C/svg%3E")
+      50% / 1200px 100%,
+    var(--fg-bar);
+}
+:root[data-game="fgo"].dark .masthead::before {
+  background-blend-mode: soft-light;
+}
+:root[data-game="fgo"] .masthead::after {
+  inset-block: auto -8px;
+  height: 16px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 16' width='300' height='16' preserveAspectRatio='none'%3E%3CradialGradient id='a'%3E%3Cstop stop-color='%23fff'/%3E%3Cstop offset='.35' stop-color='%238fd4f7' stop-opacity='.8'/%3E%3Cstop offset='1' stop-color='%238fd4f7' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cellipse cx='150' cy='8' rx='150' ry='2.5' fill='url(%23a)'/%3E%3Cellipse cx='150' cy='8' rx='16' ry='8' fill='url(%23a)'/%3E%3C/svg%3E")
+      50% / min(560px, 80vw) 16px no-repeat,
+    linear-gradient(var(--fg-edge), var(--fg-edge)) 50% / 100% 2px no-repeat;
+  pointer-events: none;
+}
+:root[data-game="fgo"] .masthead .MuiButton-root {
+  color: #fff;
 }
 :root[data-game="fgo"] .masthead > svg {
   scale: 0.8;
   rotate: 45deg;
-  border: 2px solid #c9a227;
+  border: 2px solid #cbb47a;
   border-radius: 0;
-  background: #102e56;
+  background: #1d3768;
   color: #fff;
-  outline: 1px solid #6e4e12;
 }
 :root[data-game="fgo"] .masthead .savedButton {
-  border-radius: 2px;
+  border-radius: 3px;
+}
+:root[data-game="fgo"] .boardBar {
+  margin-top: 22px;
+}
+:root[data-game="fgo"] [data-ui="heading"] {
+  margin-bottom: 14px;
 }
 :root[data-game="fgo"] [data-ui="heading"] h1 {
-  font-size: calc(var(--title-size, 2.9rem) * 1.14);
-  font-style: italic;
   font-weight: 400;
   letter-spacing: 0;
 }
-/* The bright line under the game's header, with a glint at its center. */
-:root[data-game="fgo"] [data-ui="heading"]::after {
-  content: "";
-  flex: 0 0 100%;
-  height: 15px;
-  margin: 0 0 10px;
-  background:
-    radial-gradient(50% 50%, #fff, #8fe3ffb3 30%, transparent) 50% / 190px 15px
-      no-repeat,
-    linear-gradient(90deg, transparent, #66afce 12% 88%, transparent) 50% / 100%
-      2px no-repeat;
+:root[data-game="fgo"] [data-ui="notice"] {
+  border-color: var(--fg-gilt);
+  border-radius: 3px;
 }
 /* The pointed back tag */
 :root[data-game="fgo"] .boardBar > .MuiButton-root {
   isolation: isolate;
-  padding-left: 24px;
+  min-height: 44px;
+  padding: 0 18px 0 28px;
   background: none;
-  color: #0a0c17;
+  color: #16264f;
+  font-size: 16px;
+}
+:root[data-game="fgo"] .boardBar > .MuiButton-root .MuiButton-startIcon svg {
+  display: none;
+}
+:root[data-game="fgo"]
+  .boardBar
+  > .MuiButton-root
+  .MuiButton-startIcon::before {
+  content: "";
+  width: 8px;
+  height: 14px;
+  margin-right: 3px;
+  background: #2b5aa8;
+  clip-path: polygon(100% 0, 100% 100%, 0 50%);
 }
 :root[data-game="fgo"] .boardBar > .MuiButton-root::before,
 :root[data-game="fgo"] .boardBar > .MuiButton-root::after {
   content: "";
   position: absolute;
-  inset: 2px 0;
+  inset: 0;
   z-index: -1;
-  background: #a3998a;
+  background: var(--fg-gilt);
   clip-path: polygon(17px 0, 100% 0, 100% 100%, 17px 100%, 0 50%);
 }
 :root[data-game="fgo"] .boardBar > .MuiButton-root::after {
-  inset: 3.5px 1.5px 3.5px 2px;
-  background: linear-gradient(#fff, #e6e4e6);
+  inset: 1.5px 1.5px 1.5px 2.5px;
+  background: #fff;
+  transition: background 160ms;
+}
+:root[data-game="fgo"] .boardBar > .MuiButton-root:hover::after {
+  background: #e4eefa;
 }
 
-/* A white pill in a silver bezel for the main action, blue tiles for the rest. */
+/* A blue pill for the main action, and plain tiles for the rest. */
 :root[data-game="fgo"]
   .MuiButton-root:is(.MuiButton-contained, .MuiButton-outlined) {
-  border: 1px solid #c9ecfb;
-  border-radius: 2px;
-  background: linear-gradient(#1680ba, #0d5f96 52%, #0a5488);
-  color: #fff;
-  font-size: 15.5px;
+  border: 1px solid var(--g-line);
+  border-radius: 3px;
+  background: var(--fg-key);
+  color: rgb(var(--g-ink));
+  font-size: 16px;
   letter-spacing: 0;
-  box-shadow: 0 0 0 1px #0a4471;
-  transition: filter 160ms;
+  box-shadow: none;
+}
+:root[data-game="fgo"] .MuiButton-root.MuiButton-outlined:hover {
+  background: color-mix(in oklab, var(--fg-key), #4298dd 16%);
 }
 :root[data-game="fgo"] .MuiButton-root.MuiButton-contained {
-  border: 3px solid;
-  border-color: #dfe3ea #aab2bf #8f98a8 #c6ccd6;
+  border: 0;
   border-radius: 99px;
-  background: linear-gradient(#fff, #e9edf3);
-  color: #0a0c17;
-  box-shadow: 0 0 13px #3fc4f5a6;
+  background: #1c5fae;
+  color: #fff;
 }
-:root[data-game="fgo"]
-  .MuiButton-root:is(.MuiButton-contained, .MuiButton-outlined):hover {
-  filter: brightness(1.12);
+:root[data-game="fgo"] .MuiButton-root.MuiButton-contained:hover {
+  background: #164e92;
 }
 :root[data-game="fgo"] .MuiButton-root.MuiButtonGroup-firstButton {
-  border-right-width: 1px;
+  border-right: 1px solid #79ade2;
   border-radius: 99px 0 0 99px;
 }
 :root[data-game="fgo"] .MuiButton-root.MuiButtonGroup-lastButton {
-  border-left-width: 1px;
   border-radius: 0 99px 99px 0;
 }
 
-/* Tiers are party trays. Each label is the back of a gilt card. */
+/* Tiers are party trays, in a pearl frame edged with gilt. */
 :root[data-game="fgo"] [data-ui="tier"] {
-  border-color: transparent;
-  border-radius: 0;
+  position: relative;
+  isolation: isolate;
+  border: 0;
   background: none;
-  border-image: var(--fg-tray) 16 fill / 16px;
 }
-:root[data-game="fgo"] [data-ui="tier-label"] {
-  margin: 7px 0 7px 9px;
-  flex-basis: calc(var(--image-tile-size) - 9px);
-  color: #fff;
-  font-family: var(--g-display);
-  font-style: italic;
-  font-weight: 400;
-  text-shadow:
-    0 0 6px #0a0c17cc,
-    0 1px 2px #0a0c17;
-}
-:root[data-game="fgo"] [data-ui="tier-label"][data-short="true"] {
-  font-size: calc(var(--image-tile-size) * 0.6);
-}
-:root[data-game="fgo"] [data-ui="tier-label"]::before {
-  background:
-    radial-gradient(
-      60% 45% at 50% 50%,
-      oklch(from var(--tier) 0.68 c h / 0.85),
-      transparent
-    ),
-    linear-gradient(
-      oklch(from var(--tier) 0.3 calc(c * 0.7) h),
-      oklch(from var(--tier) 0.44 calc(c * 0.8) h)
-    );
-}
-:root[data-game="fgo"] [data-ui="tier-label"]::after {
+:root[data-game="fgo"] [data-ui="tier"]::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  border: 16px solid transparent;
-  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' fill='none'%3E%3Cpath d='M1.5 1.5H58.5V58.5H1.5Z' stroke='%236e4e12' stroke-width='3'/%3E%3Cpath d='M2 2H58V58H2Z' stroke='%23e8c864' stroke-width='1.6'/%3E%3Cpath d='M5.5 5.5H54.5V54.5H5.5ZM5.5 16A10.5 10.5 0 0 0 16 5.5M44 5.5A10.5 10.5 0 0 0 54.5 16M54.5 44A10.5 10.5 0 0 0 44 54.5M16 54.5A10.5 10.5 0 0 0 5.5 44M5.5 5.5 12 12M54.5 5.5 48 12M54.5 54.5 48 48M5.5 54.5 12 48' stroke='%23e8c864' stroke-opacity='.8'/%3E%3C/svg%3E")
-    20 / 16px;
+  border: 14px solid transparent;
+  border-image: var(--fg-frame) 14 fill / 14px;
+  filter: drop-shadow(0 3px 5px #0a1b4533);
 }
+/* A jewel in the tier's color, set in a gilt diamond. Longer names get a plaque. */
+:root[data-game="fgo"] [data-ui="tier-label"] {
+  --jewel: calc(var(--image-tile-size) * 1.14);
+  flex-basis: calc(var(--image-tile-size) * 1.34);
+  color: #fff;
+  font-family: var(--g-display);
+  font-weight: 400;
+  text-shadow: 0 1px 3px #0009;
+}
+:root[data-game="fgo"] [data-ui="tier-label"][data-short="true"] {
+  font-size: calc(
+    var(--image-tile-size) * 0.48 / max(1, 0.62 * var(--letters))
+  );
+}
+:root[data-game="fgo"] [data-ui="tier-label"]:is(*, [data-tier-handle])::before,
+:root[data-game="fgo"] [data-ui="tier-label"]::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  z-index: -1;
+  width: var(--jewel);
+  height: var(--jewel);
+  margin-block: auto;
+  translate: -50%;
+}
+:root[data-game="fgo"] [data-ui="tier-label"]::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' width='100' height='100'%3E%3ClinearGradient id='m' x2='1' y2='1'%3E%3Cstop stop-color='%23f0dc9c'/%3E%3Cstop offset='.5' stop-color='%23b08a3a'/%3E%3Cstop offset='1' stop-color='%23dcc078'/%3E%3C/linearGradient%3E%3Cpath fill-rule='evenodd' d='M50 1 99 50 50 99 1 50ZM50 9.5 9.5 50 50 90.5 90.5 50Z' fill='url(%23m)' stroke='%235a4316'/%3E%3Cpath d='M50 13.5 86.5 50 50 86.5 13.5 50Z' fill='none' stroke='%23fff' stroke-opacity='.55'/%3E%3C/svg%3E")
+    50% / 100% 100%;
+}
+:root[data-game="fgo"] [data-ui="tier-label"]::after {
+  z-index: -2;
+  scale: 0.94;
+  background: radial-gradient(
+    circle at 50% 35%,
+    oklch(from var(--tier) clamp(0.45, l - 0.2, 0.62) calc(c * 1.3) h),
+    oklch(from var(--tier) clamp(0.38, l - 0.33, 0.54) calc(c * 1.2) h) 66%
+  );
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+:root[data-game="fgo"] [data-ui="tier-label"][data-short="false"] {
+  padding-inline: 17px 12px;
+  font-size: 14px;
+  font-family: var(--g-text);
+  font-weight: 700;
+}
+:root[data-game="fgo"] [data-ui="tier-label"][data-short="false"]::before,
+:root[data-game="fgo"] [data-ui="tier-label"][data-short="false"]::after {
+  inset: 16px 6px 16px 10px;
+  width: auto;
+  height: auto;
+  margin: 0;
+  translate: none;
+}
+:root[data-game="fgo"] [data-ui="tier-label"][data-short="false"]::before {
+  border: 12px solid transparent;
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' width='48' height='48'%3E%3ClinearGradient id='m' x2='1' y2='1'%3E%3Cstop stop-color='%23f0dc9c'/%3E%3Cstop offset='.5' stop-color='%23b08a3a'/%3E%3Cstop offset='1' stop-color='%23dcc078'/%3E%3C/linearGradient%3E%3Cpath fill-rule='evenodd' d='M10 .5H38L47.5 10V38L38 47.5H10L.5 38V10ZM11.5 4.5 4.5 11.5V36.5L11.5 43.5H36.5L43.5 36.5V11.5L36.5 4.5Z' fill='url(%23m)' stroke='%235a4316'/%3E%3Cpath d='M12.5 7H35.5L41 12.5V35.5L35.5 41H12.5L7 35.5V12.5Z' fill='none' stroke='%23fff' stroke-opacity='.45'/%3E%3C/svg%3E")
+    12 / 12px;
+  background: none;
+}
+:root[data-game="fgo"] [data-ui="tier-label"][data-short="false"]::after {
+  scale: none;
+  background: oklch(
+    from var(--tier) clamp(0.35, l - 0.36, 0.52) calc(c * 1.15) h
+  );
+  clip-path: polygon(
+    9px 1px,
+    calc(100% - 9px) 1px,
+    calc(100% - 1px) 9px,
+    calc(100% - 1px) calc(100% - 9px),
+    calc(100% - 9px) calc(100% - 1px),
+    9px calc(100% - 1px),
+    1px calc(100% - 9px),
+    1px 9px
+  );
+}
+:root[data-game="fgo"] #app [data-ui="tier-label"].Mui-focusVisible {
+  border-radius: 9px 0 0 9px;
+  outline-offset: -6px;
+  box-shadow: none;
+}
+/* The arrows sit on the tray, outside the jewel. */
+:root[data-game="fgo"] [data-ui="tier-label"] > svg {
+  color: rgb(var(--g-ink));
+  opacity: 0.6;
+}
+/* Empty places show steel plates. They repeat at the cards' own spacing, and
+   stop where the next card would no longer fit. */
 :root[data-game="fgo"] [data-ui="tier"] > div {
-  padding: 11px 10px;
+  --pitch: calc(var(--image-tile-size) + var(--tile-gap));
+  --card: calc(var(--image-tile-size) + var(--tile-caption-height));
+  position: relative;
+  min-height: calc(var(--card) + 2 * var(--fg-room));
+  padding: var(--fg-room) 0;
+}
+:root[data-game="fgo"] [data-ui="tier"] > div::before {
+  content: "";
+  position: absolute;
+  inset: var(--fg-room) auto var(--fg-room) 0;
+  z-index: -1;
+  width: calc(
+    round(down, 100% + var(--tile-gap), var(--pitch)) - var(--tile-gap)
+  );
+  background: var(--fg-slot) 0 0 / var(--image-tile-size) var(--card) space;
+}
+:root[data-game="fgo"] [data-ui="tier-menu"] {
+  margin: 12px 5px 12px -5px;
+  border-radius: 3px;
 }
 
-/* Servant cards, framed in the metal of their rarity. */
+/* Servant cards. A thin metal edge shows rarity, and the name sits on a plate. */
 :root[data-game="fgo"] [data-ui="tile"] {
-  --metal: linear-gradient(135deg, #a5705a, #5a3527 45%, #9c6b56);
+  --metal: #a87558;
   --stars: 1;
-  isolation: isolate;
+  --star: calc(var(--image-tile-size) * 0.14);
   border-radius: 0;
   background: none;
-  color: #fff;
+  box-shadow: none;
+  color: #16264f;
+  overflow: visible;
 }
 :root[data-game="fgo"] [data-ui="tile"][data-rarity="0"] {
-  --metal: linear-gradient(135deg, #55555e, #17171b 45%, #4c4c55);
+  --metal: #4a4c58;
   --stars: 0;
 }
 :root[data-game="fgo"] [data-ui="tile"][data-rarity="2"] {
   --stars: 2;
 }
 :root[data-game="fgo"] [data-ui="tile"][data-rarity="3"] {
-  --metal: linear-gradient(135deg, #e8ebf0, #7e8591 45%, #d3d8df);
+  --metal: #a7b0be;
   --stars: 3;
 }
 :root[data-game="fgo"]
   [data-ui="tile"]:is([data-rarity="4"], [data-rarity="5"]) {
-  --metal: linear-gradient(135deg, #f6e28d, #b18a1e 45%, #efd673);
+  --metal: #c7a24a;
   --stars: 4;
 }
 :root[data-game="fgo"] [data-ui="tile"][data-rarity="5"] {
   --stars: 5;
 }
+/* The corner gradients carry the metal edge across the cut corners. */
 :root[data-game="fgo"] [data-ui="tile"]::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--metal);
+  background:
+    linear-gradient(45deg, var(--metal) 7.7px, transparent 8.1px) 0 100% / 50%
+      20px no-repeat,
+    linear-gradient(-45deg, var(--metal) 7.7px, transparent 8.1px) 100% 100% /
+      50% 20px no-repeat,
+    linear-gradient(var(--fg-plate), var(--fg-plate)) 50% / calc(100% - 4px)
+      calc(100% - 4px) no-repeat,
+    var(--metal);
   clip-path: polygon(
     0 0,
     100% 0,
@@ -237,47 +418,32 @@
     8px 100%,
     0 calc(100% - 8px)
   );
-  filter: drop-shadow(0 2px 3px #0a0c1766);
 }
 :root[data-game="fgo"] [data-ui="tile-image"] {
   width: calc(100% - 4px);
-  height: calc(var(--image-tile-size) - 4px);
-  margin: 4px 2px 0;
+  height: calc(var(--image-tile-size) - 2px);
+  margin: 2px 2px 0;
   border-radius: 0;
-  background: linear-gradient(#1c4a86, #0d2347);
 }
 :root[data-game="fgo"] [data-ui="tile-name"] {
-  width: calc(100% - 4px);
-  height: calc(var(--tile-caption-height) - 6px);
-  min-height: 0;
-  margin: 2px 2px 4px;
-  background: linear-gradient(#17407a, #0c2348);
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% calc(100% - 6px),
-    calc(100% - 6px) 100%,
-    6px 100%,
-    0 calc(100% - 6px)
-  );
+  margin: auto 2px;
 }
-/* Stars run in from the right, over the picture's foot. */
-:root[data-game="fgo"] [data-ui="tile"]::after {
-  --star: calc(var(--image-tile-size) * 0.15);
+:root[data-game="fgo"] [data-ui="tile"]:has([data-ui="tile-image"])::after {
   content: "";
   position: absolute;
-  right: 3px;
+  right: 4px;
   top: calc(var(--image-tile-size) - var(--star) - 3px);
   width: calc(var(--star) * var(--stars));
   height: var(--star);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m10 1.5 2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7Z' fill='%23ffe14d' stroke='%23583a00' stroke-width='1.8' stroke-linejoin='round' paint-order='stroke'/%3E%3C/svg%3E")
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' width='20' height='20'%3E%3Cpath d='m10 1.5 2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7Z' fill='%23ffe45c' stroke='%234a3000' stroke-width='2' stroke-linejoin='round' paint-order='stroke'/%3E%3C/svg%3E")
     0 0 / var(--star) var(--star) repeat-x;
+  pointer-events: none;
 }
 /* The class emblem hangs over the frame. */
 :root[data-game="fgo"] [data-ui="badges"] {
-  --emblem: calc(var(--image-tile-size) * 0.3);
+  --emblem: calc(var(--image-tile-size) * 0.31);
   top: -3px;
-  left: -3px;
+  left: -4px;
   width: var(--emblem);
   height: var(--emblem);
   place-items: center;
@@ -285,143 +451,196 @@
 :root[data-game="fgo"] [data-ui="badges"] img {
   width: var(--emblem);
   height: var(--emblem);
-  filter: drop-shadow(0 1px 1.5px #0a0c17);
 }
 :root[data-game="fgo"]
   [data-ui="tile"]:is(:hover, :focus-visible, .sortable-chosen) {
-  outline: 2.5px solid #ff9a4a;
+  outline: 3px solid var(--focus);
   outline-offset: 1px;
 }
 
-/* The tray is one of the dark formation screens. */
-:root[data-game="fgo"] [data-ui="tray"] {
-  border: 1px solid #66afce;
+/* The characters to rank wait in a navy tray of the same make. */
+:root[data-game="fgo"] [data-ui="tray"]:is(*, [data-expanded="true"]) {
+  padding: 6px 3px;
+  border: 14px solid transparent;
+  border-image: var(--fg-panel) 14 fill / 14px;
   border-radius: 0;
-  background: linear-gradient(#1f5f97, #1f2c5a 26%, #1a2449 78%, #1a628f);
-  box-shadow: inset 0 0 0 3px #0e1a3a80;
+  background: none;
+}
+@media (max-width: 850px) {
+  :root[data-game="fgo"] [data-ui="tray"]:is(*, [data-expanded="true"]) {
+    padding: 0;
+  }
+  /* Keeps the next row's emblems from peeking in under the last one. */
+  :root[data-game="fgo"] [data-ui="tray"] [data-ui="badges"] {
+    top: 0;
+  }
+}
+/* The globe passes behind this handle. */
+:root[data-game="fgo"] [role="separator"] svg {
+  padding-block: 3px;
+  background: var(--g-sheet);
 }
 :root[data-game="fgo"] [data-ui="tray"] h2 {
-  font-size: 1.7rem;
-  font-style: italic;
+  font-size: 1.45rem;
   font-weight: 400;
+  letter-spacing: 0;
+}
+:root[data-game="fgo"] [data-ui="tray"] h2 :is(span, small) {
+  font-family: var(--g-text);
 }
 :root[data-game="fgo"] [data-ui="tray"] h2 span {
-  border-radius: 2px;
-  font-family: var(--g-text);
-  font-style: normal;
+  border-radius: 99px;
+  font-weight: 700;
 }
 :root[data-game="fgo"] [data-ui="tray-tools"] > :not(button) {
-  border-color: #6f95c8;
-  border-radius: 2px;
-  background: #101c40;
+  border-radius: 3px;
 }
 :root[data-game="fgo"]
   :is([data-ui="toggles"], [data-ui="options"], [data-ui="chips"])
   button {
-  border-radius: 2px;
+  border-radius: 3px;
 }
-:root[data-game="fgo"] [data-ui="toggles"] button {
-  background: #0e1a3a99;
-}
-:root[data-game="fgo"] [data-ui="toggles"] button:hover {
-  background: #295c9e;
+:root[data-game="fgo"] [data-ui="toggles"] button:not([aria-pressed="true"]) {
+  background: var(--fg-chip);
 }
 :root[data-game="fgo"]
-  :is([data-ui="toggles"], [data-ui="options"])
-  button[aria-pressed="true"] {
-  background: linear-gradient(#f0914f, #d56f2f);
-  color: #1a0c02;
+  [data-ui="toggles"]
+  button:not([aria-pressed="true"]):hover {
+  background: #2b5aa8;
 }
 
-/* Dialogs */
-:root[data-game="fgo"] :is(.MuiDialog-paper, .MuiPopover-paper) {
-  border: 1px solid #a9d8ee;
-  border-radius: 2px;
-  background: linear-gradient(#24386a, #1b2840);
+/* Dialogs, menus and side panels */
+:root[data-game="fgo"]
+  :is(.MuiDialog-paper, .MuiPopover-paper, .MuiDrawer-paper) {
+  background: var(--g-tray);
   color: #fff;
-  box-shadow:
-    inset 0 0 0 3px #101a36,
-    inset 0 0 0 4px #5b7fb5,
-    0 20px 60px #060a1ca6;
 }
-:root[data-game="fgo"] .MuiDrawer-paper {
-  background: linear-gradient(#24386a, #1b2840);
-  color: #fff;
+:root[data-game="fgo"] .MuiPopover-paper {
+  border: 1px solid var(--fg-gilt);
+  border-radius: 3px;
+}
+:root[data-game="fgo"] .MuiDialog-paper:not(.MuiDialog-paperFullScreen) {
+  border: 14px solid transparent;
+  border-image: var(--fg-panel) 14 fill / 14px;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
 }
 :root[data-game="fgo"] .MuiDialogTitle-root {
-  color: #f7ea72;
-  font-size: 1.9rem;
-  font-style: italic;
+  font-size: 1.6rem;
   font-weight: 400;
-  text-align: center;
+  letter-spacing: 0;
+}
+:root[data-game="fgo"] .MuiOutlinedInput-root {
+  border-radius: 3px;
+}
+/* Lighter than on the page, to stand clear of the navy. */
+:root[data-game="fgo"]
+  :is(.MuiDialog-paper, .MuiPopover-paper, .MuiDrawer-paper)
+  .MuiButton-root.MuiButton-contained {
+  background: #2873c2;
+}
+:root[data-game="fgo"]
+  :is(.MuiDialog-paper, .MuiPopover-paper, .MuiDrawer-paper)
+  .MuiButton-root.MuiButton-contained:hover {
+  background: #1f64ad;
 }
 
-/* Switching: the summon. */
+/* Switching: the summon. The rings lie flat and pass on either side of us. */
 [data-cover="fgo"] {
   display: grid;
   place-items: center;
-  background: radial-gradient(#1d7fc0, #0b1233 60%);
+  background:
+    radial-gradient(60vmax 26vmax at 50% 78%, #1f86d8, transparent), #081230;
   transition: opacity 460ms ease-out;
 }
 [data-cover="fgo"][data-open="true"] {
   opacity: 0;
 }
-[data-cover="fgo"] :is(i, b) {
+[data-cover="fgo"] > * {
   grid-area: 1 / 1;
 }
-[data-cover="fgo"] i {
-  width: 74vmin;
+[data-cover="fgo"] u {
+  width: 46vmin;
   aspect-ratio: 1;
-  border: 3px solid #c8fbff;
+  translate: 0 4vh;
+  background: radial-gradient(
+    #fff 8%,
+    #aee9ff66 24%,
+    #4fc8ff22 45%,
+    #4fc8ff00 70%
+  );
+  animation: fg-star 600ms ease-in both;
+}
+[data-cover="fgo"] i {
+  width: 44vmin;
+  aspect-ratio: 4;
+  border: 1.3vmin solid #fff;
   border-radius: 50%;
   box-shadow:
-    0 0 34px #4fd6ff,
-    inset 0 0 34px #4fd6ff;
-  animation: fg-ring 780ms cubic-bezier(0.5, 0, 0.3, 1) both;
+    0 0 3vmin #4fc8ff,
+    inset 0 0 3vmin #4fc8ff;
+  animation: fg-band 560ms cubic-bezier(0.6, 0, 0.8, 0.5) 200ms both;
 }
-[data-cover="fgo"] i:nth-child(2) {
-  animation-delay: 70ms;
-  --turn: 68deg;
+[data-cover="fgo"] i:nth-of-type(2) {
+  --rise: 4vh;
 }
-[data-cover="fgo"] i:nth-child(3) {
-  animation-delay: 140ms;
-  --turn: -68deg;
+[data-cover="fgo"] i:nth-of-type(3) {
+  --rise: -30vh;
 }
 [data-cover="fgo"] b {
-  width: 100vw;
+  width: 34vmin;
   height: 100vh;
-  background: #fff;
-  animation: fg-fade 260ms ease-in 640ms both;
+  background: #f4fbff;
+  box-shadow: 0 0 9vmin 3vmin #8fdcff;
+  animation: fg-pillar 400ms cubic-bezier(0.7, 0, 0.6, 1) 480ms both;
 }
-@keyframes fg-fade {
+@keyframes fg-star {
   from {
-    opacity: 0;
+    scale: 0.2;
+  }
+  to {
+    scale: 2;
   }
 }
-@keyframes fg-ring {
+@keyframes fg-band {
   0% {
     opacity: 0;
-    transform: perspective(900px) rotateX(var(--turn, 0deg)) scale(0.1);
+    scale: 0.5;
+    translate: 0 22vh;
   }
-  45% {
+  25% {
     opacity: 1;
-    transform: perspective(900px) rotateX(var(--turn, 0deg)) scale(1);
+    scale: 1;
+    translate: 0 22vh;
   }
   100% {
     opacity: 1;
-    transform: perspective(900px) rotateX(0deg) scale(0.12);
+    scale: 7;
+    translate: 0 var(--rise, 34vh);
+  }
+}
+@keyframes fg-pillar {
+  0% {
+    scale: 0 1;
+  }
+  45% {
+    scale: 0.8 1;
+  }
+  100% {
+    scale: 12 1;
   }
 }
 
 /* A Servant answering. */
 .fg-summon {
   --light: #8feaff;
-  --face: linear-gradient(135deg, #d5dae2, #858c99);
+  --face: #a7b0be;
   inset: 0;
   perspective: 500px;
 }
 .fg-summon:is([data-rarity="4"], [data-rarity="5"]) {
-  --face: linear-gradient(135deg, #f8e798, #b48c1f);
+  --face: #c7a24a;
 }
 .fg-summon[data-rarity="5"] {
   --light: #ffdf6b;
@@ -445,14 +664,15 @@
 .fg-summon div {
   position: absolute;
   inset: 0;
-  background: var(--face);
+  border: 2px solid var(--face);
+  background: #1c5fae;
   animation: fg-turn 640ms cubic-bezier(0.3, 0, 0.2, 1) both;
 }
 .fg-summon svg {
   width: 100%;
   height: 100%;
   fill: none;
-  stroke: #4a3208;
+  stroke: var(--face);
   stroke-width: 1.5;
 }
 @keyframes fg-leave {

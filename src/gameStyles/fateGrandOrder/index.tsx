@@ -1,117 +1,145 @@
-import { glow, scatter } from "../draw";
+import { scatter } from "../draw";
 import type { GameStyle } from "../gameStyle";
 import { useCanvas, type Scene } from "../useCanvas";
+import "../base.css";
 import "./fateGrandOrder.css";
 
-// The summoning circle, turning ring by ring.
-function drawCircle(
-  { context, time }: Scene,
-  x: number,
-  y: number,
-  radius: number,
-  color: string,
-  alpha: number,
-) {
-  const ring = (share: number, dash: number[], width = 1) => {
-    context.lineWidth = width;
-    context.setLineDash(dash);
-    context.beginPath();
-    context.arc(0, 0, radius * share, 0, Math.PI * 2);
-    context.stroke();
-  };
-  context.save();
-  context.translate(x, y);
-  context.strokeStyle = `rgb(${color} / ${alpha})`;
-  context.rotate(time / 60);
-  ring(1, []);
-  ring(0.94, [3, 11, 14, 9, 2, 7], 11);
-  ring(0.88, []);
-  context.setLineDash([]);
-  context.lineWidth = 1;
-  for (let turn = 0; turn < 3; turn++) {
-    context.rotate(Math.PI / 6);
-    const side = radius * 0.88 * Math.SQRT2;
-    context.strokeRect(-side / 2, -side / 2, side, side);
-  }
-  context.rotate(-time / 24);
-  ring(0.6, []);
-  ring(0.55, [1, 8], 8);
-  ring(0.32, []);
-  ring(0.29, [20, 12], 2);
-  context.restore();
-}
+const day = {
+  // From the middle of the globe to its rim.
+  sea: ["#1c74cf", "#2f97e6", "#74ccf8", "#d2f3ff"],
+  land: "rgb(18 89 176 / 0.69)",
+  grid: "rgb(255 255 255 / 0.22)",
+  rim: "#fff",
+  glow: "108 201 255",
+};
+const night: typeof day = {
+  sea: ["#13244f", "#1a3a7c", "#2a62b4", "#4b8fdc"],
+  land: "rgb(9 22 58 / 0.5)",
+  grid: "rgb(255 255 255 / 0.1)",
+  rim: "#8fc6ff",
+  glow: "63 134 224",
+};
 
-// Chaldea. A white lattice by day, and by night the summoning room, where light
-// runs along the circuits.
-function drawChaldea(scene: Scene) {
-  const { context, width, height, time, dark } = scene;
-  const size = Math.max(width, height);
-  const step = 87;
-  if (dark) {
-    glow(scene, width * 0.5, height * 1.05, size * 0.55, "22 172 226", 0.6);
-    glow(scene, width * 0.12, -40, size * 0.42, "31 128 200", 0.55);
-    for (let index = 0; index < 26; index++) {
-      const y = (Math.floor(scatter(index) * 24) + 0.5) * (height / 24);
-      const from = scatter(index + 50) * width * 0.8;
-      const run = 90 + scatter(index + 70) * 260;
-      const drop = (scatter(index + 90) > 0.5 ? 1 : -1) * height * 0.06;
-      const trace = () => {
-        context.beginPath();
-        context.moveTo(from, y);
-        context.lineTo(from + run, y);
-        context.lineTo(from + run + Math.abs(drop), y + drop);
-        context.lineTo(from + run + 220, y + drop);
-        context.stroke();
-      };
-      context.lineWidth = 1;
-      context.setLineDash([]);
-      context.strokeStyle = "rgb(120 226 255 / 0.17)";
-      trace();
-      context.lineWidth = 1.6;
-      context.strokeStyle = "rgb(170 250 255 / 0.75)";
-      context.setLineDash([26, 900]);
-      context.lineDashOffset = -((time * 90 + scatter(index + 20) * 900) % 926);
-      trace();
-    }
-    context.setLineDash([]);
-  } else {
-    glow(scene, width * 0.5, -60, size * 0.5, "170 208 240", 0.7);
-    glow(scene, width * 0.9, height, size * 0.4, "196 226 244", 0.6);
-    context.strokeStyle = "rgb(118 148 186 / 0.17)";
-    context.lineWidth = 1;
-    context.beginPath();
-    for (let x = -height; x < width + height; x += step) {
-      context.moveTo(x, 0);
-      context.lineTo(x + height, height);
-      context.moveTo(x, 0);
-      context.lineTo(x - height, height);
-    }
-    context.stroke();
-  }
-  const color = dark ? "150 246 255" : "74 124 180";
-  drawCircle(
-    scene,
-    width * 0.5,
-    height * 0.56,
-    Math.max(330, Math.min(width * 0.62, height * 0.86)),
-    color,
-    dark ? 0.32 : 0.2,
+const turn = Math.PI * 2;
+
+// CHALDEAS, the globe from the Terminal, turning once every eight minutes. The
+// white lattice behind it is CSS.
+function drawGlobe({ context, width, height, time, dark }: Scene) {
+  const { sea, land, grid, rim, glow } = dark ? night : day;
+  const radius = Math.max(width * 0.78, height * 0.8);
+  const spin = (time / 480) * turn;
+  // Never so high that it passes behind the title and buttons.
+  context.translate(width / 2, Math.max(320, height * 0.375) + radius);
+
+  const halo = context.createRadialGradient(0, 0, radius, 0, 0, radius + 70);
+  halo.addColorStop(0, `rgb(${glow} / 0.6)`);
+  halo.addColorStop(0.35, `rgb(${glow} / 0.2)`);
+  halo.addColorStop(1, `rgb(${glow} / 0)`);
+  context.fillStyle = halo;
+  context.fillRect(-width / 2, -radius - 70, width, height);
+
+  const water = context.createRadialGradient(
+    0,
+    -radius * 0.35,
+    radius * 0.2,
+    0,
+    0,
+    radius,
   );
-  for (let index = 0; index < 60; index++) {
-    const depth = 0.3 + scatter(index) * 0.7;
-    const rise = (scatter(index + 11) + (time * depth) / 40) % 1;
-    const x = scatter(index + 31) * width + Math.sin(time / 3 + index) * 8;
-    const side = depth * 2.6;
-    context.fillStyle = `rgb(${color} / ${Math.sin(rise * Math.PI) * 0.75})`;
-    context.fillRect(x, height * (1 - rise), side, side);
+  [0, 0.72, 0.93, 1].forEach((stop, index) =>
+    water.addColorStop(stop, sea[index]),
+  );
+  context.save();
+  context.beginPath();
+  context.arc(0, 0, radius, 0, turn);
+  context.fillStyle = water;
+  context.fill();
+  context.clip();
+
+  // Rounded coastlines, placed by longitude and latitude so that they turn. The
+  // pole leans forward, which bends them along the rim.
+  const lean = 0.5;
+  context.fillStyle = land;
+  for (let mass = 0; mass < 20; mass++) {
+    const longitude = mass * 2.4 + spin;
+    const latitude = 0.3 + scatter(mass + 30) * 0.75;
+    const size = 0.07 + scatter(mass + 60) * 0.11;
+    // Land fades in from the rim, where it would only show as a sliver.
+    const facing =
+      Math.sin(latitude) * Math.sin(lean) +
+      Math.cos(latitude) * Math.cos(longitude) * Math.cos(lean);
+    if (facing < 0.1) continue;
+    context.globalAlpha = Math.min(1, (facing - 0.1) / 0.25);
+    const points = Array.from({ length: 22 }, (_, index) => {
+      const angle = (index / 22) * turn;
+      const reach = size * (0.65 + scatter(mass * 31 + index) * 0.5);
+      const east =
+        longitude + (Math.cos(angle) * reach * 1.7) / Math.cos(latitude);
+      const north = latitude + Math.sin(angle) * reach * 0.8;
+      const x = Math.cos(north) * Math.sin(east);
+      const near = Math.cos(north) * Math.cos(east);
+      const y = Math.sin(north) * Math.cos(lean) - near * Math.sin(lean);
+      const depth = Math.sin(north) * Math.sin(lean) + near * Math.cos(lean);
+      // What has gone around the back gathers at the rim.
+      const scale = depth > 0 ? radius : radius / Math.hypot(x, y);
+      return [x * scale, -y * scale] as const;
+    });
+    context.beginPath();
+    points.forEach(([x, y], index) => {
+      const [nextX, nextY] = points[(index + 1) % points.length];
+      const middle = [(x + nextX) / 2, (y + nextY) / 2] as const;
+      if (index) context.quadraticCurveTo(x, y, ...middle);
+      else {
+        const [lastX, lastY] = points[points.length - 1];
+        context.moveTo((lastX + x) / 2, (lastY + y) / 2);
+        context.quadraticCurveTo(x, y, ...middle);
+      }
+    });
+    context.fill();
   }
+
+  context.globalAlpha = 1;
+
+  context.strokeStyle = grid;
+  context.lineWidth = 1.2;
+  for (let line = 0; line < 18; line++) {
+    const longitude = (line / 18) * turn + spin;
+    if (Math.cos(longitude) < 0) continue;
+    const across = Math.sin(longitude);
+    context.beginPath();
+    context.ellipse(
+      0,
+      0,
+      Math.abs(across) * radius,
+      radius,
+      0,
+      -turn / 4,
+      turn / 4,
+      across < 0,
+    );
+    context.stroke();
+  }
+  for (let ring = 1; ring < 7; ring++) {
+    context.beginPath();
+    context.arc(0, 0, radius * (1 - ring * 0.09), 0, turn);
+    context.stroke();
+  }
+  context.restore();
+
+  context.strokeStyle = rim;
+  context.lineWidth = 2.5;
+  context.beginPath();
+  context.arc(0, 0, radius, 0, turn);
+  context.stroke();
 }
 
-const Backdrop = () => <canvas ref={useCanvas(drawChaldea)} />;
+const Backdrop = () => <canvas ref={useCanvas(drawGlobe)} />;
 
-// Three rings of light, which always mean a Servant.
+// The summon, in the game's order: a star, three rings of light, which always
+// mean a Servant, then a pillar.
 const Cover = () => (
   <>
+    <u />
     <i />
     <i />
     <i />
@@ -127,9 +155,7 @@ const Flourish = ({ rarity }: { rarity?: string }) => (
     <i />
     <div>
       <svg viewBox="0 0 84 116" preserveAspectRatio="none">
-        <path d="M6 6H78V110H6Z" />
-        <path d="M10 10H74V106H10ZM42 18 66 58 42 98 18 58ZM42 32 57 58 42 84 27 58Z" />
-        <path d="M10 26A16 16 0 0 0 26 10M58 10A16 16 0 0 0 74 26M74 90A16 16 0 0 0 58 106M26 106A16 16 0 0 0 10 90" />
+        <path d="M6 6H78V110H6ZM42 24 63 58 42 92 21 58ZM42 36 55 58 42 80 29 58Z" />
       </svg>
     </div>
   </div>

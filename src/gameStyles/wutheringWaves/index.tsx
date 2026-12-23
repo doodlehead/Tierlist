@@ -1,6 +1,7 @@
 import { glow, scatter } from "../draw";
 import type { GameStyle } from "../gameStyle";
 import { useCanvas, type Scene } from "../useCanvas";
+import "../base.css";
 import "./wutheringWaves.css";
 
 // A cold night over still water. Sound moves through it as fine lines.

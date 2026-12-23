@@ -1,6 +1,7 @@
 import { glow, scatter } from "../draw";
 import type { GameStyle } from "../gameStyle";
 import { useCanvas, type Scene } from "../useCanvas";
+import "../base.css";
 import "./starRail.css";
 
 // A star chart. Orbits turn slowly around the title, and a planet's edge glows

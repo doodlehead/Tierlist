@@ -322,56 +322,84 @@
   }
 }
 
-/* Fate/Grand Order */
+/* Fate/Grand Order: the crystal lifts, then drops into the circle. */
 [data-switch="fgo"] {
-  --words: #fff;
-  --action: #cbe6f5;
-  --at: 35%;
+  --words: #162654;
+  --action: #3f5480;
+  --at: 41%;
 }
-.sw-fg-circle {
-  stroke: #6f8cc0;
+[data-switch="fgo"] .themeWords,
+[data-switch="fgo"] .themeWords > span {
+  transition: color 200ms;
 }
-.sw-fg-seal {
-  fill: #22346c;
+[data-switch="fgo"] .sw-fg-floor {
+  opacity: 0;
+  transition: opacity 200ms;
 }
-.sw-fg-pulse {
+.sw-fg-star {
+  opacity: 0;
+  scale: 0.2;
+}
+.sw-fg-ring {
   fill: none;
-  stroke: #c8fbff;
-  stroke-width: 1.5;
+  stroke: #fff;
   opacity: 0;
 }
 [data-switch="fgo"]:is(:hover, :focus-visible, [data-stir="true"])
-  .sw-fg-circle {
-  stroke: #a5d6f2;
-  rotate: 45deg;
+  .sw-fg-quartz {
+  translate: 0 -4px;
+  rotate: 60deg;
+  scale: 1.06;
 }
 [data-switch="fgo"][aria-checked="true"] {
-  --action: #a5fbf5;
+  --words: #fff;
+  --action: #d9f1ff;
 }
-[data-switch="fgo"][aria-checked="true"] .sw-fg-circle {
-  stroke: #97fff6;
-  animation: switch-turn 26s linear infinite;
+[data-switch="fgo"][aria-checked="true"] .sw-fg-floor {
+  opacity: 1;
 }
-[data-switch="fgo"][aria-checked="true"] .sw-fg-seal {
-  fill: #fff7d6;
+[data-switch="fgo"][aria-checked="true"] .sw-fg-quartz {
+  translate: 0 12px;
+  scale: 0;
+  transition-duration: 340ms;
+  transition-timing-function: cubic-bezier(0.6, -0.6, 0.8, 0.5);
 }
-[data-switch="fgo"][aria-checked="true"] .sw-fg-pulse {
-  animation: sw-fg-pulse 800ms ease-out;
+[data-switch="fgo"][aria-checked="true"] .sw-fg-ring {
+  animation: sw-fg-ring 620ms ease-out;
 }
-[data-switch="fgo"][aria-checked="true"] .sw-fg-pulse:nth-of-type(2) {
-  animation-delay: 110ms;
+/* The star waits until the page has changed. */
+[data-switch="fgo"][aria-checked="true"] .sw-fg-star {
+  opacity: 1;
+  scale: 1;
+  transition-delay: 1200ms;
 }
-[data-switch="fgo"][aria-checked="true"] .sw-fg-pulse:nth-of-type(3) {
-  animation-delay: 220ms;
+[data-switch="fgo"][aria-checked="true"]:is(:hover, :focus-visible)
+  .sw-fg-star
+  > * {
+  scale: 1.25;
 }
-@keyframes sw-fg-pulse {
-  from {
-    opacity: 1;
-    scale: 0.4;
-  }
-  to {
+.sw-fg-runes {
+  animation: sw-fg-runes 24s linear infinite;
+}
+@keyframes sw-fg-ring {
+  0% {
     opacity: 0;
-    scale: 1.7;
+    stroke-width: 1;
+  }
+  45% {
+    opacity: 1;
+    stroke-width: 4;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    stroke-width: 2;
+    scale: 1.9;
+  }
+}
+@keyframes sw-fg-runes {
+  to {
+    stroke-dashoffset: -100;
   }
 }
 

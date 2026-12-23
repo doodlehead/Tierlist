@@ -248,55 +248,133 @@ export const Note = () => (
   </>
 );
 
-// A summoning circle around a card's class seal.
-export const Summon = () => (
+// Around the crystal from its top point, by turns a point and a notch.
+const quartzEdge = [
+  [-1, -27, "#ff9f5f"],
+  [7, -14, "#ffd76e"],
+  [24, -15, "#a6ef8c"],
+  [15, -1, "#54d99a"],
+  [22, 12, "#6fe3f4"],
+  [6, 14, "#3e9fee"],
+  [-4, 27, "#6b4fe0"],
+  [-12, 13, "#8f5bec"],
+  [-23, 12, "#c06bee"],
+  [-17, -1, "#e88be6"],
+  [-26, -14, "#ff7fa6"],
+  [-9, -14, "#ff9d9d"],
+] as const;
+
+// A Saint Quartz, which is what a summon costs. Spending it uncovers the
+// summoning circle, which lies flat on the floor under a star.
+export const Quartz = () => (
   <>
     <defs>
-      <linearGradient id="fg-card" x2="0" y2="1">
-        <stop stopColor="#1d5f9f" />
-        <stop offset="1" stopColor="#1a2356" />
-      </linearGradient>
       <linearGradient id="fg-gilt" x2="0" y2="1">
-        <stop stopColor="#f3dc7a" />
-        <stop offset=".5" stopColor="#a97f1b" />
-        <stop offset="1" stopColor="#f0d678" />
+        <stop stopColor="#e6d6a6" />
+        <stop offset="1" stopColor="#a88a48" />
       </linearGradient>
+      <radialGradient id="fg-light">
+        <stop stopColor="#bff0ff" />
+        <stop offset=".45" stopColor="#4fc8ff" stopOpacity=".6" />
+        <stop offset="1" stopColor="#4fc8ff" stopOpacity="0" />
+      </radialGradient>
+      <path
+        id="fg-face"
+        d="M12.3 5.5H211.7L218.5 12.3V45.7L211.7 52.5H12.3L5.5 45.7V12.3Z"
+      />
     </defs>
     <path
-      d="M11 1H213L223 11V47L213 57H11L1 47V11Z"
-      fill="url(#fg-card)"
+      d="M10 .7H214L223.3 10V48L214 57.3H10L.7 48V10Z"
+      fill="#fff"
+      stroke="#4b4a52"
+    />
+    <path
+      d="M10.7 2.4H213.3L221.6 10.7V47.3L213.3 55.6H10.7L2.4 47.3V10.7Z"
+      fill="none"
       stroke="url(#fg-gilt)"
-      strokeWidth="2"
+      strokeWidth="1.8"
     />
-    <path
-      d="M12.5 5H211.5L219 12.5V45.5L211.5 53H12.5L5 45.5V12.5Z"
-      fill="none"
-      stroke="#8fd3f0"
-      strokeOpacity=".45"
-    />
-    <path
-      d="M204 9A11 11 0 0 0 215 20M204 49A11 11 0 0 1 215 38"
-      fill="none"
-      stroke="#e2c661"
-    />
-    <g transform="translate(37 29)" data-spark="">
-      <circle r="33" fill="#0d1436" stroke="url(#fg-gilt)" strokeWidth="1.5" />
-      <g className="sw-fg-circle" fill="none">
-        <circle r="29.5" />
-        <circle r="26" strokeWidth="3.5" strokeDasharray="2 5 7 4 1 3.5" />
-        <circle r="22.5" />
-        <path d="M-15.9-15.9H15.9V15.9H-15.9ZM0-22.5 22.5 0 0 22.5-22.5 0Z" />
-        <circle r="12.5" />
+    <use href="#fg-face" fill="#fff" />
+    <g className="sw-fg-floor">
+      <use href="#fg-face" fill="#1c5aac" />
+      <g transform="translate(43 43)">
+        <ellipse rx="36" ry="10.5" fill="url(#fg-light)" />
+        <path d="M-26-3-34.5 5.5-19 5ZM26-3 34.5 5.5 19 5Z" fill="#e9f8ff" />
+        <ellipse
+          rx="29"
+          ry="7.7"
+          fill="#1868bb"
+          stroke="#e9f8ff"
+          strokeWidth="1.4"
+        />
+        <ellipse
+          className="sw-fg-runes"
+          rx="23.5"
+          ry="6"
+          fill="none"
+          stroke="#dff6ff"
+          strokeWidth="2"
+          pathLength="100"
+          strokeDasharray="7 2 3 2 9 2"
+        />
+        <ellipse
+          rx="17.5"
+          ry="4.4"
+          fill="#3db4ee"
+          stroke="#e9fbff"
+          strokeWidth=".7"
+        />
+        <ellipse rx="8" ry="2" fill="#e9fdff" />
+        {Array.from({ length: 8 }, (_, index) => {
+          const angle = ((index + 0.5) / 4) * Math.PI;
+          return (
+            <circle
+              key={index}
+              cx={Math.cos(angle) * 33}
+              cy={Math.sin(angle) * 8.6 - 3}
+              r="1.5"
+              fill="#fff"
+            />
+          );
+        })}
       </g>
-      <circle className="sw-fg-pulse" r="29" />
-      <circle className="sw-fg-pulse" r="29" />
-      <circle className="sw-fg-pulse" r="29" />
-      <path
-        className="sw-fg-seal"
-        d="M0-10 7 0 0 10-7 0Z"
-        stroke="url(#fg-gilt)"
-        strokeWidth="1.5"
-      />
+    </g>
+    <g transform="translate(43 40)">
+      <ellipse className="sw-fg-ring" rx="33" ry="8.6" />
+    </g>
+    <g transform="translate(43 29)" data-spark="">
+      <g className="sw-fg-quartz">
+        <path
+          d={`M${quartzEdge.map(([x, y]) => `${x} ${y}`).join(" ")}Z`}
+          stroke="#2c3f86"
+          strokeWidth="2.2"
+          strokeLinejoin="round"
+        />
+        {quartzEdge.map(([x, y, fill], index) => {
+          const [nextX, nextY] = quartzEdge[(index + 1) % quartzEdge.length];
+          return (
+            <path
+              key={fill}
+              d={`M${x} ${y} ${nextX} ${nextY}-1-1Z`}
+              fill={fill}
+            />
+          );
+        })}
+        <g fill="#fff">
+          <path d="M-1-13 10 7-1-1Z" fillOpacity=".8" />
+          <path d="M-1-13-12 7-1-1Z" fillOpacity=".5" />
+          <path d="M-12 7H10L-1-1Z" fillOpacity=".28" />
+        </g>
+      </g>
+    </g>
+    <g transform="translate(43 23)">
+      <g className="sw-fg-star">
+        <circle r="11" fill="url(#fg-light)" />
+        <path
+          d="M0-12 1.5-1.5 9 0 1.5 1.5 0 9-1.5 1.5-9 0-1.5-1.5ZM-4.5-4.5 0-1.2 4.5-4.5 1.2 0 4.5 4.5 0 1.2-4.5 4.5-1.2 0Z"
+          fill="#fff"
+        />
+      </g>
     </g>
   </>
 );

@@ -1,6 +1,7 @@
 import { glow, scatter } from "../draw";
 import type { GameStyle } from "../gameStyle";
 import { useCanvas, type Scene } from "../useCanvas";
+import "../base.css";
 import "./arknights.css";
 
 // A landship corridor out of focus, behind survey lines and drifting shards.

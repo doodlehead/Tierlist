@@ -1,6 +1,7 @@
 import { scatter } from "../draw";
 import type { GameStyle } from "../gameStyle";
 import { useCanvas, type Scene } from "../useCanvas";
+import "../base.css";
 import "./zenlessZoneZero.css";
 
 const signals = ["#d5e300", "#2f7dff", "#ff5a1f", "#c42bff", "#f2f2ee"];
