@@ -15,6 +15,7 @@ import {
 } from "./tenrai";
 
 export interface AnimePreviewItem extends CharacterDragItem {
+  largeImageUrl?: string;
   format?: string;
   premiere?: string;
   episodes?: number;
@@ -129,6 +130,7 @@ function animeTiles(titles: Awaited<ReturnType<typeof getTopAnime>>) {
       id: item.mal_id,
       name: item.title,
       imageUrl: tenraiImage(item) ?? MISSING_IMAGE_PLACEHOLDER,
+      largeImageUrl: item.images?.jpg?.large_image_url?.trim() || undefined,
       format: item.type ?? undefined,
       premiere: item.year
         ? capitalize([item.season, item.year].filter(Boolean).join(" "))

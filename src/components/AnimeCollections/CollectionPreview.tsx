@@ -1,21 +1,22 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import {
   Alert,
   Button,
   Dialog,
+  IconButton,
   LinearProgress,
-  TextField,
-  Tooltip,
 } from "@mui/material";
 import Close from "@mui/icons-material/Close";
-import GridView from "@mui/icons-material/GridView";
-import ViewList from "@mui/icons-material/ViewList";
+import Search from "@mui/icons-material/Search";
 import Star from "@mui/icons-material/Star";
 import type { AnimePreviewItem } from "../../utils/animeTitles";
-import type { CharacterDragItem } from "../../utils/common";
+import styles from "./CollectionPreview.module.css";
 
 interface Props {
   title: string;
+  count?: string;
+  // Shows each title's place in the list.
+  ranked?: boolean;
   items: AnimePreviewItem[];
   loading: boolean;
   onRetry?: () => void;
@@ -24,114 +25,21 @@ interface Props {
   onClose: () => void;
 }
 
-function PreviewPoster({ item }: { item: CharacterDragItem }) {
-  const caption = useRef<HTMLElement>(null);
-  const [longTitle, setLongTitle] = useState(false);
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const label = caption.current;
-    if (!label) return;
-    const observer = new ResizeObserver(() => {
-      const truncated = label.scrollHeight > label.clientHeight;
-      setLongTitle(truncated);
-      if (!truncated) setOpen(false);
-    });
-    observer.observe(label);
-    return () => observer.disconnect();
-  }, [item.name]);
-
-  useEffect(() => {
-    if (!open) return;
-    const close = () => setOpen(false);
-    const dismiss = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.stopPropagation();
-        close();
-      }
-    };
-    const grid = caption.current?.closest(".posterGrid");
-    grid?.addEventListener("scroll", close);
-    document.addEventListener("keydown", dismiss, true);
-    document.addEventListener("pointerdown", close, true);
-    return () => {
-      grid?.removeEventListener("scroll", close);
-      document.removeEventListener("keydown", dismiss, true);
-      document.removeEventListener("pointerdown", close, true);
-    };
-  }, [open]);
-
-  return (
-    <figure>
-      <img loading="lazy" src={item.imageUrl} alt="" />
-      {longTitle && (
-        <Tooltip
-          title={item.name}
-          arrow
-          placement="top"
-          open={open}
-          onOpen={() => setOpen(true)}
-          onClose={() => setOpen(false)}
-          disableHoverListener
-          disableInteractive
-          disableTouchListener
-          slotProps={{
-            tooltip: {
-              sx: { maxWidth: "min(280px, 85vw)", fontSize: 14, p: 1.25 },
-            },
-          }}
-        >
-          <button
-            type="button"
-            aria-label={item.name}
-            onPointerEnter={(event) => {
-              if (event.pointerType === "mouse") setOpen(true);
-            }}
-            onPointerLeave={(event) => {
-              if (event.pointerType === "mouse") setOpen(false);
-            }}
-            onClick={() => setOpen(true)}
-          />
-        </Tooltip>
-      )}
-      <figcaption ref={caption}>{item.name}</figcaption>
-    </figure>
-  );
-}
-
-function PreviewRow({ item }: { item: AnimePreviewItem }) {
-  const details = [
-    item.format,
-    item.premiere,
-    item.episodes && item.format !== "Movie"
-      ? item.episodes + (item.episodes === 1 ? " episode" : " episodes")
-      : null,
-  ].filter(Boolean);
-
-  return (
-    <li>
-      <img loading="lazy" src={item.imageUrl} alt="" />
-      <div>
-        <strong>{item.name}</strong>
-        {details.length > 0 && <div>{details.join(" · ")}</div>}
-        {!!item.genres?.length && <div>{item.genres.join(", ")}</div>}
-      </div>
-      {item.score != null && (
-        <span
-          className="previewScore"
-          aria-label={`Score ${item.score} out of 10`}
-        >
-          <Star fontSize="inherit" /> {item.score.toFixed(2)}
-        </span>
-      )}
-    </li>
-  );
-}
-
-const previewViewKey = "tierlist-collection-preview-view";
+const facts = ({ format, premiere, episodes }: AnimePreviewItem) =>
+  [
+    format,
+    premiere,
+    episodes && format !== "Movie"
+      ? `${episodes} ${episodes === 1 ? "episode" : "episodes"}`
+      : undefined,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
 export default function CollectionPreview({
   title,
+  count,
+  ranked,
   items,
   loading,
   onRetry,
@@ -139,78 +47,138 @@ export default function CollectionPreview({
   onChoose,
   onClose,
 }: Props) {
-  const [list, setList] = useState(() => {
-    try {
-      return localStorage.getItem(previewViewKey) === "list";
-    } catch {
-      return false;
-    }
-  });
   const [search, setSearch] = useState("");
-
-  function chooseView(showList: boolean) {
-    setList(showList);
-    try {
-      localStorage.setItem(previewViewKey, showList ? "list" : "card");
-    } catch {
-      // The toggle still works when browser storage is blocked.
-    }
-  }
+  const [pickedId, setPickedId] = useState<AnimePreviewItem["id"]>();
+  const wall = useRef<HTMLDivElement>(null);
 
   const query = search.trim().toLowerCase();
   const matches = items.filter((item) =>
     item.name.toLowerCase().includes(query),
   );
+  const isPicked = (item: AnimePreviewItem) => item.id === pickedId;
+  const picked: AnimePreviewItem | undefined =
+    matches.find(isPicked) ?? matches[0] ?? items.find(isPicked) ?? items[0];
+
+  // The last pick stays underneath while the new one fades in.
+  const [layers, setLayers] = useState(picked ? [picked] : []);
+  if (picked && picked.id !== layers[layers.length - 1]?.id)
+    setLayers([...layers.slice(-1), picked]);
+
+  const place = (item: AnimePreviewItem) => items.indexOf(item) + 1;
+
+  const describe = (item: AnimePreviewItem) =>
+    [
+      ranked && `Number ${place(item)}`,
+      facts(item),
+      item.genres?.join(", "),
+      item.score != null && `Score ${item.score} out of 10`,
+    ]
+      .filter(Boolean)
+      .join(". ");
+
+  const moveFocus = (event: KeyboardEvent) => {
+    const buttons = [...wall.current!.querySelectorAll("button")];
+    const current = buttons.indexOf(
+      document.activeElement as HTMLButtonElement,
+    );
+    if (current < 0) return;
+    const columns = buttons.filter(
+      (button) => button.offsetTop === buttons[0].offsetTop,
+    ).length;
+    const targets: Record<string, number> = {
+      ArrowRight: current + 1,
+      ArrowLeft: current - 1,
+      ArrowDown: current + columns,
+      ArrowUp: current - columns,
+      Home: 0,
+      End: buttons.length - 1,
+    };
+    if (!(event.key in targets)) return;
+    event.preventDefault();
+    buttons[targets[event.key]]?.focus();
+  };
+
   return (
     <Dialog
       open
-      fullWidth
-      maxWidth="md"
-      className="previewDialog"
+      maxWidth={false}
+      className={styles.preview}
       aria-labelledby="preview-title"
       onClose={onClose}
     >
-      <div className="collectionPreview">
-        <div className="previewTools">
-          <h3 id="preview-title">{title}</h3>
-          <div className="previewControls">
-            <TextField
-              type="search"
-              size="small"
-              label="Find a title"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-            />
-            <div
-              className="previewViews"
-              role="group"
-              aria-label="Preview layout"
-            >
-              <Tooltip title="Card view">
-                <button
-                  type="button"
-                  aria-pressed={!list}
-                  onClick={() => chooseView(false)}
-                >
-                  <GridView fontSize="small" />
-                </button>
-              </Tooltip>
-              <Tooltip title="List view">
-                <button
-                  type="button"
-                  aria-pressed={list}
-                  onClick={() => chooseView(true)}
-                >
-                  <ViewList />
-                </button>
-              </Tooltip>
+      <div className={styles.title} id="preview-title">
+        <h2>{title}</h2> {count && <span>{count}</span>}
+      </div>
+      <label className={styles.find}>
+        <Search fontSize="small" />
+        <input
+          type="search"
+          aria-label="Find a title"
+          placeholder="Find a title"
+          value={search}
+          onChange={(event) => {
+            setSearch(event.target.value);
+            wall.current?.scrollTo(0, 0);
+          }}
+        />
+      </label>
+      <IconButton className={styles.close} aria-label="Close" onClick={onClose}>
+        <Close />
+      </IconButton>
+      <section className={styles.panel} aria-label="Title details">
+        {picked && (
+          <>
+            <div className={styles.wash} aria-hidden="true">
+              {layers.map((item) => (
+                <img key={item.id} src={item.imageUrl} alt="" />
+              ))}
             </div>
-          </div>
-          <Button startIcon={<Close />} onClick={onClose}>
-            Close
-          </Button>
-        </div>
-        {loading && <LinearProgress aria-label="Loading remaining anime" />}
+            <div className={styles.cover}>
+              {layers.map((item) => (
+                // The small cover is already loaded, so it stands in until the
+                // large one arrives, or if it never does.
+                <div
+                  key={item.id}
+                  style={{
+                    backgroundImage: `url(${JSON.stringify(item.imageUrl)})`,
+                  }}
+                >
+                  <img
+                    src={item.largeImageUrl ?? item.imageUrl}
+                    alt=""
+                    onError={(event) => {
+                      event.currentTarget.hidden = true;
+                    }}
+                  />
+                </div>
+              ))}
+            </div>
+            <div className={styles.info}>
+              <h3 title={picked.name} data-long={picked.name.length > 34}>
+                {ranked && <b>{place(picked)}</b>} <span>{picked.name}</span>
+              </h3>
+              <p>{facts(picked)}</p>
+              <p>{picked.genres?.join(", ")}</p>
+              {picked.score != null && (
+                <div
+                  className={styles.score}
+                  role="img"
+                  aria-label={`Score ${picked.score} out of 10`}
+                >
+                  <Star fontSize="inherit" /> {picked.score.toFixed(2)}
+                </div>
+              )}
+            </div>
+          </>
+        )}
+      </section>
+      <div className={styles.titles}>
+        {loading && (
+          <LinearProgress
+            className={styles.progress}
+            aria-label="Loading remaining anime"
+          />
+        )}
         {onRetry && (
           <Alert
             severity="warning"
@@ -219,7 +187,7 @@ export default function CollectionPreview({
             Some titles could not be loaded.
           </Alert>
         )}
-        <div role="status">
+        <div role="status" className={styles.status}>
           {matches.length
             ? null
             : loading
@@ -229,24 +197,32 @@ export default function CollectionPreview({
                 : "No matching titles"}
         </div>
         <div
-          className={list ? "posterList" : "posterGrid"}
-          key={query}
-          tabIndex={0}
-          role="region"
+          className={styles.wall}
+          ref={wall}
+          role="group"
           aria-label="Anime titles"
+          onKeyDown={moveFocus}
         >
-          {list ? (
-            <ul>
-              {matches.map((item) => (
-                <PreviewRow key={item.id} item={item} />
-              ))}
-            </ul>
-          ) : (
-            matches.map((item) => <PreviewPoster key={item.id} item={item} />)
-          )}
+          {matches.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-label={item.name}
+              aria-description={describe(item)}
+              aria-pressed={item === picked}
+              tabIndex={item === picked ? 0 : -1}
+              onPointerEnter={(event) => {
+                if (event.pointerType === "mouse") setPickedId(item.id);
+              }}
+              onFocus={() => setPickedId(item.id)}
+              onClick={() => setPickedId(item.id)}
+            >
+              <img loading="lazy" src={item.imageUrl} alt="" />
+            </button>
+          ))}
         </div>
       </div>
-      <div className="previewFooter">
+      <div className={styles.footer}>
         <Button variant="contained" onClick={onChoose}>
           {action}
         </Button>

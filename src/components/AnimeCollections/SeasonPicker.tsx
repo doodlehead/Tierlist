@@ -35,6 +35,7 @@ export default function SeasonPicker({
     resultForPreview,
     !!preview,
   );
+  const titleCount = full.data?.length ?? resultForPreview.data?.total;
 
   const lastYear = lastSeasonYear();
   return (
@@ -111,6 +112,11 @@ export default function SeasonPicker({
           title={`${capitalize(preview)} ${year}${
             continuing ? "" : " premieres"
           }`}
+          count={
+            titleCount
+              ? `${titleCount} ${titleCount === 1 ? "title" : "titles"}`
+              : undefined
+          }
           items={full.data ?? resultForPreview.data?.items ?? []}
           loading={full.isFetching}
           onRetry={full.isError ? () => void full.refetch() : undefined}

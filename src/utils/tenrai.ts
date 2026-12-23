@@ -9,7 +9,12 @@ type MediaKind = "anime" | "manga";
 
 const images = z.nullish(
   z.object({
-    jpg: z.nullish(z.object({ image_url: z.nullish(z.string()) })),
+    jpg: z.nullish(
+      z.object({
+        image_url: z.nullish(z.string()),
+        large_image_url: z.nullish(z.string()),
+      }),
+    ),
   }),
 );
 
