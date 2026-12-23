@@ -19,6 +19,49 @@ const anime = (name: string, count: number, from = 1) =>
     score: 8.5,
   }));
 
+// Categories the item list route knows, and what Wikipedia has on their items.
+export const lists: Record<string, { items: string[]; kinds?: string[] }> = {
+  "dog breeds": {
+    items: ["Boxer", "Beagle", "Collie", "Husky", "Dachshund"],
+    kinds: ["dog breed", "dog"],
+  },
+  "airport annoyances": {
+    items: ["Fees", "Crying babies", "Turbulence"],
+    kinds: [],
+  },
+  // The server sometimes finds no words for things that do have articles.
+  "pixar characters": { items: ["WALL-E", "Dory", "Boo"], kinds: [] },
+};
+const articles = [
+  "Boxer",
+  "Boxer (dog breed)",
+  "Beagle",
+  "Collie (dog)",
+  "Husky",
+  "Fees",
+  "WALL-E",
+  "Dory",
+  "Poodle (dog breed)",
+];
+export const photo = (article: string) =>
+  `https://upload.wikimedia.org/${encodeURIComponent(article)}.jpg`;
+
+function wikipedia(titles: string[]) {
+  // Husky could be several dogs, so its title leads to a list of them.
+  const ambiguous = "Husky (disambiguation)";
+  const redirects = titles
+    .filter((title) => title === "Husky (dog breed)")
+    .map((from) => ({ from, to: ambiguous }));
+  const pages = titles.map((title) =>
+    title === "Husky (dog breed)"
+      ? { title: ambiguous, pageprops: { disambiguation: "" } }
+      : articles.includes(title)
+        ? { title, thumbnail: { source: photo(title) + "?utm_source=api" } }
+        : { title, missing: true },
+  );
+  return { query: { redirects, pages } };
+}
+
 // Intercept HTTP at the browser boundary so the real API clients and mapping
 // code still run. Unexpected external requests never reach the network.
 export const test = base.extend({
@@ -35,11 +78,19 @@ export const test = base.extend({
           return route.fulfill({ json: [{ id: 1, name: "Rae" }] });
         return route.abort();
       }
+      if (url.pathname === "/api/items") {
+        const list = lists[url.searchParams.get("q") ?? ""];
+        return list ? route.fulfill({ json: list }) : route.abort();
+      }
       if (url.origin === baseURL) return route.continue();
       if (route.request().resourceType() === "image")
         return route.fulfill({ contentType: "image/png", body: png });
       if (url.hostname === "fonts.googleapis.com") {
         return route.fulfill({ contentType: "text/css", body: "" });
+      }
+      if (url.hostname === "en.wikipedia.org") {
+        const titles = url.searchParams.get("titles") ?? "";
+        return route.fulfill({ json: wikipedia(titles.split("|")) });
       }
       const query = url.searchParams.get("q");
       if (url.hostname === "api.tvmaze.com") {
@@ -75,6 +126,12 @@ export const test = base.extend({
             json: { data: anime(popular ? "Popular" : "Rated", 100) },
           });
         }
+        // Shared charts ask for their titles by ID.
+        const ids = url.searchParams.get("ids")?.split(",").map(Number);
+        if (url.pathname === "/v1/anime" && ids)
+          return route.fulfill({
+            json: { data: ids.flatMap((id) => anime("Rated", 1, id)) },
+          });
         const season = /^\/v1\/seasons\/\d+\/(\w+)$/.exec(url.pathname)?.[1];
         if (season) {
           // Only fall needs a second page. The others are shorter than Top 50.
@@ -131,6 +188,28 @@ export async function openBoard(
   await page.getByRole("button", { name: "Add tier" }).waitFor();
   // Raw mouse and touch input can't reach the board while it is still opening.
   await page.waitForFunction(() => !document.activeViewTransition);
+}
+
+export async function openList(page: Page, category: string) {
+  await button(page, "Anything").click();
+  await page.getByLabel("Category to rank").fill(category);
+  await button(page, "Make list").click();
+  await button(page, "Add tier").waitFor();
+  await page.waitForFunction(() => !document.activeViewTransition);
+}
+
+// Works for tiles with and without a picture.
+export const tile = (page: Page, name: string) =>
+  button(page, "Quick assign " + name);
+
+export async function assign(page: Page, name: string, tierName: string) {
+  await tile(page, name).click();
+  await page
+    .getByRole("menuitemradio", { name: tierName, exact: true })
+    .click();
+  await expect(page.getByRole("menu")).toHaveCount(0);
+  // Focus moves on in the next frame. A test can press a key before that.
+  await page.evaluate(() => new Promise(requestAnimationFrame));
 }
 
 export const tier = (page: Page, name: string) =>

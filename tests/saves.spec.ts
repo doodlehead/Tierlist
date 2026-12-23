@@ -211,6 +211,47 @@ test("unsaved changes are guarded until saved", async ({ page }) => {
   ).toBeVisible();
 });
 
+test("unsaved work comes back after a reload and can be discarded", async ({
+  page,
+}) => {
+  await openBoard(page);
+  await page.getByText("Alice").dragTo(tier(page, "S"));
+  await expect(page.getByText("Unsaved changes")).toBeVisible();
+  page.on("dialog", (dialog) => void dialog.accept());
+  await page.reload();
+  await expect(page.getByText("Restored your unsaved changes")).toBeVisible();
+  await expect(tier(page, "S").getByAltText("Alice")).toBeVisible();
+  await button(page, "Discard").click();
+  await page
+    .getByRole("dialog", { name: "Discard unsaved changes?" })
+    .getByRole("button", { name: "Discard" })
+    .click();
+  await expect(page.locator("#unranked").getByAltText("Alice")).toBeVisible();
+  await expect(page.getByText("Unsaved changes")).toHaveCount(0);
+  expect(await readStorage(page, "draft:tv-42")).toBeNull();
+});
+
+test("opening another saved list asks about unsaved changes", async ({
+  page,
+}) => {
+  await seedStorage(page, { "game-42": { ...v3, title: "Orbit games" } });
+  await openBoard(page);
+  await page.getByText("Alice").dragTo(tier(page, "S"));
+  await button(page, "Saved lists (1)").click();
+  await button(page, "Resume Orbit games").click();
+  await page
+    .getByRole("dialog", { name: "Save before you leave?" })
+    .getByRole("button", { name: "Save" })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Orbit games", level: 1 }),
+  ).toBeVisible();
+  await expect(tier(page, "Top").getByAltText("Alice")).toBeVisible();
+  // The first board was saved on the way out.
+  expect(await readStorage(page, "tv-42")).not.toBeNull();
+  await expect(button(page, "Saved lists (2)")).toBeVisible();
+});
+
 test("saved lists can be previewed, resumed, deleted and restored", async ({
   page,
 }) => {

@@ -219,6 +219,47 @@ test("cards can be reordered within a tier", async ({ page }) => {
   await expect.poll(names).toEqual(["Bob", "Alice"]);
 });
 
+test("a large cast can be searched and sorted", async ({ page }) => {
+  // Out of order, and too many to take in at a glance.
+  const names = ["Zoë Quill", ..."MLKJIHGFEDCB"].map((name) => name + " Moon");
+  await page.route("https://api.tvmaze.com/shows/42/cast", (route) =>
+    route.fulfill({
+      json: names.map((name, id) => ({
+        character: { id, name, image: null },
+        person: { name: "Actor" },
+      })),
+    }),
+  );
+  await openBoard(page);
+  const tiles = page
+    .locator("#unranked")
+    .getByRole("button", { name: /^Quick assign / });
+  const order = (list: string[]) => list.map((name) => "Quick assign " + name);
+  const labels = () =>
+    tiles.evaluateAll((nodes) =>
+      nodes.map((node) => node.getAttribute("aria-label")),
+    );
+  await expect.poll(labels).toEqual(order(names));
+  const sort = page.getByLabel("Sort characters");
+  await sort.selectOption("Alphabetical");
+  await expect.poll(labels).toEqual(order([...names].reverse()));
+  await sort.selectOption("Default order");
+  await expect.poll(labels).toEqual(order(names));
+  // Sorting only changes the view.
+  await expect(page.getByText("Unsaved changes")).toHaveCount(0);
+
+  const find = page.getByLabel("Find a character");
+  await find.fill("nobody");
+  await expect(page.getByText(/^No one unranked matches/)).toBeVisible();
+  await find.fill("quill zoe");
+  await expect.poll(labels).toEqual(order(["Zoë Quill Moon"]));
+  await button(page, "Quick assign Zoë Quill Moon").click();
+  await page.getByRole("menuitemradio", { name: "S", exact: true }).click();
+  // Ranking the last match brings everyone else back.
+  await expect(find).toHaveValue("");
+  await expect(tiles).toHaveCount(12);
+});
+
 test("tier colors can come from the palette or a custom value", async ({
   page,
 }) => {

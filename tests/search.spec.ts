@@ -18,6 +18,24 @@ test("a suggested title opens directly and Back returns to it", async ({
   await expect(button(page, "Stranger Things")).toBeFocused();
 });
 
+test("a title has its own address and works with the browser's Back button", async ({
+  page,
+}) => {
+  await page.goto("/tv/42");
+  await expect(
+    page.getByRole("heading", { name: "Orbit", level: 1 }),
+  ).toBeVisible();
+  await button(page, "Back to search").click();
+  await expect(page).toHaveURL("/");
+  await openBoard(page);
+  await expect(page).toHaveURL("/tv/42");
+  await page.goBack();
+  await expect(page.getByRole("button", { name: "Orbit" })).toBeFocused();
+  await expect(page).toHaveURL("/");
+  await page.goForward();
+  await expect(page.locator("#unranked").getByAltText("Alice")).toBeVisible();
+});
+
 test("search validates input and reports no matches", async ({ page }) => {
   const field = page.getByLabel("Search titles");
   await search(page, "  a ");
