@@ -1,6 +1,7 @@
 import { glow, scatter } from "../draw";
 import type { GameStyle } from "../gameStyle";
 import { useCanvas, type Scene } from "../useCanvas";
+import "../base.css";
 import "./nikke.css";
 
 // The Outpost. A lit floor and drafting lines by day, and by night a lift shaft

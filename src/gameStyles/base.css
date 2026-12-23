@@ -1,4 +1,5 @@
-/* Turns each game's tokens into the app's. A game sets --g-* for the page, and
+/* Each game imports this before its own stylesheet, so that the game's rules win.
+   It turns each game's tokens into the app's. A game sets --g-* for the page, and
    --p-* for panels, where those differ. Colors that need transparency are
    written as channels. */
 :root[data-game] {

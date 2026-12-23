@@ -1,6 +1,7 @@
 import { glow, scatter } from "../draw";
 import type { GameStyle } from "../gameStyle";
 import { useCanvas, type Scene } from "../useCanvas";
+import "../base.css";
 import "./blueArchive.css";
 
 function triangle({ context }: Scene, x: number, y: number, reach: number) {

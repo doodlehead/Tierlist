@@ -2,6 +2,7 @@ import { genshinImpact } from "../../utils/gachaFilters";
 import type { GameStyle } from "../gameStyle";
 import { glow, scatter } from "../draw";
 import { useCanvas, type Scene } from "../useCanvas";
+import "../base.css";
 import "./genshin.css";
 
 const elements = genshinImpact.groups[0].options;
