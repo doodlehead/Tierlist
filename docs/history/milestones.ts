@@ -268,7 +268,7 @@ export const chapters: Chapter[] = [
         },
       },
     ],
-    also: ["ddba8c8", "c4689ea"],
+    also: ["ddba8c8", "c4689ea", "6f0fa60"],
   },
 ];
 

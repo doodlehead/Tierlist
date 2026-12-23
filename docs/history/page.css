@@ -42,21 +42,20 @@ html {
 }
 body {
   display: grid;
-  grid-template-columns: 196px minmax(0, 840px);
-  column-gap: 72px;
-  justify-content: center;
+  grid-template-columns: minmax(4%, 1fr) 196px 72px minmax(0, 840px) minmax(
+      4%,
+      1fr
+    );
   margin: 0;
-  padding-inline: 4%;
   background: var(--page);
   color: var(--ink);
   font:
     17px/1.6 "DM Sans",
     sans-serif;
 }
-.top,
 main,
 footer {
-  grid-column: 2;
+  grid-column: 4;
 }
 h1,
 h2,
@@ -127,13 +126,6 @@ figcaption {
   overflow: hidden;
   clip-path: inset(50%);
 }
-.top {
-  padding-block: clamp(32px, 4.5vw, 56px) 40px;
-}
-.top p {
-  margin-top: 16px;
-  font-size: 19px;
-}
 .intro {
   margin-top: 12px;
 }
@@ -141,17 +133,321 @@ main > section + section {
   margin-top: var(--section);
 }
 
+/* The timeline. It is the album's cover, so it stays deep teal in both modes. */
+.scene {
+  --cream: #f2f6ec;
+  --quiet: #a5c1b9;
+  --faint: #4f7f78;
+  --edge: max(4vw, 20px);
+
+  grid-column: 1 / -1;
+  background: #103d3c;
+  color: var(--cream);
+}
+.scene.ready {
+  height: calc((var(--length, 0) + 1) * 100svh);
+}
+.scene.still {
+  height: auto;
+}
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: clip;
+  padding: clamp(28px, 7svh, 72px) var(--edge) 20px;
+}
+.ready .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+.still .stage {
+  position: relative;
+  min-height: 560px;
+}
+.scene a {
+  text-decoration-color: var(--faint);
+}
+.scene :focus-visible {
+  outline-color: var(--mint);
+}
+.words {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  min-height: 210px;
+  column-gap: 40px;
+}
+/* The title, clock and closing line take turns in the same place. */
+.words > * {
+  grid-area: 1 / 1;
+}
+.words > .readout {
+  grid-column: 2;
+}
+.words > :is(.opening, .closing) {
+  grid-column: 1 / -1;
+}
+.opening h1,
+.closing {
+  font-size: clamp(36px, 5.4vw, 76px);
+}
+.opening p {
+  margin-top: 16px;
+  font-size: 19px;
+}
+.opening .key {
+  margin-top: 10px;
+  color: var(--quiet);
+  font-size: 16px;
+}
+.closing,
+.clock {
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.closing {
+  max-width: 18ch;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.clock span {
+  display: block;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.clock span:first-child {
+  font-size: clamp(64px, 7.5vw, 96px);
+  line-height: 1;
+}
+.clock span:last-child {
+  margin-top: 6px;
+  font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.readout {
+  max-width: 44ch;
+  padding-top: 10px;
+}
+.readout > * {
+  display: block;
+  width: fit-content;
+}
+.readout > [hidden] {
+  display: none;
+}
+.readout a:first-child {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+.readout span {
+  margin-top: 8px;
+  color: var(--quiet);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.readout a:last-child {
+  margin-top: 8px;
+  font-size: 16px;
+}
+.plot {
+  position: relative;
+  margin-top: 32px;
+  margin-inline: calc(var(--edge) * -1);
+  --floor: 84px;
+  --height: calc(100% - var(--floor));
+}
+.scene:not(.ready) :is(.key, .plot, .controls, .clock, .readout, .closing) {
+  display: none;
+}
+/* The moment the clock shows. */
+.plot::before {
+  position: absolute;
+  top: 8px;
+  bottom: var(--floor);
+  left: 50%;
+  width: 1px;
+  background: var(--quiet);
+  opacity: calc(var(--needle, 0) * 0.45);
+  content: "";
+}
+.commits {
+  position: absolute;
+  inset: 24px 0 var(--floor);
+  border-bottom: 1px solid var(--faint);
+}
+.commits a {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  height: 100%;
+  background: var(--faint);
+  transform-origin: 0 100%;
+}
+.commits .story {
+  background: var(--mint);
+}
+.commits .current {
+  z-index: 1;
+  background: var(--cream);
+}
+/* The bar is scaled, so an outline would be too. The readout shows focus. */
+.commits a:focus-visible {
+  outline: none;
+}
+.scene:has(.commits a:focus-visible) .readout a:first-child {
+  outline: 3px solid var(--mint);
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+.aiming {
+  cursor: pointer;
+}
+.counts span {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(100% - 20px);
+  left: 0;
+  font-size: 20px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.axis {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--floor);
+  pointer-events: none;
+}
+.axis span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 12px 0 0 7px;
+  border-left: 1px solid var(--faint);
+  color: var(--quiet);
+  font-size: 14px;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.axis .level-0,
+.axis .level-1 {
+  color: var(--cream);
+  font-weight: 700;
+}
+.spans a {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  overflow: hidden;
+  padding-top: 7px;
+  border-top: 2px solid var(--mint);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.spans a:hover {
+  text-decoration: underline;
+}
+.spans span {
+  display: inline-block;
+  padding-left: 7px;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  font-size: 15px;
+}
+.stops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.stops button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.stops button:hover {
+  background: #1c5350;
+}
+.stops button[aria-pressed="true"] {
+  background: var(--mint);
+  color: var(--on-mint);
+}
+.controls > a {
+  padding-block: 10px;
+}
+@media (max-width: 760px) {
+  .words {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    min-height: 264px;
+  }
+  .words > .readout {
+    grid-area: 2 / 1;
+  }
+  .words > :is(.opening, .closing) {
+    grid-area: 1 / 1 / span 2;
+  }
+  .opening p {
+    font-size: 17px;
+  }
+  .opening .key {
+    font-size: 15px;
+  }
+  .readout a:first-child {
+    font-size: 19px;
+  }
+  .readout span,
+  .readout a:last-child {
+    font-size: 15px;
+  }
+  .stops {
+    gap: 0;
+  }
+  .stops button {
+    padding: 0 9px;
+    font-size: 14px;
+  }
+}
+
 /* Where you are */
+main {
+  padding-top: clamp(56px, 7vw, 96px);
+}
 nav {
-  grid-column: 1;
-  grid-row: 1 / span 3;
+  grid-column: 2;
+  grid-row: 2 / span 2;
 }
 nav ol {
   position: sticky;
   top: 24px;
   display: grid;
   gap: 2px;
-  margin-top: clamp(32px, 4.5vw, 56px);
+  margin-top: clamp(56px, 7vw, 96px);
 }
 nav a {
   display: block;
@@ -448,23 +744,22 @@ dialog button {
     scroll-padding-top: 88px;
   }
   body {
-    grid-template-columns: minmax(0, 840px);
+    grid-template-columns: minmax(4%, 1fr) minmax(0, 840px) minmax(4%, 1fr);
   }
-  .top,
-  nav,
   main,
   footer {
-    grid-column: 1;
+    grid-column: 2;
     grid-row: auto;
   }
-  .top {
-    padding-bottom: 32px;
+  main {
+    padding-top: 40px;
   }
   nav {
     position: sticky;
     z-index: 1;
     top: 0;
-    margin: 0 -4.35% 32px;
+    grid-column: 1 / -1;
+    grid-row: auto;
     background: var(--page);
     border-bottom: 1px solid var(--divider);
   }
@@ -490,9 +785,6 @@ dialog button {
 @media (max-width: 680px) {
   body {
     font-size: 16px;
-  }
-  .top p {
-    font-size: 17px;
   }
   fieldset {
     grid-template-columns: repeat(3, minmax(0, 1fr));
