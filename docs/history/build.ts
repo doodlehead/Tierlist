@@ -22,19 +22,47 @@ const git = (...args: string[]) =>
     maxBuffer: 1e9,
   });
 
+// Lines changed by each commit, without lockfiles and generated files.
+const changed = new Map<string, number>();
+for (const entry of git(
+  "log",
+  "--no-merges",
+  "--numstat",
+  "--no-renames",
+  "--format=@%H",
+).split("@")) {
+  const [hash, ...files] = entry.trim().split("\n");
+  let lines = 0;
+  for (const file of files) {
+    const [added, removed, path] = file.split("\t");
+    // Git prints a dash for images.
+    if (!path || added === "-" || /lock|history\/index\.html$/.test(path))
+      continue;
+    lines += Number(added) + Number(removed);
+  }
+  changed.set(hash, lines);
+}
+
 // Every commit, oldest first. Merges only repeat what they bring in.
 const history = git(
   "log",
   "--reverse",
   "--no-merges",
   "--format=%H|%ad|%s",
-  "--date=short",
+  "--date=format:%Y-%m-%d %H:%M:%S",
 )
   .trim()
   .split("\n")
   .map((line, index) => {
-    const [hash, date, ...subject] = line.split("|");
-    return { hash, date, subject: subject.join("|"), index };
+    const [hash, stamp, ...subject] = line.split("|");
+    return {
+      hash,
+      date: stamp.slice(0, 10),
+      // The author's own clock, in days since 1970.
+      time: Date.parse(stamp.replace(" ", "T") + "Z") / 864e5,
+      subject: subject.join("|"),
+      index,
+    };
   });
 
 function commit(short: string) {
@@ -257,22 +285,94 @@ const contents = [
 const all = chapters.flatMap((c) => c.milestones);
 const newest = last(commitsOf(all));
 
+// The timeline. timeline.js moves the parts, and works out the rest from them.
+const largest = Math.log(Math.max(...changed.values()) + 1);
+const storyOf = new Map(
+  all.flatMap((m) => m.commits.map((c) => [commit(c).hash, m.id])),
+);
+const bars = history
+  .map(({ hash, time, subject, date }) => {
+    const lines = changed.get(hash) ?? 0;
+    const story = storyOf.get(hash);
+    // Log scale, or the first commit would flatten all the others.
+    const size = Math.max(Math.log(lines + 1) / largest, 0.06).toFixed(3);
+    return `<li><a href="${repo}/commit/${hash}"${story ? ` class="story" data-milestone="${story}"` : ""} data-time="${time.toFixed(5)}" data-lines="${lines}" data-subject="${esc(subject)}" aria-label="${longDate(date)}: ${esc(subject)}" style="--size:${size}"></a></li>`;
+  })
+  .join("\n");
+
+const starts = chapters.map((c) => first(commitsOf(c.milestones)).time);
+const spans = chapters
+  .map((c, i) => {
+    const to = Math.min(
+      last(commitsOf(c.milestones)).time,
+      starts[i + 1] ?? Infinity,
+    );
+    return `<a href="#${c.id}" tabindex="-1" data-from="${starts[i]}" data-to="${to}"><span>${esc(c.title)}</span></a>`;
+  })
+  .join("");
+
+// Bursts of work with a long silence before each. timeline.js splits them the
+// same way.
+const bursts: (typeof history)[] = [];
+for (const entry of history) {
+  const previous = history[entry.index - 1];
+  if (!previous || entry.time - previous.time > 45) bursts.push([]);
+  bursts[bursts.length - 1].push(entry);
+}
+const counts = bursts
+  .map(
+    (b) =>
+      `<span data-time="${(b[0].time + b[b.length - 1].time) / 2}">${b.length}</span>`,
+  )
+  .join("");
+const latest = bursts[bursts.length - 1];
+const stops = ["Everything"]
+  .concat(
+    bursts
+      .filter((b) => b.length > 1)
+      .map((b) => format(b[0].date, { month: "short", year: "numeric" })),
+  )
+  .map((name) => `<button type="button">${name}</button>`)
+  .join("");
+
 const html = `<!DOCTYPE html>
 <!-- Built by build.ts from milestones.ts. Edit those, then run pnpm history. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Tierlist Maker milestones</title>
-<meta name="claude:search" content="An illustrated project history of Tierlist Maker, a web app for ranking characters and anything else in tiers. One ranking can be flipped through six versions of the app, then six chapters tell the story in short dated entries with screenshots and links to commits. Also a changelog or timeline. Cream paper, teal ink and mint.">
+<meta name="claude:search" content="An illustrated project history of Tierlist Maker, a web app for ranking characters and anything else in tiers. It opens with a dark teal timeline of every commit on a true time scale, which zooms and travels as you scroll. One ranking can then be flipped through six versions of the app, and six chapters tell the story in short dated entries with screenshots and links to commits. Also a changelog or timeline. Cream paper, teal ink and mint.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..800&family=Fraunces:wght@700&display=swap">
 <link rel="stylesheet" href="page.css">
 </head>
 <body>
-<header class="top">
-  <h1>How Tierlist Maker got here</h1>
-  <p>It began in May 2020 as a way to rank anime characters. After two long breaks it was rebuilt in December 2026, and it can now rank anything.</p>
+<header class="scene">
+  <div class="stage">
+    <div class="words">
+      <div class="opening">
+        <h1>How Tierlist Maker got here</h1>
+        <p>It began in May 2020 as a way to rank anime characters. After two long breaks it was rebuilt in December 2026, and it can now rank anything.</p>
+        <p class="key">Every bar is a commit at the time it was made. Taller bars changed more lines, and bright ones are in the story below. <span>Scroll to travel through them.</span></p>
+      </div>
+      <p class="clock" aria-hidden="true"><span></span><span></span></p>
+      <p class="readout"><a></a><span></span><a></a></p>
+      <p class="closing">${latest.length} of ${history.length} commits have come since ${longDate(latest[0].date)}.</p>
+    </div>
+    <div class="plot">
+      <div class="counts" aria-hidden="true">${counts}</div>
+      <ol class="commits" aria-label="Every commit. Use the arrow keys to move between them.">
+${bars}
+      </ol>
+      <div class="axis" aria-hidden="true"></div>
+      <div class="spans" aria-hidden="true">${spans}</div>
+    </div>
+    <div class="controls">
+      <div class="stops" role="group" aria-label="Jump to">${stops}</div>
+      <a href="#versions">Skip to the story</a>
+    </div>
+  </div>
 </header>
 <nav aria-label="On this page"><ol>${contents}</ol></nav>
 <main>
@@ -296,10 +396,11 @@ const html = `<!DOCTYPE html>
   </section>
 </main>
 <footer>
-  <p>Up to date with <a href="${repo}/commits/master">the commits</a> of ${longDate(newest.date)}. Screenshots come from real builds with sample rankings. Data sources that no longer answer were replaced with stand-ins. Versions from March 2025 on open one save, stored exactly as the June 2020 app wrote it.</p>
+  <p>Up to date with <a href="${repo}/commits/master">the commits</a> of ${longDate(newest.date)}. Merges are left out of the timeline. Screenshots come from real builds with sample rankings. Data sources that no longer answer were replaced with stand-ins. Versions from March 2025 on open one save, stored exactly as the June 2020 app wrote it.</p>
 </footer>
 <dialog id="viewer" aria-label="Screenshot"><button type="button" id="close">Close</button><img alt=""></dialog>
 <script src="page.js"></script>
+<script type="module" src="timeline.js"></script>
 </body>
 </html>
 `;

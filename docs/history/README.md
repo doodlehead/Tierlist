@@ -21,6 +21,8 @@ A milestone is a change that someone who last saw the app a month ago would noti
 
 4. Run `pnpm history` again and commit the result.
 
+The timeline at the top needs no upkeep. `build.ts` reads every commit from Git, and [timeline.js](timeline.js) plans the route. A break of more than 45 days starts a new stop.
+
 Also in `milestones.ts`:
 
 - `versions`: add one when the board looks different, using the sample ranking.
