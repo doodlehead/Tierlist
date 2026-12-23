@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { CharacterDragItem } from "../../utils/common";
+import { isLogo } from "../../utils/wikipedia";
 import styles from "./Tierlist.module.css";
 
 interface Props {
@@ -7,9 +8,6 @@ interface Props {
   // Decorative where the name is read out on its own.
   alt?: string;
 }
-
-// Wikipedia keeps logos as vector drawings. Cropping one can cut off its name.
-const isLogo = (url: string) => /wikimedia\.org\/.+\.svg\//i.test(url);
 
 // Which text size lets a name fit a tile without a picture.
 function nameLength(name: string) {
@@ -32,7 +30,7 @@ const innerCapital = /(?<=\p{Ll}{2})(?=\p{Lu}\p{Ll})/gu;
 // words themselves, but skip those that start with a capital letter.
 const breakLongWords = (name: string) =>
   name.split(/(\s+)/).map((word, index) =>
-    word.length > 8 ? (
+    word.length > 7 ? (
       <span key={index} className={styles.longWord}>
         {word.search(innerCapital) > 0
           ? word.replace(innerCapital, "\u200B")

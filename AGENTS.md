@@ -36,9 +36,11 @@ commands from the repository root.
   used by `api/igdb.ts` on Vercel and by `vite.config.ts` in development. It
   needs `IGDB_CLIENT_ID` and `IGDB_CLIENT_SECRET`, for example in `.env.local`.
 - Custom lists come from `/api/items`. `server/items.ts` holds the handler, used
-  like the one for games. It needs `CLOUDFLARE_ACCOUNT_ID` and
-  `CLOUDFLARE_AUTH_TOKEN`, with `AI_GATEWAY_API_KEY` as the backup. Its free
-  limits are small, so mock it in tests and repeated checks.
+  like the one for games. It sends each name as the model writes it, the kinds
+  that help find pictures, then the finished list. `src/utils/itemStream.ts`
+  reads them. It needs `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_AUTH_TOKEN`, with
+  `AI_GATEWAY_API_KEY` as the backup. Its free limits are small, so mock it in
+  tests and repeated checks.
 - Read `PRODUCT.md` and `DESIGN.md` before changing the UI.
 - Follow nearby component and styling patterns. Reuse Material UI components
   and the shared colors and tile sizes in `src/App.css`.

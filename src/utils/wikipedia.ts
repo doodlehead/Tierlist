@@ -110,20 +110,17 @@ export async function findArticleImages(
   );
 }
 
+// Wikipedia keeps logos as vector drawings. Cropping one can cut off its name.
+export const isLogo = (url: string) => /wikimedia\.org\/.+\.svg\//i.test(url);
+
 // Finds a picture for each name. `kinds` says what the names are, so that Boxer
 // in a list of dog breeds tries "Boxer (dog breed)" before "Boxer".
-export async function findPictures(
-  names: string[],
-  kinds: string[],
-  signal?: AbortSignal,
-) {
+export function pictureFinder(kinds: string[], signal?: AbortSignal) {
   const lastWord = (kind: string) => kind.slice(kind.lastIndexOf(" ") + 1);
   const options = [...new Set(kinds.flatMap((kind) => [kind, lastWord(kind)]))];
-  // Long lists try fewer titles, to stay clear of the rate limit.
-  const early = options.slice(0, names.length > 80 ? 1 : 2);
-  const late = options.slice(early.length);
-
   const pictures = new Map<string, Picture>();
+  let asked = 0;
+
   const search = async (wanted: string[], kinds: string[], plain: boolean) => {
     const qualified = (name: string) =>
       kinds.map((kind) => `${name} (${kind})`);
@@ -144,11 +141,34 @@ export async function findPictures(
       }
     }
   };
-  await search(names, early, true);
-  const missing = names.filter((name) => !pictures.has(name));
-  if (missing.length && late.length) {
-    // Keep what the first search found when this one fails.
-    await search(missing, late, false).catch(() => {});
-  }
-  return pictures;
+
+  // Long lists try fewer titles, to stay clear of the rate limit.
+  let early = 2;
+  return {
+    pictures,
+    find(names: string[]) {
+      asked += names.length;
+      if (asked > 80) early = 1;
+      return search(names, options.slice(0, early), true);
+    },
+    // Tries the less likely titles for names that still have no picture.
+    async retry(names: string[]) {
+      const missing = names.filter((name) => !pictures.has(name));
+      const late = options.slice(early);
+      if (!missing.length || !late.length) return;
+      // Keep what the first search found when this one fails.
+      await search(missing, late, false).catch(() => {});
+    },
+  };
+}
+
+export async function findPictures(
+  names: string[],
+  kinds: string[],
+  signal?: AbortSignal,
+) {
+  const finder = pictureFinder(kinds, signal);
+  await finder.find(names);
+  await finder.retry(names);
+  return finder.pictures;
 }

@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { Activity, useEffect, useRef, useState } from "react";
 import { isAxiosError } from "axios";
 import { useQueryClient } from "@tanstack/react-query";
-import { Alert, Button, LinearProgress } from "@mui/material";
+import { flushSync } from "react-dom";
+import { Alert, Button } from "@mui/material";
 import EditNote from "@mui/icons-material/EditNote";
 import type { Ranking } from "../../saves/storage";
 import {
@@ -9,21 +10,27 @@ import {
   customBoard,
   customListQuery,
   maxCategoryLength,
+  preload,
+  type ListProgress as Progress,
 } from "../../utils/customLists";
 import PickedTransition from "../PickedTransition";
 import { ideas } from "./ideas";
+import ListProgress from "./ListProgress";
 import styles from "./CategoryPicker.module.css";
 
 interface Props {
-  // Also names the idea that was chosen.
+  // Also names what the board grows out of.
   onStart: (
     ranking: Ranking,
     button: HTMLButtonElement | null,
-    idea?: string,
+    pick?: string,
   ) => void;
   // Someone is about to open a board.
   onIntent: () => void;
 }
+
+// What a board grows out of when no idea was chosen.
+const typed = "typed category";
 
 interface Failure {
   category: string;
@@ -46,11 +53,23 @@ export default function CategoryPicker({ onStart, onIntent }: Props) {
   const [value, setValue] = useState("");
   const [invalid, setInvalid] = useState("");
   const [failure, setFailure] = useState<Failure>();
-  // The category being made into a list.
-  const [making, setMaking] = useState<{ category: string; idea?: string }>();
+  // The category being made into a list. A finished one stays until the board
+  // has replaced this page.
+  const [making, setMaking] = useState<
+    Progress & { category: string; idea?: string }
+  >();
   const submit = useRef<HTMLButtonElement>(null);
   // Each press gets its own, so an old answer can’t be mistaken for a new one.
   const latest = useRef<{ category: string }>(undefined);
+  const pressed = useRef<HTMLButtonElement>(null);
+  const progress = useRef<HTMLDivElement>(null);
+
+  // Brings the ideas back, along with the focus when it was on Cancel.
+  const showIdeas = () => {
+    const focused = progress.current?.contains(document.activeElement);
+    flushSync(() => setMaking(undefined));
+    if (focused) pressed.current?.focus();
+  };
 
   const cancel = () => {
     if (!latest.current) return;
@@ -64,7 +83,10 @@ export default function CategoryPicker({ onStart, onIntent }: Props) {
   const cancelLatest = useRef(cancel);
   useEffect(() => {
     const { current } = cancelLatest;
-    return () => current();
+    return () => {
+      current();
+      setMaking(undefined);
+    };
   }, []);
 
   const make = async (
@@ -78,25 +100,36 @@ export default function CategoryPicker({ onStart, onIntent }: Props) {
     setFailure(undefined);
     const request = { category };
     latest.current = request;
-    setMaking({ category, idea });
+    pressed.current = button;
+    setMaking({ category, idea, names: [], pictures: new Map() });
     onIntent();
     let result: Failure | undefined;
     try {
-      const { items } = await queryClient.fetchQuery(customListQuery(category));
+      const { items } = await queryClient.fetchQuery(
+        customListQuery(category, (next) => {
+          if (latest.current === request)
+            setMaking({ category, idea, ...next });
+        }),
+      );
       if (latest.current !== request) return;
-      if (items.length) onStart(customBoard(category, items), button, idea);
-      else
-        result = {
-          category,
-          message: `Couldn’t make a list from “${category}”. Try something more specific.`,
-          retry: false,
-        };
+      if (items.length) {
+        await preload(items);
+        if (latest.current !== request) return;
+        latest.current = undefined;
+        onStart(customBoard(category, items), button, idea ?? typed);
+        return;
+      }
+      result = {
+        category,
+        message: `Couldn’t make a list from “${category}”. Try something more specific.`,
+        retry: false,
+      };
     } catch (error) {
       if (latest.current !== request) return;
       result = { category, ...explain(error) };
     }
     latest.current = undefined;
-    setMaking(undefined);
+    showIdeas();
     setFailure(result);
   };
 
@@ -145,12 +178,6 @@ export default function CategoryPicker({ onStart, onIntent }: Props) {
           Lists are made by AI, so they can miss things. You can edit
           everything.
         </p>
-        {making && (
-          <div className={styles.making} role="status">
-            <LinearProgress aria-hidden="true" />
-            Making your list of {making.category.toLowerCase()}…
-          </div>
-        )}
         {failure && (
           <Alert
             severity={failure.retry ? "error" : "info"}
@@ -176,37 +203,52 @@ export default function CategoryPicker({ onStart, onIntent }: Props) {
           </Alert>
         )}
       </div>
-      <div className="galleryTitle">
-        <h2>Ideas to rank</h2>
+      <div ref={progress}>
+        {making && (
+          <ListProgress
+            key={making.category}
+            {...making}
+            pick={making.idea ?? typed}
+            takeFocus={!!making.idea}
+            onCancel={() => {
+              cancel();
+              showIdeas();
+            }}
+          />
+        )}
       </div>
-      <div className={styles.ideas}>
-        {ideas.map(({ category, covers }) => (
-          <PickedTransition key={category} name={category}>
-            <button
-              aria-busy={making?.idea === category}
-              onClick={(event) =>
-                void make(category, event.currentTarget, category)
-              }
-            >
-              <span className={styles.fan} aria-hidden="true">
-                {covers.map(({ name, imageUrl }) =>
-                  imageUrl ? (
-                    <img
-                      key={name}
-                      src={imageUrl}
-                      alt=""
-                      onError={(event) => (event.currentTarget.hidden = true)}
-                    />
-                  ) : (
-                    <span key={name}>{name}</span>
-                  ),
-                )}
-              </span>
-              {category}
-            </button>
-          </PickedTransition>
-        ))}
-      </div>
+      <Activity mode={making ? "hidden" : "visible"}>
+        <div className="galleryTitle">
+          <h2>Ideas to rank</h2>
+        </div>
+        <div className={styles.ideas}>
+          {ideas.map(({ category, covers }) => (
+            <PickedTransition key={category} name={category}>
+              <button
+                onClick={(event) =>
+                  void make(category, event.currentTarget, category)
+                }
+              >
+                <span className={styles.fan} aria-hidden="true">
+                  {covers.map(({ name, imageUrl }) =>
+                    imageUrl ? (
+                      <img
+                        key={name}
+                        src={imageUrl}
+                        alt=""
+                        onError={(event) => (event.currentTarget.hidden = true)}
+                      />
+                    ) : (
+                      <span key={name}>{name}</span>
+                    ),
+                  )}
+                </span>
+                {category}
+              </button>
+            </PickedTransition>
+          ))}
+        </div>
+      </Activity>
     </div>
   );
 }

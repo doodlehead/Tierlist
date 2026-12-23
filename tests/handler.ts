@@ -19,8 +19,11 @@ export async function callHandler(
       result.status = status;
       return this;
     },
-    end: (body = "") => {
-      result.body = body;
+    write: (chunk: string) => {
+      result.body += chunk;
+    },
+    end: (chunk = "") => {
+      result.body += chunk;
     },
   };
   await handler(

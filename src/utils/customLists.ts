@@ -1,9 +1,8 @@
-import axios from "axios";
 import { queryOptions } from "@tanstack/react-query";
-import * as z from "zod/mini";
-import { nonBlank, type CharacterDragItem } from "./characterSchema";
+import type { CharacterDragItem } from "./characterSchema";
 import { capitalize } from "./common";
-import { findPictures } from "./wikipedia";
+import { fetchItems } from "./itemStream";
+import { findPictures, pictureFinder, type Picture } from "./wikipedia";
 
 // The server refuses longer categories.
 export const maxCategoryLength = 60;
@@ -43,32 +42,85 @@ export function categoryProblem(category: string) {
     return "Enter a category with at least two characters.";
 }
 
-const listSchema = z.object({
-  items: z.array(nonBlank),
-  // Usually empty for ideas and opinions. Missing when the server couldn't tell.
-  kinds: z.optional(z.array(z.string())),
-});
+export interface ListProgress {
+  names: string[];
+  pictures: ReadonlyMap<string, Picture>;
+  // Every name is in, and their pictures are next.
+  finished?: boolean;
+}
 
-export const customListQuery = (category: string) => {
+// Pictures are looked up in groups while the rest is still being written. The
+// titles for 16 names fill one request. A small first group shows some sooner.
+const firstGroup = 8;
+const groupSize = 16;
+
+function findWhileWriting(signal: AbortSignal, onFound: () => void) {
+  let finder: ReturnType<typeof pictureFinder> | undefined;
+  const asked = new Set<string>();
+  let complete = true;
+  const searches: Promise<void>[] = [];
+  const find = (names: string[]) => {
+    names.forEach((name) => asked.add(name));
+    const search = finder?.find(names).then(onFound, () => {
+      complete = false;
+    });
+    if (search) searches.push(search);
+  };
+  return {
+    pictures: () => finder?.pictures ?? new Map<string, Picture>(),
+    add(names: string[], kinds?: string[]) {
+      // Ideas have to wait, since most of their pictures won't fit.
+      if (!kinds?.length) return;
+      finder ??= pictureFinder(kinds, signal);
+      for (;;) {
+        const size = asked.size ? groupSize : firstGroup;
+        if (names.length < asked.size + size) return;
+        find(names.slice(asked.size, asked.size + size));
+      }
+    },
+    // Returns nothing when some couldn't be looked up.
+    async finish(names: string[], kinds: string[]) {
+      if (!finder) return findPictures(names, kinds, signal);
+      const known = finder;
+      // A backup can finish with a different list than the one that was started.
+      const rest = names.filter((name) => !asked.has(name));
+      if (rest.length) find(rest);
+      await Promise.all(searches);
+      await known.retry(names);
+      return complete ? known.pictures : undefined;
+    },
+  };
+}
+
+export const customListQuery = (
+  category: string,
+  onProgress?: (progress: ListProgress) => void,
+) => {
   // One spelling per category, so repeats come from the cache.
   const q = tidy(category).toLowerCase();
   return queryOptions({
     queryKey: ["custom-list", q],
     queryFn: async ({ signal }) => {
-      const { data } = await axios.get<unknown>("/api/items", {
-        params: { q },
-        signal,
+      let progress: Omit<ListProgress, "pictures"> = { names: [] };
+      const report = () =>
+        onProgress?.({ ...progress, pictures: new Map(search.pictures()) });
+      const search = findWhileWriting(signal, report);
+      const { items, kinds } = await fetchItems(q, signal, (names, kinds) => {
+        progress = { names };
+        search.add(names, kinds);
+        report();
       });
-      const { items, kinds } = listSchema.parse(data);
+      progress = { names: items, finished: true };
+      report();
       // Without pictures, tiles show their names.
-      const found = await findPictures(items, kinds ?? [], signal).catch(
-        () => undefined,
-      );
+      const found = await search
+        .finish(items, kinds ?? [])
+        .catch(() => undefined);
+      const all = found ?? search.pictures();
       // Looking up an idea such as "Fees" finds a picture that doesn't fit. Few
       // ideas have one at all, so a list that is mostly names stays as text.
-      const ideas =
-        kinds?.length === 0 && !!found && found.size < items.length / 2;
-      const pictures = ideas ? undefined : found;
+      const ideas = kinds?.length === 0 && all.size < items.length / 2;
+      const pictures = ideas ? undefined : all;
       return {
         complete: !!found,
         items: items.map((name, index): CharacterDragItem => ({
@@ -84,6 +136,22 @@ export const customListQuery = (category: string) => {
     retry: false,
   });
 };
+
+// Waits for pictures to load, so the board doesn't open with blank tiles. Slow
+// ones can finish there.
+export function preload(items: CharacterDragItem[], limit = 1000) {
+  const loads = items.flatMap(({ imageUrl }) =>
+    imageUrl
+      ? new Promise<void>((resolve) => {
+          const image = new Image();
+          image.onload = image.onerror = () => resolve();
+          image.src = imageUrl;
+        })
+      : [],
+  );
+  const timeout = new Promise((resolve) => setTimeout(resolve, limit));
+  return Promise.race([Promise.all(loads), timeout]);
+}
 
 const nameKey = (name: string) => tidy(name).toLowerCase();
 export const sameName = (a: string, b: string) => nameKey(a) === nameKey(b);
