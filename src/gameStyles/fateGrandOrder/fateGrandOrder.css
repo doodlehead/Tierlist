@@ -25,7 +25,6 @@
   --g-primary-hover: #fff;
   --g-on-primary: #16224a;
   --g-focus: #b04a0c;
-  --g-track: #d56f2f;
   --g-tray: #1b2840f2;
   --g-tab: #16224a;
   --g-tab-hover: #2b3f7d;
@@ -362,7 +361,6 @@
   display: grid;
   place-items: center;
   background: radial-gradient(#1d7fc0, #0b1233 60%);
-  animation: fg-fade 220ms ease-out;
   transition: opacity 460ms ease-out;
 }
 [data-cover="fgo"][data-open="true"] {

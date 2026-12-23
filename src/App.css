@@ -218,6 +218,13 @@ h1 {
   font-size: 19px;
   margin: 0 auto 34px;
 }
+.boardBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 15px;
+}
 .lookup {
   max-width: 720px;
   margin: auto;
@@ -453,6 +460,10 @@ h1 {
   }
 }
 @media (max-width: 480px) {
+  .boardBar:has(.themeSwitch) .backPlace {
+    position: absolute;
+    clip-path: inset(50%);
+  }
   .formats .wideOnly {
     display: none;
   }

@@ -18,8 +18,6 @@
   --g-primary-hover: #fffaf0;
   --g-on-primary: #43495a;
   --g-focus: #1c6a96;
-  --g-thumb: #fffaf0;
-  --g-track: #c79f45;
   --g-tray: #51596cf2;
   --g-tab: #ebe5d7;
   --g-tab-hover: #fffaf0;
@@ -326,7 +324,6 @@
   display: grid;
   place-items: center;
   background: #fff;
-  animation: gi-in 240ms ease-out;
 }
 :root.dark [data-cover="genshin"] {
   background: #1c1c22;
@@ -350,11 +347,6 @@
 }
 :root.dark .gi-elements img {
   filter: brightness(0) invert(1) opacity(0.9);
-}
-@keyframes gi-in {
-  from {
-    opacity: 0;
-  }
 }
 @keyframes gi-fill {
   to {

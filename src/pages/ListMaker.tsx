@@ -17,8 +17,7 @@ import ArrowBack from "@mui/icons-material/ArrowBack";
 import AnimeCollections from "../components/AnimeCollections/AnimeCollections";
 import BoardCrash from "../components/BoardCrash";
 import ErrorBoundary from "../components/ErrorBoundary";
-import GameStage from "../gameStyles/GameStage";
-import { useGameStyle } from "../gameStyles/useGameStyle";
+import { gachaGameId, useGameStyle } from "../gameStyles/useGameStyle";
 import CategoryPicker from "../components/CustomLists/CategoryPicker";
 import PickerHeader, { type PickerMode } from "../components/PickerHeader";
 import QueryError from "../components/QueryError";
@@ -57,6 +56,8 @@ import {
 
 const loadBoard = () => import("../components/Tierlist/Tierlist");
 const Tierlist = lazy(loadBoard);
+const loadStage = () => import("../gameStyles/GameStage");
+const GameStage = lazy(loadStage);
 // Rendering the board tries again and reports a failure.
 const preloadBoard = () => void loadBoard().catch(() => {});
 
@@ -148,6 +149,11 @@ export default function ListMaker({ start, headerActions }: Props) {
     return () => clearTimeout(timer);
   }, [queryClient, link]);
 
+  // Only gacha boards have a theme switch.
+  useEffect(() => {
+    if (isMenu) void loadStage().catch(() => {});
+  }, [isMenu]);
+
   const search = useQuery({
     queryKey: ["search", type, term],
     queryFn:
@@ -199,8 +205,18 @@ export default function ListMaker({ start, headerActions }: Props) {
       ? nextBoard
       : deferredBoard;
   const boardOpen = !!board;
-  const backTo = (from: OpenBoard["from"] = "search") =>
-    `Back to ${isMenu && (from === "search" || from === "results") ? categories[type] : from}`;
+  const backTo = (from: OpenBoard["from"] = "search") => (
+    <span>
+      Back
+      {/* Phones hide this beside a theme switch. */}
+      <span className="backPlace">
+        {" to "}
+        {isMenu && (from === "search" || from === "results")
+          ? categories[type]
+          : from}
+      </span>
+    </span>
+  );
   const openingCast = cast.isFetching || (!!castBoard && !board);
 
   // Runs inside the transition, so each side is captured where it will rest.
@@ -517,10 +533,12 @@ export default function ListMaker({ start, headerActions }: Props) {
                 <Button startIcon={<ArrowBack />} onClick={goBack}>
                   {backTo(board.from)}
                 </Button>
-                <GameStage
-                  key={board.ranking.mediaId}
-                  mediaId={board.ranking.mediaId}
-                />
+                {gachaGameId(board.ranking.mediaId) !== undefined && (
+                  // The board works without it.
+                  <ErrorBoundary key={board.ranking.mediaId} fallback={null}>
+                    <GameStage mediaId={board.ranking.mediaId} />
+                  </ErrorBoundary>
+                )}
               </div>
               <ErrorBoundary
                 key={board.ranking.mediaId}

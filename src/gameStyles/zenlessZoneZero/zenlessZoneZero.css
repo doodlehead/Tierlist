@@ -24,7 +24,6 @@
   --g-primary-hover: #fff200;
   --g-on-primary: #0c0c0c;
   --g-focus: #2453d6;
-  --g-track: #d5e300;
   --g-tray: #161617;
   --g-tab: #0e0e0e;
   --g-tab-hover: #2e2e2e;
@@ -101,11 +100,6 @@
 :root[data-game="zzz"] .boardBar > .MuiButton-root:hover {
   background: #ff3522;
   color: #0c0c0c;
-}
-:root[data-game="zzz"] .styleSwitch {
-  padding-left: 14px;
-  border-radius: 99px;
-  background: var(--g-page);
 }
 
 /* Black keys with a rim. The main one is lit. */
@@ -344,8 +338,14 @@
   color: #0c0c0c;
 }
 
-/* Switching: a wall of televisions. */
+/* Switching: the screen fills the page, and turns out to be a wall of them. */
 [data-cover="zzz"] {
+  --grow: 160vmax;
+  clip-path: inset(
+    calc(var(--y) - var(--grow) * 0.7) calc(100% - var(--x) - var(--grow))
+      calc(100% - var(--y) - var(--grow) * 0.7) calc(var(--x) - var(--grow))
+      round calc(var(--grow) * 0.3)
+  );
   display: grid;
   grid-template: repeat(3, 1fr) / repeat(5, 1fr);
 }
