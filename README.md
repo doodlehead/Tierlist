@@ -18,6 +18,7 @@
 ## Features
 
 - **Rank characters:** Search for a TV show, anime, manga, or game to load its cast and portraits.
+- **Rank gacha rosters:** Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, Wuthering Waves, Fate/Grand Order, Arknights, Blue Archive, and Nikke.
 - **Rank anime titles:** Start from the highest rated, most popular, or a specific season.
 - **Customize tiers:** Add, rename, recolour, reorder, or delete them.
 - **Save:** Keep rankings in your browser, then preview, resume, or delete them from **Saved lists**.
@@ -60,6 +61,7 @@ The unranked tray sits above your tiers. Tap a portrait for Quick Assign, or hol
 
 - React, TypeScript, Vite, and [Material UI](https://mui.com/), hosted on Vercel
 - TV data from [TVMaze](https://www.tvmaze.com/api), anime and manga from [Tenrai](https://api.tenrai.org/documentation), games from [IGDB](https://www.igdb.com/)
+- Gacha rosters from the community databases listed in [`scripts/rosters.ts`](scripts/rosters.ts)
 - UI designed using Impeccable
 
 ## History
@@ -76,6 +78,15 @@ pnpm start
 ```
 
 Game search also needs `IGDB_CLIENT_ID` and `IGDB_CLIENT_SECRET` in `.env.local`. Everything else works without keys.
+
+### Gacha rosters
+
+```sh
+pnpm rosters          # refresh every game
+pnpm rosters nikke    # or only some, by their file names in src/rosters
+```
+
+A [daily workflow](.github/workflows/rosters.yml) does this too and opens a pull request when something changed. A list that lost characters is rejected, because saves and shared links depend on their IDs. Pass `--allow-removals` if that was intended.
 
 ### Checks
 
@@ -136,9 +147,6 @@ pnpm test:visual                      # compare after your changes
 - Add search box to the expanded unranked tray on mobile so I can filter characters by name without scrolling through the whole cast?
 - Rank anything
   - use icons or emojis like Infinite Craft does in combination with a simple small LLM (local or something really cheap like Genma 4?)
-- Gacha games catgeory
-  - investigate APIs to use
-  - Might have to handle them case-by-case...
 - Clear tier and clear all characters actions
 - Dynamic recommendations based on recent shows/anime?
 - Custom image generation with GenAI?

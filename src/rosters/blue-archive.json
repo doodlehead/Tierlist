@@ -1,0 +1,1367 @@
+[
+  {
+    "id": 10000,
+    "name": "Aru",
+    "imageUrl": "https://schaledb.com/images/student/collection/10000.webp"
+  },
+  {
+    "id": 10001,
+    "name": "Eimi",
+    "imageUrl": "https://schaledb.com/images/student/collection/10001.webp"
+  },
+  {
+    "id": 10002,
+    "name": "Haruna",
+    "imageUrl": "https://schaledb.com/images/student/collection/10002.webp"
+  },
+  {
+    "id": 10003,
+    "name": "Hifumi",
+    "imageUrl": "https://schaledb.com/images/student/collection/10003.webp"
+  },
+  {
+    "id": 10004,
+    "name": "Hina",
+    "imageUrl": "https://schaledb.com/images/student/collection/10004.webp"
+  },
+  {
+    "id": 10005,
+    "name": "Hoshino",
+    "imageUrl": "https://schaledb.com/images/student/collection/10005.webp"
+  },
+  {
+    "id": 10006,
+    "name": "Iori",
+    "imageUrl": "https://schaledb.com/images/student/collection/10006.webp"
+  },
+  {
+    "id": 10007,
+    "name": "Maki",
+    "imageUrl": "https://schaledb.com/images/student/collection/10007.webp"
+  },
+  {
+    "id": 10008,
+    "name": "Neru",
+    "imageUrl": "https://schaledb.com/images/student/collection/10008.webp"
+  },
+  {
+    "id": 10009,
+    "name": "Izumi",
+    "imageUrl": "https://schaledb.com/images/student/collection/10009.webp"
+  },
+  {
+    "id": 10010,
+    "name": "Shiroko",
+    "imageUrl": "https://schaledb.com/images/student/collection/10010.webp"
+  },
+  {
+    "id": 10011,
+    "name": "Shun",
+    "imageUrl": "https://schaledb.com/images/student/collection/10011.webp"
+  },
+  {
+    "id": 10012,
+    "name": "Sumire",
+    "imageUrl": "https://schaledb.com/images/student/collection/10012.webp"
+  },
+  {
+    "id": 10013,
+    "name": "Tsurugi",
+    "imageUrl": "https://schaledb.com/images/student/collection/10013.webp"
+  },
+  {
+    "id": 13000,
+    "name": "Akane",
+    "imageUrl": "https://schaledb.com/images/student/collection/13000.webp"
+  },
+  {
+    "id": 13001,
+    "name": "Chise",
+    "imageUrl": "https://schaledb.com/images/student/collection/13001.webp"
+  },
+  {
+    "id": 13002,
+    "name": "Akari",
+    "imageUrl": "https://schaledb.com/images/student/collection/13002.webp"
+  },
+  {
+    "id": 13003,
+    "name": "Hasumi",
+    "imageUrl": "https://schaledb.com/images/student/collection/13003.webp"
+  },
+  {
+    "id": 13004,
+    "name": "Nonomi",
+    "imageUrl": "https://schaledb.com/images/student/collection/13004.webp"
+  },
+  {
+    "id": 13005,
+    "name": "Kayoko",
+    "imageUrl": "https://schaledb.com/images/student/collection/13005.webp"
+  },
+  {
+    "id": 13006,
+    "name": "Mutsuki",
+    "imageUrl": "https://schaledb.com/images/student/collection/13006.webp"
+  },
+  {
+    "id": 13007,
+    "name": "Junko",
+    "imageUrl": "https://schaledb.com/images/student/collection/13007.webp"
+  },
+  {
+    "id": 13008,
+    "name": "Serika",
+    "imageUrl": "https://schaledb.com/images/student/collection/13008.webp"
+  },
+  {
+    "id": 13009,
+    "name": "Tsubaki",
+    "imageUrl": "https://schaledb.com/images/student/collection/13009.webp"
+  },
+  {
+    "id": 13010,
+    "name": "Yuuka",
+    "imageUrl": "https://schaledb.com/images/student/collection/13010.webp"
+  },
+  {
+    "id": 16000,
+    "name": "Haruka",
+    "imageUrl": "https://schaledb.com/images/student/collection/16000.webp"
+  },
+  {
+    "id": 16001,
+    "name": "Asuna",
+    "imageUrl": "https://schaledb.com/images/student/collection/16001.webp"
+  },
+  {
+    "id": 16002,
+    "name": "Kotori",
+    "imageUrl": "https://schaledb.com/images/student/collection/16002.webp"
+  },
+  {
+    "id": 16003,
+    "name": "Suzumi",
+    "imageUrl": "https://schaledb.com/images/student/collection/16003.webp"
+  },
+  {
+    "id": 16004,
+    "name": "Pina",
+    "imageUrl": "https://schaledb.com/images/student/collection/16004.webp"
+  },
+  {
+    "id": 20000,
+    "name": "Hibiki",
+    "imageUrl": "https://schaledb.com/images/student/collection/20000.webp"
+  },
+  {
+    "id": 20001,
+    "name": "Karin",
+    "imageUrl": "https://schaledb.com/images/student/collection/20001.webp"
+  },
+  {
+    "id": 20002,
+    "name": "Saya",
+    "imageUrl": "https://schaledb.com/images/student/collection/20002.webp"
+  },
+  {
+    "id": 23000,
+    "name": "Airi",
+    "imageUrl": "https://schaledb.com/images/student/collection/23000.webp"
+  },
+  {
+    "id": 23001,
+    "name": "Fuuka",
+    "imageUrl": "https://schaledb.com/images/student/collection/23001.webp"
+  },
+  {
+    "id": 23002,
+    "name": "Hanae",
+    "imageUrl": "https://schaledb.com/images/student/collection/23002.webp"
+  },
+  {
+    "id": 23003,
+    "name": "Hare",
+    "imageUrl": "https://schaledb.com/images/student/collection/23003.webp"
+  },
+  {
+    "id": 23004,
+    "name": "Utaha",
+    "imageUrl": "https://schaledb.com/images/student/collection/23004.webp"
+  },
+  {
+    "id": 23005,
+    "name": "Ayane",
+    "imageUrl": "https://schaledb.com/images/student/collection/23005.webp"
+  },
+  {
+    "id": 26000,
+    "name": "Chinatsu",
+    "imageUrl": "https://schaledb.com/images/student/collection/26000.webp"
+  },
+  {
+    "id": 26001,
+    "name": "Kotama",
+    "imageUrl": "https://schaledb.com/images/student/collection/26001.webp"
+  },
+  {
+    "id": 26002,
+    "name": "Juri",
+    "imageUrl": "https://schaledb.com/images/student/collection/26002.webp"
+  },
+  {
+    "id": 26003,
+    "name": "Serina",
+    "imageUrl": "https://schaledb.com/images/student/collection/26003.webp"
+  },
+  {
+    "id": 26004,
+    "name": "Shimiko",
+    "imageUrl": "https://schaledb.com/images/student/collection/26004.webp"
+  },
+  {
+    "id": 26005,
+    "name": "Yoshimi",
+    "imageUrl": "https://schaledb.com/images/student/collection/26005.webp"
+  },
+  {
+    "id": 20003,
+    "name": "Mashiro",
+    "imageUrl": "https://schaledb.com/images/student/collection/20003.webp"
+  },
+  {
+    "id": 10014,
+    "name": "Izuna",
+    "imageUrl": "https://schaledb.com/images/student/collection/10014.webp"
+  },
+  {
+    "id": 23006,
+    "name": "Shizuko",
+    "imageUrl": "https://schaledb.com/images/student/collection/23006.webp"
+  },
+  {
+    "id": 10015,
+    "name": "Aris",
+    "imageUrl": "https://schaledb.com/images/student/collection/10015.webp"
+  },
+  {
+    "id": 10016,
+    "name": "Midori",
+    "imageUrl": "https://schaledb.com/images/student/collection/10016.webp"
+  },
+  {
+    "id": 13011,
+    "name": "Momoi",
+    "imageUrl": "https://schaledb.com/images/student/collection/13011.webp"
+  },
+  {
+    "id": 10017,
+    "name": "Cherino",
+    "imageUrl": "https://schaledb.com/images/student/collection/10017.webp"
+  },
+  {
+    "id": 26006,
+    "name": "Nodoka",
+    "imageUrl": "https://schaledb.com/images/student/collection/26006.webp"
+  },
+  {
+    "id": 10018,
+    "name": "Yuzu",
+    "imageUrl": "https://schaledb.com/images/student/collection/10018.webp"
+  },
+  {
+    "id": 10019,
+    "name": "Azusa",
+    "imageUrl": "https://schaledb.com/images/student/collection/10019.webp"
+  },
+  {
+    "id": 23007,
+    "name": "Hanako",
+    "imageUrl": "https://schaledb.com/images/student/collection/23007.webp"
+  },
+  {
+    "id": 10020,
+    "name": "Koharu",
+    "imageUrl": "https://schaledb.com/images/student/collection/10020.webp"
+  },
+  {
+    "id": 10021,
+    "name": "Azusa (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10021.webp"
+  },
+  {
+    "id": 20004,
+    "name": "Mashiro (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20004.webp"
+  },
+  {
+    "id": 16005,
+    "name": "Tsurugi (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/16005.webp"
+  },
+  {
+    "id": 20005,
+    "name": "Hifumi (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20005.webp"
+  },
+  {
+    "id": 10022,
+    "name": "Hina (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10022.webp"
+  },
+  {
+    "id": 10023,
+    "name": "Iori (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10023.webp"
+  },
+  {
+    "id": 16006,
+    "name": "Izumi (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/16006.webp"
+  },
+  {
+    "id": 10024,
+    "name": "Shiroko (Cycling)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10024.webp"
+  },
+  {
+    "id": 10025,
+    "name": "Shun (Small)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10025.webp"
+  },
+  {
+    "id": 13012,
+    "name": "Kirino",
+    "imageUrl": "https://schaledb.com/images/student/collection/13012.webp"
+  },
+  {
+    "id": 20006,
+    "name": "Saya (Casual)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20006.webp"
+  },
+  {
+    "id": 10026,
+    "name": "Neru (Bunny)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10026.webp"
+  },
+  {
+    "id": 10027,
+    "name": "Karin (Bunny)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10027.webp"
+  },
+  {
+    "id": 10028,
+    "name": "Asuna (Bunny)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10028.webp"
+  },
+  {
+    "id": 10029,
+    "name": "Natsu",
+    "imageUrl": "https://schaledb.com/images/student/collection/10029.webp"
+  },
+  {
+    "id": 23008,
+    "name": "Mari",
+    "imageUrl": "https://schaledb.com/images/student/collection/23008.webp"
+  },
+  {
+    "id": 20007,
+    "name": "Hatsune Miku",
+    "imageUrl": "https://schaledb.com/images/student/collection/20007.webp"
+  },
+  {
+    "id": 20008,
+    "name": "Ako",
+    "imageUrl": "https://schaledb.com/images/student/collection/20008.webp"
+  },
+  {
+    "id": 20009,
+    "name": "Cherino (Hot Spring)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20009.webp"
+  },
+  {
+    "id": 10030,
+    "name": "Chinatsu (Hot Spring)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10030.webp"
+  },
+  {
+    "id": 16007,
+    "name": "Tomoe",
+    "imageUrl": "https://schaledb.com/images/student/collection/16007.webp"
+  },
+  {
+    "id": 20010,
+    "name": "Nodoka (Hot Spring)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20010.webp"
+  },
+  {
+    "id": 10031,
+    "name": "Aru (New Year)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10031.webp"
+  },
+  {
+    "id": 10032,
+    "name": "Mutsuki (New Year)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10032.webp"
+  },
+  {
+    "id": 20011,
+    "name": "Serika (New Year)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20011.webp"
+  },
+  {
+    "id": 10033,
+    "name": "Wakamo",
+    "imageUrl": "https://schaledb.com/images/student/collection/10033.webp"
+  },
+  {
+    "id": 16008,
+    "name": "Fubuki",
+    "imageUrl": "https://schaledb.com/images/student/collection/16008.webp"
+  },
+  {
+    "id": 20012,
+    "name": "Sena",
+    "imageUrl": "https://schaledb.com/images/student/collection/20012.webp"
+  },
+  {
+    "id": 20013,
+    "name": "Chihiro",
+    "imageUrl": "https://schaledb.com/images/student/collection/20013.webp"
+  },
+  {
+    "id": 10034,
+    "name": "Mimori",
+    "imageUrl": "https://schaledb.com/images/student/collection/10034.webp"
+  },
+  {
+    "id": 10035,
+    "name": "Ui",
+    "imageUrl": "https://schaledb.com/images/student/collection/10035.webp"
+  },
+  {
+    "id": 10036,
+    "name": "Hinata",
+    "imageUrl": "https://schaledb.com/images/student/collection/10036.webp"
+  },
+  {
+    "id": 10037,
+    "name": "Marina",
+    "imageUrl": "https://schaledb.com/images/student/collection/10037.webp"
+  },
+  {
+    "id": 10038,
+    "name": "Miyako",
+    "imageUrl": "https://schaledb.com/images/student/collection/10038.webp"
+  },
+  {
+    "id": 20014,
+    "name": "Saki",
+    "imageUrl": "https://schaledb.com/images/student/collection/20014.webp"
+  },
+  {
+    "id": 10039,
+    "name": "Miyu",
+    "imageUrl": "https://schaledb.com/images/student/collection/10039.webp"
+  },
+  {
+    "id": 20015,
+    "name": "Kaede",
+    "imageUrl": "https://schaledb.com/images/student/collection/20015.webp"
+  },
+  {
+    "id": 20016,
+    "name": "Iroha",
+    "imageUrl": "https://schaledb.com/images/student/collection/20016.webp"
+  },
+  {
+    "id": 16009,
+    "name": "Michiru",
+    "imageUrl": "https://schaledb.com/images/student/collection/16009.webp"
+  },
+  {
+    "id": 10040,
+    "name": "Tsukuyo",
+    "imageUrl": "https://schaledb.com/images/student/collection/10040.webp"
+  },
+  {
+    "id": 10041,
+    "name": "Misaki",
+    "imageUrl": "https://schaledb.com/images/student/collection/10041.webp"
+  },
+  {
+    "id": 20017,
+    "name": "Hiyori",
+    "imageUrl": "https://schaledb.com/images/student/collection/20017.webp"
+  },
+  {
+    "id": 10042,
+    "name": "Atsuko",
+    "imageUrl": "https://schaledb.com/images/student/collection/10042.webp"
+  },
+  {
+    "id": 10043,
+    "name": "Wakamo (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10043.webp"
+  },
+  {
+    "id": 10044,
+    "name": "Nonomi (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10044.webp"
+  },
+  {
+    "id": 26007,
+    "name": "Ayane (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/26007.webp"
+  },
+  {
+    "id": 10045,
+    "name": "Hoshino (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10045.webp"
+  },
+  {
+    "id": 26008,
+    "name": "Shizuko (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/26008.webp"
+  },
+  {
+    "id": 10046,
+    "name": "Izuna (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10046.webp"
+  },
+  {
+    "id": 10047,
+    "name": "Chise (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10047.webp"
+  },
+  {
+    "id": 10048,
+    "name": "Saori",
+    "imageUrl": "https://schaledb.com/images/student/collection/10048.webp"
+  },
+  {
+    "id": 20018,
+    "name": "Moe",
+    "imageUrl": "https://schaledb.com/images/student/collection/20018.webp"
+  },
+  {
+    "id": 10049,
+    "name": "Kazusa",
+    "imageUrl": "https://schaledb.com/images/student/collection/10049.webp"
+  },
+  {
+    "id": 10050,
+    "name": "Kokona",
+    "imageUrl": "https://schaledb.com/images/student/collection/10050.webp"
+  },
+  {
+    "id": 10051,
+    "name": "Utaha (Cheer Squad)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10051.webp"
+  },
+  {
+    "id": 10052,
+    "name": "Noa",
+    "imageUrl": "https://schaledb.com/images/student/collection/10052.webp"
+  },
+  {
+    "id": 16010,
+    "name": "Hibiki (Cheer Squad)",
+    "imageUrl": "https://schaledb.com/images/student/collection/16010.webp"
+  },
+  {
+    "id": 20019,
+    "name": "Akane (Bunny)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20019.webp"
+  },
+  {
+    "id": 10053,
+    "name": "Yuuka (Track)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10053.webp"
+  },
+  {
+    "id": 10054,
+    "name": "Mari (Track)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10054.webp"
+  },
+  {
+    "id": 16011,
+    "name": "Hasumi (Track)",
+    "imageUrl": "https://schaledb.com/images/student/collection/16011.webp"
+  },
+  {
+    "id": 20020,
+    "name": "Himari",
+    "imageUrl": "https://schaledb.com/images/student/collection/20020.webp"
+  },
+  {
+    "id": 10055,
+    "name": "Shigure",
+    "imageUrl": "https://schaledb.com/images/student/collection/10055.webp"
+  },
+  {
+    "id": 10056,
+    "name": "Serina (Christmas)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10056.webp"
+  },
+  {
+    "id": 20021,
+    "name": "Hanae (Christmas)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20021.webp"
+  },
+  {
+    "id": 10057,
+    "name": "Haruna (New Year)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10057.webp"
+  },
+  {
+    "id": 20022,
+    "name": "Fuuka (New Year)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20022.webp"
+  },
+  {
+    "id": 16012,
+    "name": "Junko (New Year)",
+    "imageUrl": "https://schaledb.com/images/student/collection/16012.webp"
+  },
+  {
+    "id": 10058,
+    "name": "Mine",
+    "imageUrl": "https://schaledb.com/images/student/collection/10058.webp"
+  },
+  {
+    "id": 10059,
+    "name": "Mika",
+    "imageUrl": "https://schaledb.com/images/student/collection/10059.webp"
+  },
+  {
+    "id": 10060,
+    "name": "Megu",
+    "imageUrl": "https://schaledb.com/images/student/collection/10060.webp"
+  },
+  {
+    "id": 20023,
+    "name": "Kanna",
+    "imageUrl": "https://schaledb.com/images/student/collection/20023.webp"
+  },
+  {
+    "id": 10061,
+    "name": "Sakurako",
+    "imageUrl": "https://schaledb.com/images/student/collection/10061.webp"
+  },
+  {
+    "id": 10062,
+    "name": "Toki",
+    "imageUrl": "https://schaledb.com/images/student/collection/10062.webp"
+  },
+  {
+    "id": 20024,
+    "name": "Nagisa",
+    "imageUrl": "https://schaledb.com/images/student/collection/20024.webp"
+  },
+  {
+    "id": 10063,
+    "name": "Koyuki",
+    "imageUrl": "https://schaledb.com/images/student/collection/10063.webp"
+  },
+  {
+    "id": 10064,
+    "name": "Kayoko (New Year)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10064.webp"
+  },
+  {
+    "id": 20025,
+    "name": "Haruka (New Year)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20025.webp"
+  },
+  {
+    "id": 10065,
+    "name": "Kaho",
+    "imageUrl": "https://schaledb.com/images/student/collection/10065.webp"
+  },
+  {
+    "id": 10066,
+    "name": "Aris (Maid)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10066.webp"
+  },
+  {
+    "id": 10067,
+    "name": "Toki (Bunny)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10067.webp"
+  },
+  {
+    "id": 26009,
+    "name": "Yuzu (Maid)",
+    "imageUrl": "https://schaledb.com/images/student/collection/26009.webp"
+  },
+  {
+    "id": 10068,
+    "name": "Reisa",
+    "imageUrl": "https://schaledb.com/images/student/collection/10068.webp"
+  },
+  {
+    "id": 10069,
+    "name": "Rumi",
+    "imageUrl": "https://schaledb.com/images/student/collection/10069.webp"
+  },
+  {
+    "id": 10070,
+    "name": "Mina",
+    "imageUrl": "https://schaledb.com/images/student/collection/10070.webp"
+  },
+  {
+    "id": 20026,
+    "name": "Minori",
+    "imageUrl": "https://schaledb.com/images/student/collection/20026.webp"
+  },
+  {
+    "id": 10071,
+    "name": "Miyako (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10071.webp"
+  },
+  {
+    "id": 10072,
+    "name": "Saki (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10072.webp"
+  },
+  {
+    "id": 26010,
+    "name": "Miyu (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/26010.webp"
+  },
+  {
+    "id": 20027,
+    "name": "Shiroko (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20027.webp"
+  },
+  {
+    "id": 10073,
+    "name": "Ui (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10073.webp"
+  },
+  {
+    "id": 20028,
+    "name": "Hinata (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20028.webp"
+  },
+  {
+    "id": 16013,
+    "name": "Koharu (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/16013.webp"
+  },
+  {
+    "id": 10074,
+    "name": "Hanako (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10074.webp"
+  },
+  {
+    "id": 20029,
+    "name": "Mimori (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20029.webp"
+  },
+  {
+    "id": 10075,
+    "name": "Meru",
+    "imageUrl": "https://schaledb.com/images/student/collection/10075.webp"
+  },
+  {
+    "id": 13013,
+    "name": "Momiji",
+    "imageUrl": "https://schaledb.com/images/student/collection/13013.webp"
+  },
+  {
+    "id": 10076,
+    "name": "Kotori (Cheer Squad)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10076.webp"
+  },
+  {
+    "id": 20030,
+    "name": "Haruna (Track)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20030.webp"
+  },
+  {
+    "id": 10077,
+    "name": "Ichika",
+    "imageUrl": "https://schaledb.com/images/student/collection/10077.webp"
+  },
+  {
+    "id": 10078,
+    "name": "Kasumi",
+    "imageUrl": "https://schaledb.com/images/student/collection/10078.webp"
+  },
+  {
+    "id": 20031,
+    "name": "Shigure (Hot Spring)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20031.webp"
+  },
+  {
+    "id": 10079,
+    "name": "Misaka Mikoto",
+    "imageUrl": "https://schaledb.com/images/student/collection/10079.webp"
+  },
+  {
+    "id": 10080,
+    "name": "Shokuhou Misaki",
+    "imageUrl": "https://schaledb.com/images/student/collection/10080.webp"
+  },
+  {
+    "id": 26011,
+    "name": "Saten Ruiko",
+    "imageUrl": "https://schaledb.com/images/student/collection/26011.webp"
+  },
+  {
+    "id": 10081,
+    "name": "Yukari",
+    "imageUrl": "https://schaledb.com/images/student/collection/10081.webp"
+  },
+  {
+    "id": 10082,
+    "name": "Renge",
+    "imageUrl": "https://schaledb.com/images/student/collection/10082.webp"
+  },
+  {
+    "id": 10083,
+    "name": "Kikyou",
+    "imageUrl": "https://schaledb.com/images/student/collection/10083.webp"
+  },
+  {
+    "id": 20032,
+    "name": "Eimi (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20032.webp"
+  },
+  {
+    "id": 10084,
+    "name": "Kotama (Camp)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10084.webp"
+  },
+  {
+    "id": 10085,
+    "name": "Hare (Camp)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10085.webp"
+  },
+  {
+    "id": 10087,
+    "name": "Ako (Dress)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10087.webp"
+  },
+  {
+    "id": 16014,
+    "name": "Ibuki",
+    "imageUrl": "https://schaledb.com/images/student/collection/16014.webp"
+  },
+  {
+    "id": 20033,
+    "name": "Makoto",
+    "imageUrl": "https://schaledb.com/images/student/collection/20033.webp"
+  },
+  {
+    "id": 10086,
+    "name": "Hina (Dress)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10086.webp"
+  },
+  {
+    "id": 10088,
+    "name": "Kayoko (Dress)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10088.webp"
+  },
+  {
+    "id": 10089,
+    "name": "Aru (Dress)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10089.webp"
+  },
+  {
+    "id": 20034,
+    "name": "Akari (New Year)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20034.webp"
+  },
+  {
+    "id": 10090,
+    "name": "Umika",
+    "imageUrl": "https://schaledb.com/images/student/collection/10090.webp"
+  },
+  {
+    "id": 20035,
+    "name": "Tsubaki (Guide)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20035.webp"
+  },
+  {
+    "id": 10091,
+    "name": "Kazusa (Band)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10091.webp"
+  },
+  {
+    "id": 10092,
+    "name": "Yoshimi (Band)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10092.webp"
+  },
+  {
+    "id": 16015,
+    "name": "Airi (Band)",
+    "imageUrl": "https://schaledb.com/images/student/collection/16015.webp"
+  },
+  {
+    "id": 10093,
+    "name": "Kirara",
+    "imageUrl": "https://schaledb.com/images/student/collection/10093.webp"
+  },
+  {
+    "id": 10094,
+    "name": "Momoi (Maid)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10094.webp"
+  },
+  {
+    "id": 10095,
+    "name": "Midori (Maid)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10095.webp"
+  },
+  {
+    "id": 20036,
+    "name": "Serika (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20036.webp"
+  },
+  {
+    "id": 10096,
+    "name": "Kanna (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10096.webp"
+  },
+  {
+    "id": 20037,
+    "name": "Fubuki (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20037.webp"
+  },
+  {
+    "id": 26012,
+    "name": "Kirino (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/26012.webp"
+  },
+  {
+    "id": 10097,
+    "name": "Moe (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10097.webp"
+  },
+  {
+    "id": 10098,
+    "name": "Hoshino (Armed)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10098.webp"
+  },
+  {
+    "id": 10100,
+    "name": "Shiroko*Terror",
+    "imageUrl": "https://schaledb.com/images/student/collection/10100.webp"
+  },
+  {
+    "id": 26013,
+    "name": "Atsuko (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/26013.webp"
+  },
+  {
+    "id": 10101,
+    "name": "Saori (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10101.webp"
+  },
+  {
+    "id": 10102,
+    "name": "Hiyori (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10102.webp"
+  },
+  {
+    "id": 10103,
+    "name": "Marina (Qipao)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10103.webp"
+  },
+  {
+    "id": 20038,
+    "name": "Tomoe (Qipao)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20038.webp"
+  },
+  {
+    "id": 10104,
+    "name": "Reijo",
+    "imageUrl": "https://schaledb.com/images/student/collection/10104.webp"
+  },
+  {
+    "id": 20039,
+    "name": "Kisaki",
+    "imageUrl": "https://schaledb.com/images/student/collection/20039.webp"
+  },
+  {
+    "id": 10105,
+    "name": "Mari (Pop Idol)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10105.webp"
+  },
+  {
+    "id": 10106,
+    "name": "Sakurako (Pop Idol)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10106.webp"
+  },
+  {
+    "id": 16016,
+    "name": "Mine (Pop Idol)",
+    "imageUrl": "https://schaledb.com/images/student/collection/16016.webp"
+  },
+  {
+    "id": 10107,
+    "name": "Chiaki",
+    "imageUrl": "https://schaledb.com/images/student/collection/10107.webp"
+  },
+  {
+    "id": 20040,
+    "name": "Satsuki",
+    "imageUrl": "https://schaledb.com/images/student/collection/20040.webp"
+  },
+  {
+    "id": 10108,
+    "name": "Yuuka (Pajamas)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10108.webp"
+  },
+  {
+    "id": 10109,
+    "name": "Noa (Pajamas)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10109.webp"
+  },
+  {
+    "id": 10110,
+    "name": "Seia",
+    "imageUrl": "https://schaledb.com/images/student/collection/10110.webp"
+  },
+  {
+    "id": 10112,
+    "name": "Asuna (School)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10112.webp"
+  },
+  {
+    "id": 26014,
+    "name": "Karin (School)",
+    "imageUrl": "https://schaledb.com/images/student/collection/26014.webp"
+  },
+  {
+    "id": 10111,
+    "name": "Neru (School)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10111.webp"
+  },
+  {
+    "id": 20041,
+    "name": "Rio",
+    "imageUrl": "https://schaledb.com/images/student/collection/20041.webp"
+  },
+  {
+    "id": 20042,
+    "name": "Maki (Camp)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20042.webp"
+  },
+  {
+    "id": 10113,
+    "name": "Sena (Casual)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10113.webp"
+  },
+  {
+    "id": 10114,
+    "name": "Juri (Part-Timer)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10114.webp"
+  },
+  {
+    "id": 20043,
+    "name": "Izumi (New Year)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20043.webp"
+  },
+  {
+    "id": 10115,
+    "name": "Rei",
+    "imageUrl": "https://schaledb.com/images/student/collection/10115.webp"
+  },
+  {
+    "id": 20044,
+    "name": "Sumire (Part-Timer)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20044.webp"
+  },
+  {
+    "id": 10116,
+    "name": "Saori (Dress)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10116.webp"
+  },
+  {
+    "id": 10117,
+    "name": "Hikari",
+    "imageUrl": "https://schaledb.com/images/student/collection/10117.webp"
+  },
+  {
+    "id": 10118,
+    "name": "Nozomi",
+    "imageUrl": "https://schaledb.com/images/student/collection/10118.webp"
+  },
+  {
+    "id": 16017,
+    "name": "Aoba",
+    "imageUrl": "https://schaledb.com/images/student/collection/16017.webp"
+  },
+  {
+    "id": 20045,
+    "name": "Pina (Guide)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20045.webp"
+  },
+  {
+    "id": 10119,
+    "name": "Nagusa",
+    "imageUrl": "https://schaledb.com/images/student/collection/10119.webp"
+  },
+  {
+    "id": 20046,
+    "name": "Niya",
+    "imageUrl": "https://schaledb.com/images/student/collection/20046.webp"
+  },
+  {
+    "id": 10120,
+    "name": "Natsu (Band)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10120.webp"
+  },
+  {
+    "id": 10121,
+    "name": "Yukari (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10121.webp"
+  },
+  {
+    "id": 13014,
+    "name": "Renge (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/13014.webp"
+  },
+  {
+    "id": 20047,
+    "name": "Kikyou (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20047.webp"
+  },
+  {
+    "id": 10123,
+    "name": "Seia (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10123.webp"
+  },
+  {
+    "id": 10124,
+    "name": "Hasumi (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10124.webp"
+  },
+  {
+    "id": 26015,
+    "name": "Ichika (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/26015.webp"
+  },
+  {
+    "id": 20048,
+    "name": "Nagisa (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20048.webp"
+  },
+  {
+    "id": 10122,
+    "name": "Mika (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10122.webp"
+  },
+  {
+    "id": 10125,
+    "name": "Eri",
+    "imageUrl": "https://schaledb.com/images/student/collection/10125.webp"
+  },
+  {
+    "id": 10126,
+    "name": "Kanoe",
+    "imageUrl": "https://schaledb.com/images/student/collection/10126.webp"
+  },
+  {
+    "id": 20049,
+    "name": "Misaki (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20049.webp"
+  },
+  {
+    "id": 10127,
+    "name": "Miyo",
+    "imageUrl": "https://schaledb.com/images/student/collection/10127.webp"
+  },
+  {
+    "id": 10128,
+    "name": "Fuyu",
+    "imageUrl": "https://schaledb.com/images/student/collection/10128.webp"
+  },
+  {
+    "id": 20050,
+    "name": "Ritsu",
+    "imageUrl": "https://schaledb.com/images/student/collection/20050.webp"
+  },
+  {
+    "id": 20051,
+    "name": "Reisa (Magical)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20051.webp"
+  },
+  {
+    "id": 10129,
+    "name": "Suzumi (Magical)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10129.webp"
+  },
+  {
+    "id": 16018,
+    "name": "Rabu",
+    "imageUrl": "https://schaledb.com/images/student/collection/16018.webp"
+  },
+  {
+    "id": 10130,
+    "name": "Subaru",
+    "imageUrl": "https://schaledb.com/images/student/collection/10130.webp"
+  },
+  {
+    "id": 10131,
+    "name": "Takane",
+    "imageUrl": "https://schaledb.com/images/student/collection/10131.webp"
+  },
+  {
+    "id": 20052,
+    "name": "Yakumo",
+    "imageUrl": "https://schaledb.com/images/student/collection/20052.webp"
+  },
+  {
+    "id": 10132,
+    "name": "Tsukuyo (Dress)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10132.webp"
+  },
+  {
+    "id": 20053,
+    "name": "Michiru (Dress)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20053.webp"
+  },
+  {
+    "id": 10133,
+    "name": "Rio (Armed)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10133.webp"
+  },
+  {
+    "id": 16019,
+    "name": "Toki (Armed)",
+    "imageUrl": "https://schaledb.com/images/student/collection/16019.webp"
+  },
+  {
+    "id": 20054,
+    "name": "Himari (Armed)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20054.webp"
+  },
+  {
+    "id": 10134,
+    "name": "Aris (Armed)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10134.webp"
+  },
+  {
+    "id": 10135,
+    "name": "Kei",
+    "imageUrl": "https://schaledb.com/images/student/collection/10135.webp"
+  },
+  {
+    "id": 10136,
+    "name": "Eimi (Armed)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10136.webp"
+  },
+  {
+    "id": 20055,
+    "name": "Yuzu (Armed)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20055.webp"
+  },
+  {
+    "id": 20056,
+    "name": "Koyuki (Pajamas)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20056.webp"
+  },
+  {
+    "id": 10137,
+    "name": "Konoka",
+    "imageUrl": "https://schaledb.com/images/student/collection/10137.webp"
+  },
+  {
+    "id": 10138,
+    "name": "Rena",
+    "imageUrl": "https://schaledb.com/images/student/collection/10138.webp"
+  },
+  {
+    "id": 20057,
+    "name": "Akane (School)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20057.webp"
+  },
+  {
+    "id": 10139,
+    "name": "Niko",
+    "imageUrl": "https://schaledb.com/images/student/collection/10139.webp"
+  },
+  {
+    "id": 10140,
+    "name": "Kurumi",
+    "imageUrl": "https://schaledb.com/images/student/collection/10140.webp"
+  },
+  {
+    "id": 16020,
+    "name": "Otogi",
+    "imageUrl": "https://schaledb.com/images/student/collection/16020.webp"
+  },
+  {
+    "id": 20058,
+    "name": "Erika",
+    "imageUrl": "https://schaledb.com/images/student/collection/20058.webp"
+  },
+  {
+    "id": 10141,
+    "name": "Haruka (Dress)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10141.webp"
+  },
+  {
+    "id": 20059,
+    "name": "Mutsuki (Dress)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20059.webp"
+  },
+  {
+    "id": 10142,
+    "name": "Nagusa (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10142.webp"
+  },
+  {
+    "id": 10143,
+    "name": "Shun (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10143.webp"
+  },
+  {
+    "id": 10144,
+    "name": "Shunling (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10144.webp"
+  },
+  {
+    "id": 10145,
+    "name": "Kisaki (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10145.webp"
+  },
+  {
+    "id": 10146,
+    "name": "Makoto (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10146.webp"
+  },
+  {
+    "id": 10147,
+    "name": "Satsuki (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10147.webp"
+  },
+  {
+    "id": 26016,
+    "name": "Chiaki (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/26016.webp"
+  },
+  {
+    "id": 10148,
+    "name": "Iroha (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/10148.webp"
+  },
+  {
+    "id": 20060,
+    "name": "Ibuki (Swimsuit)",
+    "imageUrl": "https://schaledb.com/images/student/collection/20060.webp"
+  },
+  {
+    "id": 10149,
+    "name": "Kokoro",
+    "imageUrl": "https://schaledb.com/images/student/collection/10149.webp"
+  },
+  {
+    "id": 10150,
+    "name": "Kotone",
+    "imageUrl": "https://schaledb.com/images/student/collection/10150.webp"
+  }
+]

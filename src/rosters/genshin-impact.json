@@ -1,0 +1,627 @@
+[
+  {
+    "id": 10000003,
+    "name": "Jean",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Qin.png"
+  },
+  {
+    "id": 10000005,
+    "name": "Traveler",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_PlayerBoy.png"
+  },
+  {
+    "id": 10000006,
+    "name": "Lisa",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Lisa.png"
+  },
+  {
+    "id": 10000014,
+    "name": "Barbara",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Barbara.png"
+  },
+  {
+    "id": 10000015,
+    "name": "Kaeya",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Kaeya.png"
+  },
+  {
+    "id": 10000016,
+    "name": "Diluc",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Diluc.png"
+  },
+  {
+    "id": 10000020,
+    "name": "Razor",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Razor.png"
+  },
+  {
+    "id": 10000021,
+    "name": "Amber",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Ambor.png"
+  },
+  {
+    "id": 10000022,
+    "name": "Venti",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Venti.png"
+  },
+  {
+    "id": 10000023,
+    "name": "Xiangling",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Xiangling.png"
+  },
+  {
+    "id": 10000024,
+    "name": "Beidou",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Beidou.png"
+  },
+  {
+    "id": 10000025,
+    "name": "Xingqiu",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Xingqiu.png"
+  },
+  {
+    "id": 10000027,
+    "name": "Ningguang",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Ningguang.png"
+  },
+  {
+    "id": 10000029,
+    "name": "Klee",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Klee.png"
+  },
+  {
+    "id": 10000031,
+    "name": "Fischl",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Fischl.png"
+  },
+  {
+    "id": 10000032,
+    "name": "Bennett",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Bennett.png"
+  },
+  {
+    "id": 10000034,
+    "name": "Noelle",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Noel.png"
+  },
+  {
+    "id": 10000035,
+    "name": "Qiqi",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Qiqi.png"
+  },
+  {
+    "id": 10000036,
+    "name": "Chongyun",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Chongyun.png"
+  },
+  {
+    "id": 10000041,
+    "name": "Mona",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Mona.png"
+  },
+  {
+    "id": 10000042,
+    "name": "Keqing",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Keqing.png"
+  },
+  {
+    "id": 10000043,
+    "name": "Sucrose",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Sucrose.png"
+  },
+  {
+    "id": 10000033,
+    "name": "Tartaglia",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Tartaglia.png"
+  },
+  {
+    "id": 10000039,
+    "name": "Diona",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Diona.png"
+  },
+  {
+    "id": 10000030,
+    "name": "Zhongli",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Zhongli.png"
+  },
+  {
+    "id": 10000044,
+    "name": "Xinyan",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Xinyan.png"
+  },
+  {
+    "id": 10000038,
+    "name": "Albedo",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Albedo.png"
+  },
+  {
+    "id": 10000037,
+    "name": "Ganyu",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Ganyu.png"
+  },
+  {
+    "id": 10000026,
+    "name": "Xiao",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Xiao.png"
+  },
+  {
+    "id": 10000046,
+    "name": "Hu Tao",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Hutao.png"
+  },
+  {
+    "id": 10000045,
+    "name": "Rosaria",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Rosaria.png"
+  },
+  {
+    "id": 10000048,
+    "name": "Yanfei",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Feiyan.png"
+  },
+  {
+    "id": 10000051,
+    "name": "Eula",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Eula.png"
+  },
+  {
+    "id": 10000047,
+    "name": "Kaedehara Kazuha",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Kazuha.png"
+  },
+  {
+    "id": 10000002,
+    "name": "Kamisato Ayaka",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Ayaka.png"
+  },
+  {
+    "id": 10000049,
+    "name": "Yoimiya",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Yoimiya.png"
+  },
+  {
+    "id": 10000053,
+    "name": "Sayu",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Sayu.png"
+  },
+  {
+    "id": 10000052,
+    "name": "Raiden Shogun",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Shougun.png"
+  },
+  {
+    "id": 10000056,
+    "name": "Kujou Sara",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Sara.png"
+  },
+  {
+    "id": 10000062,
+    "name": "Aloy",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Aloy.png"
+  },
+  {
+    "id": 10000054,
+    "name": "Sangonomiya Kokomi",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Kokomi.png"
+  },
+  {
+    "id": 10000050,
+    "name": "Thoma",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Tohma.png"
+  },
+  {
+    "id": 10000055,
+    "name": "Gorou",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Gorou.png"
+  },
+  {
+    "id": 10000057,
+    "name": "Arataki Itto",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Itto.png"
+  },
+  {
+    "id": 10000063,
+    "name": "Shenhe",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Shenhe.png"
+  },
+  {
+    "id": 10000064,
+    "name": "Yun Jin",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Yunjin.png"
+  },
+  {
+    "id": 10000058,
+    "name": "Yae Miko",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Yae.png"
+  },
+  {
+    "id": 10000066,
+    "name": "Kamisato Ayato",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Ayato.png"
+  },
+  {
+    "id": 10000060,
+    "name": "Yelan",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Yelan.png"
+  },
+  {
+    "id": 10000065,
+    "name": "Kuki Shinobu",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Shinobu.png"
+  },
+  {
+    "id": 10000059,
+    "name": "Shikanoin Heizou",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Heizo.png"
+  },
+  {
+    "id": 10000067,
+    "name": "Collei",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Collei.png"
+  },
+  {
+    "id": 10000069,
+    "name": "Tighnari",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Tighnari.png"
+  },
+  {
+    "id": 10000068,
+    "name": "Dori",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Dori.png"
+  },
+  {
+    "id": 10000071,
+    "name": "Cyno",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Cyno.png"
+  },
+  {
+    "id": 10000072,
+    "name": "Candace",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Candace.png"
+  },
+  {
+    "id": 10000070,
+    "name": "Nilou",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Nilou.png"
+  },
+  {
+    "id": 10000073,
+    "name": "Nahida",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Nahida.png"
+  },
+  {
+    "id": 10000074,
+    "name": "Layla",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Layla.png"
+  },
+  {
+    "id": 10000075,
+    "name": "Wanderer",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Wanderer.png"
+  },
+  {
+    "id": 10000076,
+    "name": "Faruzan",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Faruzan.png"
+  },
+  {
+    "id": 10000077,
+    "name": "Yaoyao",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Yaoyao.png"
+  },
+  {
+    "id": 10000078,
+    "name": "Alhaitham",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Alhatham.png"
+  },
+  {
+    "id": 10000079,
+    "name": "Dehya",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Dehya.png"
+  },
+  {
+    "id": 10000080,
+    "name": "Mika",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Mika.png"
+  },
+  {
+    "id": 10000081,
+    "name": "Kaveh",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Kaveh.png"
+  },
+  {
+    "id": 10000082,
+    "name": "Baizhu",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Baizhuer.png"
+  },
+  {
+    "id": 10000061,
+    "name": "Kirara",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Momoka.png"
+  },
+  {
+    "id": 10000083,
+    "name": "Lynette",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Linette.png"
+  },
+  {
+    "id": 10000084,
+    "name": "Lyney",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Liney.png"
+  },
+  {
+    "id": 10000085,
+    "name": "Freminet",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Freminet.png"
+  },
+  {
+    "id": 10000087,
+    "name": "Neuvillette",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Neuvillette.png"
+  },
+  {
+    "id": 10000086,
+    "name": "Wriothesley",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Wriothesley.png"
+  },
+  {
+    "id": 10000088,
+    "name": "Charlotte",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Charlotte.png"
+  },
+  {
+    "id": 10000089,
+    "name": "Furina",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Furina.png"
+  },
+  {
+    "id": 10000091,
+    "name": "Navia",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Navia.png"
+  },
+  {
+    "id": 10000090,
+    "name": "Chevreuse",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Chevreuse.png"
+  },
+  {
+    "id": 10000092,
+    "name": "Gaming",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Gaming.png"
+  },
+  {
+    "id": 10000093,
+    "name": "Xianyun",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Liuyun.png"
+  },
+  {
+    "id": 10000094,
+    "name": "Chiori",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Chiori.png"
+  },
+  {
+    "id": 10000096,
+    "name": "Arlecchino",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Arlecchino.png"
+  },
+  {
+    "id": 10000097,
+    "name": "Sethos",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Sethos.png"
+  },
+  {
+    "id": 10000098,
+    "name": "Clorinde",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Clorinde.png"
+  },
+  {
+    "id": 10000095,
+    "name": "Sigewinne",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Sigewinne.png"
+  },
+  {
+    "id": 10000099,
+    "name": "Emilie",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Emilie.png"
+  },
+  {
+    "id": 10000100,
+    "name": "Kachina",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Kachina.png"
+  },
+  {
+    "id": 10000102,
+    "name": "Mualani",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Mualani.png"
+  },
+  {
+    "id": 10000101,
+    "name": "Kinich",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Kinich.png"
+  },
+  {
+    "id": 10000103,
+    "name": "Xilonen",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Xilonen.png"
+  },
+  {
+    "id": 10000104,
+    "name": "Chasca",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Chasca.png"
+  },
+  {
+    "id": 10000105,
+    "name": "Ororon",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Olorun.png"
+  },
+  {
+    "id": 10000106,
+    "name": "Mavuika",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Mavuika.png"
+  },
+  {
+    "id": 10000107,
+    "name": "Citlali",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Citlali.png"
+  },
+  {
+    "id": 10000108,
+    "name": "Lan Yan",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Lanyan.png"
+  },
+  {
+    "id": 10000109,
+    "name": "Yumemizuki Mizuki",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Mizuki.png"
+  },
+  {
+    "id": 10000110,
+    "name": "Iansan",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Iansan.png"
+  },
+  {
+    "id": 10000111,
+    "name": "Varesa",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Varesa.png"
+  },
+  {
+    "id": 10000112,
+    "name": "Escoffier",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Escoffier.png"
+  },
+  {
+    "id": 10000113,
+    "name": "Ifa",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Ifa.png"
+  },
+  {
+    "id": 10000114,
+    "name": "Skirk",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_SkirkNew.png"
+  },
+  {
+    "id": 10000115,
+    "name": "Dahlia",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Dahlia.png"
+  },
+  {
+    "id": 10000116,
+    "name": "Ineffa",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Ineffa.png"
+  },
+  {
+    "id": 10000119,
+    "name": "Lauma",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Lauma.png"
+  },
+  {
+    "id": 10000121,
+    "name": "Aino",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Aino.png"
+  },
+  {
+    "id": 10000120,
+    "name": "Flins",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Flins.png"
+  },
+  {
+    "id": 10000122,
+    "name": "Nefer",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Nefer.png"
+  },
+  {
+    "id": 10000123,
+    "name": "Durin",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Durin.png"
+  },
+  {
+    "id": 10000124,
+    "name": "Jahoda",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Jahoda.png"
+  },
+  {
+    "id": 10000125,
+    "name": "Columbina",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Columbina.png"
+  },
+  {
+    "id": 10000126,
+    "name": "Zibai",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Zibai.png"
+  },
+  {
+    "id": 10000127,
+    "name": "Illuga",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Illuga.png"
+  },
+  {
+    "id": 10000128,
+    "name": "Varka",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Varka.png"
+  },
+  {
+    "id": 10000130,
+    "name": "Linnea",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Linnea.png"
+  },
+  {
+    "id": 10000131,
+    "name": "Nicole",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Nicole.png"
+  },
+  {
+    "id": 10000132,
+    "name": "Prune",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Prune.png"
+  },
+  {
+    "id": 10000129,
+    "name": "Lohen",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Lohen.png"
+  },
+  {
+    "id": 10000133,
+    "name": "Sandrone",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_MarionetteNew.png"
+  },
+  {
+    "id": 10000148,
+    "name": "Alyosha",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Alyosha.png"
+  },
+  {
+    "id": 10000150,
+    "name": "Odette",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Odette.png"
+  },
+  {
+    "id": 10000140,
+    "name": "Vodyanitsa",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Vodyanitsa.png"
+  },
+  {
+    "id": 10000143,
+    "name": "Vesna",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Vesna.png"
+  },
+  {
+    "id": 10000136,
+    "name": "Mitya",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Mitya.png"
+  },
+  {
+    "id": 10000137,
+    "name": "Valeriy",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Valeriy.png"
+  },
+  {
+    "id": 10000147,
+    "name": "Danica",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Danica.png"
+  },
+  {
+    "id": 10000149,
+    "name": "Anastasya",
+    "imageUrl": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Anastasya.png"
+  }
+]

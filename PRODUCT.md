@@ -25,6 +25,7 @@ People choose a media type, search for a title, and select a result. They move c
 ## Capabilities and Constraints
 
 - TVMaze supplies TV casts. Tenrai supplies anime and manga characters. Distinguish a title with no available characters from a failed request, and let users retry failed requests.
+- Gacha games are a fixed set, because no provider covers them all. Their rosters ship with the app and come from community databases, so new characters appear after a refresh.
 - For any other category, an AI model writes the list and Wikipedia supplies pictures. Lists can have gaps, so users can add, rename, and remove items. An item without a fitting picture shows its name instead.
 - Users can add, rename, reorder, and remove tiers. Removing a tier keeps its characters available.
 - Saves belong to a media type and title in the current browser. Keep older saves readable and confirm before loading over unsaved edits.

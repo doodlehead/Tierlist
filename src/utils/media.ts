@@ -5,6 +5,7 @@ import {
   type CharacterDragItem,
   type ResultItem,
 } from "./common";
+import { getGachaGame, searchGachaGames } from "./gacha";
 import {
   gameInitials,
   getGame,
@@ -63,6 +64,8 @@ export async function searchMedia(
     }));
   }
 
+  if (type === SearchType.Gacha) return searchGachaGames(term);
+
   const results = await searchTenrai(tenraiKind[type], term, signal);
   return results.map((item) => ({
     id: item.mal_id,
@@ -96,6 +99,10 @@ export async function getTitleInfo(
       imageUrl: game.cover ? igdbImage(game.cover.image_id) : undefined,
     };
   }
+  if (type === SearchType.Gacha) {
+    const { label, imageUrl } = getGachaGame(id);
+    return { title: label, imageUrl };
+  }
   const item = await getTenraiTitle(tenraiKind[type], id, signal);
   return {
     title: item.title,
@@ -125,6 +132,8 @@ export async function getCharacters(
       name,
       imageUrl: mug_shot ? igdbImage(mug_shot.image_id) : gameInitials(name),
     }));
+  } else if (type === SearchType.Gacha) {
+    cast = (await getGachaGame(id).load()).default;
   } else {
     const credits = await getTenraiCharacters(tenraiKind[type], id, signal);
     cast = credits.map(({ character, favorites }) => ({

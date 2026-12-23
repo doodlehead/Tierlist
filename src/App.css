@@ -264,8 +264,9 @@ h1 {
   background: var(--tab);
   border-radius: 13px 13px 0 0;
   height: 46px;
-  padding: 0 21px;
+  padding: 0 16px;
   gap: 8px;
+  white-space: nowrap;
   font:
     700 16px "DM Sans",
     sans-serif;
@@ -366,19 +367,6 @@ h1 {
     max-width: 340px;
     margin-bottom: 28px;
   }
-  .formats {
-    padding-left: 5px;
-    gap: 3px;
-  }
-  .formats button {
-    padding: 0 9px;
-    font-size: 14px;
-    gap: 4px;
-    height: 44px;
-  }
-  .formats svg {
-    font-size: 18px;
-  }
   .lookup form {
     height: 60px;
     gap: 6px;
@@ -436,7 +424,23 @@ h1 {
     margin: 0;
   }
 }
-@media (max-width: 430px) {
+/* Each step keeps all five media types on one row. */
+@media (max-width: 760px) {
+  .formats {
+    padding-left: 5px;
+    gap: 3px;
+  }
+  .formats button {
+    padding: 0 9px;
+    font-size: 14px;
+    gap: 4px;
+    height: 44px;
+  }
+  .formats svg {
+    font-size: 18px;
+  }
+}
+@media (max-width: 560px) {
   .formats svg {
     display: none;
   }
@@ -444,14 +448,30 @@ h1 {
     padding-inline: 12px;
   }
 }
+@media (max-width: 480px) {
+  .formats .wideOnly {
+    display: none;
+  }
+}
+@media (max-width: 430px) {
+  .formats button {
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 374px) {
+  .formats {
+    gap: 2px;
+  }
+  .formats button {
+    padding-inline: 5px;
+    font-size: 13px;
+  }
+}
 @media (max-width: 365px) {
   .masthead {
     font-size: 16px;
     gap: 5px;
     white-space: nowrap;
-  }
-  .formats button {
-    padding-inline: 9px;
   }
   .lookup form > svg,
   .savedLabel {

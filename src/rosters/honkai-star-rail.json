@@ -1,0 +1,482 @@
+[
+  {
+    "id": 1001,
+    "name": "March 7th (Preservation)",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1001.png"
+  },
+  {
+    "id": 1002,
+    "name": "Dan Heng",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1002.png"
+  },
+  {
+    "id": 1003,
+    "name": "Himeko",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1003.png"
+  },
+  {
+    "id": 1004,
+    "name": "Welt",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1004.png"
+  },
+  {
+    "id": 1008,
+    "name": "Arlan",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1008.png"
+  },
+  {
+    "id": 1009,
+    "name": "Asta",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1009.png"
+  },
+  {
+    "id": 1013,
+    "name": "Herta",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1013.png"
+  },
+  {
+    "id": 1101,
+    "name": "Bronya",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1101.png"
+  },
+  {
+    "id": 1102,
+    "name": "Seele",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1102.png"
+  },
+  {
+    "id": 1103,
+    "name": "Serval",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1103.png"
+  },
+  {
+    "id": 1104,
+    "name": "Gepard",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1104.png"
+  },
+  {
+    "id": 1105,
+    "name": "Natasha",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1105.png"
+  },
+  {
+    "id": 1106,
+    "name": "Pela",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1106.png"
+  },
+  {
+    "id": 1107,
+    "name": "Clara",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1107.png"
+  },
+  {
+    "id": 1108,
+    "name": "Sampo",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1108.png"
+  },
+  {
+    "id": 1109,
+    "name": "Hook",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1109.png"
+  },
+  {
+    "id": 1201,
+    "name": "Qingque",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1201.png"
+  },
+  {
+    "id": 1202,
+    "name": "Tingyun",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1202.png"
+  },
+  {
+    "id": 1206,
+    "name": "Sushang",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1206.png"
+  },
+  {
+    "id": 1209,
+    "name": "Yanqing",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1209.png"
+  },
+  {
+    "id": 1211,
+    "name": "Bailu",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1211.png"
+  },
+  {
+    "id": 8001,
+    "name": "Trailblazer (Destruction)",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/8001.png"
+  },
+  {
+    "id": 8003,
+    "name": "Trailblazer (Preservation)",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/8003.png"
+  },
+  {
+    "id": 1204,
+    "name": "Jing Yuan",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1204.png"
+  },
+  {
+    "id": 1006,
+    "name": "Silver Wolf",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1006.png"
+  },
+  {
+    "id": 1203,
+    "name": "Luocha",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1203.png"
+  },
+  {
+    "id": 1207,
+    "name": "Yukong",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1207.png"
+  },
+  {
+    "id": 1005,
+    "name": "Kafka",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1005.png"
+  },
+  {
+    "id": 1111,
+    "name": "Luka",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1111.png"
+  },
+  {
+    "id": 1205,
+    "name": "Blade",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1205.png"
+  },
+  {
+    "id": 1213,
+    "name": "Dan Heng • Imbibitor Lunae",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1213.png"
+  },
+  {
+    "id": 1110,
+    "name": "Lynx",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1110.png"
+  },
+  {
+    "id": 1208,
+    "name": "Fu Xuan",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1208.png"
+  },
+  {
+    "id": 1212,
+    "name": "Jingliu",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1212.png"
+  },
+  {
+    "id": 1112,
+    "name": "Topaz & Numby",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1112.png"
+  },
+  {
+    "id": 1210,
+    "name": "Guinaifen",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1210.png"
+  },
+  {
+    "id": 1217,
+    "name": "Huohuo",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1217.png"
+  },
+  {
+    "id": 1215,
+    "name": "Hanya",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1215.png"
+  },
+  {
+    "id": 1302,
+    "name": "Argenti",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1302.png"
+  },
+  {
+    "id": 1214,
+    "name": "Xueyi",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1214.png"
+  },
+  {
+    "id": 1303,
+    "name": "Ruan Mei",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1303.png"
+  },
+  {
+    "id": 1305,
+    "name": "Dr. Ratio",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1305.png"
+  },
+  {
+    "id": 1306,
+    "name": "Sparkle",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1306.png"
+  },
+  {
+    "id": 1307,
+    "name": "Black Swan",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1307.png"
+  },
+  {
+    "id": 1312,
+    "name": "Misha",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1312.png"
+  },
+  {
+    "id": 1301,
+    "name": "Gallagher",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1301.png"
+  },
+  {
+    "id": 1308,
+    "name": "Acheron",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1308.png"
+  },
+  {
+    "id": 1304,
+    "name": "Aventurine",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1304.png"
+  },
+  {
+    "id": 1309,
+    "name": "Robin",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1309.png"
+  },
+  {
+    "id": 8005,
+    "name": "Trailblazer (Harmony)",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/8005.png"
+  },
+  {
+    "id": 1315,
+    "name": "Boothill",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1315.png"
+  },
+  {
+    "id": 1310,
+    "name": "Firefly",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1310.png"
+  },
+  {
+    "id": 1314,
+    "name": "Jade",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1314.png"
+  },
+  {
+    "id": 1221,
+    "name": "Yunli",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1221.png"
+  },
+  {
+    "id": 1224,
+    "name": "March 7th (The Hunt)",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1224.png"
+  },
+  {
+    "id": 1218,
+    "name": "Jiaoqiu",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1218.png"
+  },
+  {
+    "id": 1220,
+    "name": "Feixiao",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1220.png"
+  },
+  {
+    "id": 1223,
+    "name": "Moze",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1223.png"
+  },
+  {
+    "id": 1222,
+    "name": "Lingsha",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1222.png"
+  },
+  {
+    "id": 1317,
+    "name": "Rappa",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1317.png"
+  },
+  {
+    "id": 1313,
+    "name": "Sunday",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1313.png"
+  },
+  {
+    "id": 1225,
+    "name": "Fugue",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1225.png"
+  },
+  {
+    "id": 1401,
+    "name": "The Herta",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1401.png"
+  },
+  {
+    "id": 8007,
+    "name": "Trailblazer (Remembrance)",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/8007.png"
+  },
+  {
+    "id": 1402,
+    "name": "Aglaea",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1402.png"
+  },
+  {
+    "id": 1403,
+    "name": "Tribbie",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1403.png"
+  },
+  {
+    "id": 1404,
+    "name": "Mydei",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1404.png"
+  },
+  {
+    "id": 1407,
+    "name": "Castorice",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1407.png"
+  },
+  {
+    "id": 1405,
+    "name": "Anaxa",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1405.png"
+  },
+  {
+    "id": 1409,
+    "name": "Hyacine",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1409.png"
+  },
+  {
+    "id": 1406,
+    "name": "Cipher",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1406.png"
+  },
+  {
+    "id": 1408,
+    "name": "Phainon",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1408.png"
+  },
+  {
+    "id": 1014,
+    "name": "Saber",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1014.png"
+  },
+  {
+    "id": 1015,
+    "name": "Archer",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1015.png"
+  },
+  {
+    "id": 1410,
+    "name": "Hysilens",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1410.png"
+  },
+  {
+    "id": 1412,
+    "name": "Cerydra",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1412.png"
+  },
+  {
+    "id": 1413,
+    "name": "Evernight",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1413.png"
+  },
+  {
+    "id": 1414,
+    "name": "Dan Heng • Permansor Terrae",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1414.png"
+  },
+  {
+    "id": 1415,
+    "name": "Cyrene",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1415.png"
+  },
+  {
+    "id": 1321,
+    "name": "The Dahlia",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1321.png"
+  },
+  {
+    "id": 1501,
+    "name": "Sparxie",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1501.png"
+  },
+  {
+    "id": 1502,
+    "name": "Yao Guang",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1502.png"
+  },
+  {
+    "id": 1504,
+    "name": "Ashveil",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1504.png"
+  },
+  {
+    "id": 1506,
+    "name": "Silver Wolf LV.999",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1506.png"
+  },
+  {
+    "id": 8009,
+    "name": "Trailblazer (Elation)",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/8009.png"
+  },
+  {
+    "id": 1505,
+    "name": "Evanescia",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1505.png"
+  },
+  {
+    "id": 1507,
+    "name": "Mortenax Blade",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1507.png"
+  },
+  {
+    "id": 1510,
+    "name": "Himeko • Nova",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1510.png"
+  },
+  {
+    "id": 1508,
+    "name": "Rin Tohsaka",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1508.png"
+  },
+  {
+    "id": 1509,
+    "name": "Gilgamesh",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1509.png"
+  },
+  {
+    "id": 1512,
+    "name": "Robin • Summeretto",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1512.png"
+  },
+  {
+    "id": 1513,
+    "name": "Aventurine • Waveflair",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1513.png"
+  },
+  {
+    "id": 1503,
+    "name": "Pearl",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1503.png"
+  },
+  {
+    "id": 1511,
+    "name": "Aeon ★ Aha",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1511.png"
+  },
+  {
+    "id": 1514,
+    "name": "Ellen",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1514.png"
+  },
+  {
+    "id": 1515,
+    "name": "Astra Yao",
+    "imageUrl": "https://sr.yatta.moe/hsr/assets/UI/avatar/medium/1515.png"
+  }
+]

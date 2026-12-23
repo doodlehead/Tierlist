@@ -7,6 +7,7 @@ const segments: Record<SearchType, string> = {
   [SearchType.Anime]: "anime",
   [SearchType.Manga]: "manga",
   [SearchType.Game]: "game",
+  [SearchType.Gacha]: "gacha",
 };
 
 // A custom list only exists in someone's browser, so its shared address carries

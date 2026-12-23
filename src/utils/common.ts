@@ -3,11 +3,13 @@ export enum SearchType {
   Anime = "Anime",
   Manga = "Manga",
   Game = "Game",
+  Gacha = "Gacha",
 }
 
 // How each type reads in a sentence.
 export const categories: Record<SearchType, string> = {
   [SearchType.Game]: "games",
+  [SearchType.Gacha]: "gacha games",
   [SearchType.TVshow]: "TV shows",
   [SearchType.Anime]: "anime",
   [SearchType.Manga]: "manga",

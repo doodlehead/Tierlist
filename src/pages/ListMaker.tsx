@@ -224,7 +224,9 @@ export default function ListMaker({ start, headerActions }: Props) {
   }, [castUnavailable]);
 
   const titles = term ? (search.data ?? []) : suggestions[type];
-  const canExpand = !term && titles.length > collapsedSuggestions;
+  // Every gacha game is on show, so none of them should be hidden.
+  const complete = type === SearchType.Gacha;
+  const canExpand = !term && !complete && titles.length > collapsedSuggestions;
 
   const openSaved = () => {
     refreshSaves();
@@ -421,7 +423,7 @@ export default function ListMaker({ start, headerActions }: Props) {
                   <h2>
                     {term
                       ? `Results for “${term}”`
-                      : `Suggested ${categories[type]}`}
+                      : `${complete ? "All" : "Suggested"} ${categories[type]}`}
                   </h2>
                   {term && (
                     <Button

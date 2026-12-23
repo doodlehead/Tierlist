@@ -1,7 +1,8 @@
 # Tierlist
 
 This React and TypeScript app uses Vite and Material UI to rank characters
-from TV shows, anime, manga, and games, or a list for any category.
+from TV shows, anime, manga, games, and gacha games, or a list for any
+category.
 
 ## Getting started
 
@@ -32,6 +33,11 @@ commands from the repository root.
 - Shared links hold a whole ranking. `src/share/shareLink.ts` writes and reads
   them, and `src/utils/paths.ts` holds the title addresses, which `vercel.json`
   repeats. Keep both formats stable and every old link readable.
+- Gacha games have no provider. `src/utils/gacha.ts` lists the games, and
+  `src/rosters/` holds their characters. `pnpm rosters` refreshes them from the
+  sources in `scripts/rosters.ts`, and a daily workflow opens a pull request with
+  any changes. Never change or reuse a game or character ID, since saves and
+  shared links hold them.
 - Game requests go through `/api/igdb`. `server/igdb.ts` holds the handler,
   used by `api/igdb.ts` on Vercel and by `vite.config.ts` in development. It
   needs `IGDB_CLIENT_ID` and `IGDB_CLIENT_SECRET`, for example in `.env.local`.

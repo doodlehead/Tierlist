@@ -7,6 +7,7 @@ const prefixes: Record<SearchType, string> = {
   [SearchType.Anime]: "anime-",
   [SearchType.Manga]: "manga",
   [SearchType.Game]: "game-",
+  [SearchType.Gacha]: "gacha-",
 };
 
 export function titleMediaId(type: SearchType, id: number) {
