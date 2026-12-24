@@ -17,7 +17,8 @@ commands from the repository root.
 
 - Start in `src/pages/ListMaker.tsx` for search and cast selection.
 - Board components live in `src/components/Tierlist/`. `Tierlist.tsx` connects
-  the UI to `boardReducer.ts`. PNG export lives in `export.ts`.
+  the UI to `boardReducer.ts`. PNG export lives in `export.ts`, and
+  `drawBoard.ts` draws long lists in parts so the page never freezes.
 - Anime title rankings live in `src/components/AnimeCollections/`, and the saved
   lists panel lives in `src/components/SavedLists/`.
 - Lists for any category start in `src/components/CustomLists/`.

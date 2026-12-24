@@ -13,6 +13,7 @@ import {
   DialogContent,
   DialogTitle,
   FormControlLabel,
+  LinearProgress,
   useMediaQuery,
 } from "@mui/material";
 import SaveAlt from "@mui/icons-material/SaveAlt";
@@ -132,10 +133,11 @@ const ExportDialog = ({
   const emptyCount = board.tiers.filter((tier) => !tier.items.length).length;
   const canHideTiers = emptyCount > 0 && emptyCount < board.tiers.length;
   const emptyTiers = settings.emptyTiers || !canHideTiers;
-  const { image, ready, failed, maxWidth, retry } = useExportPreview(boardRef, {
+  const { image, ready, progress, failed, retry } = useExportPreview(boardRef, {
     ...settings,
     emptyTiers,
   });
+  const maxWidth = image?.maxWidth;
 
   const update = (change: Partial<ExportSettings>) => {
     lastSettings = { ...settings, ...change };
@@ -176,6 +178,23 @@ const ExportDialog = ({
           aria-busy={!ready && !failed}
           tabIndex={0}
         >
+          {!ready && !failed && (
+            <div className={styles.drawing}>
+              <p>
+                {image ? "Updating preview" : "Preparing preview"}
+                {progress !== undefined && (
+                  <span>{Math.round(progress * 100)}%</span>
+                )}
+              </p>
+              {progress !== undefined && (
+                <LinearProgress
+                  variant="determinate"
+                  value={progress * 100}
+                  aria-label="Preview progress"
+                />
+              )}
+            </div>
+          )}
           {image && (
             <img
               src={image.url}
@@ -184,7 +203,6 @@ const ExportDialog = ({
               style={{ "--ratio": image.width / image.height } as CSSProperties}
             />
           )}
-          {!image && !failed && <p>Preparing preview…</p>}
         </div>
         <div className={styles.settings}>
           <Choice
