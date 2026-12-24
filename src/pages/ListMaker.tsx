@@ -14,6 +14,7 @@ import {
 import { skipToken, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, Button, LinearProgress } from "@mui/material";
 import ArrowBack from "@mui/icons-material/ArrowBack";
+import { describeBoard, track } from "../analytics/analytics";
 import AnimeCollections from "../components/AnimeCollections/AnimeCollections";
 import BoardCrash from "../components/BoardCrash";
 import ErrorBoundary from "../components/ErrorBoundary";
@@ -230,6 +231,13 @@ export default function ListMaker({ start, headerActions }: Props) {
     }
     wasOpen.current = boardOpen;
     if (board) {
+      const { mediaId, title } = board.ranking;
+      // A reload, or going forward again, already has an entry for it.
+      if (readEntry()?.ranking.mediaId !== mediaId)
+        track("board_opened", {
+          ...describeBoard(mediaId, title),
+          from: board.from,
+        });
       pushEntry(board);
       lastBoard.current = board;
       // The board needs to know whether its title already has a save.
@@ -261,6 +269,10 @@ export default function ListMaker({ start, headerActions }: Props) {
   }, [castUnavailable]);
 
   const titles = searched ? (search.data ?? []) : suggestions[type];
+  const noMatches = !!searched && search.data?.length === 0;
+  useEffect(() => {
+    if (noMatches) track("search_empty", { kind: type });
+  }, [noMatches, type, term]);
   const canExpand =
     !searched && !isMenu && titles.length > collapsedSuggestions;
 
@@ -472,7 +484,7 @@ export default function ListMaker({ start, headerActions }: Props) {
                     </Button>
                   )}
                 </div>
-                {searched && search.data?.length === 0 && (
+                {noMatches && (
                   <p role="status">
                     No matches. Try another spelling or media type.
                   </p>

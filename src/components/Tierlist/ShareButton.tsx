@@ -8,6 +8,7 @@ import {
   TextField,
 } from "@mui/material";
 import Share from "@mui/icons-material/Share";
+import { describeBoard, track } from "../../analytics/analytics";
 import MessageContext from "../../contexts/MessageContext";
 import { shareUrl } from "../../share/shareLink";
 import type { Board } from "./boardReducer";
@@ -26,12 +27,16 @@ export default function ShareButton({ title, mediaId, board }: Props) {
   // The link to copy by hand when the browser won't.
   const [manual, setManual] = useState<string>();
 
+  const count = (method: "share menu" | "copied" | "copied by hand") =>
+    track("link_shared", { ...describeBoard(mediaId, title), method });
+
   const share = async () => {
     const url = shareUrl(mediaId, title, board);
     const touch = matchMedia("(pointer: coarse)").matches;
     if (touch && "share" in navigator) {
       try {
         await navigator.share({ title: `${title} tier list`, url });
+        count("share menu");
         return;
       } catch (error) {
         // Closing the share menu is not a failure.
@@ -43,8 +48,10 @@ export default function ShareButton({ title, mediaId, board }: Props) {
       await navigator.clipboard.writeText(url);
     } catch {
       setManual(url);
+      count("copied by hand");
       return;
     }
+    count("copied");
     if (url.length > safeLength)
       showMessage({
         text: "Link copied. It’s very long, so some apps may cut it off. An image is safer.",

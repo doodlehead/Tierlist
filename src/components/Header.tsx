@@ -6,6 +6,7 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
+  Link,
 } from "@mui/material";
 import { useColorScheme } from "@mui/material/styles";
 import DarkModeOutlined from "@mui/icons-material/DarkModeOutlined";
@@ -83,6 +84,16 @@ const Header = ({ actionsRef }: Props) => {
             shows your ranking as it is now. Download image creates a JPEG, and
             the options button beside it changes the file type, quality and
             size.
+          </p>
+          <p>
+            <strong>Your privacy.</strong> This site counts visits, the titles
+            people open and the features they use, along with their kind of
+            device and rough location.{" "}
+            <Link href="https://posthog.com/privacy" color="inherit">
+              PostHog
+            </Link>{" "}
+            does the counting, without cookies. It never gets your rankings or
+            anything you type.
           </p>
         </DialogContent>
         <DialogActions>

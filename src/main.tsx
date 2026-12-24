@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRoot } from "react-dom/client";
 import "./index.css";
+import { startAnalytics } from "./analytics/analytics";
 import App from "./App";
 import { ThemeProvider } from "@mui/material/styles";
 import { theme } from "./theme";
@@ -35,6 +36,8 @@ createRoot(root).render(
     </ThemeProvider>
   </StrictMode>,
 );
+
+startAnalytics();
 
 // Retire service workers installed by earlier versions of the app.
 if ("serviceWorker" in navigator) {

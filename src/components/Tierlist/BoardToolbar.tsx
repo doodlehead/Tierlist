@@ -12,6 +12,7 @@ import Check from "@mui/icons-material/Check";
 import Save from "@mui/icons-material/Save";
 import SaveAlt from "@mui/icons-material/SaveAlt";
 import Tune from "@mui/icons-material/Tune";
+import { describeBoard, track } from "../../analytics/analytics";
 import MessageContext from "../../contexts/MessageContext";
 import { progress, timeAgo } from "../../saves/describe";
 import { type SaveInfo, storageUnavailable } from "../../saves/storage";
@@ -83,6 +84,15 @@ const BoardToolbar = ({
     onDiscard,
   });
   const { save, unopened, restored, offered } = saving;
+  const write = () => {
+    const written = saving.write();
+    if (written)
+      track("ranking_saved", {
+        ...describeBoard(mediaId, title),
+        replaced: saved,
+      });
+    return written;
+  };
   const opened = saving.opened && saved;
   const [asking, setAsking] = useState<"replace" | "resume" | "discard">();
   // Counts presses, so saving again redraws the check.
@@ -163,7 +173,7 @@ const BoardToolbar = ({
           <Button
             onClick={(event) => {
               if (unopened) return setAsking("replace");
-              if (!saving.write()) return;
+              if (!write()) return;
               setConfirmed(confirmed + 1);
               if (!saved) onFirstSave(event.currentTarget);
             }}
@@ -247,7 +257,7 @@ const BoardToolbar = ({
         action="Replace"
         onConfirm={() => {
           setAsking(undefined);
-          if (saving.write()) setConfirmed(confirmed + 1);
+          if (write()) setConfirmed(confirmed + 1);
         }}
         onClose={() => setAsking(undefined)}
       >
@@ -282,7 +292,7 @@ const BoardToolbar = ({
         title={canSave ? "Save before you leave?" : "Leave without saving?"}
         action={canSave ? "Save" : "Discard"}
         onConfirm={() => {
-          if (!canSave || saving.write()) onLeave();
+          if (!canSave || write()) onLeave();
           else onStay();
         }}
         other={canSave ? { action: "Discard", onClick: onLeave } : undefined}

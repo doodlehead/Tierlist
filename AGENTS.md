@@ -65,6 +65,10 @@ commands from the repository root.
   reads them. It needs `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_AUTH_TOKEN`, with
   `AI_GATEWAY_API_KEY` as the backup. Its free limits are small, so mock it in
   tests and repeated checks.
+- Analytics live in `src/analytics/`. `analytics.ts` lists every event, and
+  `posthog.ts` sends them through the `/relay` rewrite in `vercel.json`. Never send
+  anything that someone typed, and keep the privacy note in `Header.tsx` true.
+  Nothing is sent without `VITE_POSTHOG_KEY`, which only production has.
 - The project history page lives in `docs/history/`. Its README explains how to
   add a milestone.
 - Read `PRODUCT.md` and `DESIGN.md` before changing the UI.
