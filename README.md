@@ -82,7 +82,7 @@ Game search also needs `IGDB_CLIENT_ID` and `IGDB_CLIENT_SECRET` in `.env.local`
 
 ### Analytics
 
-[PostHog](https://posthog.com/) counts page visits and the events listed in [`src/analytics/analytics.ts`](src/analytics/analytics.ts), without cookies or recordings. Nothing is sent unless the build has a key:
+[PostHog](https://posthog.com/) counts page visits and the events listed in [`src/analytics/analytics.ts`](src/analytics/analytics.ts), and collects errors and page speed, without cookies or recordings. Nothing is sent unless the build has a key:
 
 1. In a PostHog project on the US cloud, turn on **Settings** → **Project** → **Web analytics** → **Enable cookieless tracking**. PostHog discards every event without it.
 2. In Vercel, set `VITE_POSTHOG_KEY` to the project's public key (it starts with `phc_`) for Production only, then redeploy.

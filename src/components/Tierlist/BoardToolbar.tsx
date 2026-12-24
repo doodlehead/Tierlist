@@ -12,7 +12,7 @@ import Check from "@mui/icons-material/Check";
 import Save from "@mui/icons-material/Save";
 import SaveAlt from "@mui/icons-material/SaveAlt";
 import Tune from "@mui/icons-material/Tune";
-import { describeBoard, track } from "../../analytics/analytics";
+import { describeBoard, track, trackError } from "../../analytics/analytics";
 import MessageContext from "../../contexts/MessageContext";
 import { progress, timeAgo } from "../../saves/describe";
 import { type SaveInfo, storageUnavailable } from "../../saves/storage";
@@ -110,7 +110,8 @@ const BoardToolbar = ({
     setExporting(true);
     try {
       await exportBoard(boardRef.current, title, mediaId);
-    } catch {
+    } catch (error) {
+      trackError(error, "download");
       showMessage({
         text: "Could not create the image. Try downloading again.",
         severity: "error",

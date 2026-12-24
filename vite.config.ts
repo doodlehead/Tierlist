@@ -57,6 +57,8 @@ export default defineConfig(({ command, isSsrBuild }) => ({
       : undefined,
   build: {
     copyPublicDir: !isSsrBuild,
+    // Lets PostHog show errors in the original code, which is public anyway.
+    sourcemap: !isSsrBuild,
     rolldownOptions: {
       output: {
         manualChunks(id) {
