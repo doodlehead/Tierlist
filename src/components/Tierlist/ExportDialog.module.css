@@ -75,6 +75,9 @@
   min-height: 44px;
   margin-right: 0;
 }
+.choice .within {
+  margin-left: 21px;
+}
 .segments {
   display: grid;
   grid-auto-flow: column;
@@ -212,6 +215,10 @@
   .include {
     display: grid;
     grid-template-columns: 1fr 1fr;
+  }
+  /* Sits beside Unranked here, rather than under it. */
+  .choice .within {
+    margin-left: -11px;
   }
 }
 /* The same width where the toolbar drops its icons. */

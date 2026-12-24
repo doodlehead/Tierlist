@@ -17,7 +17,7 @@ import { progress, timeAgo } from "../../saves/describe";
 import { type SaveInfo, storageUnavailable } from "../../saves/storage";
 import type { Board } from "./boardReducer";
 import ConfirmDialog from "./ConfirmDialog";
-import { exportBoard } from "./export";
+import { countFilteredOut, exportBoard } from "./export";
 import ExportDialog from "./ExportDialog";
 import ShareButton from "./ShareButton";
 import { useBoardSave } from "./useBoardSave";
@@ -93,7 +93,7 @@ const BoardToolbar = ({
     return () => clearTimeout(timer);
   }, [confirmed]);
   const [exporting, setExporting] = useState(false);
-  const [optionsOpen, setOptionsOpen] = useState(false);
+  const [options, setOptions] = useState<{ filteredOut: number }>();
 
   const handleExport = async () => {
     if (!boardRef.current || exporting) return;
@@ -152,7 +152,9 @@ const BoardToolbar = ({
               aria-label="Download options"
               aria-haspopup="dialog"
               title="Download options"
-              onClick={() => setOptionsOpen(true)}
+              onClick={() =>
+                setOptions({ filteredOut: countFilteredOut(boardRef.current) })
+              }
             >
               <Tune fontSize="small" />
             </Button>
@@ -229,13 +231,14 @@ const BoardToolbar = ({
           </Button>
         </div>
       )}
-      {optionsOpen && (
+      {options && (
         <ExportDialog
           title={title}
           mediaId={mediaId}
           board={board}
           boardRef={boardRef}
-          onClose={() => setOptionsOpen(false)}
+          filteredOut={options.filteredOut}
+          onClose={() => setOptions(undefined)}
         />
       )}
       <ConfirmDialog
