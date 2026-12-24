@@ -95,19 +95,14 @@ const Cover = () =>
     />
   ));
 
-// The rank slams onto the card over a burst.
-const Flourish = ({ rarity = "S" }: { rarity?: string }) => (
-  <div className="zz-rank" data-rarity={rarity}>
-    <svg viewBox="-100 -100 200 200">
-      <polygon
-        points={Array.from({ length: 26 }, (_, index) => {
-          const reach = index % 2 ? 54 : 76 + scatter(index) * 24;
-          const angle = (index / 26) * Math.PI * 2;
-          return `${Math.cos(angle) * reach},${Math.sin(angle) * reach}`;
-        }).join(" ")}
-      />
-    </svg>
-    <b>{rarity}</b>
+// The card picks up the signal like an old television. A line opens the dark
+// screen onto the picture, then the card's own rank lights up.
+const Flourish = ({ rarity }: { rarity?: string }) => (
+  <div className="zz-signal" data-rarity={rarity}>
+    <div className="zz-screen">
+      <i />
+    </div>
+    {rarity && <b>{rarity}</b>}
   </div>
 );
 

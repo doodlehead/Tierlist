@@ -381,64 +381,123 @@
   }
 }
 
-/* A rank landing. */
-.zz-rank {
+/* A card tuning in. It matches the card's own edges and rank letter, so that it
+   ends on exactly what was there before. */
+.zz-signal {
   --rank: #1f9bff;
   inset: 0;
-  display: grid;
-  place-items: center;
+  border: 2.5px solid transparent;
+  border-radius: 11px;
 }
-.zz-rank[data-rarity="A"] {
+.zz-signal[data-rarity="A"] {
   --rank: #d63cff;
 }
-.zz-rank[data-rarity="S"] {
+.zz-signal[data-rarity="S"] {
   --rank: #ffb300;
 }
-.zz-rank svg {
+.zz-screen {
   position: absolute;
-  inset: -58%;
-  z-index: -1;
-  fill: var(--rank);
-  stroke: #0c0c0c;
-  stroke-width: 5;
-  animation: zz-burst 800ms var(--ease) both;
+  inset: 0 0 auto;
+  height: calc(var(--image-tile-size) - 3px);
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
 }
-.zz-rank b {
-  color: #fff;
+/* The dark halves of the screen, which part from the middle. */
+.zz-screen::before,
+.zz-screen::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 50%;
+  background:
+    linear-gradient(#fff, #fff) 50% var(--seam, 100%) / 100% 1.5px no-repeat,
+    #0c0c0c;
+  animation:
+    zz-dark 60ms linear backwards,
+    zz-line 110ms 60ms var(--ease) backwards,
+    zz-open 260ms 190ms cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+.zz-screen::after {
+  --seam: 0%;
+  --out: 100%;
+  /* Overlaps, or the line splits in two on odd heights. */
+  inset: calc(50% - 1px) 0 0;
+}
+/* The picture starts too bright, in the rank's color, and settles. */
+.zz-screen i {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(#0c0c0c66 0 1px, transparent 1px 3px),
+    rgb(from var(--rank) r g b / 0.6);
+  animation: zz-settle 720ms ease-out both;
+}
+.zz-signal b {
+  position: absolute;
+  right: 4px;
+  top: calc(var(--image-tile-size) * 0.66);
+  color: var(--rank);
   font:
-    italic 400 calc(var(--image-tile-size) * 1.15) / 1 "Archivo Black",
+    italic 400 calc(var(--image-tile-size) * 0.29) / 1 "Archivo Black",
     sans-serif;
-  -webkit-text-stroke: 12px #0c0c0c;
+  -webkit-text-stroke: 4px #0c0c0c;
   paint-order: stroke fill;
-  animation: zz-slam 800ms var(--ease) both;
+  animation: zz-rank 380ms 400ms var(--ease) backwards;
 }
-@keyframes zz-burst {
-  0% {
+/* The rim lights with the rank, then dims. */
+.zz-signal::after {
+  content: "";
+  position: absolute;
+  inset: -2.5px;
+  border-radius: 11px;
+  box-shadow: 0 0 0 2.5px var(--rank);
+  animation: zz-rim 520ms 380ms ease-in-out both;
+}
+@keyframes zz-dark {
+  from {
     opacity: 0;
-    transform: scale(0.2) rotate(-30deg);
   }
-  35%,
-  70% {
-    opacity: 1;
-    transform: scale(1);
+}
+@keyframes zz-line {
+  from {
+    background-size:
+      0 1.5px,
+      auto;
   }
+}
+@keyframes zz-open {
+  to {
+    transform: translateY(var(--out, -100%));
+  }
+}
+@keyframes zz-settle {
+  0%,
+  20%,
   100% {
     opacity: 0;
-    transform: scale(1.12) rotate(4deg);
+  }
+  26% {
+    opacity: 1;
   }
 }
-@keyframes zz-slam {
-  0% {
+@keyframes zz-rank {
+  from {
     opacity: 0;
-    transform: scale(3.4) rotate(-14deg);
+    color: #fff;
+    transform: scale(1.5);
   }
-  28%,
-  70% {
+  30% {
     opacity: 1;
-    transform: scale(1) rotate(-6deg);
+    color: #fff;
   }
+}
+@keyframes zz-rim {
+  0%,
   100% {
     opacity: 0;
-    transform: scale(0.85) rotate(-6deg);
+  }
+  25%,
+  45% {
+    opacity: 1;
   }
 }
