@@ -115,6 +115,7 @@ const Flourish = ({ rarity = "6" }: { rarity?: string }) => (
 
 const style: GameStyle = {
   key: "arknights",
+  fonts: ["1em Noto Sans", "1em Oswald"],
   Backdrop,
   Cover,
   coverTimes: [760, 520],

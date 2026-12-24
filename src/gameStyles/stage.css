@@ -1,21 +1,9 @@
-.gameBackdrop,
+/* Above dialogs, since the whole page changes underneath. */
 .gameCover {
   position: fixed;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-}
-.gameBackdrop {
-  z-index: -1;
-}
-.gameBackdrop > canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-/* Above dialogs, since the whole page changes underneath. */
-.gameCover {
   --grow: 150vmax;
   z-index: 2000;
   clip-path: circle(var(--grow) at var(--x) var(--y));

@@ -4,6 +4,8 @@ import type { ComponentType } from "react";
 // stylesheet only applies while <html> carries its key.
 export interface GameStyle {
   key: string;
+  // Its lettering, in the form that document.fonts.load takes.
+  fonts: string[];
   // Behind the whole page.
   Backdrop: ComponentType;
   // Covers the page while the look changes underneath. The first time is how
@@ -45,6 +47,10 @@ export async function loadGameStyle(gameId: number) {
   const load = loaders[gameId];
   if (!load) throw new Error("This game has no style");
   const style = (await load()).default;
+  // Otherwise the page changes twice. Other fonts stand in for any that fail.
+  await Promise.allSettled(
+    style.fonts.map((font) => document.fonts.load(font)),
+  );
   loaded.set(gameId, style);
   return style;
 }
@@ -74,6 +80,26 @@ export function setCustomStyle(on: boolean) {
     // It still applies until the page reloads.
   }
   listeners.forEach((notify) => notify());
+}
+
+// A slow connection must not keep someone from their board.
+const patience = 3000;
+const openings = new Map<number, Promise<unknown>>();
+
+// What to wait for before a board shows, so it opens in the look it will have.
+// It never fails, since the board works without that look.
+export function gameStyleOnItsWay(gameId?: number) {
+  if (gameId === undefined || !hasGameStyle(gameId)) return;
+  if (!customStyleEnabled() || loaded.has(gameId)) return;
+  let opening = openings.get(gameId);
+  if (!opening) {
+    opening = Promise.race([
+      loadGameStyle(gameId).catch(() => {}),
+      new Promise((resolve) => setTimeout(resolve, patience)),
+    ]);
+    openings.set(gameId, opening);
+  }
+  return opening;
 }
 
 export function onCustomStyleChange(notify: () => void) {

@@ -163,6 +163,7 @@ const Flourish = ({ rarity }: { rarity?: string }) => (
 
 const style: GameStyle = {
   key: "fgo",
+  fonts: ["1em Alegreya Sans", "1em Marcellus"],
   Backdrop,
   Cover,
   coverTimes: [900, 480],

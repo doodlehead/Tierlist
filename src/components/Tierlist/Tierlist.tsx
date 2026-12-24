@@ -1,4 +1,5 @@
 import {
+  use,
   useCallback,
   useContext,
   useEffect,
@@ -38,7 +39,8 @@ import TrayResizeHandle from "./TrayResizeHandle";
 import UnrankedTray from "./UnrankedTray";
 import { CardContext, useRoster } from "./useRoster";
 import { useCardDetails } from "./useCardDetails";
-import { useGameStyle } from "../../gameStyles/useGameStyle";
+import { gameStyleOnItsWay } from "../../gameStyles/gameStyle";
+import { gachaGameId, useGameStyle } from "../../gameStyles/useGameStyle";
 import Flourishes from "../../gameStyles/Flourishes";
 import styles from "./Tierlist.module.css";
 
@@ -80,6 +82,8 @@ const Tierlist = ({
 }: TierlistProps) => {
   const { title, mediaId, info, initial, anime } = ranking;
   const custom = !!parseCustomId(mediaId);
+  const styleOnItsWay = gameStyleOnItsWay(gachaGameId(mediaId));
+  if (styleOnItsWay) use(styleOnItsWay);
   const roster = useRoster(mediaId);
   const gameStyle = useGameStyle(mediaId);
   const cardDetails = useCardDetails(roster, gameStyle);

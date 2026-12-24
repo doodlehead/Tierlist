@@ -53,6 +53,25 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
     <title>Tierlist Maker</title>
+    <!-- Fills a reloaded page with the color it had, until the app draws.
+      src/main.tsx remembers it. -->
+    <style>
+      #root:empty {
+        position: fixed;
+        inset: 0;
+        background: var(--last-ground);
+      }
+    </style>
+    <script>
+      try {
+        document.documentElement.style.setProperty(
+          "--last-ground",
+          sessionStorage.getItem("tierlist-ground"),
+        );
+      } catch {
+        // Without storage, the page starts out white.
+      }
+    </script>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>

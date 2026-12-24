@@ -150,6 +150,7 @@ const Flourish = ({ rarity }: { rarity?: string }) => (
 
 const style: GameStyle = {
   key: "nikke",
+  fonts: ["1em Barlow", "1em Big Shoulders Display"],
   Backdrop,
   Cover,
   coverTimes: [700, 480],
