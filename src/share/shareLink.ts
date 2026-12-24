@@ -245,7 +245,7 @@ export function shareUrl(
 export function readShareLink({
   pathname,
   search,
-}: Location): ShareLink | undefined {
+}: Pick<Location, "pathname" | "search">): ShareLink | undefined {
   const text = new URLSearchParams(search).get("r");
   if (text !== null && pathname.replace(/\/$/, "") === customListPath) {
     try {

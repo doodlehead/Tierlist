@@ -33,6 +33,13 @@ commands from the repository root.
 - Shared links hold a whole ranking. `src/share/shareLink.ts` writes and reads
   them, and `src/utils/paths.ts` holds the title addresses, which `vercel.json`
   repeats. Keep both formats stable and every old link readable.
+- Link previews on social networks come from `server/preview/`. `vercel.json`
+  sends crawlers there for title, collection, list and shared addresses, by the
+  names in their user agents, and people always get the app. `handler.ts` writes
+  the tags and `cards.tsx` draws the picture. `pnpm build` bundles both into
+  `dist-server/`, which `api/preview.js` loads. The first screen's tags are in
+  `index.html`, and `pnpm preview:image` redraws its picture. See any page's
+  picture at `/api/preview?image=1&path=/tv/82` in development.
 - Gacha games have no provider. `src/utils/gacha.ts` lists the games, and
   `src/rosters/` holds their characters. `pnpm rosters` refreshes them from the
   sources in `scripts/rosterSources.ts`, and a daily workflow opens a pull request

@@ -3,7 +3,7 @@ import { createItemsHandler } from "./server/items.ts";
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 
-export default defineConfig({
+export default defineConfig(({ command, isSsrBuild }) => ({
   plugins: [
     react(),
     {
@@ -32,8 +32,31 @@ export default defineConfig({
         });
       },
     },
+    {
+      name: "local-preview",
+      configureServer(server) {
+        server.middlewares.use("/api/preview", (req, res, next) => {
+          server
+            .ssrLoadModule("/server/preview/handler.ts")
+            .then(({ default: handler }) =>
+              (handler as typeof import("./server/preview/handler.ts").default)(
+                req,
+                res,
+              ),
+            )
+            .catch(next);
+        });
+      },
+    },
   ],
+  // The link preview function ships as one file. These packages load files of
+  // their own, so they stay separate.
+  ssr:
+    command === "build"
+      ? { noExternal: true, external: ["@vercel/og", "sharp", "react"] }
+      : undefined,
   build: {
+    copyPublicDir: !isSsrBuild,
     rolldownOptions: {
       output: {
         manualChunks(id) {
@@ -44,4 +67,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));
