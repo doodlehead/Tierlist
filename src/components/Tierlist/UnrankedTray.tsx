@@ -155,11 +155,13 @@ const UnrankedTray = ({
         data-ui="tray"
         className={styles.tray}
         data-expanded={expanded}
+        // Downloads of a gacha board leave out whoever is hidden.
+        data-filtered={narrowed && groups.length > 0}
       >
         <div data-ui="tray-header" className={styles.trayHeader}>
           <h2>
             Unranked{" "}
-            <span aria-live="polite">
+            <span aria-live="polite" data-count="">
               {filters.length > 0 && <b data-tier-control="">{matching} of </b>}
               {items.length}
             </span>
@@ -328,7 +330,7 @@ const UnrankedTray = ({
             <CharacterTile
               char={char}
               key={char.id}
-              // Hidden tiles stay in the list, so exports and drags keep them.
+              // Hidden tiles stay in the list, so drags keep them.
               hidden={narrowed && !matches(char)}
               onQuickAssign={onQuickAssign}
             />

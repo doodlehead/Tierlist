@@ -18,27 +18,27 @@ interface PreviewImage {
 // available while the next one is prepared, so check `ready` before using it.
 export function useExportPreview(
   boardRef: RefObject<HTMLDivElement | null>,
-  { format, quality, width, unranked, emptyTiers }: ExportSettings,
+  { format, quality, width, unranked, filteredOut, emptyTiers }: ExportSettings,
 ) {
   const [source, setSource] = useState<Source | null>(null);
   const [image, setImage] = useState<PreviewImage | null>(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  const sourceKey = `${unranked} ${emptyTiers}`;
+  const sourceKey = `${unranked} ${filteredOut} ${emptyTiers}`;
   const imageKey = `${sourceKey} ${format} ${quality} ${width}`;
 
   useEffect(() => {
     if (!boardRef.current) return;
     let stale = false;
     setFailed(false);
-    renderBoard(boardRef.current, { unranked, emptyTiers }).then(
+    renderBoard(boardRef.current, { unranked, filteredOut, emptyTiers }).then(
       (canvas) => !stale && setSource({ key: sourceKey, canvas }),
       () => !stale && setFailed(true),
     );
     return () => {
       stale = true;
     };
-  }, [boardRef, unranked, emptyTiers, sourceKey, attempt]);
+  }, [boardRef, unranked, filteredOut, emptyTiers, sourceKey, attempt]);
 
   useEffect(() => {
     if (source?.key !== sourceKey) return;

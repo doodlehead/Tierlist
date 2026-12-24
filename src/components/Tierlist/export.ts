@@ -12,6 +12,8 @@ export interface ExportSettings {
   quality: number;
   width: number;
   unranked: boolean;
+  // Unranked characters that the filters hide, on boards that leave them out.
+  filteredOut: boolean;
   emptyTiers: boolean;
 }
 
@@ -20,8 +22,14 @@ export const defaultExport: ExportSettings = {
   quality: 0.85,
   width: 1.5 * layoutWidth,
   unranked: false,
+  filteredOut: false,
   emptyTiers: true,
 };
+
+// The unranked characters that a gacha board's filters or name search hide.
+const hiddenTiles = '[data-filtered="true"] #unranked > [hidden]';
+export const countFilteredOut = (board: HTMLElement | null) =>
+  board?.querySelectorAll(hiddenTiles).length ?? 0;
 
 function exportName(
   title: string,
@@ -42,7 +50,11 @@ function exportName(
 // without repeating this slower step.
 export async function renderBoard(
   element: HTMLElement,
-  { unranked, emptyTiers }: Pick<ExportSettings, "unranked" | "emptyTiers">,
+  {
+    unranked,
+    filteredOut,
+    emptyTiers,
+  }: Pick<ExportSettings, "unranked" | "filteredOut" | "emptyTiers">,
 ) {
   // Lay out a full, uncropped copy so even a phone exports every character.
   const host = document.createElement("div");
@@ -54,6 +66,11 @@ export async function renderBoard(
   copy.querySelectorAll("[data-tier-control]").forEach((node) => node.remove());
   const isEmpty = (node: Element) => !node.querySelector("[data-character-id]");
   const pool = copy.querySelector("#unranked");
+  const count = copy.querySelector('[data-filtered="true"] [data-count]');
+  if (pool && count && !filteredOut) {
+    copy.querySelectorAll(hiddenTiles).forEach((tile) => tile.remove());
+    count.textContent = String(pool.childElementCount);
+  }
   if (pool && unranked && !isEmpty(pool)) pool.removeAttribute("id");
   else pool?.closest("section")?.remove();
   if (!emptyTiers)

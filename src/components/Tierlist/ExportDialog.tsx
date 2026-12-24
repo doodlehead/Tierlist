@@ -26,6 +26,8 @@ interface Props {
   mediaId: string;
   board: Board;
   boardRef: RefObject<HTMLDivElement | null>;
+  // How many unranked characters the filters hide.
+  filteredOut: number;
   onClose: () => void;
 }
 
@@ -113,12 +115,20 @@ function Choice<T extends string | number>({
   );
 }
 
-const ExportDialog = ({ title, mediaId, board, boardRef, onClose }: Props) => {
+const ExportDialog = ({
+  title,
+  mediaId,
+  board,
+  boardRef,
+  filteredOut,
+  onClose,
+}: Props) => {
   const fullScreen = useMediaQuery("(max-width: 650px), (max-height: 500px)");
   const [settings, setSettings] = useState(lastSettings);
   const [webp] = useState(canWriteWebp);
 
   const { format, quality, width, unranked } = settings;
+  const total = board.unranked.length;
   const emptyCount = board.tiers.filter((tier) => !tier.items.length).length;
   const canHideTiers = emptyCount > 0 && emptyCount < board.tiers.length;
   const emptyTiers = settings.emptyTiers || !canHideTiers;
@@ -214,10 +224,10 @@ const ExportDialog = ({ title, mediaId, board, boardRef, onClose }: Props) => {
               </p>
             )}
           </Choice>
-          {(board.unranked.length > 0 || canHideTiers) && (
+          {(total > 0 || canHideTiers) && (
             <fieldset className={`${styles.choice} ${styles.include}`}>
               <legend>Include</legend>
-              {board.unranked.length > 0 && (
+              {total > 0 && (
                 <FormControlLabel
                   control={
                     <Checkbox
@@ -227,7 +237,23 @@ const ExportDialog = ({ title, mediaId, board, boardRef, onClose }: Props) => {
                       }
                     />
                   }
-                  label={`Unranked (${board.unranked.length})`}
+                  label={`Unranked (${total - filteredOut})`}
+                />
+              )}
+              {filteredOut > 0 && (
+                <FormControlLabel
+                  className={styles.within}
+                  // Hidden characters are part of the unranked ones.
+                  disabled={!unranked}
+                  control={
+                    <Checkbox
+                      checked={unranked && settings.filteredOut}
+                      onChange={(event) =>
+                        update({ filteredOut: event.target.checked })
+                      }
+                    />
+                  }
+                  label={`Filtered out (${filteredOut})`}
                 />
               )}
               {canHideTiers && (
