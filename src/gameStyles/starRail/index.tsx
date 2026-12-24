@@ -124,6 +124,7 @@ const Flourish = ({ rarity }: { rarity?: string }) => (
 
 const style: GameStyle = {
   key: "starrail",
+  fonts: ["1em Barlow", "bold 1em Barlow"],
   Backdrop,
   Cover,
   coverTimes: [820, 520],

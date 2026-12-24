@@ -108,6 +108,7 @@ const Flourish = ({ rarity }: { rarity?: string }) => (
 
 const style: GameStyle = {
   key: "zzz",
+  fonts: ["1em Rubik", "1em Archivo Black"],
   Backdrop,
   Cover,
   coverTimes: [560, 480],

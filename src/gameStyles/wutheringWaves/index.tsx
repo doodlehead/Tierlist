@@ -119,6 +119,7 @@ const Flourish = ({ rarity }: { rarity?: string }) => (
 
 const style: GameStyle = {
   key: "wuwa",
+  fonts: ["1em Alata"],
   Backdrop,
   Cover,
   coverTimes: [820, 560],

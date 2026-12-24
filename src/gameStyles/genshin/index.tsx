@@ -83,6 +83,7 @@ const Flourish = ({ rarity }: { rarity?: string }) => (
 
 const style: GameStyle = {
   key: "genshin",
+  fonts: ["1em Philosopher"],
   Backdrop,
   Cover,
   coverTimes: [780, 420],

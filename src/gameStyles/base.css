@@ -85,6 +85,19 @@
 :root[data-game] .masthead .savedButton {
   color: var(--g-on-tab, var(--ink));
 }
+.gameBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.gameBackdrop > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
 /* Shapes live on pseudo-elements, so a mask never cuts off a focus ring. */
 :root[data-game] [data-ui="tier-label"] {
   position: relative;

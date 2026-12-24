@@ -17,6 +17,7 @@ import ArrowBack from "@mui/icons-material/ArrowBack";
 import AnimeCollections from "../components/AnimeCollections/AnimeCollections";
 import BoardCrash from "../components/BoardCrash";
 import ErrorBoundary from "../components/ErrorBoundary";
+import GameLook from "../gameStyles/GameLook";
 import { gachaGameId, useGameStyle } from "../gameStyles/useGameStyle";
 import CategoryPicker from "../components/CustomLists/CategoryPicker";
 import PickerHeader, { type PickerMode } from "../components/PickerHeader";
@@ -176,7 +177,7 @@ export default function ListMaker({ start, headerActions }: Props) {
     ...castQuery(type, castId ?? 0),
     enabled: !!castId,
   });
-  // Loads beside the cast, so the board opens in the look it will have.
+  // Loads beside the cast, since the board waits for both.
   useGameStyle(castId ? titleMediaId(type, castId) : undefined);
 
   const castBoard = useMemo((): OpenBoard | undefined => {
@@ -377,6 +378,11 @@ export default function ListMaker({ start, headerActions }: Props) {
 
   return (
     <main className="pageRoot">
+      <GameLook
+        mediaId={
+          board?.ranking.mediaId ?? (link && titleMediaId(link.type, link.id))
+        }
+      />
       <SavedListsButton
         container={headerActions}
         ref={savedButton}
