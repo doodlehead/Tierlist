@@ -3,7 +3,7 @@
   "plugins": ["react", "typescript", "unicorn", "oxc"],
   "options": { "typeAware": true },
   "categories": { "correctness": "error" },
-  "ignorePatterns": ["dist"],
+  "ignorePatterns": ["dist", "dist-server"],
   "rules": {
     // Recommended ESLint rules that Oxlint leaves out of "correctness".
     "no-array-constructor": "error",
@@ -44,6 +44,11 @@
     {
       // Each one exports its parts as a single GameStyle.
       "files": ["src/gameStyles/*/index.tsx"],
+      "rules": { "react/only-export-components": "off" }
+    },
+    {
+      // These draw pictures on the server, so they never refresh in a browser.
+      "files": ["server/preview/cards.tsx"],
       "rules": { "react/only-export-components": "off" }
     },
     {

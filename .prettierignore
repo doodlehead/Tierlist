@@ -1,4 +1,5 @@
 dist
+dist-server
 test-results
 playwright-report
 pnpm-lock.yaml

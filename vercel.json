@@ -3,6 +3,39 @@
   "rewrites": [
     {
       "source": "/:kind(tv|anime|manga|game|gacha)/:id(\\d+)",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|TelegramBot|redditbot|Pinterestbot|SkypeUriPreview|Cardyb|Mastodon|kakaotalk-scrap|Iframely|Embedly|Synapse).*"
+        }
+      ],
+      "destination": "/api/preview?path=/:kind/:id"
+    },
+    {
+      "source": "/collection/:id",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|TelegramBot|redditbot|Pinterestbot|SkypeUriPreview|Cardyb|Mastodon|kakaotalk-scrap|Iframely|Embedly|Synapse).*"
+        }
+      ],
+      "destination": "/api/preview?path=/collection/:id"
+    },
+    {
+      "source": "/list",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|TelegramBot|redditbot|Pinterestbot|SkypeUriPreview|Cardyb|Mastodon|kakaotalk-scrap|Iframely|Embedly|Synapse).*"
+        }
+      ],
+      "destination": "/api/preview?path=/list"
+    },
+    {
+      "source": "/:kind(tv|anime|manga|game|gacha)/:id(\\d+)",
       "destination": "/index.html"
     },
     { "source": "/collection/:id", "destination": "/index.html" },
