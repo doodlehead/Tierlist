@@ -114,6 +114,7 @@ export default function AnimeCollections({
         <CollectionPreview
           title={`${preview.label} anime`}
           count={`Top ${chartSize}`}
+          total={chartSize}
           ranked
           items={previewResult.data?.slice(0, chartSize) ?? []}
           loading={previewResult.isFetching}

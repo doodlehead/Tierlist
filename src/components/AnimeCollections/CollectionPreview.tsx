@@ -15,6 +15,8 @@ import styles from "./CollectionPreview.module.css";
 interface Props {
   title: string;
   count?: string;
+  // How many titles there will be once every page has loaded.
+  total?: number;
   // Shows each title's place in the list.
   ranked?: boolean;
   items: AnimePreviewItem[];
@@ -39,6 +41,7 @@ const facts = ({ format, premiere, episodes }: AnimePreviewItem) =>
 export default function CollectionPreview({
   title,
   count,
+  total = 0,
   ranked,
   items,
   loading,
@@ -103,6 +106,7 @@ export default function CollectionPreview({
       open
       maxWidth={false}
       className={styles.preview}
+      data-many={total > 30}
       aria-labelledby="preview-title"
       onClose={onClose}
     >
@@ -154,20 +158,21 @@ export default function CollectionPreview({
               ))}
             </div>
             <div className={styles.info}>
-              <h3 title={picked.name} data-long={picked.name.length > 34}>
+              <h3 title={picked.name} data-long={picked.name.length > 26}>
                 {ranked && <b>{place(picked)}</b>} <span>{picked.name}</span>
               </h3>
               <p>{facts(picked)}</p>
               <p>{picked.genres?.join(", ")}</p>
-              {picked.score != null && (
-                <div
-                  className={styles.score}
-                  role="img"
-                  aria-label={`Score ${picked.score} out of 10`}
-                >
-                  <Star fontSize="inherit" /> {picked.score.toFixed(2)}
-                </div>
-              )}
+              <div className={styles.score}>
+                {picked.score != null && (
+                  <span
+                    role="img"
+                    aria-label={`Score ${picked.score} out of 10`}
+                  >
+                    <Star fontSize="inherit" /> {picked.score.toFixed(2)}
+                  </span>
+                )}
+              </div>
             </div>
           </>
         )}

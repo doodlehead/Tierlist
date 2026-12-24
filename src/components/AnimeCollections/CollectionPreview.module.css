@@ -143,13 +143,16 @@
 .cover img[hidden] {
   display: none;
 }
+/* Every line has a fixed place, so nothing jumps while moving across the wall.
+   Longer names grow up toward the cover. */
 .info {
   position: relative;
-  margin-top: 28px;
+  margin-top: 20px;
 }
 .info h3 {
   display: flex;
-  align-items: last baseline;
+  align-items: end;
+  height: 66px;
   gap: 12px;
   margin: 0 0 10px;
   font:
@@ -159,15 +162,17 @@
   letter-spacing: -0.03em;
 }
 .info h3[data-long="true"] {
-  font-size: 20px;
-  line-height: 1.18;
+  font-size: 19px;
+  line-height: 1.15;
 }
 .info h3 b {
   flex: none;
+  /* Rests on the baseline of the last line of the name. */
+  margin-bottom: 0.115em;
   font-size: 56px;
   line-height: 0.7;
   letter-spacing: -0.05em;
-  font-variant-numeric: lining-nums;
+  font-variant-numeric: lining-nums tabular-nums;
   color: var(--mint);
 }
 .info h3 span {
@@ -180,19 +185,23 @@
   text-wrap: balance;
 }
 .info p {
+  min-height: 1.5em;
   margin: 0;
   font-size: 14px;
   line-height: 1.5;
   color: #e1ebe4;
 }
 .score {
-  display: flex;
-  align-items: center;
-  gap: 4px;
+  height: 1.5em;
   margin-top: 10px;
   font-size: 20px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
+}
+.score span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 .score svg {
   color: var(--mint);
@@ -231,7 +240,8 @@
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  /* Wider walls fit more posters instead of larger ones. Phones keep five. */
+  grid-template-columns: repeat(auto-fill, minmax(min(78px, 20% - 11px), 1fr));
   gap: 11px;
   align-content: start;
   padding: 8px 24px 20px;
@@ -287,20 +297,36 @@
       "panel find find" 52px
       "panel titles titles" minmax(0, 1fr)
       "panel footer footer" auto /
-      300px minmax(0, 1fr) 58px;
+      clamp(260px, 30%, 300px) minmax(0, 1fr) 58px;
+  }
+  .title {
+    min-width: 0;
+  }
+  .title h2 {
+    font-size: 26px;
+    line-height: 1.05;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .panel {
+    padding-inline: 26px;
   }
   .find {
     margin: 0 24px;
   }
-  .wall {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+  /* Genres can take two lines here. */
+  .info p + p {
+    min-height: 3em;
   }
 }
 
-/* Phones put the panel above the covers. Held sideways, it stays beside them. */
-@media (max-width: 800px), (max-height: 500px) {
+/* Phones and upright tablets put the panel above the covers, which leaves the
+   wall the most room. Held sideways, it stays beside them. */
+@media (max-width: 640px),
+  (max-width: 1080px) and (orientation: portrait),
+  (max-height: 500px) {
   .preview :global(.MuiDialog-paper) {
-    height: 760px;
+    height: 870px;
     grid-template:
       "title close" 62px
       "panel panel" 190px
@@ -309,16 +335,15 @@
       "footer footer" auto /
       minmax(0, 1fr) 50px;
   }
+  .preview[data-many="true"] :global(.MuiDialog-paper) {
+    height: 1100px;
+  }
   .title {
     gap: 10px;
-    min-width: 0;
     padding: 0 0 0 16px;
   }
   .title h2 {
     font-size: 22px;
-    line-height: 1.05;
-    white-space: normal;
-    text-wrap: balance;
   }
   .title span {
     flex: none;
@@ -345,6 +370,7 @@
   }
   .info h3 {
     gap: 9px;
+    height: 56px;
     margin-bottom: 7px;
     font-size: 21px;
   }
@@ -352,11 +378,16 @@
     font-size: 16px;
   }
   .info h3 b {
+    margin-bottom: 0.09em;
     font-size: 42px;
   }
   .info p {
+    min-height: 1.4em;
     font-size: 13px;
     line-height: 1.4;
+  }
+  .info p + p {
+    min-height: 2.8em;
   }
   .score {
     margin-top: 6px;
@@ -379,13 +410,39 @@
     flex: 1;
   }
 }
+/* Upright tablets have room for the search beside the title. */
+@media (min-width: 641px) and (max-width: 1080px) and (orientation: portrait) {
+  .preview :global(.MuiDialog-paper) {
+    grid-template:
+      "title find close" 62px
+      "panel panel panel" 190px
+      "titles titles titles" minmax(0, 1fr)
+      "footer footer footer" auto /
+      minmax(0, 1fr) minmax(170px, 34%) 58px;
+  }
+  .title {
+    padding-right: 16px;
+  }
+  .find {
+    margin: 0;
+  }
+  .info p + p {
+    min-height: 1.4em;
+  }
+  .titles {
+    padding-top: 8px;
+  }
+  .footer button {
+    flex: none;
+  }
+}
 @media (max-height: 500px) {
   .preview :global(.MuiDialog-paper) {
     grid-template:
-      "panel title close" 50px
-      "panel titles titles" minmax(0, 1fr)
-      "panel find footer" auto /
-      minmax(240px, 38%) minmax(0, 1fr) auto;
+      "panel title title close" 50px
+      "panel titles titles titles" minmax(0, 1fr)
+      "panel find footer footer" auto /
+      clamp(240px, 38%, 320px) minmax(0, 1fr) auto 50px;
   }
   .panel {
     grid-template-columns: 90px minmax(0, 1fr);
@@ -394,18 +451,35 @@
     width: 100%;
     height: auto;
   }
+  .info p,
+  .info p + p {
+    min-height: 2.8em;
+  }
   .title h2 {
     font-size: 21px;
   }
   .find {
-    margin-right: 0;
+    margin: 0 0 0 14px;
   }
-  .preview .close {
-    justify-self: end;
-    margin-right: 8px;
+  .titles {
+    padding-top: 0;
+  }
+  .wall {
+    grid-template-columns: repeat(auto-fill, minmax(min(68px, 20% - 9px), 1fr));
   }
   .footer {
     border: 0;
+  }
+}
+
+/* Genres can take three lines here. */
+@media (max-height: 500px) and (max-width: 700px) {
+  .panel {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .info p + p {
+    min-height: 4.2em;
   }
 }
 

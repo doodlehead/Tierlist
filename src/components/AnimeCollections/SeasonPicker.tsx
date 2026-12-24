@@ -117,6 +117,7 @@ export default function SeasonPicker({
               ? `${titleCount} ${titleCount === 1 ? "title" : "titles"}`
               : undefined
           }
+          total={titleCount}
           items={full.data ?? resultForPreview.data?.items ?? []}
           loading={full.isFetching}
           onRetry={full.isError ? () => void full.refetch() : undefined}

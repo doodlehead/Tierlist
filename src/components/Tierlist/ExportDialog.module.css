@@ -33,12 +33,45 @@
 .preview img[data-stale="true"] {
   opacity: 0.45;
 }
-.preview p {
-  margin: 0;
-  height: 100%;
+/* Stays in the middle while the picture scrolls, and takes up no room. Quick
+   changes finish before it appears. */
+.drawing {
+  position: sticky;
+  top: calc(50% - 32px);
+  z-index: 1;
   display: grid;
-  place-items: center;
+  align-content: center;
+  gap: 8px;
+  width: min(240px, 100%);
+  height: 64px;
+  margin: 0 auto -64px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--sheet);
   color: var(--ink);
+  animation: appear 150ms 250ms backwards;
+}
+.drawing p {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.drawing [role="progressbar"] {
+  border-radius: 2px;
+  background: var(--tab);
+}
+.drawing [role="progressbar"] > * {
+  background: var(--mint);
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
 }
 .settings {
   display: grid;
