@@ -66,8 +66,11 @@ commands from the repository root.
   `AI_GATEWAY_API_KEY` as the backup. Its free limits are small, so mock it in
   tests and repeated checks.
 - Analytics live in `src/analytics/`. `analytics.ts` lists every event, and
-  `posthog.ts` sends them through the `/relay` rewrite in `vercel.json`. Never send
-  anything that someone typed, and keep the privacy note in `Header.tsx` true.
+  `posthog.ts` sends them through the `/relay` rewrite in `vercel.json`, along with
+  page speed and errors. Uncaught errors and `ErrorBoundary` report themselves. Use
+  `trackError` for a caught one that broke a feature. Never send anything that
+  someone typed, which `redact.ts` removes from errors and addresses, and keep the
+  privacy note in `Header.tsx` true.
   Nothing is sent without `VITE_POSTHOG_KEY`, which only production has.
 - The project history page lives in `docs/history/`. Its README explains how to
   add a milestone.

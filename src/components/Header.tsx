@@ -88,12 +88,13 @@ const Header = ({ actionsRef }: Props) => {
           <p>
             <strong>Your privacy.</strong> This site counts visits, the titles
             people open and the features they use, along with their kind of
-            device and rough location.{" "}
+            device and rough location. It also notes errors and how fast pages
+            load.{" "}
             <Link href="https://posthog.com/privacy" color="inherit">
               PostHog
             </Link>{" "}
-            does the counting, without cookies. It never gets your rankings or
-            anything you type.
+            does this without cookies, and never gets your rankings or anything
+            you type.
           </p>
         </DialogContent>
         <DialogActions>

@@ -1,5 +1,6 @@
 import { Component, type ReactNode } from "react";
 import { Alert, Button } from "@mui/material";
+import { trackError } from "../analytics/analytics";
 
 interface Props {
   fallback: ReactNode;
@@ -16,6 +17,10 @@ export default class ErrorBoundary extends Component<
 
   static getDerivedStateFromError() {
     return { failed: true };
+  }
+
+  componentDidCatch(error: unknown) {
+    trackError(error, "screen");
   }
 
   render() {

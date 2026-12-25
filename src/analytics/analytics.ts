@@ -37,6 +37,14 @@ let client: Promise<typeof import("./posthog").default | undefined> | undefined;
 // Does nothing without a key, so development and forks never send anything.
 export function startAnalytics() {
   if (!key) return;
+  // Listens right away. The first errors wait for PostHog to load.
+  window.addEventListener("error", ({ error }: ErrorEvent) => {
+    // Browser notices and other sites' scripts come without an error.
+    if (error) trackError(error, "page");
+  });
+  window.addEventListener("unhandledrejection", ({ reason }) =>
+    trackError(reason, "page"),
+  );
   // Give the first screen a head start.
   client = new Promise((resolve) => setTimeout(resolve, 1000))
     .then(() => import("./posthog"))
@@ -53,6 +61,18 @@ export function track<Name extends keyof Events>(
   properties: Events[Name],
 ) {
   void client?.then((posthog) => posthog?.capture(name, properties));
+}
+
+// One broken page can fail over and over. The first few say enough.
+let errorsLeft = 10;
+
+// "screen" is a part of the app that was replaced by a message.
+export function trackError(
+  error: unknown,
+  where: "page" | "screen" | "download",
+) {
+  if (errorsLeft-- <= 0) return;
+  void client?.then((posthog) => posthog?.captureException(error, { where }));
 }
 
 const ideaIds = new Set(ideas.map(({ category }) => customMediaId(category)));

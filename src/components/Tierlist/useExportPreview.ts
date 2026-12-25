@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
+import { trackError } from "../../analytics/analytics";
 import { encodeImage, renderBoard, type ExportSettings } from "./export";
 
 interface Source {
@@ -50,7 +51,11 @@ export function useExportPreview(
       { signal, onProgress: setProgress },
     ).then(
       (canvas) => !signal.aborted && setSource({ key: sourceKey, canvas }),
-      () => !signal.aborted && setFailed(true),
+      (error) => {
+        if (signal.aborted) return;
+        trackError(error, "download");
+        setFailed(true);
+      },
     );
     return () => controller.abort();
   }, [
@@ -81,7 +86,11 @@ export function useExportPreview(
         setImages((images) => ({ ...images, [imageKey]: image }));
         setProgress(undefined);
       },
-      () => !stale && setFailed(true),
+      (error) => {
+        if (stale) return;
+        trackError(error, "download");
+        setFailed(true);
+      },
     );
     return () => {
       stale = true;
