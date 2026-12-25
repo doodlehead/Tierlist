@@ -420,5 +420,6 @@
 {"id":428,"name":"Van Gogh (Miner)","imageUrl":"https://static.atlasacademy.io/NA/Faces/f_3056000.png","traits":{"class":"Lancer","rarity":4,"np":["Quick AoE"],"availability":"Welfare","attribute":["Human"],"deck":"QQABB","atk":9261}},
 {"id":429,"name":"Louhi","imageUrl":"https://static.atlasacademy.io/NA/Faces/f_7050000.png","traits":{"class":"Berserker","rarity":5,"np":["Quick AoE"],"availability":"Permanent","attribute":["Earth"],"deck":"QQABB","atk":12836}},
 {"id":430,"name":"Abigail Williams (Santa)","imageUrl":"https://static.atlasacademy.io/NA/Faces/f_28008000.png","traits":{"class":"Pretender","rarity":4,"np":["Arts Support"],"availability":"Welfare","attribute":["Earth"],"deck":"QAAAB","atk":9088}},
+{"id":431,"name":"Phantasmoon","imageUrl":"https://static.atlasacademy.io/NA/Faces/f_28009000.png","traits":{"class":"Pretender","rarity":5,"np":["Buster ST"],"availability":"Limited","attribute":["Star"],"deck":"QAABB","atk":12465}},
 {"id":432,"name":"Richard I","imageUrl":"https://static.atlasacademy.io/NA/Faces/f_1061000.png","traits":{"class":"Saber","rarity":5,"np":["Buster AoE"],"availability":"Limited","attribute":["Human"],"deck":"QQABB","atk":12465}}
 ]
