@@ -6,7 +6,9 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
+import { track } from "../analytics/analytics";
 import MessageContext from "../contexts/MessageContext";
+import { gachaGames } from "../utils/gacha";
 import {
   customStyleEnabled,
   hasGameStyle,
@@ -83,6 +85,10 @@ export default function GameStage({ mediaId }: { mediaId: string }) {
       return;
     }
     if (!current()) return;
+    track("game_theme_switched", {
+      game: gachaGames.find(({ id }) => id === gameId)?.label,
+      on,
+    });
     if (prefersStillness()) return setCustomStyle(on);
     const from = sparkPosition(button.current);
     setCover({ style: next, open: false, from });

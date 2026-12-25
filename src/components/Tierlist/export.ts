@@ -1,3 +1,4 @@
+import { describeBoard, track } from "../../analytics/analytics";
 import { drawBoard, nextPaint, type DrawOptions } from "./drawBoard";
 import styles from "./Tierlist.module.css";
 
@@ -126,6 +127,7 @@ export function saveImage(
   link.href = URL.createObjectURL(blob);
   link.download = exportName(title, mediaId, format);
   link.click();
+  track("image_downloaded", { ...describeBoard(mediaId, title), format });
   // Some browsers read the blob after the click, so release it later.
   setTimeout(() => URL.revokeObjectURL(link.href), 40_000);
 }

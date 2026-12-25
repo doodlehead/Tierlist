@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Alert, Button, LinearProgress } from "@mui/material";
+import { describeBoard, track } from "../analytics/analytics";
 import QueryError from "../components/QueryError";
 import { tierTextColor } from "../components/Tierlist/constants";
 import board from "../components/Tierlist/Tierlist.module.css";
@@ -19,6 +20,12 @@ interface Props {
 export default function SharedRanking({ link, onStart }: Props) {
   const { ranking, tiers, unranked, missing, failed } = useSharedRanking(link);
   const title = ranking?.title;
+  const mediaId = ranking?.mediaId;
+
+  useEffect(() => {
+    if (mediaId && title)
+      track("shared_ranking_viewed", describeBoard(mediaId, title));
+  }, [mediaId, title]);
 
   useEffect(() => {
     document.title = [title && `${title} ranking`, "Tierlist Maker"]

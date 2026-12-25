@@ -16,6 +16,7 @@
     "@vercel/og": "^1.4.0",
     "axios": "^1.22.0",
     "modern-screenshot": "^4.7.0",
+    "posthog-js": "^1.467.10",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-sortablejs": "^6.1.4",

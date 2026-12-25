@@ -2,6 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
+      "source": "/relay/:path(.*)",
+      "destination": "https://us.i.posthog.com/:path"
+    },
+    {
       "source": "/:kind(tv|anime|manga|game|gacha)/:id(\\d+)",
       "has": [
         {

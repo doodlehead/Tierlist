@@ -10,6 +10,7 @@ import {
   type Ref,
 } from "react";
 import { ReactSortable } from "react-sortablejs";
+import { describeBoard, track } from "../../analytics/analytics";
 import {
   boardReducer,
   createBoard,
@@ -124,6 +125,15 @@ const Tierlist = ({
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty, onDirty]);
+
+  const ranked = board.tiers.some((tier) => tier.items.length > 0);
+  // A board that opens with a ranking was started on an earlier visit.
+  const started = useRef(ranked);
+  useEffect(() => {
+    if (!ranked || started.current) return;
+    started.current = true;
+    track("ranking_started", describeBoard(mediaId, title));
+  }, [ranked, mediaId, title]);
 
   const [target, setTarget] = useState<QuickAssignTarget | null>(null);
   const [editor, setEditor] = useState<EditorTarget | null>(null);
@@ -323,7 +333,10 @@ const Tierlist = ({
             onAdd={() => setEditor({ action: "add" })}
             onSynced={(next) => {
               setBaseline(next);
-              if (next !== board) dispatch({ type: "load", board: next });
+              if (next !== board) {
+                started.current = true;
+                dispatch({ type: "load", board: next });
+              }
               onSynced(next);
             }}
             onDiscard={() => dispatch({ type: "load", board: baseline })}

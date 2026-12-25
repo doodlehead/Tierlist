@@ -4,6 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { flushSync } from "react-dom";
 import { Alert, Button } from "@mui/material";
 import EditNote from "@mui/icons-material/EditNote";
+import { track } from "../../analytics/analytics";
 import type { Ranking } from "../../saves/storage";
 import {
   categoryProblem,
@@ -116,9 +117,11 @@ export default function CategoryPicker({ onStart, onIntent }: Props) {
         await preload(items);
         if (latest.current !== request) return;
         latest.current = undefined;
+        track("custom_list_requested", { idea, result: "made" });
         onStart(customBoard(category, items), button, idea ?? typed);
         return;
       }
+      track("custom_list_requested", { idea, result: "empty" });
       result = {
         category,
         message: `Couldn’t make a list from “${category}”. Try something more specific.`,
@@ -126,6 +129,7 @@ export default function CategoryPicker({ onStart, onIntent }: Props) {
       };
     } catch (error) {
       if (latest.current !== request) return;
+      track("custom_list_requested", { idea, result: "failed" });
       result = { category, ...explain(error) };
     }
     latest.current = undefined;

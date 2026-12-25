@@ -4,8 +4,11 @@ import type { CharacterDragItem } from "../utils/common";
 import { parseCustomId } from "../utils/customLists";
 import { boardPath } from "../utils/paths";
 
+export type PickerSource =
+  "collections" | "categories" | "saved lists" | "results" | "search";
+
 export interface OpenBoard {
-  from: "collections" | "categories" | "saved lists" | "results" | "search";
+  from: PickerSource;
   // The cover or collection that grows into the tray.
   pick?: string;
   ranking: Ranking;
