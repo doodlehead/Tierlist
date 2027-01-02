@@ -33,6 +33,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "preview:image": "node scripts/previewImage.ts",
+    "readme:images": "node scripts/readmeImages.ts",
     "rosters": "node scripts/rosters.ts",
     "history": "node docs/history/build.ts",
     "history:shot": "vite build && node docs/history/shoot.ts",
