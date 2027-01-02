@@ -156,18 +156,17 @@ pnpm test:visual                      # compare after your changes
   - **main/supporting toggle**
 - Add search box to the expanded unranked tray on mobile so I can filter characters by name without scrolling through the whole cast?
 - Rank anything
-  - use icons or emojis like Infinite Craft does in combination with a simple small LLM (local or something really cheap like Genma 4?)
+  - use icons for broken images?
+  - use local LLM for backup (experimental?)
 - Clear tier and clear all characters actions
 - Dynamic recommendations based on recent shows/anime?
 - Custom image generation with GenAI?
   - Separate versions for API fetched and GenAI versions?
   - Hard-coded client-side, pre-generated examples
   - Custom, on-demand generation of items based on GenAI?
-  - Generated images are more costly in terms of time and money...
   - Infinite-craft style emojis?
-- Custom images upload
+- Custom images upload (or link)
 - Use a state management library like Redux/MobX/Zustand (if needed)
   - Jotai?
-- Progressive Web App?
 
 </details>
